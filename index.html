@@ -529,6 +529,15 @@ section.block{padding:110px 0 0}
 .tools input[type=search],.tools select{font:inherit;font-size:16px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .tools input[type=search]{flex:1;min-width:220px}
 .fbar{margin:0 0 22px}
+.nstats{margin:0 0 22px;display:flex;flex-direction:column;gap:12px}
+.nstats .nrow{display:flex;flex-wrap:wrap;gap:12px}
+.nstats .ns{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 20px;display:flex;flex-direction:column;gap:2px;min-width:130px}
+.nstats .ns b{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.nstats .ns span{font-size:13px;color:var(--muted)}
+.nstats .ndom{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nstats .ndom span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.nstats .ndom em{font-style:normal;font-size:13px;font-weight:600;background:#f1f9c6;color:#3b4a00;border-radius:999px;padding:4px 12px}
+.nstats .ndom em i{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.7;margin-left:3px}
 .fbar select{min-width:160px;cursor:pointer}
 .fbar .fx{font:inherit;font-size:14px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .fbar .fc2{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.7;margin-left:4px}
@@ -1377,10 +1386,14 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       <h2>Ce que les binguistes* disent</h2>
       <p class="sub">Des parcours de TSA devenus étudiants en France : leur voie, leur difficulté, leur conseil.</p>
     </div>
+    <div class="nstats" id="tStats" hidden></div>
     <div class="tools fbar" id="tF" role="group" aria-label="Filtrer">
       <select data-k="p" aria-label="Filtrer par promotion"></select>
       <select data-k="e" aria-label="Filtrer par école"></select>
       <select data-k="v" aria-label="Filtrer par ville"></select>
+      <select data-k="s" aria-label="Filtrer par spécialité TSA" hidden></select>
+      <select data-k="d" aria-label="Filtrer par domaine" hidden></select>
+      <select data-k="t" aria-label="Filtrer par situation" hidden></select>
       <button type="button" class="fx" hidden>Réinitialiser</button>
       <span class="fc2" aria-live="polite"></span>
     </div>
@@ -1443,6 +1456,9 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       <select data-k="p" aria-label="Filtrer par promotion"></select>
       <select data-k="e" aria-label="Filtrer par école"></select>
       <select data-k="v" aria-label="Filtrer par ville"></select>
+      <select data-k="s" aria-label="Filtrer par spécialité TSA" hidden></select>
+      <select data-k="d" aria-label="Filtrer par domaine" hidden></select>
+      <select data-k="t" aria-label="Filtrer par situation" hidden></select>
       <button type="button" class="fx" hidden>Réinitialiser</button>
       <span class="fc2" aria-live="polite"></span>
     </div>
@@ -2054,7 +2070,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   function tsaDa(t){
     var r=String(t.r||''), m=r.match(/(\d+)\s*(?:re|e|ère|ème|er)?\s*promo/i)||r.match(/promo(?:tion)?\s*(?:TSA\s*)?(?:n[°o]\s*)?(\d+)/i);
     function a(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-    return ' data-p="'+(m?'Promo '+m[1]:'')+'" data-e="'+a(t.s)+'" data-v="'+a(t.res)+'"';
+    return ' data-p="'+(m?'Promo '+m[1]:'')+'" data-e="'+a(t.s)+'" data-v="'+a(t.res)+'" data-s="'+a(t.spec)+'" data-d="'+a((t.doms||[]).join('|'))+'" data-t="'+a(t.sit)+'"';
   }
   /* --- ambassadeurs --- */
   (function(){
@@ -2110,11 +2126,12 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       var cards=[].slice.call(box.querySelectorAll('article.tm')), sels=[].slice.call(bar.querySelectorAll('select')),
           btn=bar.querySelector('.fx'), cnt=bar.querySelector('.fc2'), none=bar.nextElementSibling;
       bar.hidden=false; sels.forEach(function(x){ x.hidden=false; });
-      var L={p:['Toutes les promotions','promotion'],e:['Toutes les écoles','école'],v:['Ville où ils vivent','ville']};
+      var L={p:['Toutes les promotions','promotion'],e:['Toutes les écoles','école'],v:['Ville où ils vivent','ville'],s:['Toutes les spécialités TSA','spécialité'],d:['Tous les domaines','domaine'],t:['Toutes les situations','situation']};
       if(!cards.length){ bar.hidden=true; return; }
       sels.forEach(function(s){
         var k=s.getAttribute('data-k'), seen={}, vals=[];
-        cards.forEach(function(c){ var v=c.getAttribute('data-'+k); if(v&&!seen[v]){ seen[v]=1; vals.push(v); } });
+        cards.forEach(function(c){ (c.getAttribute('data-'+k)||'').split(k==='d'?'|':'\u0000').forEach(function(v){ if(v&&!seen[v]){ seen[v]=1; vals.push(v); } }); });
+        s.hidden=false;
         vals.sort(function(a,b){ if(k==='p') return (parseInt(a.replace(/\D/g,''),10)||0)-(parseInt(b.replace(/\D/g,''),10)||0); return a.localeCompare(b,'fr'); });
         s.innerHTML='<option value="">'+L[k][0]+'</option>'+vals.map(function(v){ return '<option value="'+v.replace(/"/g,'&quot;')+'">'+v.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>'; }).join('');
         if(!vals.length) s.hidden=true;
@@ -2124,7 +2141,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         sels.forEach(function(s){ f[s.getAttribute('data-k')]=s.value; if(s.value) any=true; });
         cards.forEach(function(c){
           var ok=!f.p||c.getAttribute('data-p')===f.p, ok2=!f.e||c.getAttribute('data-e')===f.e, ok3=!f.v||c.getAttribute('data-v')===f.v;
-          var show=ok&&ok2&&ok3; c.hidden=!show; if(show) n++;
+          var ok4=!f.s||c.getAttribute('data-s')===f.s, ok5=!f.t||c.getAttribute('data-t')===f.t, ok6=!f.d||(c.getAttribute('data-d')||'').split('|').indexOf(f.d)>-1;
+          var show=ok&&ok2&&ok3&&ok4&&ok5&&ok6; c.hidden=!show; if(show) n++;
           if(!show) c.classList.remove('open');
         });
         btn.hidden=!any; if(none) none.hidden=n>0;
@@ -2135,7 +2153,20 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       apply();
     }
     init('tF','tCards'); init('aF','aCards');
-    window.__tsaRefilter=function(){ init('tF','tCards'); init('aF','aCards'); };
+    function stats(){
+      var box=document.getElementById('tStats'), cs=[].slice.call(document.querySelectorAll('#tCards article.tm')); if(!box) return;
+      var n=cs.length, emp=0, etu=0, rech=0, dom={};
+      cs.forEach(function(c){ var t=c.getAttribute('data-t')||''; if(t==='Je travaille') emp++; else if(t==='Je poursuis mes études') etu++; else if(t==='Je cherche un emploi') rech++;
+        (c.getAttribute('data-d')||'').split('|').forEach(function(d){ if(d) dom[d]=(dom[d]||0)+1; }); });
+      var rep=emp+etu+rech, dk=Object.keys(dom).sort(function(a,b){ return dom[b]-dom[a]; });
+      function k(v,l){ return '<div class="ns"><b>'+v+'</b><span>'+l+'</span></div>'; }
+      if(!n){ box.hidden=true; return; }
+      box.innerHTML='<div class="nrow">'+k(n,'fiche'+(n>1?'s':'')+' reçue'+(n>1?'s':''))+(rep?k(emp,'en emploi')+k(etu,'en études')+(rech?k(rech,'en recherche d’emploi'):''):'')+'</div>'+
+        (dk.length?'<div class="ndom"><span>Domaines</span>'+dk.map(function(d){ return '<em>'+d.replace(/&/g,'&amp;')+' <i>'+dom[d]+'</i></em>'; }).join('')+'</div>':'');
+      box.hidden=false;
+    }
+    stats();
+    window.__tsaRefilter=function(){ init('tF','tCards'); init('aF','aCards'); stats(); };
   })();
 
   /* --- héros plein écran : drapeau puis villes --- */

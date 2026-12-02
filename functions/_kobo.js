@@ -44,14 +44,14 @@ export async function koboJson(env, path) {
 
 // libellés des choix (cache 1 h dans KV)
 async function labels(env) {
-  const hit = await env.TEMOIGNAGES.get('meta', 'json');
+  const hit = await env.TEMOIGNAGES.get('meta2', 'json');
   if (hit && Date.now() - hit.t < 3600e3) return hit.m;
   const a = await koboJson(env, '/api/v2/assets/' + UID + '/?format=json');
   const c = a.content, lists = {}, qlist = {};
   (c.choices || []).forEach(ch => { (lists[ch.list_name] = lists[ch.list_name] || {})[ch.name] = (ch.label || [ch.name])[0]; });
   (c.survey || []).forEach(s => { if (s.select_from_list_name) qlist[s.name] = s.select_from_list_name; });
   const m = { lists, qlist };
-  await env.TEMOIGNAGES.put('meta', JSON.stringify({ t: Date.now(), m }));
+  await env.TEMOIGNAGES.put('meta2', JSON.stringify({ t: Date.now(), m }));
   return m;
 }
 
@@ -102,7 +102,16 @@ export async function toRecord(env, s0) {
   const mail = (co === 'o1' || tout) ? String(s.email || '').trim() : '';
   c = li || tel || mail;
   const amb = s.repondre === 'o1';
+  // bloc facultatif « après les études » (seulement si la personne a accepté d'y répondre)
+  const opt = s.apres_ok === 'o1';
+  const sit = opt ? L('situation', s.situation) : '';
+  const dq = s.situation === 'sit1' ? 'emploi_domaines' : (s.situation === 'sit2' ? 'etudes_domaines' : '');
+  const doms = (opt && dq && s[dq]) ? String(s[dq]).split(/\s+/).map(x => L(dq, x).replace(/\s*\(.*\)\s*$/, '')).filter(Boolean) : [];
   return {
+    spec: s.spec_tsa ? L('spec_tsa', s.spec_tsa) : '',
+    sit, doms,
+    poste: (opt && s.situation === 'sit1') ? (s.emploi_poste || '').trim() : '',
+    etype: (opt && s.situation === 'sit2') ? L('etudes_type', s.etudes_type) : '',
     id: s._id, ts: s._submission_time || '', amb,
     n: nom, r: L('promo', s.promo), s: ecole, v, res: (s.ville_res || '').trim(),
     q: (s.phrase || '').trim(), par, dif: (s.difficulte || '').trim(), con: (s.saurais || '').trim(),
