@@ -806,6 +806,23 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .seg:hover label:not(:hover),.ec-chips:hover .ec-chip:not(:hover){opacity:.6}
 .tools input[type=search]{letter-spacing:-.02em;font-size:16px}
 @media (hover:none){.seg:hover label:not(:hover),.ec-chips:hover .ec-chip:not(:hover){opacity:1}}
+/* Filtres sur la ligne d'en-tête : même esprit que la liste des postes */
+.ec-fh{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:-.02em;text-transform:none;color:#8b94a3;transition:color .3s;white-space:nowrap}
+.ec-fh:hover,.ec-fh.act,.ec-fh[aria-expanded=true]{color:var(--ink)}
+.ec-fh i{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.ec-fh[aria-expanded=true] i{transform:rotate(-135deg) translateY(-2px)}
+.ec-fh:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.ec-fbar{display:none;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;justify-content:center}
+.ec-fbar .ec-fh{padding:6px 0;font-size:16px}
+@media (max-width:760px){.ec-fbar{display:flex}}
+.ec-menu{position:fixed;z-index:80;min-width:230px;max-width:min(92vw,340px);max-height:min(62vh,440px);overflow:auto;padding:10px 8px;border-radius:22px;border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 56px rgba(15,23,42,.18)}
+.ec-mg{margin:0;padding:10px 14px 4px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ec-mi{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:baseline;gap:12px;padding:9px 14px;border-radius:13px;cursor:pointer;font-family:var(--display);font-size:19px;font-weight:500;letter-spacing:-.03em;line-height:1.2;color:#a3abb8;transition:color .3s,background .2s}
+.ec-mi:hover,.ec-mi:focus-visible{color:var(--ink);background:rgba(15,23,42,.045)}
+.ec-mi.on{color:var(--ink)}
+.ec-mi span{flex:1}
+.ec-mi em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.ec-mi.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);align-self:center}
 .db-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
 .db-tab{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .db-tab:hover{transform:translateY(-2px)}
@@ -1404,25 +1421,10 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     </div>
     <div class="tools">
       <input type="search" id="q" placeholder="Rechercher une école ou une ville" aria-label="Rechercher une école ou une ville">
-      <div class="seg" role="radiogroup" aria-label="Type de formation">
-        <input type="radio" name="ty" id="ty-all" value="" checked><label for="ty-all">Tous types</label>
-        <input type="radio" name="ty" id="ty-ing" value="Ingénieur"><label for="ty-ing">Ingénieur</label>
-        <input type="radio" name="ty" id="ty-mas" value="Master"><label for="ty-mas">Master</label>
-        <input type="radio" name="ty" id="ty-lic" value="Licence"><label for="ty-lic">Licence</label>
-      </div>
-      <div class="seg" role="radiogroup" aria-label="Statut">
-        <input type="radio" name="st" id="st-all" value="" checked><label for="st-all">Toutes</label>
-        <input type="radio" name="st" id="st-pub" value="Publique"><label for="st-pub">Publiques</label>
-        <input type="radio" name="st" id="st-pri" value="Privée"><label for="st-pri">Privées</label>
-      </div>
-      <select id="sort" aria-label="Trier">
-        <option value="fee">Frais croissants</option>
-        <option value="name">Nom A-Z</option>
-      </select>
     </div>
-    <div class="ec-dom"><p class="ec-domt">Spécialité</p><div class="ec-chips" id="ecDom"></div></div>
+    <div class="ec-fbar" id="ecFbar"></div>
     <div class="ec-tool"><span class="ec-count" id="ecCount" aria-live="polite"></span><button type="button" class="mj-all" id="ecAll">Tout ouvrir</button></div>
-    <div class="ec-wrap"><table class="ec-tb"><thead><tr><th>École ou université</th><th>Ville</th><th>Statut</th><th>Frais / an</th><th>Formations</th><th>Spécialités</th><th></th></tr></thead><tbody id="ecList"></tbody></table></div>
+    <div class="ec-wrap"><table class="ec-tb"><thead><tr><th><button type="button" class="ec-fh" data-f="kind" aria-haspopup="true" aria-expanded="false"><span></span><i></i></button></th><th><button type="button" class="ec-fh" data-f="city" aria-haspopup="true" aria-expanded="false"><span></span><i></i></button></th><th><button type="button" class="ec-fh" data-f="st" aria-haspopup="true" aria-expanded="false"><span></span><i></i></button></th><th><button type="button" class="ec-fh" data-f="fee" aria-haspopup="true" aria-expanded="false"><span></span><i></i></button></th><th><button type="button" class="ec-fh" data-f="nf" aria-haspopup="true" aria-expanded="false"><span></span><i></i></button></th><th><button type="button" class="ec-fh" data-f="dom" aria-haspopup="true" aria-expanded="false"><span></span><i></i></button></th><th></th></tr></thead><tbody id="ecList"></tbody></table></div>
     <p class="zsp-note"><b>Côte d'Ivoire et ZSP.</b> Le pays figure sur la liste de la zone de solidarité prioritaire (ZSP). Les écoles du ministère de l'Agriculture appliquent donc <b>1 995 €</b> par an au lieu de 4 847 € aux élèves ingénieurs de ces pays : AgroParisTech, Bordeaux Sciences Agro, ENGEES, Institut Agro (Dijon, Montpellier, Rennes-Angers), ONIRIS et VetAgro Sup. Fais confirmer ce tarif par écrit auprès de l'école avant de bâtir ton budget.</p>
   </div>
 </section>
@@ -1695,24 +1697,25 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     });
     S = S.filter(function(x){ return x.t !== 'Licence'; }).concat(order.map(function(k){ return g[k]; }));
   })();
-  var rows = document.getElementById('ecList'), q = document.getElementById('q'),
-      sort = document.getElementById('sort');
+  var rows = document.getElementById('ecList'), q = document.getElementById('q');
   function norm(x){ return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  var DSEL = '';
+  var DSEL = '', F = {kind:'', city:'', st:'', ty:''}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
+  function kindOf(x){ return /universit/i.test(x.n) ? 'Université' : 'Grande école'; }
   function render(){
     var term = norm(q.value.trim());
-    var st = document.querySelector('input[name=st]:checked').value;
-    var ty = document.querySelector('input[name=ty]:checked').value;
     var base = [];
     S.forEach(function(x){
-      if(st && x.s !== st) return;
-      var fs = x.forms.filter(function(f){ return !ty || f.t === ty; });
+      if(F.st && x.s !== F.st) return;
+      if(F.kind && kindOf(x) !== F.kind) return;
+      if(F.city && x.cities.indexOf(F.city) < 0) return;
+      var fs = x.forms.filter(function(f){ return !F.ty || f.t === F.ty; });
       if(!fs.length) return;
       if(term && norm(x.n+' '+x.v+' '+fs.map(function(f){ return f.n+' '+(f.sp||[]).join(' ')+' '+(f.d||'')+' '+f.dom.map(function(d){ return DN[d]; }).join(' '); }).join(' ')).indexOf(term) < 0) return;
       base.push({x:x, fs:fs});
     });
     var cnt = {}; base.forEach(function(r){ r.fs.forEach(function(f){ f.dom.forEach(function(d){ cnt[d] = (cnt[d]||0) + 1; }); }); });
     if(DSEL && !cnt[DSEL]) DSEL = '';
+    LASTCNT = cnt;
     var out = [];
     base.forEach(function(r){
       var fs = DSEL ? r.fs.filter(function(f){ return f.dom.indexOf(DSEL) > -1; }) : r.fs;
@@ -1720,11 +1723,76 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     });
     function fv(r){ var v = 1e9; r.fs.forEach(function(f){ var d = r.x.fees[f.t]; if(d && d.f < v) v = d.f; }); return v; }
     out.sort(function(a,b){
-      return sort.value === 'fee' ? fv(a) - fv(b) || a.x.n.localeCompare(b.x.n,'fr') : a.x.n.localeCompare(b.x.n,'fr');
+      var d = 0;
+      if(SORT.k === 'fee'){ var fa = fv(a), fb = fv(b); if((fa >= 1e9) !== (fb >= 1e9)) return fa >= 1e9 ? 1 : -1; d = fa - fb; }
+      else if(SORT.k === 'nf') d = a.fs.length - b.fs.length;
+      if(SORT.d === 'desc') d = -d;
+      return d || a.x.n.localeCompare(b.x.n,'fr');
     });
-    drawChips(cnt);
+    drawHead();
     paint(out);
   }
+  var FLAB = {kind:'Grande école ou université', city:'Ville', st:'Statut', fee:'Frais / an', nf:'Formations', dom:'Spécialités'};
+  function drawHead(){
+    var lab = {kind:F.kind || FLAB.kind, city:F.city || FLAB.city, st:F.st || FLAB.st,
+      fee:'Frais / an'+(SORT.k === 'fee' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : ''),
+      nf:(F.ty || 'Formations')+(SORT.k === 'nf' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : ''),
+      dom:DSEL ? DN[DSEL] : FLAB.dom};
+    var act = {kind:!!F.kind, city:!!F.city, st:!!F.st, fee:SORT.k === 'fee' && SORT.d === 'desc', nf:SORT.k === 'nf' || !!F.ty, dom:!!DSEL};
+    document.querySelectorAll('.ec-fh').forEach(function(b){
+      var k = b.getAttribute('data-f'); b.firstChild.textContent = lab[k]; b.classList.toggle('act', act[k]);
+    });
+  }
+  function menuItems(k){
+    var it = [];
+    function add(g, v, t, n, on){ it.push({g:g, v:v, t:t, n:n, on:on}); }
+    if(k === 'kind'){ [['','Toutes'],['Grande école','Grande école'],['Université','Université']].forEach(function(o){ add('kind', o[0], o[1], '', F.kind === o[0]); }); }
+    else if(k === 'city'){
+      var cs = []; S.forEach(function(x){ x.cities.forEach(function(c){ if(cs.indexOf(c) < 0) cs.push(c); }); });
+      cs.sort(function(a,b){ return a.localeCompare(b,'fr'); });
+      add('city', '', 'Toutes les villes', '', !F.city); cs.forEach(function(c){ add('city', c, c, '', F.city === c); });
+    }
+    else if(k === 'st'){ [['','Toutes'],['Publique','Publique'],['Privée','Privée']].forEach(function(o){ add('st', o[0], o[1], '', F.st === o[0]); }); }
+    else if(k === 'fee'){ add('fee','asc','Croissant','',SORT.k==='fee'&&SORT.d==='asc'); add('fee','desc','Décroissant','',SORT.k==='fee'&&SORT.d==='desc'); }
+    else if(k === 'nf'){
+      it.push({h:'Trier'}); add('nf','asc','Croissant','',SORT.k==='nf'&&SORT.d==='asc'); add('nf','desc','Décroissant','',SORT.k==='nf'&&SORT.d==='desc');
+      it.push({h:'Type de formation'}); [['','Tous types'],['Ingénieur','Ingénieur'],['Master','Master'],['Licence','Licence']].forEach(function(o){ add('ty', o[0], o[1], '', F.ty === o[0]); });
+    }
+    else if(k === 'dom'){ add('dom','','Toutes','',!DSEL); DOMS.forEach(function(d){ if(LASTCNT[d[0]] || DSEL === d[0]) add('dom', d[0], d[1], LASTCNT[d[0]] || 0, DSEL === d[0]); }); }
+    return it;
+  }
+  var MENU = null, MBTN = null;
+  function closeMenu(){ if(MENU){ MENU.remove(); MENU = null; } if(MBTN){ MBTN.setAttribute('aria-expanded','false'); MBTN = null; } }
+  function openMenu(btn){
+    var same = MBTN === btn; closeMenu(); if(same) return;
+    var k = btn.getAttribute('data-f'), m = document.createElement('div');
+    m.className = 'ec-menu'; m.setAttribute('role','menu');
+    m.innerHTML = menuItems(k).map(function(o){
+      if(o.h) return '<p class="ec-mg">'+o.h+'</p>';
+      return '<button type="button" role="menuitem" class="ec-mi'+(o.on?' on':'')+'" data-g="'+o.g+'" data-v="'+attr(o.v)+'"><span>'+esc(o.t)+'</span>'+(o.n !== '' ? '<em>'+o.n+'</em>' : '')+'</button>';
+    }).join('');
+    document.body.appendChild(m); MENU = m; MBTN = btn; btn.setAttribute('aria-expanded','true');
+    var r = btn.getBoundingClientRect(), w = m.offsetWidth, left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+    MY = window.scrollY; m.style.left = left+'px'; m.style.top = (r.bottom + 8)+'px';
+    var h = m.offsetHeight; if(r.bottom + 8 + h > window.innerHeight - 8 && r.top - 8 - h > 8) m.style.top = (r.top - 8 - h)+'px';
+    var on = m.querySelector('.ec-mi.on'); if(on) m.scrollTop = Math.max(0, on.offsetTop - 60);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.ec-fh') : null;
+    if(b){ openMenu(b); return; }
+    var mi = e.target.closest ? e.target.closest('.ec-mi') : null;
+    if(mi && MENU){
+      var g = mi.getAttribute('data-g'), v = mi.getAttribute('data-v');
+      if(g === 'fee' || g === 'nf'){ SORT = {k:g, d:v}; }
+      else if(g === 'dom'){ DSEL = v; }
+      else { F[g] = v; }
+      closeMenu(); render(); return;
+    }
+    if(MENU && !(e.target.closest && e.target.closest('.ec-menu'))) closeMenu();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && MENU){ var b = MBTN; closeMenu(); if(b) b.focus(); } });
+  window.addEventListener('resize', closeMenu);
+  var MY = 0; window.addEventListener('scroll', function(){ if(MENU && Math.abs(window.scrollY - MY) > 90) closeMenu(); }, {passive:true});
 
   /* --- formations par école (spécialités relevées sur les sites des écoles et fiches Onisep) --- */
   var FORM = {
@@ -1810,16 +1878,6 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     var all = its.length && rows.querySelectorAll('tr.ec-r.on').length === its.length;
     b.textContent = all ? 'Tout fermer' : 'Tout ouvrir'; b.hidden = !its.length;
   }
-  function drawChips(cnt){
-    var box = document.getElementById('ecDom');
-    box.innerHTML = '<button type="button" class="ec-chip'+(DSEL?'':' on')+'" data-d="">Toutes</button>'+DOMS.filter(function(d){ return cnt[d[0]]; }).map(function(d){
-      return '<button type="button" class="ec-chip'+(DSEL===d[0]?' on':'')+'" data-d="'+d[0]+'">'+DI[d[0]]+d[1]+' <em>'+cnt[d[0]]+'</em></button>';
-    }).join('');
-  }
-  document.getElementById('ecDom').addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('.ec-chip') : null; if(!b) return;
-    DSEL = b.getAttribute('data-d'); render();
-  });
   function paint(out){
     var nF = 0; out.forEach(function(r){ nF += r.fs.length; });
     document.getElementById('ecCount').textContent = out.length+' établissement'+(out.length>1?'s':'')+' · '+nF+' formation'+(nF>1?'s':'');
@@ -1871,7 +1929,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       var nfm = x.forms.length;
       return '<div class="mp-s"><div><b><a href="'+x.u+'" target="_blank" rel="noopener">'+esc(x.n)+'</a></b><small>'+esc(x.v)+' · '+x.t+' · '+x.s+' · '+nfm+' formation'+(nfm>1?'s':'')+' · '+feeShortAll(x)+'</small></div><button type="button" data-n="'+k+'">Voir</button></div>';
     }).join('');
-    panel.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ var x = list[+b.getAttribute('data-n')]; document.getElementById('st-all').checked = true; document.getElementById('ty-all').checked = true; DSEL = ''; OPEN[KEY(x)] = 1; q.value = x.n; render(); document.querySelector('.tools').scrollIntoView({behavior:'smooth', block:'start'}); }); });
+    panel.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ var x = list[+b.getAttribute('data-n')]; F = {kind:'', city:'', st:'', ty:''}; DSEL = ''; OPEN[KEY(x)] = 1; q.value = x.n; render(); document.querySelector('.tools').scrollIntoView({behavior:'smooth', block:'start'}); }); });
   }
   function defaultPanel(){ panel.innerHTML = '<h3>La France des écoles</h3><p class="hint">Survole ou touche une région, une ville ou La Réunion pour voir les écoles de la liste et leurs frais. Le bouton « Voir » ouvre l\'école dans la liste juste en dessous.</p>'; }
   function showRegion(r){ panelFor(r, 'Région', schoolsIn(function(c){ return CREG[c] === r; })); }
@@ -1899,10 +1957,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   reuBtn.addEventListener('mouseenter', function(){ if(!pinned) showCity('La Réunion'); });
   reuBtn.addEventListener('click', function(){ pinSet(reuBtn, function(){ showCity('La Réunion'); }); });
   defaultPanel();
+  document.getElementById('ecFbar').innerHTML = [].map.call(document.querySelectorAll('.ec-tb thead .ec-fh'), function(b){ return b.outerHTML; }).join('');
   q.addEventListener('input', render);
-  sort.addEventListener('change', render);
-  document.querySelectorAll('input[name=st]').forEach(function(r){ r.addEventListener('change', render); });
-  document.querySelectorAll('input[name=ty]').forEach(function(r){ r.addEventListener('change', render); });
   render();
 
   /* --- vol --- */
@@ -2266,7 +2322,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 
   /* --- héros plein écran : drapeau puis villes --- */
   function goCity(city){
-    document.getElementById('st-all').checked = true;
+    F = {kind:'', city:'', st:'', ty:''}; DSEL = '';
     q.value = city;
     render();
     location.hash = '#ecoles';
