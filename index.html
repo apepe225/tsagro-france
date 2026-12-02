@@ -529,6 +529,11 @@ section.block{padding:110px 0 0}
 .tools input[type=search],.tools select{font:inherit;font-size:16px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .tools input[type=search]{flex:1;min-width:220px}
 .fbar{margin:0 0 22px}
+.htem{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.htem a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;border-radius:28px;overflow:hidden;color:#fff;text-decoration:none;background:#0f3fae;background-size:cover;background-position:50% 18%}
+.htem a q{quotes:none;display:block;margin:12px;padding:16px 18px;border-radius:20px;font-size:16px;line-height:1.3;font-weight:500}
+.htem a q b{display:block;margin-top:10px;font-size:13px;font-weight:600;opacity:.9;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.htem-go{text-align:center;margin:26px 0 0}
 .tmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .tmeta span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.2;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:inherit}
 .hstats{position:relative;border-radius:40px;padding:40px 36px 44px;background:linear-gradient(135deg,#2f56e8 0%,#5b8cff 45%,#c9f23a 120%);overflow:hidden}
@@ -769,10 +774,31 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .db-sect{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 26px;margin-bottom:34px}
 .db-sect h3{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}
 .db-sect>p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.pie{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;align-items:center}
+.pie svg{width:100%;height:auto;display:block}
+.pie-s{transition:opacity .2s}
+.pie-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pie-l li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;font-size:14.5px;transition:opacity .2s}
+.pie-l li i{width:14px;height:14px;border-radius:5px}
+.pie-l li em{font-style:normal;font-weight:700;white-space:nowrap}
+@media(max-width:700px){.pie{grid-template-columns:1fr}.pie svg{max-width:260px;margin:0 auto}}
 .db-row{display:grid;grid-template-columns:250px 1fr 150px;gap:14px;align-items:center;padding:7px 0;font-size:14.5px}
 .db-row .bar{height:12px;border-radius:99px;background:#eef1f6;overflow:hidden}
 .db-row .bar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
 .db-row em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+/* Filtres : même disposition en pastilles que Débouchés */
+.tools{gap:8px;justify-content:center;margin-bottom:22px}
+.tools input[type=search],.tools select,.fbar .fx{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:background .2s,color .2s,transform .2s}
+.tools input[type=search]{font-weight:500;flex:1 1 260px;max-width:420px}
+.tools select{cursor:pointer;min-width:0}
+.tools select:hover,.fbar .fx:hover{transform:translateY(-2px)}
+.tools select.sel-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools select.sel-on option{background:#fff;color:var(--ink)}
+.tools select:focus-visible,.tools input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;border:0;border-radius:0;background:none;padding:0;overflow:visible;justify-content:center}
+.seg label{padding:10px 18px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:99px;transition:background .2s,color .2s,transform .2s}
+.seg label:hover{transform:translateY(-2px)}
+.seg input:checked + label{background:var(--ink);color:#fff;border-color:var(--ink)}
 .db-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
 .db-tab{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .db-tab:hover{transform:translateY(-2px)}
@@ -973,11 +999,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 #dmGrid .dm.ph .pn .num{font-size:clamp(34px,3.2vw,46px)}
 #dmGrid .dm.ph .pn .txt{font-size:12.5px;line-height:1.35;color:var(--muted)}
 #dmGrid .dm.ph.c3 img{object-position:50% 30%}
-#dmGrid{grid-template-rows:repeat(2,minmax(214px,auto)) minmax(230px,auto)}
-#dmGrid .dm.c7{grid-column:1/-1;grid-row:3}
+@media (min-width:861px){#dmGrid .dm.c2{grid-column:2;grid-row:1}#dmGrid .dm.c3{grid-column:3;grid-row:1}#dmGrid .dm.c4{grid-column:4;grid-row:1}#dmGrid .dm.c5{grid-column:2;grid-row:2}#dmGrid .dm.c6{grid-column:3;grid-row:2}#dmGrid .dm.c7{grid-column:4;grid-row:2}}
 #dmGrid .dm.ph.c7 img{object-position:50% 40%}
-#dmGrid .dm.ph.c7 .pn{right:auto;width:min(360px,calc(100% - 24px))}
-@media (max-width:860px){#dmGrid{grid-template-rows:none}#dmGrid .dm.c7{grid-column:1/-1!important}}
 .mj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:8px}
 .mj-ph{position:sticky;top:90px;border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#cfe0fb;max-height:calc(100vh - 120px);width:100%}
 .mj-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:object-position .9s cubic-bezier(.2,.7,.2,1)}
@@ -1068,6 +1091,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       <a href="#projet">Projet</a>
       <a href="#debouches">Débouchés</a>
       <a href="#ecoles">Écoles</a>
+      <a href="#financement">Financement</a>
       <a href="#temoignages">Témoignages</a>
       <a href="#ambassadeurs">Ambassadeurs</a>
       <a href="#questions">Réponses</a>
@@ -1103,7 +1127,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   </div>
   <div class="tem-only" id="temHero">
     <div class="hero-body">
-      <h1>Ce que les binguistes* disent</h1>
+      <h1>Ce que les binguistes disent</h1>
       <p class="lead">Des parcours de TSA devenus étudiants en France : leur voie, leur difficulté, leur conseil.</p>
       <div class="ctas">
         <a class="btn lime" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener">Partage ton témoignage</a>
@@ -1131,7 +1155,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 <section class="block view" data-route="accueil">
   <div class="wrap">
     <div class="head">
-      <h2>Huit pages pour préparer ton départ</h2>
+      <h2>Neuf pages pour préparer ton départ</h2>
     </div>
     <div class="grid">
       <a class="cardx pg pg-coral" href="#pourquoi"><h3>Pourquoi<span>la France</span></h3><p>Dix raisons d'étudier dans la première puissance agricole d'Europe.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-why.webp" alt="" loading="lazy"></a>
@@ -1139,6 +1163,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       <a class="cardx pg pg-mint" href="#debouches"><h3>Débouchés<span>et salaires</span></h3><p>Sept domaines, leurs métiers et ce qu'on gagne à la sortie, à 3 ans, à 5 ans.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-deb.svg" alt="" loading="lazy"></a>
       <a class="cardx pg pg-sky" href="#procedure"><h3>Procédure<span>et coût</span></h3><p>Un calculateur de budget et les bourses à explorer.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-proc.webp" alt="" loading="lazy"></a>
       <a class="cardx pg pg-navy" href="#ecoles"><h3>Les<span>écoles</span></h3><p>20 établissements à filtrer par statut, frais et procédure.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-ecoles.webp" alt="" loading="lazy"></a>
+      <a class="cardx pg pg-sky" href="#financement"><h3>Le<span>financement</span></h3><p>Bourses, Eiffel, repas Crous à 1 €, aide alimentaire, caution gratuite.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span></a>
       <a class="cardx pg pg-lime" href="#temoignages"><h3>Les<span>témoignages</span></h3><p>Ceux qui l'ont fait racontent leur tournant.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-tem.webp" alt="" loading="lazy"></a>
       <a class="cardx pg pg-mint" href="#ambassadeurs"><h3>Nos<span>ambassadeurs</span></h3><p>Des anciens TSA, aujourd'hui en France, pour t'aider.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-amb.webp" alt="" loading="lazy"></a>
       <a class="cardx pg pg-coral" href="#questions"><h3>Réponses<span>aux questions</span></h3><p>Dossier, coût, bourses, calendrier.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-faq.webp" alt="" loading="lazy"></a>
@@ -1175,6 +1200,18 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     </div>
     <p class="fnote">Ce parcours t'oriente, il ne remplace pas les sources officielles. Nous ne corrigeons ni ne coachons les CV et lettres de motivation : pour chaque étape, nous te renvoyons vers les liens officiels. <span id="fprog"></span> <button type="button" id="fReset">Réinitialiser</button></p>
     <p class="fine" style="text-align:center">Photos : bibliothèque Canva.</p>
+  </div>
+</section>
+
+<section class="block view" data-route="accueil" id="hTemBox" hidden>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Témoignages</span>
+      <h2>Ils l'ont fait, ils racontent</h2>
+      <p class="sub">Quelques mots de TSA devenus étudiants en France.</p>
+    </div>
+    <div class="htem" id="hTem"></div>
+    <p class="htem-go"><a class="btn lime" href="#temoignages">Lire tous les témoignages</a></p>
   </div>
 </section>
 
@@ -1295,7 +1332,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     </div>
     <div class="db-sect">
       <h3>Où travaillent les jeunes ingénieurs ?</h3>
-      <p>Part des diplômés 2023 par secteur d'activité, et salaire brut annuel moyen (primes incluses).</p>
+      <p>Part des diplômés 2023 par secteur d'activité, et salaire brut annuel moyen (primes incluses). Les secteurs détaillés couvrent environ 72 % des diplômés.</p>
       <div id="dbSect"></div>
     </div>
     <div class="dm-head">
@@ -1337,25 +1374,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         <a class="btn dark" href="#ecoles" style="align-self:flex-start">Voir les écoles <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i></a>
       </aside>
     </div>
-    <h3 class="fg-h">Comment financer tes études</h3>
-    <p class="fg-n">Les financements ne sont pas les mêmes avant le départ et une fois en France. Les montants des bourses ivoiriennes viennent de notes de terrain (étudiants et anciens TSA) : à confirmer sur les portails officiels avant de compter dessus.</p>
-    <h4 class="fg-h" style="font-size:18px;margin-top:22px">En Côte d'Ivoire : les bourses</h4>
-    <div class="funding">
-      <div class="cardx"><span class="tag">Enseignement supérieur</span><h3>Bourse de la DOB</h3><p>Gérée par la Direction de l'orientation et des bourses. Dossier déposé à Abidjan, frais de dossier de 15 000 FCFA, et au moins 6 500 000 FCFA par an (chiffres de terrain, à confirmer). La DOB indique que les bourses hors Côte d'Ivoire sont réservées au Master et au Doctorat, et aux spécialités utiles au pays (critères 2024-2025). Les campagnes s'ouvrent en général à l'automne : suis <a href="https://www.dob-mesrs.ci" target="_blank" rel="noopener">dob-mesrs.ci</a>.</p></div>
-      <div class="cardx"><span class="tag">Enseignement technique</span><h3>Bourse du ministère de l'Enseignement technique</h3><p>Frais de dossier de 10 000 FCFA, à payer via Trésorpay, et 7 500 000 FCFA par an (chiffre de terrain, à confirmer). Profils visés : CAP, BEP, BTS, licence professionnelle ou bac avec mention Assez bien, âge maximum 27 ans (1er cycle) ou 30 ans (2e cycle). Dossier de 7 pièces, dont un engagement de revenir servir 10 ans dans l'enseignement technique public. Portail : <a href="https://www.dobmfp.com" target="_blank" rel="noopener">dobmfp.com</a>.</p></div>
-      <div class="cardx"><span class="tag">Financement</span><h3>Bourse de l'INP-HB</h3><p>Les étudiants de l'INP-HB sont boursiers, sauf les étudiants internationaux. Le conseil : épargner cette bourse pour les frais Campus France, le passeport et le billet d'avion.</p></div>
-    </div>
-    <h4 class="fg-h" style="font-size:18px;margin-top:22px">Une fois en France : les aides</h4>
-    <div class="funding">
-      <div class="cardx"><span class="tag">Écoles</span><h3>Aides et bourses des écoles</h3><p>Chaque école a ses propres aides (bourses d'excellence, remises sur les frais, fonds sociaux). Il n'existe pas d'aide générale : écris à l'école que tu vises pour savoir ce qu'elle propose aux étudiants internationaux. Ces aides restent à documenter école par école.</p></div>
-      <div class="cardx"><span class="tag">CAF</span><h3>Aide au logement (APL)</h3><p>Depuis le 1er juillet 2026, un étudiant hors UE titulaire d'un visa ou d'un titre de séjour d'études peut demander l'APL s'il exerce une activité professionnelle (salariée ou auto-entrepreneur) ou s'il reçoit une bourse sur critères sociaux. D'où l'intérêt d'un job étudiant. Source : <a href="https://caf.fr/allocataires/actualites/actualites-nationales/apl-ce-qui-change-pour-certains-etudiants-partir-du-1er-juillet-2026" target="_blank" rel="noopener">CAF</a>.</p></div>
-      <div class="cardx"><span class="tag">Droits d'inscription</span><h3>2026-2027 en université publique</h3><p>Pour les étudiants hors UE : 2 902 € par an en licence et 3 950 € en master, hors CVEC (source : Cnam, à confirmer école par école).</p></div>
-    </div>
-    <h4 class="fg-h" style="font-size:18px;margin-top:22px">À explorer et calendrier</h4>
-    <div class="funding">
-      <div class="cardx"><span class="tag">À explorer</span><h3>Autres bourses</h3><p>Bourse de l'Ambassade de France et Bourse de mobilité existent. Leurs conditions restent à documenter sur ce site.</p></div>
-      <div class="cardx"><span class="tag">Calendrier</span><h3>Dates limites</h3><p>Les dates changent chaque année : consulte le calendrier Campus France de ton pays. Pour 2026-2027, les dossiers ouvraient le 1er octobre, souvent jusqu'à mi-décembre pour les formations concernées.</p></div>
-    </div>
+    <div class="funding"><div class="cardx"><span class="tag">Financement</span><h3>Comment financer tes études ?</h3><p>Bourses ivoiriennes et françaises, bourse Eiffel, repas Crous à 1 €, aide alimentaire, caution gratuite : tout est réuni sur la page Financement.</p><a class="btn lime" href="#financement" style="margin-top:12px">Voir le financement</a></div></div>
   </div>
 </section>
 
@@ -1367,7 +1386,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       <p class="sub">Frais annuels pour un étudiant hors UE, donc applicables à un Ivoirien (année indiquée sous chaque montant). S'y ajoutent 80 000 FCFA de frais Campus France et, selon l'école, ceux de sa procédure. « À revérifier » = montant non confirmé.</p>
     </div>
     <div class="funding" style="margin:0 0 28px">
-      <div class="cardx"><span class="tag">Comment lire cette page</span><h3>Trois types de formations</h3><p>La liste et la carte réunissent les <b>20 écoles d'ingénieurs</b> et des <b>licences</b> et <b>masters</b> d'universités publiques proches du parcours TSA (agronomie, plantes, agroalimentaire, biotechnologies). Utilise le filtre « Type » pour trier. Les masters viennent du <a href="https://cataloguelm.campusfrance.org/master/#/catalog" target="_blank" rel="noopener">catalogue Masters de Campus France</a> (domaine Agriculture - agroalimentaire), ouvert aux étudiants étrangers. Attention : ils sont presque tous de niveau <b>M2 (bac+4)</b>, donc <b>pas accessibles directement avec un TSA</b> : le chemin réaliste passe d'abord par une école d'ingénieurs en admission parallèle ou par une licence (L3 ou licence pro, voir aussi le <a href="https://cataloguelm.campusfrance.org/licence/#/catalog" target="_blank" rel="noopener">catalogue Licences</a>). Les licences viennent des pages des universités. La liste n'est pas exhaustive, et l'admission d'un titulaire du TSA se décide au cas par cas par la commission de chaque formation. Pour aller plus loin : <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-pro-mention-agronomie" target="_blank" rel="noopener">licences pro Agronomie (Onisep, 20 établissements)</a>, <a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Mon Master</a> et <a href="https://www.parcoursup.gouv.fr" target="_blank" rel="noopener">Parcoursup</a>. Depuis la Côte d'Ivoire, la candidature passe toujours par Études en France.</p></div>
+      <div class="cardx"><span class="tag">Comment lire cette page</span><h3>Les formations de cette liste</h3><p>Cette page regroupe les écoles d'ingénieurs et les universités qui proposent des diplômes d'ingénieur, de master et de licence proches du parcours TSA. La liste n'est pas exhaustive : fais aussi tes propres recherches. Utilise le filtre « Type » pour trier.</p><p style="margin-top:8px"><b>À savoir :</b> presque tous les masters sont de niveau M2 (bac+4), donc pas accessibles directement avec un TSA. Le chemin réaliste passe par une école d'ingénieurs en admission parallèle ou par une licence. Chaque commission décide au cas par cas. Depuis la Côte d'Ivoire, tu candidates toujours via Études en France.</p><p style="margin-top:8px">Pour aller plus loin : <a href="https://cataloguelm.campusfrance.org/master/#/catalog" target="_blank" rel="noopener">catalogue Masters</a> et <a href="https://cataloguelm.campusfrance.org/licence/#/catalog" target="_blank" rel="noopener">catalogue Licences</a> de Campus France, <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-pro-mention-agronomie" target="_blank" rel="noopener">licences pro Agronomie (Onisep)</a>, <a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Mon Master</a>, <a href="https://www.parcoursup.gouv.fr" target="_blank" rel="noopener">Parcoursup</a>.</p></div>
     </div>
     <div class="mapbox" id="mapbox">
       <div class="mapsvg">
@@ -1405,7 +1424,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   <div class="wrap">
     <div class="head">
       <span class="label">Témoignages</span>
-      <h2>Ce que les binguistes* disent</h2>
+      <h2>Ce que les binguistes disent</h2>
       <p class="sub">Des parcours de TSA devenus étudiants en France : leur voie, leur difficulté, leur conseil.</p>
     </div>
     <div class="nstats" id="tStats" hidden></div>
@@ -1425,7 +1444,41 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       <div class="tm tcta"><h3>Partage aussi ton témoignage</h3><p>Tu as fait le TSA et tu es en France ? Réponds en 5 minutes à notre questionnaire : ton récit aidera les prochains candidats.</p><a class="btn lg2" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener">Remplir le questionnaire</a></div>
       <div id="tCards" style="display:contents"></div>
     </div>
-    <p class="fine" style="margin-top:18px">* Binguiste : mot d'argot ivoirien (nouchi) qui désigne une personne vivant à l'étranger, en particulier en France ou en Europe. Les témoignages sont publiés avec l'accord de leurs auteurs.</p>
+  </div>
+</section>
+
+<section class="block view" data-route="financement">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Financement</span>
+      <h2>Financer tes études en France</h2>
+      <p class="sub">Les financements ne sont pas les mêmes avant le départ et une fois en France. Les montants des bourses ivoiriennes viennent de notes de terrain (étudiants et anciens TSA) : à confirmer sur les portails officiels avant de compter dessus. Pour chiffrer tes dépenses, utilise <a href="#procedure">Mon budget</a>.</p>
+    </div>
+    <h4 class="fg-h" style="font-size:18px;margin-top:22px">En Côte d'Ivoire : les bourses</h4>
+    <div class="funding">
+      <div class="cardx"><span class="tag">Enseignement supérieur</span><h3>Bourse de la DOB</h3><p>Gérée par la Direction de l'orientation et des bourses. Dossier déposé à Abidjan, frais de dossier de 15 000 FCFA, et au moins 6 500 000 FCFA par an (chiffres de terrain, à confirmer). La DOB indique que les bourses hors Côte d'Ivoire sont réservées au Master et au Doctorat, et aux spécialités utiles au pays (critères 2024-2025). Les campagnes s'ouvrent en général à l'automne : suis <a href="https://www.dob-mesrs.ci" target="_blank" rel="noopener">dob-mesrs.ci</a>.</p></div>
+      <div class="cardx"><span class="tag">Enseignement technique</span><h3>Bourse du ministère de l'Enseignement technique</h3><p>Frais de dossier de 10 000 FCFA, à payer via Trésorpay, et 7 500 000 FCFA par an (chiffre de terrain, à confirmer). Profils visés : CAP, BEP, BTS, licence professionnelle ou bac avec mention Assez bien, âge maximum 27 ans (1er cycle) ou 30 ans (2e cycle). Dossier de 7 pièces, dont un engagement de revenir servir 10 ans dans l'enseignement technique public. Portail : <a href="https://www.dobmfp.com" target="_blank" rel="noopener">dobmfp.com</a>.</p></div>
+      <div class="cardx"><span class="tag">Financement</span><h3>Bourse de l'INP-HB</h3><p>Les étudiants de l'INP-HB sont boursiers, sauf les étudiants internationaux. Le conseil : épargner cette bourse pour les frais Campus France, le passeport et le billet d'avion.</p></div>
+    </div>
+    <h4 class="fg-h" style="font-size:18px;margin-top:22px">Bourses françaises</h4>
+    <div class="funding">
+      <div class="cardx"><span class="tag">Bourse du gouvernement français</span><h3>Bourse France Excellence Eiffel</h3><p>Pour le niveau master (y compris un cursus d'ingénieur) et le doctorat, toutes nationalités hors France. En master : 1 200 € par mois depuis janvier 2026, pendant 12 à 36 mois, avec le transport international, l'assurance et une aide au logement. Âge maximum : 29 ans en master. Tu ne postules pas seul : c'est l'établissement français qui accepte ton dossier et le dépose auprès de Campus France, à chaque appel annuel. Candidate en parallèle à ton master. Source : <a href="https://www.campusfrance.org/en/the-france-excellence-eiffel-scholarship-program" target="_blank" rel="noopener">Campus France</a>.</p></div>
+      <div class="cardx"><span class="tag">À explorer</span><h3>Autres bourses</h3><p>Bourse de l'Ambassade de France et Bourse de mobilité existent. Leurs conditions restent à documenter sur ce site.</p></div>
+      <div class="cardx"><span class="tag">Écoles</span><h3>Aides et bourses des écoles</h3><p>Chaque école a ses propres aides (bourses d'excellence, remises sur les frais, fonds sociaux). Il n'existe pas d'aide générale : écris à l'école que tu vises pour savoir ce qu'elle propose aux étudiants internationaux. Ces aides restent à documenter école par école.</p></div>
+    </div>
+    <h4 class="fg-h" style="font-size:18px;margin-top:22px">Manger, se loger, travailler</h4>
+    <div class="funding">
+      <div class="cardx"><span class="tag">Crous</span><h3>Repas à 1 €</h3><p>Depuis le 4 mai 2026, tous les étudiants inscrits, sans condition de ressources, ont un repas complet à 1 € dans les restaurants universitaires du Crous. Il faut un compte Izly actif et ta carte d'étudiant. La mesure dépend du budget 2027 : vérifie qu'elle est reconduite à ta rentrée. Source : <a href="https://www.etudiant.gouv.fr/fr/comment-beneficier-du-repas-crous-1-eu-3123" target="_blank" rel="noopener">etudiant.gouv.fr</a>.</p></div>
+      <div class="cardx"><span class="tag">Aide alimentaire</span><h3>Restos du Cœur et épiceries solidaires</h3><p>Les Restos du Cœur distribuent gratuitement de la nourriture, sous plafond de ressources : l'inscription se fait sur place avec un bénévole, pièce d'identité à l'appui, et certains centres accueillent des étudiants (à Paris, en lien avec le Crous). Les AGORAé, épiceries solidaires étudiantes portées par la FAGE, vendent à environ 10 % du prix, sur critères sociaux (pas besoin d'être boursier). Les places sont limitées : renseigne-toi dès ton arrivée, auprès de ton Crous et des associations étudiantes de ta ville.</p></div>
+      <div class="cardx"><span class="tag">Logement</span><h3>Garantie Visale</h3><p>Une caution locative 100 % gratuite d'Action Logement, qui remplace le garant : utile quand personne en France ne peut se porter garant pour toi. Elle est ouverte aux étudiants de 18 à 30 ans, y compris hors Union européenne avec un visa mention étudiant. Demande ton visa sur <a href="https://www.visale.fr" target="_blank" rel="noopener">visale.fr</a> avant de chercher.</p></div>
+      <div class="cardx"><span class="tag">Job étudiant</span><h3>Travailler pendant tes études</h3><p>Avec un visa long séjour valant titre de séjour étudiant, tu peux travailler jusqu'à 964 heures par an (60 % de la durée légale) sans demander d'autorisation de travail. Dépasser cette limite expose au retrait du titre de séjour. Source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2713" target="_blank" rel="noopener">service-public.gouv.fr</a>.</p></div>
+      <div class="cardx"><span class="tag">CAF</span><h3>Aide au logement (APL)</h3><p>Depuis le 1er juillet 2026, un étudiant hors UE titulaire d'un visa ou d'un titre de séjour d'études peut demander l'APL s'il exerce une activité professionnelle (salariée ou auto-entrepreneur) ou s'il reçoit une bourse sur critères sociaux. D'où l'intérêt d'un job étudiant. Source : <a href="https://caf.fr/allocataires/actualites/actualites-nationales/apl-ce-qui-change-pour-certains-etudiants-partir-du-1er-juillet-2026" target="_blank" rel="noopener">CAF</a>.</p></div>
+    </div>
+    <h4 class="fg-h" style="font-size:18px;margin-top:22px">Frais et calendrier</h4>
+    <div class="funding">
+      <div class="cardx"><span class="tag">Droits d'inscription</span><h3>2026-2027 en université publique</h3><p>Pour les étudiants hors UE : 2 902 € par an en licence et 3 950 € en master, hors CVEC (source : Cnam, à confirmer école par école).</p></div>
+      <div class="cardx"><span class="tag">Calendrier</span><h3>Dates limites</h3><p>Les dates changent chaque année : consulte le calendrier Campus France de ton pays. Pour 2026-2027, les dossiers ouvraient le 1er octobre, souvent jusqu'à mi-décembre pour les formations concernées.</p></div>
+    </div>
   </div>
 </section>
 
@@ -2141,7 +2194,11 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         '<button type="button" class="tlab lg" aria-expanded="false"><b>'+esc(t.n)+'</b><small>'+esc(t.r)+(t.s?' · '+esc(t.s):'')+'</small>'+tsaMeta(t)+'</button>'+
         '<div class="pn lg"><q>'+esc(t.q)+'</q>'+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+'<button type="button" class="x lg">Fermer</button></div></article>';
     }).join(''); }
-    window.__tsaStaticT=T.length; drawT(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); };
+    function drawHome(){ var h=document.getElementById('hTem'), bx=document.getElementById('hTemBox'); if(!h||!bx) return;
+      var L=T.filter(function(t){return t.q;}).slice(0,3); if(!L.length){ bx.hidden=true; return; }
+      h.innerHTML=L.map(function(t,i){ var bg=t.photo?'background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')':'background-image:linear-gradient(160deg,'+['#2a6ff0','#0a1430','#3b84f5'][i%3]+',#0f3fae)'; var q=String(t.q); if(q.length>150) q=q.slice(0,147).replace(/\s+\S*$/,'')+'…';
+        return '<a href="#temoignages" style="'+bg+'"><q class="lg">« '+esc(q)+' »<b>'+esc(t.n)+' · '+esc(t.r)+'</b></q></a>'; }).join(''); bx.hidden=false; }
+    window.__tsaStaticT=T.length; drawT(); drawHome(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); drawHome(); };
     box.addEventListener('click',function(e){
       var c=e.target.closest('.tm'); if(!c) return;
       if(e.target.closest('.tlab')){ c.classList.add('open'); }
@@ -2351,8 +2408,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   }
 
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','temoignages','questions','ambassadeurs'];
-  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','financement','temoignages','questions','ambassadeurs'];
+  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
@@ -2436,7 +2493,21 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'); }
   function k(v){ return (Math.round(v*10)/10).toString().replace('.',',')+' k€'; }
   function netInfo(v){ return 'brut annuel<br>≈ '+(v*0.655957).toFixed(1).replace('.',',')+' M FCFA'; }
-  sect.innerHTML=SEC.map(function(r){ return '<div class="db-row"><span>'+r[0]+'</span><div class="bar"><i style="width:'+(r[1]/22.5*100)+'%"></i></div><em>'+String(r[1]).replace('.',',')+' % · '+fmt(r[2])+' €</em></div>'; }).join('');
+  (function(){
+    var COL=['#1d5be6','#8fd02f','#0a1430','#ff7a59','#5b8cff','#c9f23a','#8a63d2','#c9d1e3'];
+    var tot=SEC.reduce(function(a,r){return a+r[1];},0), rows=SEC.map(function(r){return [r[0],r[1],r[2]];});
+    if(tot<99.5) rows.push(['Autres secteurs',Math.round((100-tot)*10)/10,null]);
+    var R=100, C=110, a0=-Math.PI/2, paths='';
+    rows.forEach(function(r,i){ var a1=a0+r[1]/100*2*Math.PI, lg=(a1-a0)>Math.PI?1:0;
+      var x0=C+R*Math.cos(a0), y0=C+R*Math.sin(a0), x1=C+R*Math.cos(a1), y1=C+R*Math.sin(a1);
+      paths+='<path class="pie-s" data-i="'+i+'" d="M'+C+','+C+' L'+x0.toFixed(2)+','+y0.toFixed(2)+' A'+R+','+R+' 0 '+lg+' 1 '+x1.toFixed(2)+','+y1.toFixed(2)+' Z" fill="'+COL[i%COL.length]+'" stroke="#fff" stroke-width="2"><title>'+r[0]+' : '+String(r[1]).replace('.',',')+' %</title></path>';
+      a0=a1; });
+    var leg=rows.map(function(r,i){ return '<li data-i="'+i+'"><i style="background:'+COL[i%COL.length]+'"></i><span>'+r[0]+'</span><em>'+String(r[1]).replace('.',',')+' %'+(r[2]?' · '+fmt(r[2])+' €':'')+'</em></li>'; }).join('');
+    sect.innerHTML='<div class="pie"><svg viewBox="0 0 220 220" role="img" aria-label="Répartition des diplômés 2023 par secteur d’activité">'+paths+'</svg><ul class="pie-l">'+leg+'</ul></div>';
+    var sv=sect.querySelector('svg'), lis=sect.querySelectorAll('.pie-l li');
+    function hl(i){ [].forEach.call(sv.querySelectorAll('.pie-s'),function(p){ p.style.opacity=(i<0||+p.getAttribute('data-i')===i)?1:.35; }); [].forEach.call(lis,function(l){ l.style.opacity=(i<0||+l.getAttribute('data-i')===i)?1:.45; }); }
+    [].forEach.call(sect.querySelectorAll('.pie-s,.pie-l li'),function(e){ e.addEventListener('mouseenter',function(){ hl(+e.getAttribute('data-i')); }); e.addEventListener('mouseleave',function(){ hl(-1); }); });
+  })();
   var MAXH=150, cur=-1, first=true;
   var grid=document.getElementById('dmGrid'), hint=document.getElementById('dmHint');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2583,6 +2654,12 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(A.length&&window.__tsaAddA) window.__tsaAddA(A);
     if(window.__tsaRefilter) window.__tsaRefilter();
   }).catch(function(){});
+})();
+
+(function(){
+  function mark(e){ var t=e.target; if(t&&t.tagName==='SELECT'&&t.closest&&t.closest('.tools')) t.classList.toggle('sel-on',!!t.value); }
+  document.addEventListener('change',mark);
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.fx')) setTimeout(function(){ [].forEach.call(document.querySelectorAll('.tools select'),function(x){ x.classList.toggle('sel-on',!!x.value); }); },0); });
 })();
 </script>
 </body></html>
