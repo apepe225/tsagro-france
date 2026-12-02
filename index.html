@@ -1726,7 +1726,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     out.sort(function(a,b){
       var d = 0;
       if(SORT.k === 'fee'){ var fa = fv(a), fb = fv(b); if((fa >= 1e9) !== (fb >= 1e9)) return fa >= 1e9 ? 1 : -1; d = fa - fb; }
-      else if(SORT.k === 'nf') d = (a.fs[0].n || '').localeCompare(b.fs[0].n || '', 'fr');
+      else if(SORT.k === 'nf') d = a.x.n.localeCompare(b.x.n, 'fr', {sensitivity:'base'});
       if(SORT.d === 'desc') d = -d;
       return d || a.x.n.localeCompare(b.x.n,'fr');
     });
