@@ -2080,7 +2080,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       var first=t.n.split(' ')[0];
       return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
         '<button type="button" class="tlab lg" aria-expanded="false"><b>'+esc(t.n)+'</b><small>'+esc(t.r)+(t.s?' · '+esc(t.s):'')+'</small></button>'+
-        '<div class="pn lg"><q>'+esc(t.q)+'</q>'+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec('Conseil aux futurs candidats',t.con,first)+'<button type="button" class="x lg">Fermer</button></div></article>';
+        '<div class="pn lg"><q>'+esc(t.q)+'</q>'+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+'<button type="button" class="x lg">Fermer</button></div></article>';
     }).join(''); }
     drawT(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); };
     box.addEventListener('click',function(e){
@@ -2492,7 +2492,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(!j||!j.items||!j.items.length) return;
     var T=[],A=[];
     j.items.forEach(function(x){
-      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con};
+      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con,k:1};
       T.push(o);
       if(x.amb) A.push({n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',c:x.c||''});
     });

@@ -45,7 +45,10 @@ function cleanLinkedIn(u) {
 }
 
 // Transforme une réponse Kobo en fiche publique (ou null si non publiable)
-export async function toRecord(env, s) {
+export async function toRecord(env, s0) {
+  // Kobo préfixe les champs par leur groupe (ex. g_id/nom) : on retire le préfixe
+  const s = {};
+  for (const k of Object.keys(s0)) { const b = k.indexOf('/') >= 0 ? k.split('/').pop() : k; if (!(b in s) || k === b) s[b] = s0[k]; }
   const M = await labels(env);
   const L = (q, v) => (v == null || v === '') ? '' : ((M.lists[M.qlist[q]] || {})[v] || v);
   const nom = nomAffiche(s.nom);
