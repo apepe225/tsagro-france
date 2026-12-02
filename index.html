@@ -529,6 +529,22 @@ section.block{padding:110px 0 0}
 .tools input[type=search],.tools select{font:inherit;font-size:16px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .tools input[type=search]{flex:1;min-width:220px}
 .fbar{margin:0 0 22px}
+.tmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tmeta span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.2;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:inherit}
+.hstats{position:relative;border-radius:40px;padding:40px 36px 44px;background:linear-gradient(135deg,#2f56e8 0%,#5b8cff 45%,#c9f23a 120%);overflow:hidden}
+.hstats::before,.hstats::after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+.hstats::before{width:260px;height:260px;right:-60px;top:-80px;background:rgba(255,255,255,.28)}
+.hstats::after{width:200px;height:200px;left:12%;bottom:-100px;background:rgba(201,242,58,.55)}
+.hstats>*{position:relative;z-index:1}
+.hstats h2{color:#fff;font-size:clamp(26px,3.2vw,40px);line-height:1.1;margin:0 0 22px}
+.hstats .hrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.hstats .hs{color:#fff;border-radius:26px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(255,255,255,.18),0 10px 28px -12px rgba(10,20,48,.5)}
+.hstats .hs b{font-family:var(--display);font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.hstats .hs small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.hstats .hdom{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hstats .hdom span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:7px 13px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.hstats .hdom i{font-style:normal;opacity:.75;margin-left:5px}
+@media(max-width:700px){.hstats{border-radius:28px;padding:28px 18px 30px}}
 .nstats{margin:0 0 22px;display:flex;flex-direction:column;gap:12px}
 .nstats .nrow{display:flex;flex-wrap:wrap;gap:12px}
 .nstats .ns{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 20px;display:flex;flex-direction:column;gap:2px;min-width:130px}
@@ -1103,6 +1119,12 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   <div class="wrap center">
     <span class="label">À propos</span>
     <p class="statement">Un guide fait par des TSA, pour bâtir un projet d'études clair et un dossier plus serein.</p>
+  </div>
+</section>
+
+<section class="block view" data-route="accueil" id="hStatsBox" hidden>
+  <div class="wrap">
+    <div class="hstats"><h2>Le réseau TSA en France, en chiffres</h2><div class="hrow" id="hRow"></div><div class="hdom" id="hDom"></div></div>
   </div>
 </section>
 
@@ -2072,6 +2094,15 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     function a(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     return ' data-p="'+(m?'Promo '+m[1]:'')+'" data-e="'+a(t.s)+'" data-v="'+a(t.res)+'" data-s="'+a(t.spec)+'" data-d="'+a((t.doms||[]).join('|'))+'" data-t="'+a(t.sit)+'"';
   }
+  function tsaMeta(t){
+    function a(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    var sit=String(t.sit||''), st='';
+    if(/travaille/i.test(sit)) st='En emploi'+(t.poste?' · '+t.poste:'');
+    else if(/études/i.test(sit)) st='En études'+(t.etype?' · '+t.etype:'');
+    else if(/cherche/i.test(sit)) st='En recherche d’emploi';
+    var o=(t.spec?'<span>'+a(t.spec)+'</span>':'')+(st?'<span>'+a(st)+'</span>':'');
+    return o?'<span class="tmeta">'+o+'</span>':'';
+  }
   /* --- ambassadeurs --- */
   (function(){
     /* Ajouter un ambassadeur : n (nom), r (promo), s (école ou poste), v (ville), c (contact), photo (nom de fichier sans .webp, facultatif). */
@@ -2089,7 +2120,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     }
     function drawA(){ box.innerHTML=A.map(function(t,i){
       return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
-        '<div class="tlab lg" style="cursor:default"><b>'+esc(t.n)+'</b><small>'+esc([t.s,t.v,t.r].filter(Boolean).join(' · '))+'</small>'+contact(t.c)+'</div></article>';
+        '<div class="tlab lg" style="cursor:default"><b>'+esc(t.n)+'</b><small>'+esc([t.s,t.v,t.r].filter(Boolean).join(' · '))+'</small>'+tsaMeta(t)+contact(t.c)+'</div></article>';
     }).join('');
     var e=document.getElementById('aEmpty'); if(e&&A.length) e.hidden=true; }
     drawA(); window.__tsaAddA=function(l){ A=A.concat(l); drawA(); };
@@ -2107,7 +2138,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     function drawT(){ box.innerHTML=T.map(function(t,i){
       var first=t.n.split(' ')[0];
       return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
-        '<button type="button" class="tlab lg" aria-expanded="false"><b>'+esc(t.n)+'</b><small>'+esc(t.r)+(t.s?' · '+esc(t.s):'')+'</small></button>'+
+        '<button type="button" class="tlab lg" aria-expanded="false"><b>'+esc(t.n)+'</b><small>'+esc(t.r)+(t.s?' · '+esc(t.s):'')+'</small>'+tsaMeta(t)+'</button>'+
         '<div class="pn lg"><q>'+esc(t.q)+'</q>'+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+'<button type="button" class="x lg">Fermer</button></div></article>';
     }).join(''); }
     drawT(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); };
@@ -2533,11 +2564,20 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   if(!window.fetch||location.protocol==='file:') return;
   fetch('/api/temoignages',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
     if(!j||!j.items||!j.items.length) return;
+    try{
+      var n=j.items.length,em=0,et=0,rc=0,am=0,dm={};
+      j.items.forEach(function(x){ var q=String(x.sit||''); if(/travaille/i.test(q))em++; else if(/études/i.test(q))et++; else if(/cherche/i.test(q))rc++; if(x.amb)am++; (x.doms||[]).forEach(function(d){dm[d]=(dm[d]||0)+1;}); });
+      var c=[[n,'fiches reçues'],[am,'ambassadeurs'],[em,'en emploi'],[et,'en études'],[rc,'en recherche']].filter(function(z){return z[0]>0;});
+      var r=document.getElementById('hRow'), d=document.getElementById('hDom'), bx=document.getElementById('hStatsBox');
+      if(r&&bx){ r.innerHTML=c.map(function(z){return '<div class="hs"><b>'+z[0]+'</b><small>'+z[1]+'</small></div>';}).join('');
+        d.innerHTML=Object.keys(dm).sort(function(a,b){return dm[b]-dm[a];}).map(function(k){return '<span>'+k.replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];})+'<i>'+dm[k]+'</i></span>';}).join('');
+        bx.hidden=false; }
+    }catch(e){}
     var T=[],A=[];
     j.items.forEach(function(x){
-      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con,spec:x.spec||'',sit:x.sit||'',doms:x.doms||[],k:1};
+      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con,spec:x.spec||'',sit:x.sit||'',doms:x.doms||[],poste:x.poste||'',etype:x.etype||'',k:1};
       T.push(o);
-      if(x.amb) A.push({n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',c:x.c||'',spec:x.spec||'',sit:x.sit||'',doms:x.doms||[]});
+      if(x.amb) A.push({n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',c:x.c||'',spec:x.spec||'',sit:x.sit||'',doms:x.doms||[],poste:x.poste||'',etype:x.etype||''});
     });
     if(T.length&&window.__tsaAddT) window.__tsaAddT(T);
     if(A.length&&window.__tsaAddA) window.__tsaAddA(A);
