@@ -597,6 +597,7 @@ section.block{padding:110px 0 0}
 .ec-fn{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 .ec-ent{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
 .ec-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ec-note{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#5b6475;font-style:italic}
 .ec-tags span{background:#eef3fd;color:#0f3fae;border-radius:999px;padding:4px 11px;font-size:13px;line-height:1.3}
 .ec-d{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .ec-d:first-child{margin-top:0}
@@ -1693,7 +1694,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     return '<div class="ec-sp">'+s+(l.length > max ? '<span class="more">+'+(l.length-max)+'</span>' : '')+'</div>';
   }
   function rowOf(f, x){
-    return '<tr><td><span class="ec-ty">'+f.t+'</span><div class="ec-fn">'+(f.n ? esc(f.n) : 'Formation')+'</div></td><td><span class="ec-ent">'+esc(f.e || x.e)+'</span></td><td>'+(f.dom.length ? '<div class="ec-dt">'+f.dom.map(function(k){ return '<span>'+DN[k]+'</span>'; }).join('')+'</div>' : '')+(f.sp ? '<div class="ec-tags">'+f.sp.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div>' : '')+(f.d && !f.sp ? '<p class="ec-d">'+esc(f.d)+'</p>' : '')+'</td><td><a class="ec-go" href="'+attr(f.u)+'" target="_blank" rel="noopener">Voir la formation <i>→</i></a></td></tr>';
+    return '<tr><td><span class="ec-ty">'+f.t+'</span><div class="ec-fn">'+(f.n ? esc(f.n) : 'Formation')+'</div></td><td><span class="ec-ent">'+esc(f.e || x.e)+'</span></td><td>'+(f.dom.length ? '<div class="ec-dt">'+f.dom.map(function(k){ return '<span>'+DN[k]+'</span>'; }).join('')+'</div>' : '')+(f.sp ? '<div class="ec-tags">'+f.sp.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div>' : '')+(f.sp && f.t==='Ingénieur' ? '<p class="ec-note">Ces spécialités sont des options proposées en dernière année du cycle ingénieur. La liste est indicative : consulte le site de l\'école pour le détail.</p>' : '')+(f.d && !f.sp ? '<p class="ec-d">'+esc(f.d)+'</p>' : '')+'</td><td><a class="ec-go" href="'+attr(f.u)+'" target="_blank" rel="noopener">Voir la formation <i>→</i></a></td></tr>';
   }
   function syncAll(){
     var its = rows.querySelectorAll('tr.ec-r'), b = document.getElementById('ecAll');
