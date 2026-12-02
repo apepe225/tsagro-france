@@ -7,7 +7,8 @@ const CITY = {
   engees: 'Strasbourg', ensaia: 'Nancy', esa_angers: 'Angers', esiab: 'Brest', esiroi: 'Saint-Pierre (La Réunion)',
   esix_normandie: 'Caen', ihedrea: 'Paris', junia_isa: 'Lille', inp_ensat: 'Toulouse', isara_lyon: 'Lyon', istom: 'Angers',
   institut_agro_dijon: 'Dijon', institut_agro_montpellier: 'Montpellier', institut_agro_rennes_angers: 'Rennes',
-  oniris: 'Nantes', unilasalle: 'Beauvais', vetagro_sup: 'Marcy-l’Étoile'
+  oniris: 'Nantes', unilasalle: 'Beauvais', vetagro_sup: 'Marcy-l’Étoile',
+  nantes_universite: 'Nantes', aix_marseille_universite: 'Marseille', universite_d_orleans: 'Orléans'
 };
 
 export async function koboJson(env, path) {
@@ -64,6 +65,7 @@ export async function toRecord(env, s0) {
     const lab = L(q, val);
     const autre = (s[q + '_autre'] || '').trim();
     par = /^Autre formation/i.test(lab) ? (autre || '') : lab;
+    if (!par) par = (s.formation || '').trim(); // universités : formation saisie librement
   }
   const att = (s._attachments || []).filter(a => !a.is_deleted && /photo/.test(a.question_xpath || '') )[0];
   const photoOk = s.consentement === 'o1' && att;
