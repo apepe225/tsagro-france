@@ -2099,8 +2099,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     var sit=String(t.sit||''), st='';
     if(/travaille/i.test(sit)) st='En emploi'+(t.poste?' · '+t.poste:'');
     else if(/études/i.test(sit)) st='En études'+(t.etype?' · '+t.etype:'');
-    else if(/cherche/i.test(sit)) st='En recherche d’emploi';
-    var o=(t.spec?'<span>'+a(t.spec)+'</span>':'')+(st?'<span>'+a(st)+'</span>':'');
+    else if(/cherche/i.test(sit)) st='Jeune diplômé(e)';
+    var o=(st?'<span>'+a(st)+'</span>':'');
     return o?'<span class="tmeta">'+o+'</span>':'';
   }
   /* --- ambassadeurs --- */
@@ -2164,7 +2164,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         cards.forEach(function(c){ (c.getAttribute('data-'+k)||'').split(k==='d'?'|':'\u0000').forEach(function(v){ if(v&&!seen[v]){ seen[v]=1; vals.push(v); } }); });
         s.hidden=false;
         vals.sort(function(a,b){ if(k==='p') return (parseInt(a.replace(/\D/g,''),10)||0)-(parseInt(b.replace(/\D/g,''),10)||0); return a.localeCompare(b,'fr'); });
-        s.innerHTML='<option value="">'+L[k][0]+'</option>'+vals.map(function(v){ return '<option value="'+v.replace(/"/g,'&quot;')+'">'+v.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>'; }).join('');
+        s.innerHTML='<option value="">'+L[k][0]+'</option>'+vals.map(function(v){ return '<option value="'+v.replace(/"/g,'&quot;')+'">'+(k==='t'?({'Je travaille':'En emploi','Je poursuis mes études':'En études','Je cherche un emploi':'Jeune diplômé(e)'}[v]||v):v).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>'; }).join('');
         if(!vals.length) s.hidden=true;
       });
       function apply(){
@@ -2192,7 +2192,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       var rep=emp+etu+rech, dk=Object.keys(dom).sort(function(a,b){ return dom[b]-dom[a]; });
       function k(v,l){ return '<div class="ns"><b>'+v+'</b><span>'+l+'</span></div>'; }
       if(!n){ box.hidden=true; return; }
-      box.innerHTML='<div class="nrow">'+k(n,'fiche'+(n>1?'s':'')+' reçue'+(n>1?'s':''))+(emp?k(emp,'en emploi'):'')+(etu?k(etu,'en études'):'')+(rech?k(rech,'en recherche d’emploi'):'')+'</div>'+
+      box.innerHTML='<div class="nrow">'+k(n,'fiche'+(n>1?'s':'')+' reçue'+(n>1?'s':''))+(emp?k(emp,'en emploi'):'')+(etu?k(etu,'en études'):'')+(rech?k(rech,'jeunes diplômés'):'')+'</div>'+
         (dk.length?'<div class="ndom"><span>Domaines</span>'+dk.map(function(d){ return '<em>'+d.replace(/&/g,'&amp;')+' <i>'+dom[d]+'</i></em>'; }).join('')+'</div>':'');
       box.hidden=false;
     }
