@@ -2059,11 +2059,12 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       var li=/linkedin\.com/i.test(t), ic='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;fill:currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
       return h?'<a class="ct" href="'+esc(h)+'" target="_blank" rel="noopener"'+(li?' aria-label="LinkedIn"':'')+'>'+(li?ic+'LinkedIn':esc(t))+'</a>':'<span class="ct" style="text-decoration:none">'+esc(t)+'</span>';
     }
-    box.innerHTML=A.map(function(t,i){
-      return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+t.photo+'.webp)"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
+    function drawA(){ box.innerHTML=A.map(function(t,i){
+      return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
         '<div class="tlab lg" style="cursor:default"><b>'+esc(t.n)+'</b><small>'+esc([t.s,t.v,t.r].filter(Boolean).join(' · '))+'</small>'+contact(t.c)+'</div></article>';
     }).join('');
-    var e=document.getElementById('aEmpty'); if(e&&A.length) e.hidden=true;
+    var e=document.getElementById('aEmpty'); if(e&&A.length) e.hidden=true; }
+    drawA(); window.__tsaAddA=function(l){ A=A.concat(l); drawA(); };
   })();
   /* --- témoignages --- */
   (function(){
@@ -2075,12 +2076,13 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     var box=document.getElementById('tCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function sec(h,t,who){return '<div><h5>'+h+'</h5>'+(t?'<p>'+esc(t)+'</p>':'<p class="todo">À compléter avec '+esc(who)+'</p>')+'</div>';}
-    box.innerHTML=T.map(function(t,i){
+    function drawT(){ box.innerHTML=T.map(function(t,i){
       var first=t.n.split(' ')[0];
-      return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+t.photo+'.webp)"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
+      return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
         '<button type="button" class="tlab lg" aria-expanded="false"><b>'+esc(t.n)+'</b><small>'+esc(t.r)+(t.s?' · '+esc(t.s):'')+'</small></button>'+
         '<div class="pn lg"><q>'+esc(t.q)+'</q>'+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec('Conseil aux futurs candidats',t.con,first)+'<button type="button" class="x lg">Fermer</button></div></article>';
-    }).join('');
+    }).join(''); }
+    drawT(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); };
     box.addEventListener('click',function(e){
       var c=e.target.closest('.tm'); if(!c) return;
       if(e.target.closest('.tlab')){ c.classList.add('open'); }
@@ -2095,6 +2097,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       var bar=document.getElementById(barId), box=document.getElementById(boxId); if(!bar||!box) return;
       var cards=[].slice.call(box.querySelectorAll('article.tm')), sels=[].slice.call(bar.querySelectorAll('select')),
           btn=bar.querySelector('.fx'), cnt=bar.querySelector('.fc2'), none=bar.nextElementSibling;
+      bar.hidden=false; sels.forEach(function(x){ x.hidden=false; });
       var L={p:['Toutes les promotions','promotion'],e:['Toutes les écoles','école'],v:['Ville où ils vivent','ville']};
       if(!cards.length){ bar.hidden=true; return; }
       sels.forEach(function(s){
@@ -2115,10 +2118,12 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         btn.hidden=!any; if(none) none.hidden=n>0;
         cnt.textContent=any?(n+' résultat'+(n>1?'s':'')):'';
       }
-      bar.addEventListener('change',apply);
-      btn.addEventListener('click',function(){ sels.forEach(function(s){ s.value=''; }); apply(); });
+      if(bar.__apply) bar.removeEventListener('change',bar.__apply); bar.__apply=apply; bar.addEventListener('change',apply);
+      btn.onclick=function(){ sels.forEach(function(s){ s.value=''; }); apply(); };
+      apply();
     }
     init('tF','tCards'); init('aF','aCards');
+    window.__tsaRefilter=function(){ init('tF','tCards'); init('aF','aCards'); };
   })();
 
   /* --- héros plein écran : drapeau puis villes --- */
@@ -2478,4 +2483,23 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 </body>
 </html>
 
+
+<script>
+/* --- fiches reçues par le questionnaire Kobo (chargées au fil de l'eau) --- */
+(function(){
+  if(!window.fetch||location.protocol==='file:') return;
+  fetch('/api/temoignages',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j||!j.items||!j.items.length) return;
+    var T=[],A=[];
+    j.items.forEach(function(x){
+      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con};
+      T.push(o);
+      if(x.amb) A.push({n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',c:x.c||''});
+    });
+    if(T.length&&window.__tsaAddT) window.__tsaAddT(T);
+    if(A.length&&window.__tsaAddA) window.__tsaAddA(A);
+    if(window.__tsaRefilter) window.__tsaRefilter();
+  }).catch(function(){});
+})();
+</script>
 </body></html>

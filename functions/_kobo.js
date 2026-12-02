@@ -1,0 +1,83 @@
+// Utilitaires partagés (Kobo -> site TSAGRO France)
+export const KOBO = 'https://kf.kobotoolbox.org';
+export const UID = 'aV5GaxPQ5TERYwUMBD3656';
+
+const CITY = {
+  agroparistech: 'Palaiseau', bordeaux_sciences_agro: 'Gradignan', ecole_d_ingenieurs_de_purpan: 'Toulouse',
+  engees: 'Strasbourg', ensaia: 'Nancy', esa_angers: 'Angers', esiab: 'Brest', esiroi: 'Saint-Pierre (La Réunion)',
+  esix_normandie: 'Caen', ihedrea: 'Paris', junia_isa: 'Lille', inp_ensat: 'Toulouse', isara_lyon: 'Lyon', istom: 'Angers',
+  institut_agro_dijon: 'Dijon', institut_agro_montpellier: 'Montpellier', institut_agro_rennes_angers: 'Rennes',
+  oniris: 'Nantes', unilasalle: 'Beauvais', vetagro_sup: 'Marcy-l’Étoile'
+};
+
+export async function koboJson(env, path) {
+  const r = await fetch(KOBO + path, { headers: { Authorization: 'Token ' + env.KOBO_TOKEN, Accept: 'application/json' } });
+  if (!r.ok) throw new Error('kobo ' + r.status);
+  return r.json();
+}
+
+// libellés des choix (cache 1 h dans KV)
+async function labels(env) {
+  const hit = await env.TEMOIGNAGES.get('meta', 'json');
+  if (hit && Date.now() - hit.t < 3600e3) return hit.m;
+  const a = await koboJson(env, '/api/v2/assets/' + UID + '/?format=json');
+  const c = a.content, lists = {}, qlist = {};
+  (c.choices || []).forEach(ch => { (lists[ch.list_name] = lists[ch.list_name] || {})[ch.name] = (ch.label || [ch.name])[0]; });
+  (c.survey || []).forEach(s => { if (s.select_from_list_name) qlist[s.name] = s.select_from_list_name; });
+  const m = { lists, qlist };
+  await env.TEMOIGNAGES.put('meta', JSON.stringify({ t: Date.now(), m }));
+  return m;
+}
+
+function nomAffiche(raw) {
+  const t = String(raw || '').trim().replace(/\s+/g, ' ').split(' ').filter(Boolean);
+  if (!t.length) return '';
+  const caps = w => w.length > 1 && w === w.toUpperCase() && w !== w.toLowerCase();
+  const cap = w => w.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('-');
+  if (t.some(caps)) return t.map(w => caps(w) ? w : cap(w)).join(' ');
+  return t.map((w, i) => i === t.length - 1 && t.length > 1 ? w.toUpperCase() : cap(w)).join(' ');
+}
+
+function cleanLinkedIn(u) {
+  let x = String(u || '').trim().split('?')[0].split('#')[0];
+  if (x && !/^https?:\/\//i.test(x)) x = 'https://' + x;
+  return x;
+}
+
+// Transforme une réponse Kobo en fiche publique (ou null si non publiable)
+export async function toRecord(env, s) {
+  const M = await labels(env);
+  const L = (q, v) => (v == null || v === '') ? '' : ((M.lists[M.qlist[q]] || {})[v] || v);
+  const nom = nomAffiche(s.nom);
+  if (!nom || /^(test|prénom\(s\)( et)? nom)$/i.test(String(s.nom || '').trim())) return null;
+  if (s.consentement === 'o3') return null; // ne souhaite pas être publié(e)
+  const slug = s.ecole;
+  const ecole = slug === 'autre' ? (s.ecole_autre || '').trim() : L('ecole', slug);
+  const v = slug === 'autre' ? (s.ville_etude || '').trim() : (CITY[slug] || '');
+  let par = '';
+  if (slug === 'autre') par = (s.formation || '').trim();
+  else {
+    const q = 'formation_' + slug, val = s[q];
+    const lab = L(q, val);
+    const autre = (s[q + '_autre'] || '').trim();
+    par = /^Autre formation/i.test(lab) ? (autre || '') : lab;
+  }
+  const att = (s._attachments || []).filter(a => !a.is_deleted && /photo/.test(a.question_xpath || '') )[0];
+  const photoOk = s.consentement === 'o1' && att;
+  const co = s.coordonnees, tout = /^o5$/.test(co) ? 1 : 0;
+  // coordonnées : o1 e-mail, o2 tél, o3 LinkedIn, o4 aucune, o5 tout
+  let c = '';
+  const li = (co === 'o3' || tout) ? cleanLinkedIn(s.linkedin) : '';
+  const tel = (co === 'o2' || tout) ? String(s.telephone || '').trim() : '';
+  const mail = (co === 'o1' || tout) ? String(s.email || '').trim() : '';
+  c = li || tel || mail;
+  const amb = s.repondre === 'o1';
+  return {
+    id: s._id, ts: s._submission_time || '', amb,
+    n: nom, r: L('promo', s.promo), s: ecole, v, res: (s.ville_res || '').trim(),
+    q: (s.phrase || '').trim(), par, dif: (s.difficulte || '').trim(), con: (s.saurais || '').trim(),
+    photo: photoOk ? '/api/photo/' + s._id : '',
+    c: amb ? c : '',
+    _att: photoOk ? (att.download_large_url || att.download_url || '') : ''
+  };
+}
