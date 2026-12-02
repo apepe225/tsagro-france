@@ -2535,9 +2535,9 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(!j||!j.items||!j.items.length) return;
     var T=[],A=[];
     j.items.forEach(function(x){
-      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con,k:1};
+      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con,spec:x.spec||'',sit:x.sit||'',doms:x.doms||[],k:1};
       T.push(o);
-      if(x.amb) A.push({n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',c:x.c||''});
+      if(x.amb) A.push({n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',c:x.c||'',spec:x.spec||'',sit:x.sit||'',doms:x.doms||[]});
     });
     if(T.length&&window.__tsaAddT) window.__tsaAddT(T);
     if(A.length&&window.__tsaAddA) window.__tsaAddA(A);
