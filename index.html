@@ -2123,7 +2123,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         '<div class="tlab lg" style="cursor:default"><b>'+esc(t.n)+'</b><small>'+esc([t.s,t.v,t.r].filter(Boolean).join(' · '))+'</small>'+tsaMeta(t)+contact(t.c)+'</div></article>';
     }).join('');
     var e=document.getElementById('aEmpty'); if(e&&A.length) e.hidden=true; }
-    drawA(); window.__tsaAddA=function(l){ A=A.concat(l); drawA(); };
+    window.__tsaStaticA=A.length; drawA(); window.__tsaAddA=function(l){ A=A.concat(l); drawA(); };
   })();
   /* --- témoignages --- */
   (function(){
@@ -2141,7 +2141,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         '<button type="button" class="tlab lg" aria-expanded="false"><b>'+esc(t.n)+'</b><small>'+esc(t.r)+(t.s?' · '+esc(t.s):'')+'</small>'+tsaMeta(t)+'</button>'+
         '<div class="pn lg"><q>'+esc(t.q)+'</q>'+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+'<button type="button" class="x lg">Fermer</button></div></article>';
     }).join(''); }
-    drawT(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); };
+    window.__tsaStaticT=T.length; drawT(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); };
     box.addEventListener('click',function(e){
       var c=e.target.closest('.tm'); if(!c) return;
       if(e.target.closest('.tlab')){ c.classList.add('open'); }
@@ -2192,7 +2192,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       var rep=emp+etu+rech, dk=Object.keys(dom).sort(function(a,b){ return dom[b]-dom[a]; });
       function k(v,l){ return '<div class="ns"><b>'+v+'</b><span>'+l+'</span></div>'; }
       if(!n){ box.hidden=true; return; }
-      box.innerHTML='<div class="nrow">'+k(n,'fiche'+(n>1?'s':'')+' reçue'+(n>1?'s':''))+(rep?k(emp,'en emploi')+k(etu,'en études')+(rech?k(rech,'en recherche d’emploi'):''):'')+'</div>'+
+      box.innerHTML='<div class="nrow">'+k(n,'fiche'+(n>1?'s':'')+' reçue'+(n>1?'s':''))+(emp?k(emp,'en emploi'):'')+(etu?k(etu,'en études'):'')+(rech?k(rech,'en recherche d’emploi'):'')+'</div>'+
         (dk.length?'<div class="ndom"><span>Domaines</span>'+dk.map(function(d){ return '<em>'+d.replace(/&/g,'&amp;')+' <i>'+dom[d]+'</i></em>'; }).join('')+'</div>':'');
       box.hidden=false;
     }
@@ -2567,7 +2567,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     try{
       var n=j.items.length,em=0,et=0,rc=0,am=0,dm={};
       j.items.forEach(function(x){ var q=String(x.sit||''); if(/travaille/i.test(q))em++; else if(/études/i.test(q))et++; else if(/cherche/i.test(q))rc++; if(x.amb)am++; (x.doms||[]).forEach(function(d){dm[d]=(dm[d]||0)+1;}); });
-      var c=[[n,'fiches reçues'],[am,'ambassadeurs'],[em,'en emploi'],[et,'en études'],[rc,'en recherche']].filter(function(z){return z[0]>0;});
+      var c=[[n+(window.__tsaStaticT||0),'fiches reçues'],[am+(window.__tsaStaticA||0),'ambassadeurs'],[em,'en emploi'],[et,'en études'],[rc,'en recherche']].filter(function(z){return z[0]>0;});
       var r=document.getElementById('hRow'), d=document.getElementById('hDom'), bx=document.getElementById('hStatsBox');
       if(r&&bx){ r.innerHTML=c.map(function(z){return '<div class="hs"><b>'+z[0]+'</b><small>'+z[1]+'</small></div>';}).join('');
         d.innerHTML=Object.keys(dm).sort(function(a,b){return dm[b]-dm[a];}).map(function(k){return '<span>'+k.replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];})+'<i>'+dm[k]+'</i></span>';}).join('');
