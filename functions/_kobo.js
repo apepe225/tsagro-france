@@ -20,7 +20,7 @@ const CITY = {
   universite_de_corse: 'Corte',
   universite_grenoble_alpes: 'Grenoble',
   universite_de_haute_alsace: 'Colmar',
-  universite_de_lille: "Villeneuve-d'Ascq",
+  universite_de_lille: 'Lille',
   universite_de_lorraine: 'Nancy',
   universite_de_montpellier: 'Montpellier',
   nantes_universite: 'Nantes',
