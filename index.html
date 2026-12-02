@@ -1699,7 +1699,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   })();
   var rows = document.getElementById('ecList'), q = document.getElementById('q');
   function norm(x){ return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  var DSEL = '', F = {kind:'', city:'', st:'', ty:''}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
+  var CUR = 'FCFA', DSEL = '', F = {kind:'', city:'', st:'', ty:''}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
   function kindOf(x){ return /universit/i.test(x.n) ? 'Université' : 'Grande école'; }
   function render(){
     var term = norm(q.value.trim());
@@ -1725,7 +1725,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     out.sort(function(a,b){
       var d = 0;
       if(SORT.k === 'fee'){ var fa = fv(a), fb = fv(b); if((fa >= 1e9) !== (fb >= 1e9)) return fa >= 1e9 ? 1 : -1; d = fa - fb; }
-      else if(SORT.k === 'nf') d = a.fs.length - b.fs.length;
+      else if(SORT.k === 'nf') d = (a.fs[0].n || '').localeCompare(b.fs[0].n || '', 'fr');
       if(SORT.d === 'desc') d = -d;
       return d || a.x.n.localeCompare(b.x.n,'fr');
     });
@@ -1735,8 +1735,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   var FLAB = {kind:'Grande école ou université', city:'Ville', st:'Statut', fee:'Frais / an', nf:'Formations', dom:'Spécialités'};
   function drawHead(){
     var lab = {kind:F.kind || FLAB.kind, city:F.city || FLAB.city, st:F.st || FLAB.st,
-      fee:'Frais / an'+(SORT.k === 'fee' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : ''),
-      nf:(F.ty || 'Formations')+(SORT.k === 'nf' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : ''),
+      fee:'Frais / an'+(CUR === 'EUR' ? ' (€)' : '')+(SORT.k === 'fee' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : ''),
+      nf:(F.ty || 'Formations')+(SORT.k === 'nf' ? (SORT.d === 'asc' ? ' A-Z' : ' Z-A') : ''),
       dom:DSEL ? DN[DSEL] : FLAB.dom};
     var act = {kind:!!F.kind, city:!!F.city, st:!!F.st, fee:SORT.k === 'fee' && SORT.d === 'desc', nf:SORT.k === 'nf' || !!F.ty, dom:!!DSEL};
     document.querySelectorAll('.ec-fh').forEach(function(b){
@@ -1753,9 +1753,12 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       add('city', '', 'Toutes les villes', '', !F.city); cs.forEach(function(c){ add('city', c, c, '', F.city === c); });
     }
     else if(k === 'st'){ [['','Toutes'],['Publique','Publique'],['Privée','Privée']].forEach(function(o){ add('st', o[0], o[1], '', F.st === o[0]); }); }
-    else if(k === 'fee'){ add('fee','asc','Croissant','',SORT.k==='fee'&&SORT.d==='asc'); add('fee','desc','Décroissant','',SORT.k==='fee'&&SORT.d==='desc'); }
+    else if(k === 'fee'){
+      it.push({h:'Trier'}); add('fee','asc','Croissant','',SORT.k==='fee'&&SORT.d==='asc'); add('fee','desc','Décroissant','',SORT.k==='fee'&&SORT.d==='desc');
+      it.push({h:'Devise'}); add('cur','FCFA','FCFA','',CUR==='FCFA'); add('cur','EUR','Euro (€)','',CUR==='EUR');
+    }
     else if(k === 'nf'){
-      it.push({h:'Trier'}); add('nf','asc','Croissant','',SORT.k==='nf'&&SORT.d==='asc'); add('nf','desc','Décroissant','',SORT.k==='nf'&&SORT.d==='desc');
+      it.push({h:'Trier'}); add('nf','asc','A à Z','',SORT.k==='nf'&&SORT.d==='asc'); add('nf','desc','Z à A','',SORT.k==='nf'&&SORT.d==='desc');
       it.push({h:'Type de formation'}); [['','Tous types'],['Ingénieur','Ingénieur'],['Master','Master'],['Licence','Licence']].forEach(function(o){ add('ty', o[0], o[1], '', F.ty === o[0]); });
     }
     else if(k === 'dom'){ add('dom','','Toutes','',!DSEL); DOMS.forEach(function(d){ if(LASTCNT[d[0]] || DSEL === d[0]) add('dom', d[0], d[1], LASTCNT[d[0]] || 0, DSEL === d[0]); }); }
@@ -1783,7 +1786,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
     var mi = e.target.closest ? e.target.closest('.ec-mi') : null;
     if(mi && MENU){
       var g = mi.getAttribute('data-g'), v = mi.getAttribute('data-v');
-      if(g === 'fee' || g === 'nf'){ SORT = {k:g, d:v}; }
+      if(g === 'cur'){ CUR = v; }
+      else if(g === 'fee' || g === 'nf'){ SORT = {k:g, d:v}; }
       else if(g === 'dom'){ DSEL = v; }
       else { F[g] = v; }
       closeMenu(); render(); return;
@@ -1855,7 +1859,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   })();
   var OPEN = {};
   function KEY(x){ return x.n; }
-  function feeStr(d){ if(d.ft && !/\d/.test(d.ft)) return esc(d.ft); return d.ft ? toF(d.ft) : '≈ '+nf.format(Math.round(d.f*RATE/1000)*1000)+' FCFA'; }
+  function feeStr(d){ if(d.ft && !/\d/.test(d.ft)) return esc(d.ft); if(CUR === 'EUR') return d.ft ? esc(d.ft) : '≈ '+nf.format(Math.round(d.f))+' €'; return d.ft ? toF(d.ft) : '≈ '+nf.format(Math.round(d.f*RATE/1000)*1000)+' FCFA'; }
   function typesOf(fs){ return TORD.filter(function(t){ return fs.some(function(f){ return f.t === t; }); }); }
   function feeCell(x, types){
     var it = types.filter(function(t){ return x.fees[t]; }).map(function(t){ var s = feeStr(x.fees[t]); return types.length > 1 ? '<span class="ec-fl"><em>'+t+'</em> '+s+'</span>' : s; });
@@ -1863,7 +1867,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
   }
   function feeShortAll(x){ var it = TORD.filter(function(t){ return x.fees[t]; }).map(function(t){ var s = feeStr(x.fees[t]); return (TORD.filter(function(u){ return x.fees[u]; }).length > 1 ? t+' '+s : s); }); return it.join(' · ')+(it.length ? ' / an' : ''); }
   function attr(t){ return esc(t).replace(/"/g,'&quot;'); }
-  function procOf(d){ return /€/.test(d.p) ? toF(d.p)+' ('+d.p+')' : d.p; }
+  function procOf(d){ return CUR !== 'EUR' && /€/.test(d.p) ? toF(d.p)+' ('+d.p+')' : d.p; }
   function domChips(fs, max){
     var u = {}; fs.forEach(function(f){ f.dom.forEach(function(d){ u[d] = 1; }); });
     var l = DOMS.map(function(d){ return d[0]; }).filter(function(k){ return u[k]; });
