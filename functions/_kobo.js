@@ -8,7 +8,32 @@ const CITY = {
   esix_normandie: 'Caen', ihedrea: 'Paris', junia_isa: 'Lille', inp_ensat: 'Toulouse', isara_lyon: 'Lyon', istom: 'Angers',
   institut_agro_dijon: 'Dijon', institut_agro_montpellier: 'Montpellier', institut_agro_rennes_angers: 'Rennes',
   oniris: 'Nantes', unilasalle: 'Beauvais', vetagro_sup: 'Marcy-l’Étoile',
-  nantes_universite: 'Nantes', aix_marseille_universite: 'Marseille', universite_d_orleans: 'Orléans'
+  aix_marseille_universite: 'Marseille',
+  universite_d_angers: 'Angers',
+  universite_d_artois: 'Lens',
+  avignon_universite: 'Avignon',
+  universite_de_bordeaux: 'Bordeaux',
+  universite_bourgogne_europe: 'Dijon',
+  universite_de_caen_normandie: 'Caen',
+  universite_claude_bernard_lyon_1: 'Lyon',
+  universite_clermont_auvergne: 'Clermont-Ferrand',
+  universite_de_corse: 'Corte',
+  universite_grenoble_alpes: 'Grenoble',
+  universite_de_haute_alsace: 'Colmar',
+  universite_de_lille: "Villeneuve-d'Ascq",
+  universite_de_lorraine: 'Nancy',
+  universite_de_montpellier: 'Montpellier',
+  nantes_universite: 'Nantes',
+  universite_d_orleans: 'Orléans',
+  universite_paris_est_creteil: 'Créteil',
+  universite_paris_saclay: 'Palaiseau',
+  universite_de_picardie_jules_verne: 'Amiens',
+  universite_de_reims_champagne_ardenne: 'Reims',
+  universite_de_rennes: 'Rennes',
+  universite_de_rouen_normandie: 'Rouen',
+  universite_sorbonne_paris_nord: 'Bobigny',
+  universite_de_toulouse: 'Toulouse',
+  universite_de_tours: 'Tours'
 };
 
 export async function koboJson(env, path) {
