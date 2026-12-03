@@ -1145,6 +1145,10 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .fx-card.on .fx-ico{bottom:auto;top:22px;left:auto;right:24px}
 .fx-body h4{font-family:var(--font);font-weight:500;font-size:clamp(26px,2.8vw,38px);line-height:1.05;letter-spacing:-.05em;margin:0 0 10px;color:#fff}
 .fx-body p{font-size:14.5px;line-height:1.45;margin:0 0 16px;color:rgba(255,255,255,.88);max-width:46ch}
+.fx-list{margin-top:34px}
+.fx-list .mj-bi p{font-size:16px;line-height:1.6;color:#1f2633;margin:0;max-width:62ch}
+.fx-list .mj-bi p a{color:var(--blue);text-decoration:underline}
+.fx-list .mj-bi .fx-sh{font-weight:600;color:var(--ink)}
 .fx-aids{display:flex;flex-wrap:wrap;gap:8px}
 .fx-aids button{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);border:0;border-radius:99px;padding:8px 14px;cursor:pointer;transition:background .2s,transform .2s}
 .fx-aids button:hover{background:var(--sky);transform:translateY(-1px)}
@@ -1564,6 +1568,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
         </div>
       </div>
       <div class="fx-row" id="fxRow"></div>
+      <div class="mj-list fx-list" id="fxList"></div>
     </div>
     <div id="fnPanel" aria-live="polite"></div>
     <div id="fnSrc" hidden>
@@ -2874,13 +2879,23 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   window.__fnFb=function(img){ fb(img,+img.getAttribute('data-k')); };
   pills.innerHTML=CATS.map(function(c,i){ return '<button type="button" data-i="'+i+'">'+esc(c)+'</button>'; }).join('')+'<button type="button" class="plus" data-i="all" aria-label="Toutes les aides">+</button>';
   row.innerHTML=CATS.map(function(c,i){
-    var aids=items.map(function(it,n){ return it.c===i?'<button type="button" data-n="'+n+'">'+esc(it.t)+'</button>':''; }).join('');
     return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false">'
       +'<img src="'+CIMG[i]+'?w=900&q=72&auto=format&fit=crop" data-k="'+i+'" onerror="__fnFb(this)" alt="" loading="lazy">'
       +'<span class="fx-num">0'+(i+1)+'</span><span class="fx-ico">'+CI[i]+'</span><span class="fx-lab">'+esc(c)+'</span>'
-      +'<div class="fx-body"><h4>'+esc(c)+'</h4><p>'+esc(CD[i])+'</p><div class="fx-aids">'+aids+'</div></div></div>';
+      +'<div class="fx-body"><h4>'+esc(c)+'</h4><p>'+esc(CD[i])+'</p></div></div>';
   }).join('');
-  function setCat(c){ cat=c; [].forEach.call(row.children,function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); }
+  var list=document.getElementById('fxList');
+  function renderList(c){
+    var n=0;
+    list.innerHTML=items.map(function(it,k){ if(it.c!==c) return ''; n++;
+      return '<div class="mj-it" data-k="'+k+'"><button type="button" class="mj-h" aria-expanded="false"><i>'+(n<10?'0':'')+n+'</i><span>'+esc(it.t)+'</span><u></u></button><div class="mj-b"><div class="mj-bi"><p class="fx-sh">'+esc(it.sh)+'</p><p>'+it.html+'</p></div></div></div>'; }).join('');
+  }
+  list.addEventListener('click',function(e){
+    var h=e.target.closest('.mj-h'); if(!h) return; var it=h.parentNode, on=!it.classList.contains('on');
+    [].forEach.call(list.children,function(x){ x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded','false'); });
+    if(on){ it.classList.add('on'); h.setAttribute('aria-expanded','true'); }
+  });
+  function setCat(c){ cat=c; renderList(c); [].forEach.call(row.children,function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); }
   function closePanel(){ open=-1; panel.innerHTML=''; car.style.display=''; }
   function show(n,scroll){
     open=n; var it=items[n]; car.style.display='none';
