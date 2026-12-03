@@ -1117,31 +1117,37 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .fn-pills button.plus{width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:17px}
 .fn-photo{border-radius:30px;overflow:hidden;aspect-ratio:2.33;background:#dfe6ee}
 .fn-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.fn-sec{text-align:center;margin:84px 0 26px}
-.fn-sec h3{font-family:var(--font);font-weight:500;font-size:clamp(30px,4.2vw,52px);line-height:1.1;letter-spacing:-.055em;margin:0}
-.fn-car{position:relative}
-.fn-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px;-webkit-overflow-scrolling:touch}
-.fn-track::-webkit-scrollbar{display:none}
-.fn-card{flex:0 0 calc((100% - 28px)/3);min-height:340px;border:0;border-radius:30px;padding:24px;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;font:inherit;cursor:pointer;color:#fff;transition:transform .25s,box-shadow .25s}
-.fn-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(10,20,48,.16)}
-.fn-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.fn-card .tg{position:absolute;left:24px;top:22px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.88);color:var(--ink);max-width:calc(100% - 48px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fn-card h4{font-family:var(--font);font-weight:500;font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-.045em;margin:0 0 10px;position:relative;z-index:1}
-.fn-card p{font-size:14.5px;line-height:1.4;margin:0;position:relative;z-index:1;opacity:.92}
-.fn-card .go{position:absolute;right:20px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:none;place-items:center;font-weight:800}
-.fn-card.t-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fn-card.t-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,48,.05) 25%,rgba(10,20,48,.78))}
-.fn-card.t-dark{background:#0b0b0d}
-.fn-card.t-dark h4{color:var(--sky)}
-.fn-card.t-dark>img{position:absolute;left:24px;top:64px;width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #0b0b0d;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.fn-card.t-dark .tg{background:rgba(255,255,255,.14);color:#fff}
-.fn-card.t-sky{background:#c3e2f7;color:#26507a}
-.fn-card.t-sky h4{color:#3d7298}
-.fn-card.t-sky>img{position:absolute;left:14px;right:14px;top:14px;width:calc(100% - 28px);height:48%;border-radius:20px;object-fit:cover}
-.fn-card.t-sky .tg{top:26px;left:28px}
-.fn-dots{display:flex;justify-content:center;gap:10px;margin:22px 0 0}
-.fn-dots i{width:9px;height:9px;border-radius:50%;background:#c8cbd0;cursor:pointer;transition:background .2s,transform .2s}
-.fn-dots i.on{background:var(--ink);transform:scale(1.15)}
+.fx{margin:84px 0 0}
+.fx-top{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;margin-bottom:34px}
+.fx-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid #d5d8dc;border-radius:99px;padding:6px 14px;background:#fff}
+.fx-chip i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:block}
+.fx-top h3{font-family:var(--font);font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.055em;margin:16px 0 0}
+.fx-top h3 em{font-style:normal;color:#9a9ea5}
+.fx-r p{font-size:15px;line-height:1.55;color:#3b4350;margin:0 0 18px;max-width:46ch}
+.fx-btn{font:inherit;font-size:14px;font-weight:600;color:#fff;background:#0b0b0d;border:0;border-radius:99px;padding:13px 22px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;transition:transform .2s,background .2s}
+.fx-btn:hover{transform:translateY(-2px);background:#1b2433}
+.fx-row{display:flex;gap:14px;height:480px}
+.fx-card{position:relative;flex:1 1 0;min-width:0;border-radius:32px;overflow:hidden;background:#eef1f4;color:var(--ink);cursor:pointer;border:0;padding:0;text-align:left;font:inherit;transition:flex-grow .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.fx-card.on{flex-grow:3.6;background:#0b0b0d;color:#fff;cursor:default}
+.fx-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fx-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.fx-card.on>img{opacity:1}
+.fx-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,.15) 15%,rgba(8,12,24,.86));opacity:0;transition:opacity .5s;pointer-events:none}
+.fx-card.on::after{opacity:1}
+.fx-num{position:absolute;left:22px;top:12px;font-family:var(--font);font-weight:500;font-size:clamp(64px,7vw,96px);letter-spacing:-.06em;line-height:1;color:rgba(11,11,13,.08);transition:color .4s;z-index:1}
+.fx-card.on .fx-num{color:rgba(255,255,255,.55);font-size:clamp(40px,4vw,56px)}
+.fx-ico{position:absolute;left:22px;bottom:84px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;z-index:1;box-shadow:0 4px 14px rgba(10,20,48,.12)}
+.fx-ico svg{width:22px;height:22px}
+.fx-lab{position:absolute;left:22px;right:18px;bottom:22px;font-family:var(--font);font-weight:500;font-size:16px;letter-spacing:-.02em;line-height:1.15;z-index:1;color:var(--ink)}
+.fx-card.on .fx-lab{display:none}
+.fx-body{position:absolute;left:0;right:0;bottom:0;padding:26px 28px;z-index:2;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .35s .15s,transform .45s .15s}
+.fx-card.on .fx-body{opacity:1;pointer-events:auto;transform:none}
+.fx-card.on .fx-ico{bottom:auto;top:22px;left:auto;right:24px}
+.fx-body h4{font-family:var(--font);font-weight:500;font-size:clamp(26px,2.8vw,38px);line-height:1.05;letter-spacing:-.05em;margin:0 0 10px;color:#fff}
+.fx-body p{font-size:14.5px;line-height:1.45;margin:0 0 16px;color:rgba(255,255,255,.88);max-width:46ch}
+.fx-aids{display:flex;flex-wrap:wrap;gap:8px}
+.fx-aids button{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);border:0;border-radius:99px;padding:8px 14px;cursor:pointer;transition:background .2s,transform .2s}
+.fx-aids button:hover{background:var(--sky);transform:translateY(-1px)}
 .fnd-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin:30px 0 22px}
 .fnd-head h3{font-weight:500;letter-spacing:-.05em;font-size:clamp(28px,4vw,50px);line-height:1.08;margin:0}
 .fnd-head p{max-width:60ch;margin:0 auto;color:#3b4350}
@@ -1162,8 +1168,16 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 @media (max-width:860px){
  .fn-hero{grid-template-columns:1fr;gap:20px}
  .fn-photo{aspect-ratio:1.5;border-radius:24px}
- .fn-sec{margin-top:56px}
- .fn-card{flex-basis:78%;min-height:320px}
+ .fx{margin-top:56px}
+ .fx-top{grid-template-columns:1fr;gap:18px}
+ .fx-row{flex-direction:column;height:auto}
+ .fx-card{flex:none;height:92px;border-radius:26px;transition:height .5s cubic-bezier(.2,.8,.2,1),background .3s}
+ .fx-card.on{height:430px}
+ .fx-num{font-size:44px;top:14px}
+ .fx-card.on .fx-num{font-size:36px}
+ .fx-ico{bottom:auto;top:23px;left:auto;right:20px;width:42px;height:42px}
+ .fx-lab{bottom:auto;top:32px;left:86px;font-size:17px}
+ .fx-body{padding:22px}
  .fnd-grid{grid-template-columns:1fr}
  .fnd-img{min-height:240px}
  .fnd-txt{padding:24px}
@@ -1538,12 +1552,19 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       </div>
     </div>
     <div class="fn-photo"><img src="tem-s1.webp" alt="Trois étudiants qui rient ensemble" loading="lazy"></div>
-    <div class="fn-sec">
-      <span class="fn-eb c">Nos aides</span>
-      <h3>Bourses, repas, logement :<br><em>treize aides à connaître</em></h3>
+    <div class="fx" id="fnAnchor">
+      <div class="fx-top">
+        <div>
+          <span class="fx-chip"><i></i>Nos aides</span>
+          <h3>Bourses, repas, logement :<br><em>treize aides à connaître</em></h3>
+        </div>
+        <div class="fx-r">
+          <p>Quatre familles d'aides, du dossier à Abidjan jusqu'au repas à 1 € en France. Choisis une famille, puis ouvre l'aide qui t'intéresse.</p>
+          <button type="button" class="fx-btn" id="fnGo">Explorer les aides <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="fx-row" id="fxRow"></div>
     </div>
-    <div class="db-tabs" id="fnTabs" role="group" aria-label="Choisir une catégorie d'aides"></div>
-    <div id="fnCar" class="fn-car"><div class="fn-track" id="fnTrack"></div><div class="fn-dots" id="fnDots" aria-hidden="true"></div></div>
     <div id="fnPanel" aria-live="polite"></div>
     <div id="fnSrc" hidden>
 <h4 class="fg-h" style="font-size:18px;margin-top:22px">En Côte d'Ivoire : les bourses</h4>
@@ -2829,7 +2850,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 /* --- financement --- */
 (function(){
   var src=document.getElementById('fnSrc'); if(!src) return;
-  var track=document.getElementById('fnTrack'), dots=document.getElementById('fnDots'), tabs=document.getElementById('fnTabs'), panel=document.getElementById('fnPanel'), car=document.getElementById('fnCar'), pills=document.getElementById('fnPills');
+  var row=document.getElementById('fxRow'), panel=document.getElementById('fnPanel'), car=document.getElementById('fnAnchor'), pills=document.getElementById('fnPills');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CATS=["Côte d'Ivoire","Bourses françaises","Manger, se loger, travailler","Frais et calendrier"];
   var IMG=['why-10','r2','why-08','ph-paris','p30688593','ph-lyon','r7','r5','ph-dijon','r1','ph-toulouse','why-02','why-09'];
@@ -2843,31 +2864,24 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     });
   });
   function esc(s){ return String(s).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
-  tabs.innerHTML='<button type="button" class="db-tab" data-i="all" aria-pressed="true">Toutes</button>'+CATS.map(function(c,i){ return '<button type="button" class="db-tab" data-i="'+i+'" aria-pressed="false">'+esc(c)+'</button>'; }).join('');
+  var U='https://images.unsplash.com/';
+  var CIMG=[U+'photo-1694175271713-a6e2cc378980',U+'photo-1624727828618-ee42ef2ec5cf',U+'photo-1749878064426-635810ea9cce',U+'photo-1560420025-9453f02b4751'];
+  var CFB=['why-10','r2','why-08','ph-paris'];
+  var CD=["Bourses de la DOB et de l'Enseignement technique, à déposer à Abidjan avant ton départ.","Les aides du côté français, surtout pour le Master, l'ingénieur et le doctorat.","Repas à 1 €, aide alimentaire, caution gratuite, petits jobs et APL.","Frais d'inscription et calendrier Campus France : les dates à ne pas rater."];
+  var CI=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'];
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+  function fb(img,k){ img.onerror=null; img.src=CFB[k]+'.webp'; }
+  window.__fnFb=function(img){ fb(img,+img.getAttribute('data-k')); };
   pills.innerHTML=CATS.map(function(c,i){ return '<button type="button" data-i="'+i+'">'+esc(c)+'</button>'; }).join('')+'<button type="button" class="plus" data-i="all" aria-label="Toutes les aides">+</button>';
-  function cardHtml(it,n){
-    var im='<img src="'+it.img+'.webp" alt="" loading="lazy">';
-    return '<button type="button" class="fn-card t-'+it.tone+'" data-n="'+n+'">'+im+'<span class="tg">'+esc(it.tag)+'</span><h4>'+esc(it.t)+'</h4><p>'+esc(it.sh)+'</p></button>';
-  }
-  function cols(){ return window.innerWidth<=860?1:3; }
-  function pageCount(){ var cs=track.children.length; return Math.max(1,Math.ceil(cs/cols())); }
-  function renderDots(){
-    var n=pageCount(); dots.innerHTML=''; dots.style.display=n>1?'':'none';
-    for(var i=0;i<n;i++){ var d=document.createElement('i'); d.setAttribute('data-p',i); dots.appendChild(d); }
-    syncDots();
-  }
-  function syncDots(){
-    var cs=track.children; if(!cs.length) return; var w=cs[0].offsetWidth+14, idx=Math.round(track.scrollLeft/w), p=Math.min(pageCount()-1,Math.floor(idx/cols()));
-    [].forEach.call(dots.children,function(d,i){ d.classList.toggle('on',i===p); });
-  }
-  function draw(){
-    track.innerHTML=items.map(function(it,n){ return (cat<0||it.c===cat)?cardHtml(it,n):''; }).join(''); track.scrollLeft=0; renderDots();
-  }
-  track.addEventListener('scroll',function(){ window.requestAnimationFrame(syncDots); },{passive:true});
-  dots.addEventListener('click',function(e){ var d=e.target.closest('i'); if(!d) return; var cs=track.children, w=cs[0].offsetWidth+14; track.scrollTo({left:(+d.getAttribute('data-p'))*cols()*w,behavior:reduce?'auto':'smooth'}); });
-  window.addEventListener('resize',renderDots);
-  function setTabs(){ [].forEach.call(tabs.children,function(t){ var x=t.getAttribute('data-i'); t.setAttribute('aria-pressed',String(x==='all'?cat<0:+x===cat)); }); }
-  function closePanel(){ open=-1; panel.innerHTML=''; car.style.display=''; renderDots(); }
+  row.innerHTML=CATS.map(function(c,i){
+    var aids=items.map(function(it,n){ return it.c===i?'<button type="button" data-n="'+n+'">'+esc(it.t)+'</button>':''; }).join('');
+    return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false">'
+      +'<img src="'+CIMG[i]+'?w=900&q=72&auto=format&fit=crop" data-k="'+i+'" onerror="__fnFb(this)" alt="" loading="lazy">'
+      +'<span class="fx-num">0'+(i+1)+'</span><span class="fx-ico">'+CI[i]+'</span><span class="fx-lab">'+esc(c)+'</span>'
+      +'<div class="fx-body"><h4>'+esc(c)+'</h4><p>'+esc(CD[i])+'</p><div class="fx-aids">'+aids+'</div></div></div>';
+  }).join('');
+  function setCat(c){ cat=c; [].forEach.call(row.children,function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); }
+  function closePanel(){ open=-1; panel.innerHTML=''; car.style.display=''; }
   function show(n,scroll){
     open=n; var it=items[n]; car.style.display='none';
     var more=items.map(function(o,k){ return (k!==n&&o.c===it.c)?'<button type="button" data-n="'+k+'">'+esc(o.t)+'</button>':''; }).join('');
@@ -2876,17 +2890,21 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       +'<div class="fnd-txt"><span class="lab">Le détail</span><p>'+it.html+'</p></div></div>'
       +(more?'<div class="fnd-more"><h5>Dans la même catégorie</h5><div class="fnd-chips">'+more+'</div></div>':'')
       +'<div class="fnd-back"><button type="button" class="db-pill" data-back>Toutes les aides <i>→</i></button></div>';
-    if(scroll) tabs.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    if(scroll) panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
-  function pick(c,scroll){ cat=c; setTabs(); closePanel(); draw(); if(scroll) tabs.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
-  tabs.addEventListener('click',function(e){ var b=e.target.closest('.db-tab'); if(!b) return; var x=b.getAttribute('data-i'); pick(x==='all'?-1:+x,true); });
-  pills.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var x=b.getAttribute('data-i'); pick(x==='all'?-1:+x,true); });
-  track.addEventListener('click',function(e){ var b=e.target.closest('.fn-card'); if(!b) return; show(+b.getAttribute('data-n'),true); });
+  function pick(c,scroll){ closePanel(); setCat(c<0?0:c); if(scroll) car.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+  pills.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var x=b.getAttribute('data-i'); pick(x==='all'?0:+x,true); });
+  document.getElementById('fnGo').addEventListener('click',function(){ row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
+  row.addEventListener('click',function(e){
+    var a=e.target.closest('[data-n]'); if(a){ show(+a.getAttribute('data-n'),true); return; }
+    var k=e.target.closest('.fx-card'); if(k) setCat(+k.getAttribute('data-c'));
+  });
+  row.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fx-card')){ e.preventDefault(); setCat(+e.target.getAttribute('data-c')); } });
   panel.addEventListener('click',function(e){
     var m=e.target.closest('[data-n]'); if(m){ show(+m.getAttribute('data-n'),true); return; }
     if(e.target.closest('[data-back]')){ pick(cat,true); }
   });
-  draw();
+  setCat(0);
 })();
 </script>
 </body></html>
