@@ -473,21 +473,16 @@ section.block{padding:110px 0 0}
 .bd-cl .cp0{opacity:1}
 .bdg.open .bd-cl .cp0{opacity:0}
 .bdg.open .bd-cl .cp4{opacity:1}
-.bdg.bend.open .bd-cl .cp0{animation:bdF0 .85s steps(1,end) both}
-.bdg.bend:not(.open) .bd-cl .cp0{animation:bdF4 .85s steps(1,end) both}
-.bdg.bend.open .bd-cl .cp1{animation:bdF1 .85s steps(1,end) both}
-.bdg.bend:not(.open) .bd-cl .cp1{animation:bdF3 .85s steps(1,end) both}
-.bdg.bend.open .bd-cl .cp2{animation:bdF2 .85s steps(1,end) both}
-.bdg.bend:not(.open) .bd-cl .cp2{animation:bdF2 .85s steps(1,end) both}
-.bdg.bend.open .bd-cl .cp3{animation:bdF3 .85s steps(1,end) both}
-.bdg.bend:not(.open) .bd-cl .cp3{animation:bdF1 .85s steps(1,end) both}
-.bdg.bend.open .bd-cl .cp4{animation:bdF4 .85s steps(1,end) both}
-.bdg.bend:not(.open) .bd-cl .cp4{animation:bdF0 .85s steps(1,end) both}
-@keyframes bdF0{0%{opacity:1}20%{opacity:0}}
-@keyframes bdF1{0%{opacity:0}20%{opacity:1}40%{opacity:0}}
-@keyframes bdF2{0%{opacity:0}40%{opacity:1}60%{opacity:0}}
-@keyframes bdF3{0%{opacity:0}60%{opacity:1}80%{opacity:0}}
-@keyframes bdF4{0%{opacity:0}80%{opacity:1}100%{opacity:1}}
+.bdg.bend.open .bd-cl .cp0{animation:bdF0 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp0{animation:bdF4 .85s linear both}
+.bdg.bend.open .bd-cl .cp1{animation:bdF1 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp1{animation:bdF3 .85s linear both}
+.bdg.bend.open .bd-cl .cp2{animation:bdF2 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp2{animation:bdF2 .85s linear both}
+.bdg.bend.open .bd-cl .cp3{animation:bdF3 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp3{animation:bdF1 .85s linear both}
+.bdg.bend.open .bd-cl .cp4{animation:bdF4 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp4{animation:bdF0 .85s linear both}
 
 .bd-card{position:relative;height:420px;transform-origin:50% 16px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
 .bd-k::after{content:'';position:absolute;left:50%;top:148px;width:3px;height:420px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(90deg,#102f36,#2d6a77 50%,#16414a);opacity:0;pointer-events:none;z-index:2;box-shadow:0 8px 14px rgba(10,20,48,.18)}
@@ -542,6 +537,11 @@ section.block{padding:110px 0 0}
 .bdg.bend:not(.open) .bd-front .bd-fi::after{animation:bdShB .85s ease-out both}
 @keyframes bdShF{0%{opacity:0;background-position:-140% 0,0 0}60%{opacity:.5;background-position:60% 0,0 0}100%{opacity:.62;background-position:140% 0,0 0}}
 @keyframes bdShB{0%{opacity:.62;background-position:-140% 0,0 0}40%{opacity:.5;background-position:-40% 0,0 0}100%{opacity:0;background-position:140% 0,0 0}}
+@keyframes bdF0{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@keyframes bdF1{0%{opacity:0}25%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes bdF2{0%,25%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}
+@keyframes bdF3{0%,50%{opacity:0}75%{opacity:1}100%{opacity:0}}
+@keyframes bdF4{0%,75%{opacity:0}100%{opacity:1}}
 .bd-cl .st{transform-origin:50% 0}
 .bdg.bend .bd-cl .st{animation:bdTw .85s ease-in-out}
 @keyframes bdTw{0%{transform:scaleX(1)}50%{transform:scaleX(.72) skewX(4deg)}100%{transform:scaleX(1)}}
