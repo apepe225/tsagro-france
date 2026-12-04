@@ -1151,9 +1151,14 @@ section.block:has(.fnp){padding-top:30px}
 .db-sect{margin:44px 0 34px}
 .fx{margin:84px 0 0}
 .fx-top{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;margin-bottom:34px}
+.fx-sep{border:0;height:1px;background:var(--line);margin:64px 0 52px}
+.fx-tag{display:flex;align-items:center;gap:12px}
+.fx-tag>i{font-style:normal;flex:none;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-family:var(--mono);font-size:18px}
+.fx-tag .fx-chip i{width:7px;height:7px;font-size:0}
+.fx-list a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .fx-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid #d5d8dc;border-radius:99px;padding:6px 14px;background:#fff}
 .fx-chip i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:block}
-.fx-top h3{font-family:var(--font);font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.055em;margin:16px 0 0}
+.fx-top h3{font-family:var(--font);font-weight:500;font-size:clamp(26px,3.6vw,44px);line-height:1.04;letter-spacing:-.055em;margin:16px 0 0}
 .fx-top h3 em{font-style:normal;color:var(--blue)}
 .fx-r p{font-size:15px;line-height:1.55;color:#3b4350;margin:0 0 18px;max-width:46ch}
 .fx-btn{font:inherit;font-size:14px;font-weight:600;color:#fff;background:#0b0b0d;border:0;border-radius:99px;padding:13px 22px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;transition:transform .2s,background .2s}
@@ -1180,7 +1185,7 @@ section.block:has(.fnp){padding-top:30px}
 .fx-body h4{font-family:var(--font);font-weight:500;font-size:clamp(26px,2.8vw,38px);line-height:1.05;letter-spacing:-.05em;margin:0 0 10px;color:#fff}
 .fx-body p{font-size:14.5px;line-height:1.45;margin:0 0 16px;color:rgba(255,255,255,.88);max-width:46ch}
 .fx-list{margin-top:34px}
-.fx-list .mj-bi p{font-size:16px;line-height:1.6;color:#1f2633;margin:0;max-width:62ch}
+.fx-list .mj-bi p{font-size:16px;line-height:1.6;color:#1f2633;margin:0;max-width:none}
 .fx-list .mj-bi p a{color:var(--blue);text-decoration:underline}
 .fx-list .mj-bi .fx-sh{font-weight:600;color:var(--ink)}
 .fx-aids{display:flex;flex-wrap:wrap;gap:8px}
@@ -1367,10 +1372,11 @@ section.block:has(.fnp){padding-top:30px}
       <div class="mcol s"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#d5dbe5" stroke="#4a5568" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#f4f6fa" stroke="#4a5568" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#4a5568" font-family="sans-serif">2</text></svg><div><b>2e rang</b><small>3 filières</small></div></header><ul><li><b>Vin</b><span>2e producteur mondial, derrière l'Italie</span></li><li><b>Industries agroalimentaires</b><span>2e de l'UE, derrière l'Allemagne</span></li><li><b>Pêche et aquaculture</b><span>2e de l'UE, derrière l'Espagne</span></li></ul></div>
       <div class="mcol b"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#e0996a" stroke="#6b3410" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#f8dcc5" stroke="#6b3410" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#6b3410" font-family="sans-serif">3</text></svg><div><b>3e rang</b><small>2 filières</small></div></header><ul><li><b>Boulangerie-viennoiserie</b><span>3e exportateur mondial</span></li><li><b>Légumes frais</b><span>3e producteur de l'UE</span></li></ul></div>
     </div>
+    <hr class="fx-sep">
     <div class="fx" id="xpAnchor">
       <div class="fx-top">
         <div>
-          <span class="fx-chip"><i></i>Apprendre sur le terrain</span>
+          <div class="fx-tag"><i>2</i><span class="fx-chip"><i></i>Apprendre sur le terrain</span></div>
           <h3>Parce que tu peux apprendre<br><em>en entreprise, et à l'étranger</em></h3>
         </div>
         <div class="fx-r">
@@ -1380,9 +1386,9 @@ section.block:has(.fnp){padding-top:30px}
       </div>
       <div class="fx-row" id="xpRow"></div>
       <div class="mj-list fx-list" id="xpList"></div>
-      <p class="fine" style="text-align:center;margin-top:22px">Les règles changent selon l'école, le diplôme et ta situation de séjour : confirme-les avec ton établissement et la préfecture avant de signer un contrat ou de partir.</p>
+      <p class="fine" style="text-align:center;margin-top:22px">Montants bruts au SMIC du 1er juin 2026 (1 867,02 €) : le minimum légal dépend de l'âge et de l'année de contrat, pas du diplôme, et beaucoup d'employeurs paient davantage. Les règles changent selon l'école : confirme-les avec ton établissement avant de signer ou de partir.</p>
     </div>
-    <h3 class="part" style="margin-top:20px"><i>2</i>Parce que ces 9 raisons existent</h3>
+    <h3 class="part" style="margin-top:20px"><i>3</i>Parce que ces 9 raisons existent</h3>
     <div class="cf" id="cf">
       <div class="cf-stage" id="bubs" role="group" aria-roledescription="carrousel" aria-label="Neuf raisons de choisir la France" tabindex="0">
         <button class="bub" type="button" aria-expanded="false" style="background-image:url(why-01.webp)"><span class="cl"><i>01</i><b>Une réputation mondiale</b></span><span class="op"><i>01 / 9</i><h3>Une réputation mondiale</h3><p>Fromage, vin, blé, et premier exportateur mondial de vins et spiritueux : la France a de la réputation, et elle ne s'est pas faite en un jour ! Étudier ici, c'est apprendre auprès de ceux qui ont transformé le terroir en savoir-faire connu partout. Rassure-toi : un diplôme français parle à beaucoup de recruteurs dans le monde. Et oui, goûter les fromages, c'est « pour la science ».</p></span></button>
@@ -1397,7 +1403,7 @@ section.block:has(.fnp){padding-top:30px}
       </div>
       <div class="cf-ctl"><button class="cf-btn" type="button" id="cfPrev" aria-label="Raison précédente">←</button><div class="cf-dots" id="cfDots"><button type="button" aria-label="Raison 1"></button><button type="button" aria-label="Raison 2"></button><button type="button" aria-label="Raison 3"></button><button type="button" aria-label="Raison 4"></button><button type="button" aria-label="Raison 5"></button><button type="button" aria-label="Raison 6"></button><button type="button" aria-label="Raison 7"></button><button type="button" aria-label="Raison 8"></button><button type="button" aria-label="Raison 9"></button></div><button class="cf-btn" type="button" id="cfNext" aria-label="Raison suivante">→</button></div>
     </div>
-    <p class="fine">Stage, alternance, césure : service-public.gouv.fr (F2713 et F32131), décret n° 2018-372 du 18 mai 2018, Erasmus+. Rangs : FranceAgriMer (commerce extérieur 2025), Insee, Chambres d'agriculture France, Pleinchamp et Terre-net (nov. 2026). La France est par ailleurs 6e exportateur mondial de produits agricoles et agroalimentaires (4,3 % du marché, 2025). Salaires : enquête d'insertion des écoles d'ingénieurs du ministère de l'Agriculture (promo 2023). Rangs et chiffres évoluent chaque année : à confirmer auprès des sources officielles. Photos des bulles : bibliothèque Canva. Photos des villes : Unsplash, Chris Karidis, snap wander, Greg Willson, Daniel Tischer, Wojciech Rzepka, Mitchell Henderson, Martin Robac, Gérard Griffay, Oscar Brouchot, Ilona Bellotto.</p>
+    <p class="fine">Stage, alternance, césure : service-public.gouv.fr (F2713, F32131 et grille de rémunération de l'apprentissage), décret n° 2018-372 du 18 mai 2018. Montants Erasmus+ stage : exemple de l'Université Paris Cité (u-paris.fr). Rangs : FranceAgriMer (commerce extérieur 2025), Insee, Chambres d'agriculture France, Pleinchamp et Terre-net (nov. 2026). La France est par ailleurs 6e exportateur mondial de produits agricoles et agroalimentaires (4,3 % du marché, 2025). Salaires : enquête d'insertion des écoles d'ingénieurs du ministère de l'Agriculture (promo 2023). Rangs et chiffres évoluent chaque année : à confirmer auprès des sources officielles. Photos des bulles : bibliothèque Canva. Photos des villes : Unsplash, Chris Karidis, snap wander, Greg Willson, Daniel Tischer, Wojciech Rzepka, Mitchell Henderson, Martin Robac, Gérard Griffay, Oscar Brouchot, Ilona Bellotto.</p>
   </div>
 </section>
 
@@ -3070,14 +3076,14 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function esc(s){ return String(s).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
   var ST='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
   var X=[
+   {c:"Stage en France",img:'r2',ico:'<svg viewBox="0 0 24 24" '+ST+'><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 13h18"/></svg>',d:"Dès 2 mois de stage, tu es payé : de l'expérience et un revenu en même temps.",
+    it:[["Montant","Au moins 4,50 € de l'heure en 2026.","Soit environ 630 € par mois à temps plein, versés chaque mois par l'entreprise."],["Seuil","Le paiement commence à 2 mois.","Un stage de 4 semaines n'est pas un stage rémunéré : la gratification devient obligatoire à partir de 2 mois (plus de 308 h)."],["Exemple concret","4 mois de stage = au moins 2 520 €.","Un revenu pour ton loyer, une vraie ligne sur ton CV et un premier réseau dans une entreprise française."]]},
+   {c:"Alternance",img:'r7',ico:'<svg viewBox="0 0 24 24" '+ST+'><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg>',d:"Tu alternes cours et entreprise : tu es payé pendant tes études et tu repars avec des années d'expérience.",
+    it:[["Entrée en Bac+3","Contrat de 2 à 3 ans.","989,52 € brut par mois la 1re année, puis 1 138,88 €, puis 1 456,28 € en 3e année (21-25 ans, minimum légal)."],["Entrée en Bac+4","Contrat de 1 à 2 ans.","989,52 € brut par mois la 1re année, puis 1 138,88 € la 2e (21-25 ans, minimum légal)."],["Entrée en Bac+5","Contrat d'1 an.","989,52 € brut par mois à 21-25 ans ; dès 26 ans, au moins le SMIC, soit 1 867,02 € brut."],["Contrat pro","Jusqu'à 1 493,62 € brut par mois.","Le contrat de professionnalisation (21-25 ans, bac pro ou plus) paie 80 % du SMIC : mieux que l'apprentissage."]]},
    {c:"Stage à l'étranger",img:'why-09',ico:'<svg viewBox="0 0 24 24" '+ST+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',d:"Dans la plupart des écoles d'ingénieurs, une expérience internationale est une condition pour être diplômé. Le stage à l'étranger est l'une des façons de la valider.",
-    it:[["Durée","Fixée par chaque école.","De 12 semaines à un semestre ou plus, selon l'école."],["Financement","Erasmus+ stage, de 2 à 12 mois.","Le programme Erasmus+ stage couvre 2 à 12 mois, avec une bourse mensuelle qui dépend du pays d'accueil."],["Pour toi","Une ligne de CV qui compte.","Une ligne de CV qui compte, et une langue de plus qui s'entend à l'oral."]]},
-   {c:"Alternance",img:'r7',ico:'<svg viewBox="0 0 24 24" '+ST+'><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg>',d:"Tu alternes cours et entreprise avec un contrat d'apprentissage ou de professionnalisation. Tu gagnes un salaire et des années d'expérience avant le diplôme.",
-    it:[["Avec un titre de séjour étudiant","Tu peux signer un contrat d'alternance, sous conditions.","Avec un titre de séjour étudiant, tu peux signer un contrat d'alternance, sous conditions."],["Apprentissage","Plus d'un an en France, sauf master.","Plus d'un an de présence en France est demandé, sauf pour un master ou un diplôme de niveau I reconnu par la CGE."],["Démarches","Déclaration à la préfecture par l'entreprise.","L'entreprise déclare le contrat à la préfecture au moins 2 jours ouvrés avant le début. Au-delà de 964 heures par an, une autorisation de travail est à demander."]]},
-   {c:"Césure",img:'why-06',ico:'<svg viewBox="0 0 24 24" '+ST+'><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',d:"Tu suspends tes cours un ou deux semestres, tout en restant inscrit dans ton école, pour faire un stage, un emploi, du bénévolat ou un séjour, en France ou à l'étranger.",
-    it:[["Durée","1 à 2 semestres consécutifs.","1 à 2 semestres consécutifs, qui commencent par un semestre."],["Accord","L'école doit donner son accord.","L'école doit donner son accord. La césure est possible entre la 1re année et l'avant-dernière, jamais après la dernière."],["Statut étranger","À vérifier avant de décider.","Pas d'information publiée sur ton titre de séjour pendant une césure : demande à ton école et à la préfecture avant de décider."]]},
-   {c:"Stage en France",img:'r2',ico:'<svg viewBox="0 0 24 24" '+ST+'><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 13h18"/></svg>',d:"Un stage en entreprise de plus de deux mois donne droit à une gratification, versée chaque mois et exonérée de charges sociales.",
-    it:[["Montant","Au moins 4,50 € par heure en 2026.","Au minimum 4,50 € par heure en 2026, soit environ 630 € par mois à temps plein. Certains secteurs paient davantage."],["Seuil","Plus de deux mois de présence.","Plus de deux mois de présence, consécutifs ou non, soit plus de 308 heures sur l'année."],["Avec un titre de séjour étudiant","Pas de démarche de séjour en plus.","Inscrit dans un établissement français, tu n'as pas de démarche de séjour supplémentaire pour un stage en France. La convention de stage se signe avec ton école."]]}
+    it:[["Durée","Fixée par chaque école.","De 12 semaines à un semestre ou plus, selon l'école."],["Financement","Erasmus+ stage, de 2 à 12 mois.","Exemple sur 6 mois : 3 300 € en Allemagne ou en Irlande, 2 700 € en Espagne, 2 400 € en Pologne."],["Montants par pays","Le tableau complet, pays par pays.","<a href=\"https://u-paris.fr/aide-a-la-mobilite-allocation-erasmus-stage/\" target=\"_blank\" rel=\"noopener\">Voir le tableau des pays et des montants →</a> (exemple d'une université : chaque école fixe les siens)."],["Pour toi","Une ligne de CV qui compte.","Une expérience internationale qui se voit sur ton CV, et une langue de plus qui s'entend à l'oral."]]},
+   {c:"Césure",img:'why-06',ico:'<svg viewBox="0 0 24 24" '+ST+'><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',d:"Tu mets tes études en pause, tout en restant inscrit dans ton école, et tu choisis ce que tu en fais.",
+    it:[["Liberté","Tu fais vraiment ce que tu veux.","Partir à l'étranger, rentrer en Côte d'Ivoire, faire le tour du monde, voyager, prendre des jobs étudiants ou gagner de l'expérience."],["Durée","1 à 2 semestres.","Tu restes inscrit dans ton école et tu reprends tes études à la fin de ta césure."],["Accord","L'école donne son accord.","Les modalités changent selon l'école ; la césure se prend entre la 1re année et l'avant-dernière, jamais après la dernière."]]}
   ];
   row.innerHTML=X.map(function(x,i){
     return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false"><img src="'+x.img+'.webp" alt="" loading="lazy">'
@@ -3086,7 +3092,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   }).join('');
   function renderList(c){
     list.innerHTML=X[c].it.map(function(it,n){
-      return '<div class="mj-it"><button type="button" class="mj-h" aria-expanded="false"><i>0'+(n+1)+'</i><span>'+esc(it[0])+'</span><u></u></button><div class="mj-b"><div class="mj-bi"><p class="fx-sh">'+esc(it[1])+'</p><p>'+esc(it[2])+'</p></div></div></div>'; }).join('');
+      return '<div class="mj-it"><button type="button" class="mj-h" aria-expanded="false"><i>0'+(n+1)+'</i><span>'+esc(it[0])+'</span><u></u></button><div class="mj-b"><div class="mj-bi"><p class="fx-sh">'+esc(it[1])+'</p><p>'+it[2]+'</p></div></div></div>'; }).join('');
   }
   list.addEventListener('click',function(e){
     var h=e.target.closest('.mj-h'); if(!h) return; var it=h.parentNode, on=!it.classList.contains('on');
