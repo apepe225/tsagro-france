@@ -446,7 +446,8 @@ section.block{padding:110px 0 0}
 .tm .pn .x{align-self:flex-end;border:0;border-radius:999px;padding:5px 12px;font:600 12px inherit;color:#fff;cursor:pointer}
 /* --- badges (Témoignages, Ambassadeurs, accueil) : barre, sangle tissée, mousqueton, carte teal --- */
 .brail-w{position:relative;margin-top:6px}
-.brail-w::before,.htem-w::before{content:'';position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none;z-index:0;background:url(rod-l.webp) left 0 top 6px/32px 27px no-repeat,url(rod-r.webp) right 0 top 6px/32px 27px no-repeat,url(rod-v.webp) 0 15px/8px 10.5px repeat-x}
+.brail-w::before,.htem-w::before{content:'';position:absolute;left:50%;width:100vw;margin-left:-50vw;top:0;height:40px;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(60,38,14,.24),rgba(60,38,14,0)) 0 27px/100% 9px no-repeat,url(wood-v.webp) 0 13px/256px 14px repeat-x}
+body{overflow-x:clip}
 .brail-w>.brail,.htem-w>.htem{position:relative;z-index:1}
 .htem-w{position:relative}
 .brail{display:flex;gap:26px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:20px 14px 44px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#2b6b73 rgba(10,20,48,.08);-webkit-overflow-scrolling:touch;cursor:grab;
@@ -513,7 +514,7 @@ section.block{padding:110px 0 0}
 .bd-rt{z-index:2;position:absolute;right:12px;bottom:12px;border:1px solid rgba(255,255,255,.5);background:rgba(10,40,46,.75);color:#fff;border-radius:999px;padding:7px 14px;font:600 12px inherit;cursor:pointer}
 .bd-sit{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;font-weight:500;padding-right:38px}
 .tm.bdg{position:relative}
-.bd-bar{position:absolute;left:50%;top:-5px;width:92px;height:10.5px;margin-left:-46px;z-index:6;pointer-events:none;background:url(rod-v.webp) 0 0/8px 10.5px repeat-x}
+.bd-bar{position:absolute;left:50%;top:-7px;width:92px;height:14px;margin-left:-46px;z-index:6;pointer-events:none;background:url(wood-v.webp) 0 0/256px 14px repeat-x}
 .bd-card{z-index:2}
 .brail::-webkit-scrollbar{height:9px}.brail::-webkit-scrollbar-track{background:rgba(10,20,48,.07);border-radius:9px}.brail::-webkit-scrollbar-thumb{background:#2b6b73;border-radius:9px}
 .brn{position:absolute;top:50%;z-index:5;width:42px;height:42px;margin-top:-10px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(10,20,48,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
