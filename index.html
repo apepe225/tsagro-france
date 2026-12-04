@@ -460,12 +460,13 @@ section.block{padding:110px 0 0}
 .bd-k{position:relative;perspective:1200px;transform-origin:50% 8px;padding-top:112px}
 .bdg.bend .bd-k{animation:bdkick 1s ease-in-out}
 @keyframes bdkick{0%{transform:rotate(0)}30%{transform:rotate(-3deg)}62%{transform:rotate(2.2deg)}100%{transform:rotate(0)}}
-.bd-hang{position:absolute;left:50%;top:0;width:62px;height:130px;margin-left:-31px;z-index:3;pointer-events:none}
-.bd-strap{position:absolute;left:2px;top:0;width:58px;height:66px;z-index:5;transform-origin:50% 0;filter:drop-shadow(0 2px 2px rgba(10,20,48,.3))}
-.bd-ringimg{position:absolute;left:0;top:43.7px;width:62px;height:33px;z-index:5}
-.bd-shaft{position:absolute;left:50%;top:75.95px;width:62px;height:65px;margin-left:-31px;pointer-events:none;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
-.bdg.open .bd-shaft{transform:rotateY(180deg)}
-.bdg.bend .bd-strap{animation:bdstrap 1s ease-in-out}
+.bd-band{position:absolute;left:50%;top:0;width:26px;margin-left:-13px;pointer-events:none;transition:transform .85s cubic-bezier(.4,.1,.2,1);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0 1px,transparent 1px 2px),linear-gradient(90deg,#d5d9dd,#f6f7f8 22%,#fff 50%,#eceef0 80%,#c9cdd2);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.7),inset -1px 0 0 rgba(0,0,0,.1)}
+.bd-band.fr{height:128px;z-index:4;filter:drop-shadow(0 2px 2px rgba(10,20,48,.28));border-radius:0 0 3px 3px}
+.bd-band.bk{height:140px;z-index:1;filter:brightness(.78)}
+.bdg.open .bd-band{transform:rotateY(180deg)}
+.bdg.bend .bd-band.fr{animation:bdstrap 1s ease-in-out;transform-origin:50% 0}
 @keyframes bdstrap{0%{transform:skewX(0)}35%{transform:skewX(-6deg)}70%{transform:skewX(4deg)}100%{transform:skewX(0)}}
 .bd-card{position:relative;height:420px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
 .bdg.open .bd-card{transform:rotateY(180deg)}
@@ -504,15 +505,13 @@ section.block{padding:110px 0 0}
 .bd-sit{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;font-weight:500;padding-right:38px}
 .tm.bdg{position:relative}
 .bd-bar{position:absolute;left:50%;top:-1px;width:92px;height:7px;margin-left:-46px;z-index:6;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0)) 0 0/100% 1.5px no-repeat,linear-gradient(180deg,#f7f8fa 0,#d3d7de 16%,#9aa1ae 42%,#5d6573 72%,#2b303b 100%)}
-.bd-shaft.bk{z-index:1}
-.bd-shaft.fr{z-index:4;clip-path:inset(0 0 12.9px 0)}
 .bd-card{z-index:2}
 .brail::-webkit-scrollbar{height:9px}.brail::-webkit-scrollbar-track{background:rgba(10,20,48,.07);border-radius:9px}.brail::-webkit-scrollbar-thumb{background:#2b6b73;border-radius:9px}
 .brn{position:absolute;top:50%;z-index:5;width:42px;height:42px;margin-top:-10px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(10,20,48,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .brn.p{left:-6px}.brn.n{right:-6px}
 .brn svg{width:20px;height:20px}
 @media(max-width:560px){.tm.bdg,.brail>.tintro,.brail>.tcta{flex-basis:min(76vw,260px);width:min(76vw,260px)}.brn{display:none}}
-@media(prefers-reduced-motion:reduce){.bd-sw,.bdg.bend .bd-k,.bdg.bend .bd-strap{animation:none}.bd-card,.bd-shaft{transition-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.bd-sw,.bdg.bend .bd-k,.bdg.bend .bd-band{animation:none}.bd-card,.bd-band{transition-duration:.01s}}
 /* résultats des filtres : à droite de la phrase, sans décaler la page */
 .fsent{position:relative}
 .fres{position:absolute;left:calc(100% + 24px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:8px;white-space:nowrap;font-size:inherit;font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);text-align:left}
@@ -2586,8 +2585,7 @@ section.block:has(.fnp){padding-top:30px}
     var sit=String(t.sit||''), st='';
     if(/travaille/i.test(sit)) st=t.poste||'En emploi'; else if(/études/i.test(sit)) st='En études'+(t.etype?' · '+t.etype:''); else if(/cherche/i.test(sit)) st='Jeune diplômé(e)';
     return '<article class="tm bdg"'+tsaDa(t)+' style="--dl:'+(-(i%5)*1.1).toFixed(1)+'s"><div class="bd-sw"><div class="bd-k">'+
-      '<div class="bd-hang" aria-hidden="true"><img class="bd-strap" src="lan-strap.webp" alt="" width="58" height="66" draggable="false"><img class="bd-ringimg" src="hk-ring.webp" alt="" width="62" height="33" draggable="false"></div>'+
-      '<img class="bd-shaft bk" src="hk-shaft.webp" alt="" width="62" height="65" draggable="false"><img class="bd-shaft fr" src="hk-shaft.webp" alt="" width="62" height="65" draggable="false">'+
+      '<span class="bd-band bk" aria-hidden="true"></span><span class="bd-band fr" aria-hidden="true"></span>'+
       '<div class="bd-card">'+
       '<button type="button" class="bd-f bd-front" aria-expanded="false" aria-label="Retourner le badge de '+a(t.n)+'"><span class="bd-fi">'+
         '<span class="bd-ph"'+(ph?' style="background-image:url('+a(ph)+')"':'')+'>'+(ph?'':'<em aria-hidden="true">'+a(String(t.n||'?').charAt(0))+'</em>')+'</span>'+
