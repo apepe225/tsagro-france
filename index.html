@@ -1814,17 +1814,17 @@ section.block:has(.fnp){padding-top:30px}
     {t:"Licence", n:"Licence Sciences de la vie, L3 Agronomie et agroalimentaire · Université de Strasbourg et Colmar", u:"https://sciencesvie.unistra.fr/websites/sciencesvie/02-FORMATION/Brochures_et_plaquettes/Fiche-licence-parcours-AA-2024-VF.pdf", v:"Strasbourg / Colmar", s:"Publique", e:"BAC+2 (BTS, L2)", f:2902, an:"2026-27", p:"Études en France", sp:"Année unique de L3, parcours professionnalisant en agronomie et agroalimentaire"},
     {t:"Licence", n:"Licence Sciences de la vie, L3 Agrosciences · Avignon Université", u:"https://formations.univ-avignon.fr/wp-content/uploads/syllabus/LICENCE-SCIENCES-DE-LA-VIE-AGROSCIENCES.pdf", v:"Avignon", s:"Publique", e:"L2 ou BAC+2", f:2902, an:"2026-27", p:"Études en France", sp:"Agrosciences"}
   ];
-  /* --- licences : regroupées par université --- */
-  (function(){
+  /* --- licences et masters : regroupés par université (on affiche la fac, pas l'intitulé) --- */
+  ['Licence','Master'].forEach(function(T){
     var g = {}, order = [];
     S.forEach(function(x){
-      if(x.t !== 'Licence') return;
+      if(x.t !== T) return;
       var p = x.n.split(' · '), inst = p[p.length-1], fn = p.length > 1 ? p.slice(0,-1).join(' · ') : x.n;
-      if(!g[inst]){ g[inst] = {t:'Licence', n:inst, u:x.u, v:x.v, s:x.s, e:x.e, f:x.f, an:x.an, p:x.p, sp:'', forms:[]}; order.push(inst); }
+      if(!g[inst]){ g[inst] = {t:T, n:inst, u:x.u, v:x.v, s:x.s, e:x.e, f:x.f, an:x.an, p:x.p, sp:'', forms:[]}; order.push(inst); }
       g[inst].forms.push({n:fn, e:x.e, d:x.sp, u:x.u});
     });
-    S = S.filter(function(x){ return x.t !== 'Licence'; }).concat(order.map(function(k){ return g[k]; }));
-  })();
+    S = S.filter(function(x){ return x.t !== T; }).concat(order.map(function(k){ return g[k]; }));
+  });
   var rows = document.getElementById('ecList'), q = document.getElementById('q');
   function norm(x){ return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
   var CUR = 'FCFA', DSEL = [], F = {kind:'', city:[], st:'', ty:[]}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
