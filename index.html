@@ -446,8 +446,9 @@ section.block{padding:110px 0 0}
 .tm .pn .x{align-self:flex-end;border:0;border-radius:999px;padding:5px 12px;font:600 12px inherit;color:#fff;cursor:pointer}
 /* --- badges (Témoignages, Ambassadeurs, accueil) : barre, sangle tissée, mousqueton, carte teal --- */
 .brail-w{position:relative;margin-top:6px}
-.brail-w::before{content:'';position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none;z-index:0;background:url(rod-l.webp) left 0 top 6px/32px 27px no-repeat,url(rod-r.webp) right 0 top 6px/32px 27px no-repeat,url(rod-v.webp) 0 15px/8px 10.5px repeat-x}
-.brail-w>.brail{position:relative;z-index:1}
+.brail-w::before,.htem-w::before{content:'';position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none;z-index:0;background:url(rod-l.webp) left 0 top 6px/32px 27px no-repeat,url(rod-r.webp) right 0 top 6px/32px 27px no-repeat,url(rod-v.webp) 0 15px/8px 10.5px repeat-x}
+.brail-w>.brail,.htem-w>.htem{position:relative;z-index:1}
+.htem-w{position:relative}
 .brail{display:flex;gap:26px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:20px 14px 44px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#2b6b73 rgba(10,20,48,.08);-webkit-overflow-scrolling:touch;cursor:grab;
   background:linear-gradient(180deg,rgba(10,20,48,.22),rgba(10,20,48,0)) 0 25px/100% 9px no-repeat local}
 .brail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
