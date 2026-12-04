@@ -1523,7 +1523,8 @@ section.block:has(.fnp){padding-top:30px}
         <p>Les formations proches du parcours TSA, à filtrer par ville, statut et niveau d'entrée. Les frais affichés sont indicatifs : confirme-les par mail auprès de chaque école.</p>
       </div>
     </div>
-    <div class="fn-photo"><img src="hx-ecoles.webp" alt="Trois étudiants souriants dans un couloir lumineux" loading="lazy" style="object-position:50% 30%"></div>
+    <div class="fn-photo"><img src="hx-ecoles.webp" alt="Deux étudiants échangent autour d'un ordinateur devant un bâtiment de campus en brique" loading="lazy" style="object-position:50% 42%"></div>
+    <div class="db-stats ec-stats" id="ecStats" aria-label="L'offre en chiffres"></div>
     <p class="fn-mini">La carte situe les écoles de la liste. <b>Touche une région ou une ville</b> pour voir les formations proches du parcours TSA qu'elle accueille, avec leurs frais indicatifs.</p>
     <div class="mapbox" id="mapbox">
       <div class="mapsvg">
@@ -2136,6 +2137,13 @@ section.block:has(.fnp){padding-top:30px}
   q.addEventListener('input', render);
   render();
   window.__ecType = function(t){ F.ty = t ? [t] : []; render(); };
+  (function(){
+    var box = document.getElementById('ecStats'); if(!box) return;
+    var vi = {}, rg = {}, nf = 0;
+    S.forEach(function(x){ nf += (x.forms ? x.forms.length : 1); cityList(x).forEach(function(c){ vi[c] = 1; if(CREG[c]) rg[CREG[c]] = 1; }); });
+    function fm(n){ return String(n); }
+    box.innerHTML = [[S.length,'établissements d\'enseignement supérieur dans la liste'],[nf,'formations proches du parcours TSA, en école d\'ingénieurs, licence ou master'],[Object.keys(vi).length,'villes d\'accueil, de Brest à Strasbourg et de Lille à Marseille'],[Object.keys(rg).length,'régions concernées, dont La Réunion et la Corse']].map(function(a){ return '<div class="db-stat"><b>'+fm(a[0])+'</b><span>'+a[1]+'</span></div>'; }).join('');
+  })();
 
   /* --- carte détaillée (MapLibre + fond OpenStreetMap/CARTO), la carte SVG reste en secours --- */
   (function(){
