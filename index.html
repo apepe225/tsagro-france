@@ -1552,7 +1552,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       </div>
       <div class="fn-hr">
         <p>Les financements ne sont pas les mêmes avant le départ et une fois en France. Les montants des bourses ivoiriennes viennent de notes de terrain (étudiants et anciens TSA) : à confirmer sur les portails officiels avant de compter dessus. Pour chiffrer tes dépenses, utilise <a href="#procedure">Mon budget</a>.</p>
-        <div class="fn-pills" id="fnPills"></div>
+        
       </div>
     </div>
     <div class="fn-photo"><img src="tem-s1.webp" alt="Trois étudiants qui rient ensemble" loading="lazy"></div>
@@ -2843,7 +2843,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 /* --- financement --- */
 (function(){
   var src=document.getElementById('fnSrc'); if(!src) return;
-  var row=document.getElementById('fxRow'), panel=document.getElementById('fnPanel'), car=document.getElementById('fnAnchor'), pills=document.getElementById('fnPills');
+  var row=document.getElementById('fxRow'), panel=document.getElementById('fnPanel'), car=document.getElementById('fnAnchor');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CATS=["Bourses Côte d'Ivoire","Bourses françaises","Manger, se loger, travailler"];
   var IMG=['why-10','r2','why-08','ph-paris','p30688593','ph-lyon','r7','r5','ph-dijon','r1','ph-toulouse','why-02','why-09'];
@@ -2866,7 +2866,6 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function esc(s){ return String(s).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
   function fb(img,k){ img.onerror=null; img.src=CFB[k]+'.webp'; }
   window.__fnFb=function(img){ fb(img,+img.getAttribute('data-k')); };
-  pills.innerHTML=CATS.map(function(c,i){ return '<button type="button" data-i="'+i+'">'+esc(c)+'</button>'; }).join('')+'<button type="button" class="plus" data-i="all" aria-label="Toutes les aides">+</button>';
   row.innerHTML=CATS.map(function(c,i){
     return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false">'
       +'<img src="'+(CIMG[i].indexOf('http')===0?CIMG[i]+'?w=900&q=72&auto=format&fit=crop':CIMG[i])+'" data-k="'+i+'" onerror="__fnFb(this)" alt="" loading="lazy">'
@@ -2897,7 +2896,6 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(scroll) panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
   function pick(c,scroll){ closePanel(); setCat(c<0?0:c); if(scroll) car.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
-  pills.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var x=b.getAttribute('data-i'); pick(x==='all'?0:+x,true); });
   document.getElementById('fnGo').addEventListener('click',function(){ row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
   row.addEventListener('click',function(e){
     var a=e.target.closest('[data-n]'); if(a){ show(+a.getAttribute('data-n'),true); return; }
