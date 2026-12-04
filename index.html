@@ -2670,11 +2670,11 @@ section.block:has(.fnp){padding-top:30px}
         credit = document.getElementById('hvCredit');
     var cur = -1, timer = null, paused = false, DUR = 7000, top = 1, active = LA;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var VD = {Paris:1,Lyon:1,Lille:1,Strasbourg:1,Montpellier:1,Toulouse:1,Bordeaux:1,Angers:1,Brest:1,'Clermont-Ferrand':1,Dijon:1,Nancy:1,'La Réunion':1,Rouen:1,Colmar:1};
+    var VD = {Paris:1,Lyon:1,Lille:1,Strasbourg:1,Montpellier:1,Toulouse:1,Bordeaux:1,Angers:1,Brest:1,'Clermont-Ferrand':1,Dijon:1,Nancy:1,'La Réunion':1,Rouen:1,Colmar:1,Rennes:1,Nantes:1,Avignon:1};
   SL.forEach(function(x){ if(VD[x.c]) x.vd = 'vd-' + x.m + '.mp4'; });
   SL.forEach(function(x){ if(x.c==='Montpellier') x.vd = 'vd-mixte.mp4'; });
     var PHV = {};
-  var CVV = {'Angers':1,'Brest':1,'Clermont-Ferrand':1,'Dijon':1,'Nancy':1,'La Réunion':1,'Rouen':1,'Montpellier':1,'Strasbourg':1,'Toulouse':1,'Lille':1};
+  var CVV = {'Angers':1,'Brest':1,'Clermont-Ferrand':1,'Dijon':1,'Nancy':1,'La Réunion':1,'Rouen':1,'Montpellier':1,'Strasbourg':1,'Toulouse':1,'Lille':1,'Rennes':1,'Nantes':1,'Avignon':1};
   var OWNV = {'Bordeaux':1,'Paris':1,'Montpellier':1,'Nancy':1,'La Réunion':1};
   SL.forEach(function(x){ if(x.id){ var f = 'ph-' + x.m + '.webp'; x.url = f; x.th = f; } });
     function pre(i){ var x = SL[i]; if(x && x.url && !x.loaded){ x.loaded = true; var im = new Image(); im.src = x.url; } }
