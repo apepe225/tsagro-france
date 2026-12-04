@@ -460,8 +460,10 @@ section.block{padding:110px 0 0}
 @keyframes bdsway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
 .bdg:hover .bd-sw,.bdg.open .bd-sw,.bdg:focus-within .bd-sw{animation-play-state:paused}
 .bd-k{position:relative;perspective:1200px;transform-origin:50% 8px;padding-top:148px}
-.bdg.bend .bd-k{animation:bdkick 1s ease-in-out}
-@keyframes bdkick{0%{transform:rotate(0)}30%{transform:rotate(-3deg)}62%{transform:rotate(2.2deg)}100%{transform:rotate(0)}}
+.bdg.bend .bd-k{animation:bdkick 2.6s cubic-bezier(.3,.2,.3,1)}
+@keyframes bdkick{0%{transform:rotate(0)}12%{transform:rotate(-3.8deg)}28%{transform:rotate(3deg)}44%{transform:rotate(-2deg)}60%{transform:rotate(1.3deg)}76%{transform:rotate(-.7deg)}90%{transform:rotate(.5deg)}100%{transform:rotate(0)}}
+.bdg.bend .bd-card{animation:bdcard 2.6s cubic-bezier(.3,.2,.3,1)}
+@keyframes bdcard{0%{rotate:0deg}16%{rotate:3.6deg}33%{rotate:-3deg}50%{rotate:2.1deg}66%{rotate:-1.3deg}82%{rotate:.7deg}100%{rotate:0deg}}
 .bd-cl{position:absolute;left:50%;top:-.5px;width:60px;height:173px;margin-left:-30px;pointer-events:none}
 .bd-cl img{position:absolute;inset:0;width:60px;height:173px;user-select:none}
 .bd-cl.bk{z-index:1}
@@ -485,9 +487,8 @@ section.block{padding:110px 0 0}
 @keyframes bdF2{0%{opacity:0}40%{opacity:1}60%{opacity:0}}
 @keyframes bdF3{0%{opacity:0}60%{opacity:1}80%{opacity:0}}
 @keyframes bdF4{0%{opacity:0}80%{opacity:1}100%{opacity:1}}
-.bdg.bend .bd-cl{animation:bdstrap 1s ease-in-out;transform-origin:50% 0}
-@keyframes bdstrap{0%{transform:skewX(0)}35%{transform:skewX(-5deg)}70%{transform:skewX(3.5deg)}100%{transform:skewX(0)}}
-.bd-card{position:relative;height:420px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
+
+.bd-card{position:relative;height:420px;transform-origin:50% 16px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
 .bdg.open .bd-card{transform:rotateY(180deg)}
 .bd-f{position:absolute;inset:0;border-radius:14px;box-sizing:border-box;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:#fff;filter:drop-shadow(0 14px 12px rgba(10,30,36,.26)) drop-shadow(0 2px 2px rgba(10,30,36,.3))}
 .bd-fi{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-sizing:border-box;
@@ -530,7 +531,7 @@ section.block{padding:110px 0 0}
 .brn.p{left:-6px}.brn.n{right:-6px}
 .brn svg{width:20px;height:20px}
 @media(max-width:560px){.tm.bdg,.brail>.tintro,.brail>.tcta{flex-basis:min(76vw,260px);width:min(76vw,260px)}.brn{display:none}}
-@media(prefers-reduced-motion:reduce){.bd-sw,.bdg.bend .bd-k,.bdg.bend .bd-cl{animation:none}.bd-card{transition-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.bd-sw,.bdg.bend .bd-k,.bdg.bend .bd-card{animation:none}.bd-card{transition-duration:.01s}}
 /* résultats des filtres : à droite de la phrase, sans décaler la page */
 .fsent{position:relative}
 .fres{position:absolute;left:calc(100% + 24px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:8px;white-space:nowrap;font-size:inherit;font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);text-align:left}
@@ -2618,7 +2619,7 @@ section.block:has(.fnp){padding-top:30px}
     if(on) [].forEach.call(c.parentNode.querySelectorAll('article.bdg.open'),function(o){ if(o!==c) tsaFlip(o,false); });
     c.classList.remove('bend'); void c.offsetWidth; c.classList.add('bend'); c.classList.toggle('open',on);
     var f=c.querySelector('.bd-front'); f.setAttribute('aria-expanded',String(on));
-    clearTimeout(c.__bt); c.__bt=setTimeout(function(){ c.classList.remove('bend'); },1000);
+    clearTimeout(c.__bt); c.__bt=setTimeout(function(){ c.classList.remove('bend'); },2700);
     setTimeout(function(){ var x=on?c.querySelector('.bd-rt'):f; if(x&&x.focus) x.focus({preventScroll:true}); },460);
   }
   function tsaFlipInit(box){
