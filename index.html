@@ -500,6 +500,22 @@ section.block{padding:110px 0 0}
 .reu{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 13px var(--font);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 .reu i{width:14px;height:14px;border-radius:50%;background:#c9f23b;border:2px solid #0a1430}
 .reu:hover,.reu.on{background:#0a1430;color:#fff}
+
+.mapsvg.g{padding:0;overflow:hidden;background:#e6eefb}
+.mapsvg.g #frmap{display:none}
+#gmap{width:100%;height:600px;border-radius:26px}
+@media (max-width:860px){#gmap{height:440px}}
+.mapsvg.g .reu{z-index:3}
+.gz{position:absolute;left:14px;top:14px;z-index:3;font:600 13px var(--font);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.gz[hidden]{display:none}
+.gpin{cursor:pointer;width:30px;height:30px}.gpin>div{position:relative;width:30px;height:30px;transition:transform .2s}
+.gpin i{position:absolute;inset:0;border-radius:50%;border:2px solid #bfe83a;animation:gpl 2.4s ease-out infinite}
+.gpin b{position:absolute;inset:3px;border-radius:50%;background:#d4f25f;border:2px solid #0a1430;display:grid;place-items:center;font:800 12px var(--font);color:#0a1430}
+.gpin:hover>div,.gpin.on>div{transform:scale(1.2)}
+@keyframes gpl{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.gpin .gl2{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;white-space:nowrap;font:700 12px var(--font);color:#0a1430;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;pointer-events:none}
+.gzl .gpin>div{transform:scale(.62)}.gzl .gpin .gl2{transform:translateX(-50%) scale(1.5);margin-top:-8px}.gzl .gpin:not(.mj) .gl2{display:none}
+.gzl .gpin:hover>div{transform:scale(.8)}
 .mappanel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;min-height:320px}
 .mappanel h3{font-size:24px;margin:0 0 4px}
 .mappanel .hint{color:var(--muted);font-size:15px;line-height:1.5}
@@ -1510,6 +1526,8 @@ section.block:has(.fnp){padding-top:30px}
     <p class="fn-mini">La carte situe les écoles de la liste. <b>Touche une région ou une ville</b> pour voir les formations proches du parcours TSA qu'elle accueille, avec leurs frais indicatifs.</p>
     <div class="mapbox" id="mapbox">
       <div class="mapsvg">
+        <div id="gmap" hidden></div>
+        <button type="button" class="gz" id="gzb" hidden>← Toute la France</button>
         <svg viewBox="-6 -6 652 640" role="img" aria-label="Carte de France par région avec les villes d'écoles" id="frmap"></svg>
         <button class="reu" id="reuBtn" type="button" aria-label="La Réunion"><i></i><span>La Réunion</span></button>
       </div>
@@ -2117,6 +2135,67 @@ section.block:has(.fnp){padding-top:30px}
   q.addEventListener('input', render);
   render();
   window.__ecType = function(t){ F.ty = t ? [t] : []; render(); };
+
+  /* --- carte détaillée (MapLibre + fond OpenStreetMap/CARTO), la carte SVG reste en secours --- */
+  (function(){
+    var box = document.getElementById('gmap'), wrap = document.querySelector('.mapsvg'), zb = document.getElementById('gzb'); if(!box || !wrap) return;
+    var LL = {'Paris':[2.3522,48.8566],'Gif-sur-Yvette':[2.1333,48.70],'Bordeaux':[-0.5792,44.8378],'Toulouse':[1.4442,43.6047],'Strasbourg':[7.7521,48.5734],'Nancy':[6.1844,48.6921],'Angers':[-0.5632,47.4784],'Brest':[-4.4861,48.3904],'Caen':[-0.3707,49.1829],'Lille':[3.0573,50.6292],'Lyon':[4.8357,45.764],'Dijon':[5.0415,47.322],'Montpellier':[3.8767,43.6108],'Rennes':[-1.6778,48.1173],'Nantes':[-1.5534,47.2184],'Rouen':[1.0993,49.4432],'Clermont-Ferrand':[3.087,45.7772],'Colmar':[7.358,48.0794],'Avignon':[4.8055,43.9493],'Marseille':[5.3698,43.2965],'Amiens':[2.2957,49.8941],'Grenoble':[5.7245,45.1885],'Poitiers':[0.3404,46.5802],'Reims':[4.0317,49.2583],'Tours':[0.6848,47.3941],'Orléans':[1.909,47.9029],'Corte':[9.1494,42.3063],'Lens':[2.8267,50.4289],'Agen':[0.6205,44.2036],'Palaiseau':[2.2489,48.7133],'Saclay':[2.1696,48.7339],'Bobigny':[2.4397,48.9086],'Créteil':[2.4551,48.7904]};
+    var MJ = ['Paris','Lyon','Toulouse','Bordeaux','Lille','Marseille','Strasbourg','Nantes','Rennes','Montpellier','Brest'];
+    var FR = [[-5.3,41.2],[9.8,51.2]], gm = null, started = false;
+    function bb(f){ var b = [1e9,1e9,-1e9,-1e9]; (function w(c){ if(typeof c[0] === 'number'){ b[0] = Math.min(b[0],c[0]); b[1] = Math.min(b[1],c[1]); b[2] = Math.max(b[2],c[0]); b[3] = Math.max(b[3],c[1]); } else c.forEach(w); })(f.geometry.coordinates); return [[b[0],b[1]],[b[2],b[3]]]; }
+    function load(src, cb, err){ var t = document.createElement('script'); t.src = src; t.onload = cb; t.onerror = err; document.head.appendChild(t); }
+    function start(){
+      if(started) return; started = true;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'maplibre-gl.css'; document.head.appendChild(l);
+      load('maplibre-gl.js', function(){
+        if(!window.maplibregl || !maplibregl.supported || (maplibregl.supported && !maplibregl.supported())){ if(!window.maplibregl) return; }
+        Promise.all([fetch('fr-regions.json').then(function(r){ return r.json(); }),
+          fetch('https://basemaps.cartocdn.com/gl/positron-gl-style/style.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return {version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#e6eefb'}}]}; })
+        ]).then(function(a){ build(a[0], a[1]); }).catch(function(){});
+      }, function(){});
+    }
+    function build(geo, style){
+      var cnt = {}, cities = [];
+      Object.keys(LL).forEach(function(c){ var n = schoolsIn(function(v){ return v === c; }).length; if(!n) return; cities.push({c:c, n:n}); cnt[CREG[c]] = (cnt[CREG[c]]||0) + n; });
+      var mx = Math.max.apply(null, Object.keys(cnt).map(function(k){ return cnt[k]; }).concat([1]));
+      geo.features.forEach(function(f){ f.properties.t = (cnt[f.properties.nom]||0)/mx; });
+      try{ box.hidden = false; wrap.classList.add('g');
+        gm = new maplibregl.Map({container:box, style:style, bounds:FR, fitBoundsOptions:{padding:30}, minZoom:4, maxZoom:17, attributionControl:{compact:true}});
+      }catch(e){ box.hidden = true; wrap.classList.remove('g'); return; }
+      gm.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'bottom-right');
+      var hov = null, canvasBad = setTimeout(function(){ if(!gm.loaded()){ /* rien ne s'affiche : retour à la carte SVG */ } }, 8000);
+      gm.on('load', function(){
+        clearTimeout(canvasBad);
+        gm.addSource('reg', {type:'geojson', data:geo});
+        gm.addLayer({id:'reg-f', type:'fill', source:'reg', paint:{'fill-color':['interpolate',['linear'],['get','t'],0,'#cfe0ff',1,'#1d5be6'], 'fill-opacity':['case',['boolean',['feature-state','h'],false],.6,.32]}});
+        gm.addLayer({id:'reg-l', type:'line', source:'reg', paint:{'line-color':'#1d5be6','line-width':['case',['boolean',['feature-state','h'],false],2.6,1],'line-opacity':.7}});
+        gm.on('mousemove','reg-f',function(e){ var f = e.features[0]; gm.getCanvas().style.cursor = 'pointer'; if(hov !== null) gm.setFeatureState({source:'reg',id:hov},{h:false}); hov = f.id; gm.setFeatureState({source:'reg',id:hov},{h:true}); if(!pinned) showRegion(f.properties.nom); });
+        gm.on('mouseleave','reg-f',function(){ gm.getCanvas().style.cursor = ''; if(hov !== null) gm.setFeatureState({source:'reg',id:hov},{h:false}); hov = null; if(pinned) pinned(); else defaultPanel(); });
+        gm.on('click', function(e){
+          if(e.originalEvent.__pin) return;
+          var fs = gm.queryRenderedFeatures(e.point, {layers:['reg-f']});
+          if(fs.length){ var f = fs[0], r = f.properties.nom; clearOn(); pinned = function(){ showRegion(r); }; pinned(); gm.fitBounds(bb(f), {padding:50, duration:1100}); zb.hidden = false; }
+          else { clearOn(); pinned = null; defaultPanel(); }
+        });
+      });
+      var wrapEl = box.parentNode, zz = function(){ box.classList.toggle('gzl', gm.getZoom() < 6.4); };
+      gm.on('zoom', zz); gm.on('load', zz);
+      cities.forEach(function(o){
+        var el = document.createElement('div'); el.className = 'gpin'+(MJ.indexOf(o.c) > -1 ? ' mj' : '');
+        el.innerHTML = '<div><i></i><b>'+o.n+'</b><span class="gl2">'+esc(o.c)+'</span></div>'; el.setAttribute('role','button'); el.setAttribute('tabindex','0'); el.setAttribute('aria-label', o.c+', '+o.n+' école(s)');
+        var go = function(ev){ ev.__pin = true; clearOn(); el.classList.add('on'); pinned = function(){ showCity(o.c); }; pinned(); gm.flyTo({center:LL[o.c], zoom:11.5, pitch:35, duration:1500}); zb.hidden = false; };
+        el.addEventListener('click', function(ev){ ev.stopPropagation(); go(ev); });
+        el.addEventListener('keydown', function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(ev); } });
+        el.addEventListener('mouseenter', function(){ if(!pinned) showCity(o.c); });
+        el.addEventListener('mouseleave', function(){ if(pinned) pinned(); else defaultPanel(); });
+        new maplibregl.Marker({element:el}).setLngLat(LL[o.c]).addTo(gm);
+      });
+      var _clear = clearOn; clearOn = function(){ _clear(); box.querySelectorAll('.gpin.on').forEach(function(e){ e.classList.remove('on'); }); };
+      zb.addEventListener('click', function(){ gm.easeTo({pitch:0, duration:600}); gm.fitBounds(FR, {padding:30, duration:1100}); zb.hidden = true; clearOn(); pinned = null; defaultPanel(); });
+      reuBtn.style.zIndex = 3;
+    }
+    if('IntersectionObserver' in window){ var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); start(); } }, {rootMargin:'200px'}); io.observe(wrap); } else start();
+  })();
 
   /* --- vol --- */
   (function(){
