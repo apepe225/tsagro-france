@@ -560,6 +560,14 @@ section.block{padding:110px 0 0}
 .bdg.swing .bd-k{animation:bdkick 2.6s cubic-bezier(.3,.2,.3,1)}
 .bdg.swing .bd-card{animation:bdcard 2.6s cubic-bezier(.3,.2,.3,1)}
 @media(prefers-reduced-motion:reduce){.bdg.swing .bd-k,.bdg.swing .bd-card,.bd-fi::after,.bd-cl .st{animation:none!important}}
+/* badges 3D (three.js) : activé par html.b3d, sinon rendu 2D ci-dessus */
+.b3d-cv{position:fixed;left:0;top:0;pointer-events:none;z-index:30}
+html.b3d .bd-sw,html.b3d .bd-k,html.b3d .bdg.bend .bd-k,html.b3d .bdg.swing .bd-k,html.b3d .bdg.bend .bd-card,html.b3d .bdg.swing .bd-card{animation:none!important}
+html.b3d .bd-card{transition:none!important;will-change:transform}
+html.b3d .bd-cl,html.b3d .bd-bar,html.b3d .bd-k::after{display:none!important}
+html.b3d .bd-front,html.b3d .bd-back{visibility:visible!important;transition:none!important}
+html.b3d .bd-fi::after{animation:none!important}
+html.b3d .bd-fi::before{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:linear-gradient(105deg,transparent calc(var(--sx,150%) - 22%),rgba(255,255,255,var(--sa,0)) var(--sx,150%),transparent calc(var(--sx,150%) + 22%)),rgba(4,18,24,var(--sd,0))}
 @media(prefers-reduced-motion:reduce){.bd-sw,.bdg.bend .bd-k,.bdg.bend .bd-card{animation:none}.bd-card{transition-duration:.01s}}
 /* résultats des filtres : à droite de la phrase, sans décaler la page */
 .fsent{position:relative}
@@ -2673,6 +2681,19 @@ section.block:has(.fnp){padding-top:30px}
     window.addEventListener('pointerup',function(){ if(dn){ dn=false; r.classList.remove('drag'); } });
     r.addEventListener('click',function(e){ if(mv){ e.stopPropagation(); e.preventDefault(); mv=false; } },true);
   }
+  /* badges 3D : chargement paresseux de badge3d.js (three.js) ; repli sur le rendu 2D si WebGL indisponible */
+  (function(){
+    try{
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var cn=navigator.connection||{}; if(cn.saveData||(navigator.deviceMemory&&navigator.deviceMemory<2)) return;
+      var t=document.createElement('canvas'); if(!(t.getContext('webgl2')||t.getContext('webgl'))) return;
+      var loading=false;
+      function load(){ if(loading) return; loading=true; var sc=document.createElement('script'); sc.src='badge3d.js'; sc.async=true; sc.onload=function(){ if(window.TSA3D) window.TSA3D.start(''); }; document.head.appendChild(sc); }
+      var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); load(); } },{rootMargin:'700px'});
+      function reg(root){ if(!root.querySelectorAll) return; [].forEach.call(root.querySelectorAll('article.bdg'),function(a){ if(!a.__b3r){ a.__b3r=1; io.observe(a); } }); }
+      reg(document); new MutationObserver(function(ms){ if(loading) return; ms.forEach(function(m){ [].forEach.call(m.addedNodes,reg); }); }).observe(document.body,{childList:true,subtree:true});
+    }catch(e){}
+  })();
   /* entrée : chaque badge arrive en se balançant, une fois, quand il devient visible */
   (function(){
     if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
