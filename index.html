@@ -913,6 +913,21 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .dm-head .ic svg{width:.62em;height:.62em}
 .dm-head .ic-b{background:var(--sky);color:var(--blue)}
 .dm-head .ic-l{background:var(--lime);color:var(--lime-ink)}
+
+.db-tabs{height:0;margin:0;overflow:hidden;visibility:hidden}
+.dm-head .dd-h{max-width:20ch;margin-inline:auto;max-width:min(100%,24ch)}
+.dd{position:relative;display:inline-block;letter-spacing:0}
+.dd-b{font:inherit;color:var(--blue);background:var(--sky);border:0;border-radius:.5em;padding:.02em .3em .06em .34em;cursor:pointer;display:inline-flex;align-items:center;gap:.14em;letter-spacing:-.05em;line-height:1.1;transition:background .2s}
+.dd-b:hover{background:#d3e4ff}
+.dd-b:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.dd-b svg{width:.55em;height:.55em;transition:transform .25s}
+.dd-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dd-l{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);z-index:30;margin:0;padding:8px;list-style:none;min-width:max(100%,300px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -22px rgba(8,30,90,.45);text-align:left}
+.dd-l[hidden]{display:none}
+.dd-l li{font-family:var(--font);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--ink);padding:11px 16px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap}
+.dd-l li:hover,.dd-l li:focus-visible{background:var(--bg);outline:0}
+.dd-l li[aria-selected="true"]{background:var(--ink);color:#fff}
+.dd-l li[aria-selected="true"]::after{content:"✓";font-size:14px}
 .db-tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(214px,auto));gap:14px}
 .dm{position:relative;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
@@ -1434,7 +1449,7 @@ section.block:has(.fnp){padding-top:30px}
     </div>
     <div class="dm-head">
       <span class="eyebrow">Domaines et salaires</span>
-      <h3>Sept domaines, des métiers <span class="ic ic-b"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/></svg></span> qui évoluent<br>et des salaires lisibles dès le<br><em><span class="ic ic-l"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg></span> premier coup d'œil</em></h3>
+      <h3 class="dd-h">Je suis intéressé(e) par les métiers et salaires dans le domaine de <span class="dd"><button type="button" class="dd-b" id="ddB" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v" id="ddV">tous les domaines</span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="dd-l" id="ddL" role="listbox" aria-label="Choisir un domaine" hidden></ul></span></h3>
     </div>
     <div class="db-tabs" id="dbTabs" role="group" aria-label="Choisir un domaine"></div>
     <div class="dm-grid" id="dmGrid"></div>
@@ -2812,6 +2827,20 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   });
   var go=document.querySelector('.db-pill[data-go]');
   if(go) go.addEventListener('click',function(){ document.querySelector('.dm-head').scrollIntoView({behavior:'smooth',block:'start'}); });
+  (function(){
+    var ddB=document.getElementById('ddB'), ddL=document.getElementById('ddL'), ddV=document.getElementById('ddV'); if(!ddB) return;
+    ddL.innerHTML='<li role="option" tabindex="0" data-i="all">Tous les domaines</li>'+D.map(function(d,i){ return '<li role="option" tabindex="0" data-i="'+i+'">'+d.short+'</li>'; }).join('');
+    function shut(){ ddL.hidden=true; ddB.setAttribute('aria-expanded','false'); }
+    function sync(){ var on=tabs.querySelector('[aria-pressed="true"]'), x=on?on.getAttribute('data-i'):'all';
+      [].forEach.call(ddL.children,function(li){ var s=li.getAttribute('data-i')===x; li.setAttribute('aria-selected',String(s)); if(s) ddV.textContent=x==='all'?'tous les domaines':li.textContent; }); }
+    ddB.addEventListener('click',function(e){ e.stopPropagation(); var o=ddL.hidden; ddL.hidden=!o; ddB.setAttribute('aria-expanded',String(o)); });
+    function pick(li){ var x=li.getAttribute('data-i'); shut(); var b=tabs.querySelector('.db-tab[data-i="'+x+'"]'); if(b) b.click(); ddB.focus(); }
+    ddL.addEventListener('click',function(e){ var li=e.target.closest('li'); if(li) pick(li); });
+    ddL.addEventListener('keydown',function(e){ var li=e.target.closest('li'); if(!li) return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(li); } else if(e.key==='ArrowDown'&&li.nextElementSibling){ e.preventDefault(); li.nextElementSibling.focus(); } else if(e.key==='ArrowUp'&&li.previousElementSibling){ e.preventDefault(); li.previousElementSibling.focus(); } });
+    document.addEventListener('click',function(e){ if(!e.target.closest('.dd')) shut(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ shut(); } });
+    new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-pressed']}); sync();
+  })();
   cards(); select(-1,false);
 })();
 </script>
