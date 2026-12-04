@@ -446,8 +446,8 @@ section.block{padding:110px 0 0}
 .tm .pn .x{align-self:flex-end;border:0;border-radius:999px;padding:5px 12px;font:600 12px inherit;color:#fff;cursor:pointer}
 /* --- badges (Témoignages, Ambassadeurs, accueil) : barre, sangle tissée, mousqueton, carte teal --- */
 .brail-w{position:relative;margin-top:6px}
-.brail{display:flex;gap:26px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:20px 14px 44px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;cursor:grab;
-  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0)) 0 20px/100% 3px no-repeat local,linear-gradient(180deg,#a9b0bd 0,#555c6d 42%,#1b1f2d 100%) 0 20px/100% 12px no-repeat local}
+.brail{display:flex;gap:26px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:20px 14px 44px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#2b6b73 rgba(10,20,48,.08);-webkit-overflow-scrolling:touch;cursor:grab;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0)) 0 19px/100% 1.5px no-repeat local,linear-gradient(180deg,#f7f8fa 0,#d3d7de 16%,#9aa1ae 42%,#5d6573 72%,#2b303b 100%) 0 19px/100% 7px no-repeat local,linear-gradient(180deg,rgba(10,20,48,.25),rgba(10,20,48,0)) 0 26px/100% 8px no-repeat local}
 .brail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .brail>.tintro,.brail>.tcta{flex:0 0 250px;height:420px;aspect-ratio:auto;margin-top:100px;scroll-snap-align:start;border-radius:14px;padding:22px}
 .brail>.tintro h3,.brail>.tcta h3{font-size:27px}
@@ -469,19 +469,22 @@ section.block{padding:110px 0 0}
 .bdg.open .bd-clip{transform:rotateY(180deg)}
 .bd-card{position:relative;height:420px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
 .bdg.open .bd-card{transform:rotateY(180deg)}
-.bd-f{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-sizing:border-box;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:#fff;
+.bd-f{position:absolute;inset:0;border-radius:14px;box-sizing:border-box;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:#fff;filter:drop-shadow(0 14px 12px rgba(10,30,36,.26)) drop-shadow(0 2px 2px rgba(10,30,36,.3))}
+.bd-fi{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-sizing:border-box;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),linear-gradient(158deg,#2b6b73 0,#245f66 45%,#1d5058 100%);
-  box-shadow:0 18px 30px rgba(10,30,36,.32),0 2px 4px rgba(10,30,36,.25),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.16)}
-.bd-front{display:flex;flex-direction:column;align-items:stretch;padding:64px 18px 16px;border:0;font:inherit;text-align:left;cursor:pointer;visibility:visible;transition:visibility 0s .42s}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-mask:radial-gradient(circle 15px at 50% 36px,transparent 14.4px,#000 15.2px);mask:radial-gradient(circle 15px at 50% 36px,transparent 14.4px,#000 15.2px)}
+.bd-ring{position:absolute;top:21px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;box-shadow:inset 0 3px 4px rgba(0,0,0,.4),0 0 0 1.2px rgba(255,255,255,.14),0 1px 0 1.2px rgba(0,0,0,.12);pointer-events:none;z-index:3}
+.bd-front{display:block;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;visibility:visible;transition:visibility 0s .42s}
+.bd-front .bd-fi{display:flex;flex-direction:column;align-items:stretch;padding:64px 18px 16px}
 .bdg.open .bd-front{visibility:hidden}
 .bd-back{transform:rotateY(180deg);padding:0;visibility:hidden;transition:visibility 0s .42s}
 .bdg.open .bd-back{visibility:visible}
-.bd-hole{position:absolute;top:22px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--bg);box-shadow:inset 0 3px 5px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1);z-index:2}
 .bd-ph{display:block;height:200px;flex:0 0 200px;border-radius:26px;background:linear-gradient(160deg,#d9e021,#b9c71a) center 18%/cover no-repeat;position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .bd-ph em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:84px;font-weight:300;color:#1d5058;opacity:.7}
 .bd-id{display:block;margin-top:14px}
 .bd-fn,.bd-ln{display:block;font-size:25px;line-height:1.08;font-weight:500;letter-spacing:-.025em}
-.bd-role{display:block;margin-top:8px;font-size:14px;letter-spacing:-.005em;color:#d6e53a;font-weight:500}
+.bd-role{display:block;margin-top:10px;font-size:14px;letter-spacing:-.005em;color:#d6e53a;font-weight:500}
 .bd-sch{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:12.5px;line-height:1.3;opacity:.78;padding-right:38px}
 .bd-fl{position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
 .bd-fl svg{width:16px;height:16px}
@@ -496,8 +499,15 @@ section.block{padding:110px 0 0}
 .bd-bk p{margin:0;font-size:13px;line-height:1.45}
 .bd-bk .todo{border:1.5px dashed rgba(255,255,255,.5);border-radius:10px;padding:6px 10px;opacity:.85}
 .bd-bk .ct{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:6px;padding:9px 16px;border-radius:999px;background:var(--lime);color:var(--lime-ink);text-decoration:none;font-weight:600;font-size:13px;word-break:break-all}
-.bd-back:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,rgba(29,80,88,0),#1d5058 70%);pointer-events:none}
+.bd-back .bd-fi:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,rgba(29,80,88,0),#1d5058 70%);pointer-events:none}
 .bd-rt{z-index:2;position:absolute;right:12px;bottom:12px;border:1px solid rgba(255,255,255,.5);background:rgba(10,40,46,.75);color:#fff;border-radius:999px;padding:7px 14px;font:600 12px inherit;cursor:pointer}
+.bd-sit{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;font-weight:500;padding-right:38px}
+.tm.bdg{position:relative}
+.bd-bar{position:absolute;left:50%;top:-1px;width:92px;height:7px;margin-left:-46px;z-index:6;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0)) 0 0/100% 1.5px no-repeat,linear-gradient(180deg,#f7f8fa 0,#d3d7de 16%,#9aa1ae 42%,#5d6573 72%,#2b303b 100%)}
+.bd-clip.bk{z-index:1;filter:none}
+.bd-clip.fr{clip-path:inset(0 0 17px 0);filter:none}
+.bd-card{z-index:2}
+.brail::-webkit-scrollbar{height:9px}.brail::-webkit-scrollbar-track{background:rgba(10,20,48,.07);border-radius:9px}.brail::-webkit-scrollbar-thumb{background:#2b6b73;border-radius:9px}
 .brn{position:absolute;top:50%;z-index:5;width:42px;height:42px;margin-top:-10px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(10,20,48,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .brn.p{left:-6px}.brn.n{right:-6px}
 .brn svg{width:20px;height:20px}
@@ -2573,16 +2583,19 @@ section.block:has(.fnp){padding-top:30px}
     var sc=t.s||t.poste||'', ph=t.photo?(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp'):'';
     var icon='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
     function tc(x){ return x.toLowerCase().replace(/(^|[\s-])(\S)/g,function(m,p,c){ return p+c.toUpperCase(); }); }
+    var sit=String(t.sit||''), st='';
+    if(/travaille/i.test(sit)) st=t.poste||'En emploi'; else if(/études/i.test(sit)) st='En études'+(t.etype?' · '+t.etype:''); else if(/cherche/i.test(sit)) st='Jeune diplômé(e)';
     return '<article class="tm bdg"'+tsaDa(t)+' style="--dl:'+(-(i%5)*1.1).toFixed(1)+'s"><div class="bd-sw"><div class="bd-k">'+
-      '<div class="bd-hang" aria-hidden="true"><img class="bd-strap" src="lan-top.webp" alt="" width="58" height="86" draggable="false"></div><img class="bd-clip" src="lan-clip.webp" alt="" width="58" height="67" draggable="false">'+
+      '<div class="bd-hang" aria-hidden="true"><img class="bd-strap" src="lan-top.webp" alt="" width="58" height="86" draggable="false"></div>'+
+      '<img class="bd-clip bk" src="lan-clip.webp" alt="" width="58" height="67" draggable="false"><img class="bd-clip fr" src="lan-clip.webp" alt="" width="58" height="67" draggable="false">'+
       '<div class="bd-card">'+
-      '<button type="button" class="bd-f bd-front" aria-expanded="false" aria-label="Retourner le badge de '+a(t.n)+'"><span class="bd-hole"></span>'+
+      '<button type="button" class="bd-f bd-front" aria-expanded="false" aria-label="Retourner le badge de '+a(t.n)+'"><span class="bd-fi">'+
         '<span class="bd-ph"'+(ph?' style="background-image:url('+a(ph)+')"':'')+'>'+(ph?'':'<em aria-hidden="true">'+a(String(t.n||'?').charAt(0))+'</em>')+'</span>'+
         '<span class="bd-id"><span class="bd-fn">'+a(parts.join(' '))+'</span><span class="bd-ln">'+a(tc(ln.join(' ')))+'</span></span>'+
-        '<span class="bd-role">'+a(role)+(pr?' · '+a(pr):'')+'</span>'+(sc?'<span class="bd-sch">'+a(sc)+'</span>':'')+
-        '<span class="bd-fl" aria-hidden="true">'+icon+'</span></button>'+
-      '<div class="bd-f bd-back" role="group" aria-label="Verso du badge de '+a(t.n)+'"><span class="bd-hole"></span><div class="bd-bk">'+back+'</div><button type="button" class="bd-rt">Retourner</button></div>'+
-      '</div></div></div></article>';
+        (pr?'<span class="bd-role">'+a(pr)+'</span>':'')+(st?'<span class="bd-sit">'+a(st)+'</span>':'')+(sc?'<span class="bd-sch">'+a(sc)+'</span>':'')+
+        '<span class="bd-fl" aria-hidden="true">'+icon+'</span></span><span class="bd-ring"></span></button>'+
+      '<div class="bd-f bd-back" role="group" aria-label="Verso du badge de '+a(t.n)+'"><div class="bd-fi"><div class="bd-bk">'+back+'</div></div><span class="bd-ring"></span><button type="button" class="bd-rt">Retourner</button></div>'+
+      '</div></div></div><span class="bd-bar" aria-hidden="true"></span></article>';
   }
   function tsaFlip(c,on){
     if(on) [].forEach.call(c.parentNode.querySelectorAll('article.bdg.open'),function(o){ if(o!==c) tsaFlip(o,false); });
