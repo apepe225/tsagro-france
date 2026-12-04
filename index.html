@@ -444,6 +444,65 @@ section.block{padding:110px 0 0}
 .tm .pn p{margin:0;font-size:13.5px;line-height:1.45}
 .tm .pn .todo{border:1.5px dashed rgba(255,255,255,.5);border-radius:10px;padding:6px 10px;opacity:.85}
 .tm .pn .x{align-self:flex-end;border:0;border-radius:999px;padding:5px 12px;font:600 12px inherit;color:#fff;cursor:pointer}
+/* --- badges (Témoignages + Ambassadeurs) : barre, cordon, badge qui se retourne --- */
+.brail-w{position:relative;margin-top:6px}
+.brail{display:flex;gap:24px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:20px 14px 40px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;cursor:grab;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0)) 0 20px/100% 3px no-repeat local,linear-gradient(180deg,#9aa3b5 0,#4a5163 40%,#1b1f2d 100%) 0 20px/100% 12px no-repeat local}
+.brail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.brail>.tintro,.brail>.tcta{flex:0 0 250px;height:430px;aspect-ratio:auto;margin-top:72px;scroll-snap-align:start;border-radius:26px;padding:22px}
+.brail>.tintro h3,.brail>.tcta h3{font-size:27px}
+.tm.bdg{flex:0 0 250px;width:250px;aspect-ratio:auto;overflow:visible;background:none;border-radius:0;display:block;scroll-snap-align:start}
+.bd-sw{transform-origin:50% 12px;animation:bdsway 6s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes bdsway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.bdg:hover .bd-sw,.bdg.open .bd-sw,.bdg:focus-within .bd-sw{animation-play-state:paused}
+.bd-k{position:relative;perspective:1100px;transform-origin:50% 12px;padding-top:72px}
+.bdg.bend .bd-k{animation:bdkick .95s ease-in-out}
+@keyframes bdkick{0%{transform:rotate(0)}30%{transform:rotate(-4deg)}62%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+.bd-hang{position:absolute;left:50%;top:0;width:40px;height:104px;margin-left:-20px;z-index:3;pointer-events:none;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
+.bdg.open .bd-hang{transform:rotateY(180deg)}
+.bd-cord{display:block;overflow:visible}
+.bd-cord path{fill:none;d:path("M20 0 C20 24 20 50 20 76")}
+.bd-cord .r{stroke:#f2f3ee;stroke-width:20}
+.bd-cord .s{stroke:#aab1bf;stroke-width:1.6;stroke-dasharray:3 4}
+.bdg.bend .bd-cord path{animation:bdbend .95s ease-in-out}
+@keyframes bdbend{0%{d:path("M20 0 C20 24 20 50 20 76")}32%{d:path("M20 0 C40 22 0 54 20 76")}66%{d:path("M20 0 C6 28 34 50 20 76")}100%{d:path("M20 0 C20 24 20 50 20 76")}}
+.bd-clip{position:absolute;left:8px;top:64px;width:24px;height:36px;box-sizing:border-box;border:4px solid #12141b;border-radius:8px 8px 11px 11px;background:linear-gradient(180deg,#3a4050,#0b0d13);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.bd-clip:after{content:"";position:absolute;left:50%;top:-9px;width:8px;height:10px;margin-left:-4px;border-radius:2px;background:#12141b}
+.bd-card{position:relative;height:430px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
+.bdg.open .bd-card{transform:rotateY(180deg)}
+.bd-f{position:absolute;inset:0;border-radius:26px;overflow:hidden;box-sizing:border-box;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:#fff;box-shadow:0 16px 32px rgba(10,20,48,.3),inset 0 1px 0 rgba(255,255,255,.28)}
+.bd-front{display:flex;flex-direction:column;align-items:stretch;padding:40px 18px 16px;border:0;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(165deg,#3b84f5 0,#1d5be6 28%,#0f3fae 68%,#0a1430 100%);visibility:visible;transition:visibility 0s .42s}
+.bdg.open .bd-front{visibility:hidden}
+.bd-back{transform:rotateY(180deg);background:linear-gradient(165deg,#0a1430 0,#12338f 100%);padding:0;visibility:hidden;transition:visibility 0s .42s}
+.bdg.open .bd-back{visibility:visible}
+.bd-slot{position:absolute;top:13px;left:50%;width:56px;height:11px;margin-left:-28px;border-radius:99px;background:#050a1c;box-shadow:inset 0 2px 3px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.22);z-index:2}
+.bd-ph{display:block;height:206px;flex:0 0 206px;border-radius:22px;border:4px solid var(--lime);background:linear-gradient(160deg,#2a6ff0,#0a1430) center 18%/cover no-repeat;position:relative;overflow:hidden}
+.bd-ph em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:84px;font-weight:300;opacity:.6}
+.bd-id{display:block;margin-top:14px}
+.bd-fn{display:block;font-size:20px;line-height:1.05;font-weight:500}
+.bd-ln{display:block;font-size:23px;line-height:1.08;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.bd-role{display:block;margin-top:9px;font-size:13px;letter-spacing:.01em;color:var(--lime);font-weight:700}
+.bd-sch{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:13px;line-height:1.3;opacity:.92;padding-right:34px}
+.bd-fl{position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.bd-fl svg{width:16px;height:16px}
+.bd-bk{height:100%;box-sizing:border-box;overflow:auto;padding:40px 18px 58px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.bd-eb{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);font-weight:600}
+.bd-nm{font-size:19px;font-weight:600;line-height:1.1}
+.bd-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.16);padding:6px 0}
+.bd-row span{opacity:.7;flex:0 0 auto}
+.bd-row b{font-weight:600;text-align:right}
+.bd-bk q{quotes:none;font-size:16.5px;line-height:1.25;font-weight:500}
+.bd-bk h5{margin:0 0 2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;font-weight:600}
+.bd-bk p{margin:0;font-size:13px;line-height:1.45}
+.bd-bk .todo{border:1.5px dashed rgba(255,255,255,.5);border-radius:10px;padding:6px 10px;opacity:.85}
+.bd-bk .ct{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:6px;padding:9px 16px;border-radius:999px;background:var(--lime);color:var(--lime-ink);text-decoration:none;font-weight:600;font-size:13px;word-break:break-all}
+.bd-back:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,rgba(18,51,143,0),#12338f 70%);pointer-events:none;border-radius:0 0 26px 26px}
+.bd-rt{z-index:2;position:absolute;right:12px;bottom:12px;border:1px solid rgba(255,255,255,.5);background:rgba(10,20,48,.7);color:#fff;border-radius:999px;padding:7px 14px;font:600 12px inherit;cursor:pointer}
+.brn{position:absolute;top:50%;z-index:5;width:42px;height:42px;margin-top:-10px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(10,20,48,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.brn.p{left:-6px}.brn.n{right:-6px}
+.brn svg{width:20px;height:20px}
+@media(max-width:560px){.tm.bdg,.brail>.tintro,.brail>.tcta{flex-basis:min(76vw,260px);width:min(76vw,260px)}.brn{display:none}}
+@media(prefers-reduced-motion:reduce){.bd-sw,.bdg.bend .bd-k,.bdg.bend .bd-cord path{animation:none}.bd-card,.bd-hang{transition-duration:.01s}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:-14px;margin-bottom:34px}
 .chips span{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
 .chips b{color:var(--blue)}
@@ -1595,7 +1654,7 @@ section.block:has(.fnp){padding-top:30px}
       <span class="fc2" aria-live="polite"></span>
     </div>
     <p class="fine fnone" hidden>Aucun résultat avec ces filtres.</p>
-    <div class="tg2" id="tGrid">
+    <div class="brail" id="tGrid">
       <div class="tm tintro"><h3>Ils sont partis. Ils racontent.</h3><p>Des anciens TSA, aujourd'hui en école ou en poste en France, répondent aux questions que tu te poses : comment ils sont partis, ce qui a été dur, ce qu'ils referaient.</p></div>
       <div class="tm tcta"><h3>Partage aussi ton témoignage</h3><p>Tu as fait le TSA et tu es en France ? Réponds en 5 minutes à notre questionnaire : ton récit aidera les prochains candidats.</p><a class="btn lg2" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener">Remplir le questionnaire</a></div>
       <div id="tCards" style="display:contents"></div>
@@ -1721,7 +1780,7 @@ section.block:has(.fnp){padding-top:30px}
       <span class="fc2" aria-live="polite"></span>
     </div>
     <p class="fine fnone" hidden>Aucun résultat avec ces filtres.</p>
-    <div class="tg2" id="aGrid">
+    <div class="brail" id="aGrid">
       <div id="aCards" style="display:contents"></div>
       <div class="tm tintro" id="aEmpty"><h3>La liste arrive.</h3><p>Chaque ambassadeur sera présenté ici : son école, sa ville, sa promotion TSA et la façon de le contacter.</p></div>
       <div class="tm tcta"><h3>Devenir ambassadeur</h3><p>Tu es en France après le TSA ? Partage ton parcours et accepte de répondre aux futurs candidats : une case à cocher dans le questionnaire.</p><a class="btn lg2" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener">Remplir le questionnaire</a></div>
@@ -2496,43 +2555,94 @@ section.block:has(.fnp){padding-top:30px}
     var o=(st?'<span>'+a(st)+'</span>':'');
     return o?'<span class="tmeta">'+o+'</span>':'';
   }
+  /* --- badges : rendu, retournement, rail --- */
+  function tsaBadge(t,i,kind,back){
+    function a(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    var parts=String(t.n||'').trim().split(/\s+/), ln=[];
+    while(parts.length>1){ var w=parts[parts.length-1]; if(w===w.toUpperCase()&&/[A-ZÀ-Ý]/.test(w)) ln.unshift(parts.pop()); else break; }
+    if(!ln.length&&parts.length>1) ln.unshift(parts.pop());
+    var role=kind==='a'?(t.g==='f'?'Ambassadrice':t.g==='m'?'Ambassadeur':'Ambassadeur·rice'):'Témoin';
+    var pr=String(t.r||'').replace(/\s*TSA\s*/ig,' ').replace(/\s+/g,' ').trim(); if(pr) pr=pr.charAt(0)+pr.slice(1).toLowerCase();
+    var sc=t.s||t.poste||'', ph=t.photo?(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp'):'';
+    var icon='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
+    return '<article class="tm bdg"'+tsaDa(t)+' style="--dl:'+(-(i%5)*1.1).toFixed(1)+'s"><div class="bd-sw"><div class="bd-k">'+
+      '<div class="bd-hang" aria-hidden="true"><svg class="bd-cord" viewBox="0 0 40 80" width="40" height="80"><path class="r" d="M20 0 C20 24 20 50 20 76"/><path class="s" d="M20 0 C20 24 20 50 20 76"/><rect x="11" y="1" width="18" height="12" rx="4" fill="none" stroke="#0e1017" stroke-width="3"/></svg><span class="bd-clip"></span></div>'+
+      '<div class="bd-card">'+
+      '<button type="button" class="bd-f bd-front" aria-expanded="false" aria-label="Retourner le badge de '+a(t.n)+'"><span class="bd-slot"></span>'+
+        '<span class="bd-ph"'+(ph?' style="background-image:url('+a(ph)+')"':'')+'>'+(ph?'':'<em aria-hidden="true">'+a(String(t.n||'?').charAt(0))+'</em>')+'</span>'+
+        '<span class="bd-id"><span class="bd-fn">'+a(parts.join(' '))+'</span><span class="bd-ln">'+a(ln.join(' '))+'</span></span>'+
+        '<span class="bd-role">'+a(role)+(pr?' · '+a(pr):'')+'</span>'+(sc?'<span class="bd-sch">'+a(sc)+'</span>':'')+
+        '<span class="bd-fl" aria-hidden="true">'+icon+'</span></button>'+
+      '<div class="bd-f bd-back" role="group" aria-label="Verso du badge de '+a(t.n)+'"><span class="bd-slot"></span><div class="bd-bk">'+back+'</div><button type="button" class="bd-rt">Retourner</button></div>'+
+      '</div></div></div></article>';
+  }
+  function tsaFlip(c,on){
+    if(on) [].forEach.call(c.parentNode.querySelectorAll('article.bdg.open'),function(o){ if(o!==c) tsaFlip(o,false); });
+    c.classList.remove('bend'); void c.offsetWidth; c.classList.add('bend'); c.classList.toggle('open',on);
+    var f=c.querySelector('.bd-front'); f.setAttribute('aria-expanded',String(on));
+    clearTimeout(c.__bt); c.__bt=setTimeout(function(){ c.classList.remove('bend'); },1000);
+    setTimeout(function(){ var x=on?c.querySelector('.bd-rt'):f; if(x&&x.focus) x.focus({preventScroll:true}); },460);
+  }
+  function tsaFlipInit(box){
+    box.addEventListener('click',function(e){ var c=e.target.closest('article.bdg'); if(!c) return;
+      if(e.target.closest('.bd-front')) tsaFlip(c,true); else if(e.target.closest('.bd-rt')) tsaFlip(c,false); });
+    box.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; var c=e.target.closest('article.bdg.open'); if(c) tsaFlip(c,false); });
+  }
+  function tsaRail(id){
+    var r=document.getElementById(id); if(!r||r.__rail) return; r.__rail=1;
+    var w=document.createElement('div'); w.className='brail-w'; r.parentNode.insertBefore(w,r); w.appendChild(r);
+    function mk(c,l,d,pth){ var b=document.createElement('button'); b.type='button'; b.className='brn '+c; b.setAttribute('aria-label',l);
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+pth+'"/></svg>';
+      b.onclick=function(){ r.scrollBy({left:d*r.clientWidth*.8,behavior:'smooth'}); }; w.appendChild(b); return b; }
+    var p=mk('p','Badges précédents',-1,'M15 5l-7 7 7 7'), n=mk('n','Badges suivants',1,'M9 5l7 7-7 7'), raf=0;
+    function upd(){ raf=0; var max=r.scrollWidth-r.clientWidth; p.hidden=r.scrollLeft<6; n.hidden=r.scrollLeft>max-6; }
+    function q(){ if(!raf) raf=requestAnimationFrame(upd); }
+    r.addEventListener('scroll',q,{passive:true}); window.addEventListener('resize',q);
+    new MutationObserver(q).observe(r,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']}); q();
+    var sx=0,sl=0,dn=false,mv=false;
+    r.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,.bd-bk,.bd-rt,select')) return; dn=true; mv=false; sx=e.clientX; sl=r.scrollLeft; });
+    window.addEventListener('pointermove',function(e){ if(!dn) return; var dx=e.clientX-sx; if(!mv&&Math.abs(dx)>6){ mv=true; r.classList.add('drag'); } if(mv) r.scrollLeft=sl-dx; });
+    window.addEventListener('pointerup',function(){ if(dn){ dn=false; r.classList.remove('drag'); } });
+    r.addEventListener('click',function(e){ if(mv){ e.stopPropagation(); e.preventDefault(); mv=false; } },true);
+  }
   /* --- ambassadeurs --- */
   (function(){
     /* Ajouter un ambassadeur : n (nom), r (promo), s (école ou poste), v (ville), c (contact), photo (nom de fichier sans .webp, facultatif). */
     var A=[
-      {n:"Salomé NEDIOULA",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",c:"salome.nedioula@gmail.com"},
-      {n:"Kouassi Salomon KONAN",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",c:"https://www.linkedin.com/in/salomon-konan-2b1298327"}
+      {n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",c:"salome.nedioula@gmail.com"},
+      {n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",c:"https://www.linkedin.com/in/salomon-konan-2b1298327"}
     ];
     var box=document.getElementById('aCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function contact(c){
       if(!c) return '';
-      var t=String(c).trim(), h=/^https?:\/\//i.test(t)?t:(/^(www\.|linkedin\.|instagram\.)/i.test(t)?'https://'+t:'');
+      var t=String(c).trim(), h=/^https?:\/\//i.test(t)?t:(/^(www\.|linkedin\.|instagram\.)/i.test(t)?'https://'+t:(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)?'mailto:'+t:''));
       var li=/linkedin\.com/i.test(t), ic='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;fill:currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
       return h?'<a class="ct" href="'+esc(h)+'" target="_blank" rel="noopener"'+(li?' aria-label="LinkedIn"':'')+'>'+(li?ic+'LinkedIn':esc(t))+'</a>':'<span class="ct" style="text-decoration:none">'+esc(t)+'</span>';
     }
     function drawA(){ box.innerHTML=A.map(function(t,i){
-      return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
-        '<div class="tlab lg" style="cursor:default"><b>'+esc(t.n)+'</b><small>'+esc([t.s,t.v,t.r].filter(Boolean).join(' · '))+'</small>'+tsaMeta(t)+contact(t.c)+'</div></article>';
+      function row(l,v){ return v?'<div class="bd-row"><span>'+l+'</span><b>'+esc(v)+'</b></div>':''; }
+      var pr=String(t.r||'').replace(/\s*TSA\s*/ig,' ').replace(/\s+/g,' ').trim();
+      var back='<span class="bd-eb">Pour me contacter</span><b class="bd-nm">'+esc(t.n)+'</b>'+row('Promo',pr)+row('École',t.s)+row('Ville d’études',t.v)+row('Vit à',t.res)+tsaMeta(t)+contact(t.c);
+      return tsaBadge(t,i,'a',back);
     }).join('');
     var e=document.getElementById('aEmpty'); if(e&&A.length) e.hidden=true; }
-    window.__tsaStaticA=A.length; drawA(); window.__tsaAddA=function(l){ A=A.concat(l); drawA(); };
+    window.__tsaStaticA=A.length; drawA(); window.__tsaAddA=function(l){ A=A.concat(l); drawA(); }; tsaFlipInit(box); tsaRail('aGrid');
   })();
   /* --- témoignages --- */
   (function(){
     /* Ajouter un témoignage : copier une ligne, remplir les champs (photo = nom de fichier .webp, facultatif). */
     var T=[
-      {n:"Salomé NEDIOULA",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",q:"Faites-le, au pire vous découvrirez vos limites et apprendrez, mais rien ne sera jamais perdu sur ce chemin qui vous éclaire.",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"Je dirais mieux comprendre le système en amont. J'avais beau avoir des réponses à toutes mes questions, le budget a été une vraie épreuve de terrain où j'ai appris sur le tas à trouver ce qui me correspondait et à m'épanouir.",con:"Ton histoire singulière est la base de tout. N’aie pas peur d'aller de l'avant et garde bien tes objectifs en tête. Ose essayer et faire ce que personne n’a fait et si tu ne sais pas encore ce que tu aimes, tu sauras au moins ce que tu n'aimes pas."},
-      {n:"Kouassi Salomon KONAN",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",q:"Le diplôme TSA c’est bon mais le diplôme de l’ingénieur en encore mieux, c’est vrai aussi que le diplôme ingénieur est bon mais accompagné avec un réseau à côté c’est 1000x mieux. Travail un et cherche ton réseau à côté et demain sera à toi !!",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"",con:""}
+      {n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",q:"Faites-le, au pire vous découvrirez vos limites et apprendrez, mais rien ne sera jamais perdu sur ce chemin qui vous éclaire.",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"Je dirais mieux comprendre le système en amont. J'avais beau avoir des réponses à toutes mes questions, le budget a été une vraie épreuve de terrain où j'ai appris sur le tas à trouver ce qui me correspondait et à m'épanouir.",con:"Ton histoire singulière est la base de tout. N’aie pas peur d'aller de l'avant et garde bien tes objectifs en tête. Ose essayer et faire ce que personne n’a fait et si tu ne sais pas encore ce que tu aimes, tu sauras au moins ce que tu n'aimes pas."},
+      {n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",q:"Le diplôme TSA c’est bon mais le diplôme de l’ingénieur en encore mieux, c’est vrai aussi que le diplôme ingénieur est bon mais accompagné avec un réseau à côté c’est 1000x mieux. Travail un et cherche ton réseau à côté et demain sera à toi !!",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"",con:""}
     ];
     var box=document.getElementById('tCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function sec(h,t,who){return '<div><h5>'+h+'</h5>'+(t?'<p>'+esc(t)+'</p>':'<p class="todo">À compléter avec '+esc(who)+'</p>')+'</div>';}
     function drawT(){ box.innerHTML=T.map(function(t,i){
       var first=t.n.split(' ')[0];
-      return '<article class="tm"'+tsaDa(t)+'><div class="ph g'+(i%3+1)+'"'+(t.photo?' style="background-image:url('+(t.photo.indexOf('/')===0?t.photo:t.photo+'.webp')+')"':'')+'></div>'+(t.photo?'':'<span class="ini" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>')+
-        '<button type="button" class="tlab lg" aria-expanded="false"><b>'+esc(t.n)+'</b><small>'+esc(t.r)+(t.s?' · '+esc(t.s):'')+'</small>'+tsaMeta(t)+'</button>'+
-        '<div class="pn lg"><q>'+esc(t.q)+'</q>'+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+'<button type="button" class="x lg">Fermer</button></div></article>';
+      var back='<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t);
+      return tsaBadge(t,i,'t',back);
     }).join(''); }
     function drawHome(){ var h=document.getElementById('hTem'), bx=document.getElementById('hTemBox'); if(!h||!bx) return;
       var L=T.filter(function(t){return t.q;}).slice().reverse().slice(0,12); if(!L.length){ bx.hidden=true; return; }
@@ -2547,11 +2657,7 @@ section.block:has(.fnp){padding-top:30px}
       ['mouseleave','focusout','touchend'].forEach(function(e){ w.addEventListener(e,function(){ hold=false; },{passive:true}); });
       run(); })();
     window.__tsaStaticT=T.length; drawT(); drawHome(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); drawHome(); };
-    box.addEventListener('click',function(e){
-      var c=e.target.closest('.tm'); if(!c) return;
-      if(e.target.closest('.tlab')){ c.classList.add('open'); }
-      else if(e.target.closest('.x')){ c.classList.remove('open'); }
-    });
+    tsaFlipInit(box); tsaRail('tGrid');
   })();
 
 
