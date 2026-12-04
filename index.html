@@ -255,17 +255,6 @@ section.block{padding:110px 0 0}
 @media (prefers-reduced-motion: reduce){.bub,.bub .cl,.bub .op{transition:none}}
 
 /* rangs */
-.xp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:4px 0 40px;align-items:stretch}
-.xp article{background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px 24px 20px;box-shadow:0 18px 36px -26px rgba(8,30,90,.45);display:flex;flex-direction:column;gap:10px}
-.xp article>i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.xp article h4{margin:0;font-size:22px;letter-spacing:-.025em;line-height:1.15}
-.xp article p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
-.xp article ul{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column}
-.xp article li{padding:9px 0;border-top:1px dashed var(--line);font-size:14px;line-height:1.45;color:var(--muted)}
-.xp article li b{color:var(--ink)}
-.xp-note{max-width:70ch;margin:0 auto 30px;text-align:center;font-size:14.5px;line-height:1.55;color:var(--muted)}
-@media (max-width:1180px){.xp{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.xp{grid-template-columns:1fr}}
 .medals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:4px 0 44px;align-items:start}
 .mcol{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px 22px 18px;box-shadow:0 18px 36px -26px rgba(8,30,90,.45)}
 .mcol header{display:flex;align-items:center;gap:14px;margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -1378,52 +1367,22 @@ section.block:has(.fnp){padding-top:30px}
       <div class="mcol s"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#d5dbe5" stroke="#4a5568" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#f4f6fa" stroke="#4a5568" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#4a5568" font-family="sans-serif">2</text></svg><div><b>2e rang</b><small>3 filières</small></div></header><ul><li><b>Vin</b><span>2e producteur mondial, derrière l'Italie</span></li><li><b>Industries agroalimentaires</b><span>2e de l'UE, derrière l'Allemagne</span></li><li><b>Pêche et aquaculture</b><span>2e de l'UE, derrière l'Espagne</span></li></ul></div>
       <div class="mcol b"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#e0996a" stroke="#6b3410" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#f8dcc5" stroke="#6b3410" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#6b3410" font-family="sans-serif">3</text></svg><div><b>3e rang</b><small>2 filières</small></div></header><ul><li><b>Boulangerie-viennoiserie</b><span>3e exportateur mondial</span></li><li><b>Légumes frais</b><span>3e producteur de l'UE</span></li></ul></div>
     </div>
-    <h3 class="part" style="margin-top:20px"><i>2</i>Parce que tu peux apprendre en entreprise, et à l'étranger</h3>
-    <p class="part-sub">Quatre façons de sortir de la salle de cours pendant tes études en France : le stage à l'étranger, l'alternance, la césure et le stage rémunéré en France.</p>
-    <div class="xp">
-      <article>
-        <i>Stage à l'étranger</i>
-        <h4>Un passage par l'international, souvent exigé</h4>
-        <p>Dans la plupart des écoles d'ingénieurs, une expérience internationale est une condition pour être diplômé. Le stage à l'étranger est l'une des façons de la valider.</p>
-        <ul>
-          <li><b>Durée.</b> Fixée par chaque école : de 12 semaines à un semestre ou plus.</li>
-          <li><b>Financement.</b> Le programme Erasmus+ stage couvre 2 à 12 mois, avec une bourse mensuelle qui dépend du pays d'accueil.</li>
-          <li><b>Pour toi.</b> Une ligne de CV qui compte, et une langue de plus qui s'entend à l'oral.</li>
-        </ul>
-      </article>
-      <article>
-        <i>Alternance</i>
-        <h4>Étudier et être payé, en entreprise</h4>
-        <p>Tu alternes cours et entreprise avec un contrat d'apprentissage ou de professionnalisation. Tu gagnes un salaire et des années d'expérience avant le diplôme.</p>
-        <ul>
-          <li><b>Avec un titre de séjour étudiant.</b> Tu peux signer un contrat d'alternance, sous conditions.</li>
-          <li><b>Apprentissage.</b> Plus d'un an de présence en France est demandé, sauf pour un master ou un diplôme de niveau I reconnu par la CGE.</li>
-          <li><b>Démarches.</b> L'entreprise déclare le contrat à la préfecture au moins 2 jours ouvrés avant le début. Au-delà de 964 heures par an, une autorisation de travail est à demander.</li>
-        </ul>
-      </article>
-      <article>
-        <i>Césure</i>
-        <h4>Une pause encadrée pour acquérir de l'expérience</h4>
-        <p>Tu suspends tes cours un ou deux semestres, tout en restant inscrit dans ton école, pour faire un stage, un emploi, du bénévolat ou un séjour, en France ou à l'étranger.</p>
-        <ul>
-          <li><b>Durée.</b> 1 à 2 semestres consécutifs, qui commencent par un semestre.</li>
-          <li><b>Accord.</b> L'école doit donner son accord. Elle est possible entre la 1re année et l'avant-dernière, jamais après la dernière.</li>
-          <li><b>Statut étranger.</b> Pas d'information publiée sur ton titre de séjour pendant une césure : demande à ton école et à la préfecture avant de décider.</li>
-        </ul>
-      </article>
-      <article>
-        <i>Stage en France</i>
-        <h4>Un stage long, payé</h4>
-        <p>Un stage en entreprise de plus de deux mois donne droit à une gratification, versée chaque mois et exonérée de charges sociales.</p>
-        <ul>
-          <li><b>Montant.</b> Au minimum 4,50 € par heure en 2026, soit environ 630 € par mois à temps plein. Certains secteurs paient davantage.</li>
-          <li><b>Seuil.</b> Plus de deux mois de présence, consécutifs ou non, soit plus de 308 heures sur l'année.</li>
-          <li><b>Avec un titre de séjour étudiant.</b> Inscrit dans un établissement français, tu n'as pas de démarche de séjour supplémentaire pour un stage en France. La convention de stage se signe avec ton école.</li>
-        </ul>
-      </article>
+    <div class="fx" id="xpAnchor">
+      <div class="fx-top">
+        <div>
+          <span class="fx-chip"><i></i>Apprendre sur le terrain</span>
+          <h3>Parce que tu peux apprendre<br><em>en entreprise, et à l'étranger</em></h3>
+        </div>
+        <div class="fx-r">
+          <p>Quatre façons de sortir de la salle de cours pendant tes études en France : stage à l'étranger, alternance, césure et stage rémunéré. Choisis-en une, puis ouvre le point qui t'intéresse.</p>
+          <button type="button" class="fx-btn" id="xpGo">Explorer les pistes <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="fx-row" id="xpRow"></div>
+      <div class="mj-list fx-list" id="xpList"></div>
+      <p class="fine" style="text-align:center;margin-top:22px">Les règles changent selon l'école, le diplôme et ta situation de séjour : confirme-les avec ton établissement et la préfecture avant de signer un contrat ou de partir.</p>
     </div>
-    <p class="xp-note">Les règles changent selon l'école, le diplôme et ta situation de séjour : confirme-les avec ton établissement et la préfecture avant de signer un contrat ou de partir.</p>
-    <h3 class="part" style="margin-top:20px"><i>3</i>Parce que ces 9 raisons existent</h3>
+    <h3 class="part" style="margin-top:20px"><i>2</i>Parce que ces 9 raisons existent</h3>
     <div class="cf" id="cf">
       <div class="cf-stage" id="bubs" role="group" aria-roledescription="carrousel" aria-label="Neuf raisons de choisir la France" tabindex="0">
         <button class="bub" type="button" aria-expanded="false" style="background-image:url(why-01.webp)"><span class="cl"><i>01</i><b>Une réputation mondiale</b></span><span class="op"><i>01 / 9</i><h3>Une réputation mondiale</h3><p>Fromage, vin, blé, et premier exportateur mondial de vins et spiritueux : la France a de la réputation, et elle ne s'est pas faite en un jour ! Étudier ici, c'est apprendre auprès de ceux qui ont transformé le terroir en savoir-faire connu partout. Rassure-toi : un diplôme français parle à beaucoup de recruteurs dans le monde. Et oui, goûter les fromages, c'est « pour la science ».</p></span></button>
@@ -3103,6 +3062,41 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var m=e.target.closest('[data-n]'); if(m){ show(+m.getAttribute('data-n'),true); return; }
     if(e.target.closest('[data-back]')){ pick(cat,true); }
   });
+  setCat(0);
+})();
+(function(){
+  var row=document.getElementById('xpRow'), list=document.getElementById('xpList'); if(!row||!list) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+  var ST='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var X=[
+   {c:"Stage à l'étranger",img:'why-09',ico:'<svg viewBox="0 0 24 24" '+ST+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',d:"Dans la plupart des écoles d'ingénieurs, une expérience internationale est une condition pour être diplômé. Le stage à l'étranger est l'une des façons de la valider.",
+    it:[["Durée","Fixée par chaque école.","De 12 semaines à un semestre ou plus, selon l'école."],["Financement","Erasmus+ stage, de 2 à 12 mois.","Le programme Erasmus+ stage couvre 2 à 12 mois, avec une bourse mensuelle qui dépend du pays d'accueil."],["Pour toi","Une ligne de CV qui compte.","Une ligne de CV qui compte, et une langue de plus qui s'entend à l'oral."]]},
+   {c:"Alternance",img:'r7',ico:'<svg viewBox="0 0 24 24" '+ST+'><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg>',d:"Tu alternes cours et entreprise avec un contrat d'apprentissage ou de professionnalisation. Tu gagnes un salaire et des années d'expérience avant le diplôme.",
+    it:[["Avec un titre de séjour étudiant","Tu peux signer un contrat d'alternance, sous conditions.","Avec un titre de séjour étudiant, tu peux signer un contrat d'alternance, sous conditions."],["Apprentissage","Plus d'un an en France, sauf master.","Plus d'un an de présence en France est demandé, sauf pour un master ou un diplôme de niveau I reconnu par la CGE."],["Démarches","Déclaration à la préfecture par l'entreprise.","L'entreprise déclare le contrat à la préfecture au moins 2 jours ouvrés avant le début. Au-delà de 964 heures par an, une autorisation de travail est à demander."]]},
+   {c:"Césure",img:'why-06',ico:'<svg viewBox="0 0 24 24" '+ST+'><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',d:"Tu suspends tes cours un ou deux semestres, tout en restant inscrit dans ton école, pour faire un stage, un emploi, du bénévolat ou un séjour, en France ou à l'étranger.",
+    it:[["Durée","1 à 2 semestres consécutifs.","1 à 2 semestres consécutifs, qui commencent par un semestre."],["Accord","L'école doit donner son accord.","L'école doit donner son accord. La césure est possible entre la 1re année et l'avant-dernière, jamais après la dernière."],["Statut étranger","À vérifier avant de décider.","Pas d'information publiée sur ton titre de séjour pendant une césure : demande à ton école et à la préfecture avant de décider."]]},
+   {c:"Stage en France",img:'r2',ico:'<svg viewBox="0 0 24 24" '+ST+'><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 13h18"/></svg>',d:"Un stage en entreprise de plus de deux mois donne droit à une gratification, versée chaque mois et exonérée de charges sociales.",
+    it:[["Montant","Au moins 4,50 € par heure en 2026.","Au minimum 4,50 € par heure en 2026, soit environ 630 € par mois à temps plein. Certains secteurs paient davantage."],["Seuil","Plus de deux mois de présence.","Plus de deux mois de présence, consécutifs ou non, soit plus de 308 heures sur l'année."],["Avec un titre de séjour étudiant","Pas de démarche de séjour en plus.","Inscrit dans un établissement français, tu n'as pas de démarche de séjour supplémentaire pour un stage en France. La convention de stage se signe avec ton école."]]}
+  ];
+  row.innerHTML=X.map(function(x,i){
+    return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false"><img src="'+x.img+'.webp" alt="" loading="lazy">'
+      +'<span class="fx-num">0'+(i+1)+'</span><span class="fx-ico">'+x.ico+'</span><span class="fx-lab">'+esc(x.c)+'</span>'
+      +'<div class="fx-body"><h4>'+esc(x.c)+'</h4><p>'+esc(x.d)+'</p></div></div>';
+  }).join('');
+  function renderList(c){
+    list.innerHTML=X[c].it.map(function(it,n){
+      return '<div class="mj-it"><button type="button" class="mj-h" aria-expanded="false"><i>0'+(n+1)+'</i><span>'+esc(it[0])+'</span><u></u></button><div class="mj-b"><div class="mj-bi"><p class="fx-sh">'+esc(it[1])+'</p><p>'+esc(it[2])+'</p></div></div></div>'; }).join('');
+  }
+  list.addEventListener('click',function(e){
+    var h=e.target.closest('.mj-h'); if(!h) return; var it=h.parentNode, on=!it.classList.contains('on');
+    [].forEach.call(list.children,function(x){ x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded','false'); });
+    if(on){ it.classList.add('on'); h.setAttribute('aria-expanded','true'); }
+  });
+  function setCat(c){ renderList(c); [].forEach.call(row.children,function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); }
+  row.addEventListener('click',function(e){ var k=e.target.closest('.fx-card'); if(k) setCat(+k.getAttribute('data-c')); });
+  row.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fx-card')){ e.preventDefault(); setCat(+e.target.getAttribute('data-c')); } });
+  document.getElementById('xpGo').addEventListener('click',function(){ row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
   setCat(0);
 })();
 </script>
