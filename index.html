@@ -465,24 +465,14 @@ section.block{padding:110px 0 0}
 @keyframes bdkick{0%{transform:rotate(0)}12%{transform:rotate(-3.8deg)}28%{transform:rotate(3deg)}44%{transform:rotate(-2deg)}60%{transform:rotate(1.3deg)}76%{transform:rotate(-.7deg)}90%{transform:rotate(.5deg)}100%{transform:rotate(0)}}
 .bdg.bend .bd-card{animation:bdcard 2.6s cubic-bezier(.3,.2,.3,1)}
 @keyframes bdcard{0%{rotate:0deg}16%{rotate:3.6deg}33%{rotate:-3deg}50%{rotate:2.1deg}66%{rotate:-1.3deg}82%{rotate:.7deg}100%{rotate:0deg}}
-.bd-cl{position:absolute;left:50%;top:-.5px;width:60px;height:173px;margin-left:-30px;pointer-events:none}
-.bd-cl img{position:absolute;inset:0;width:60px;height:173px;user-select:none}
+.bd-cl{position:absolute;left:50%;top:-.5px;width:63px;height:173px;margin-left:-31.5px;pointer-events:none}
+.bd-cl img{position:absolute;inset:0;width:63px;height:173px;user-select:none}
 .bd-cl.bk{z-index:1}
 .bd-cl.fr{z-index:4;clip-path:inset(0 0 8.5px 0)}
 .bd-cl .cp{opacity:0}
 .bd-cl .cp0{opacity:1}
 .bdg.open .bd-cl .cp0{opacity:0}
-.bdg.open .bd-cl .cp4{opacity:1}
-.bdg.bend.open .bd-cl .cp0{animation:bdF0 .85s linear both}
-.bdg.bend:not(.open) .bd-cl .cp0{animation:bdF4 .85s linear both}
-.bdg.bend.open .bd-cl .cp1{animation:bdF1 .85s linear both}
-.bdg.bend:not(.open) .bd-cl .cp1{animation:bdF3 .85s linear both}
-.bdg.bend.open .bd-cl .cp2{animation:bdF2 .85s linear both}
-.bdg.bend:not(.open) .bd-cl .cp2{animation:bdF2 .85s linear both}
-.bdg.bend.open .bd-cl .cp3{animation:bdF3 .85s linear both}
-.bdg.bend:not(.open) .bd-cl .cp3{animation:bdF1 .85s linear both}
-.bdg.bend.open .bd-cl .cp4{animation:bdF4 .85s linear both}
-.bdg.bend:not(.open) .bd-cl .cp4{animation:bdF0 .85s linear both}
+.bdg.open .bd-cl .cp8{opacity:1}
 
 .bd-card{position:relative;height:420px;transform-origin:50% 16px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
 .bd-k::after{content:'';position:absolute;left:50%;top:148px;width:3px;height:420px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(90deg,#102f36,#2d6a77 50%,#16414a);opacity:0;pointer-events:none;z-index:2;box-shadow:0 8px 14px rgba(10,20,48,.18)}
@@ -537,11 +527,33 @@ section.block{padding:110px 0 0}
 .bdg.bend:not(.open) .bd-front .bd-fi::after{animation:bdShB .85s ease-out both}
 @keyframes bdShF{0%{opacity:0;background-position:-140% 0,0 0}60%{opacity:.5;background-position:60% 0,0 0}100%{opacity:.62;background-position:140% 0,0 0}}
 @keyframes bdShB{0%{opacity:.62;background-position:-140% 0,0 0}40%{opacity:.5;background-position:-40% 0,0 0}100%{opacity:0;background-position:140% 0,0 0}}
-@keyframes bdF0{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
-@keyframes bdF1{0%{opacity:0}25%{opacity:1}50%{opacity:0}100%{opacity:0}}
-@keyframes bdF2{0%,25%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}
-@keyframes bdF3{0%,50%{opacity:0}75%{opacity:1}100%{opacity:0}}
-@keyframes bdF4{0%,75%{opacity:0}100%{opacity:1}}
+.bdg.bend.open .bd-cl .cp0{animation:bdF0 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp0{animation:bdF8 .85s linear both}
+.bdg.bend.open .bd-cl .cp1{animation:bdF1 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp1{animation:bdF7 .85s linear both}
+.bdg.bend.open .bd-cl .cp2{animation:bdF2 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp2{animation:bdF6 .85s linear both}
+.bdg.bend.open .bd-cl .cp3{animation:bdF3 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp3{animation:bdF5 .85s linear both}
+.bdg.bend.open .bd-cl .cp4{animation:bdF4 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp4{animation:bdF4 .85s linear both}
+.bdg.bend.open .bd-cl .cp5{animation:bdF5 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp5{animation:bdF3 .85s linear both}
+.bdg.bend.open .bd-cl .cp6{animation:bdF6 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp6{animation:bdF2 .85s linear both}
+.bdg.bend.open .bd-cl .cp7{animation:bdF7 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp7{animation:bdF1 .85s linear both}
+.bdg.bend.open .bd-cl .cp8{animation:bdF8 .85s linear both}
+.bdg.bend:not(.open) .bd-cl .cp8{animation:bdF0 .85s linear both}
+@keyframes bdF0{0%{opacity:1}12.5%{opacity:0}100%{opacity:0}}
+@keyframes bdF1{0%,0.0%{opacity:0}12.5%{opacity:1}25.0%{opacity:0}100%{opacity:0}}
+@keyframes bdF2{0%,12.5%{opacity:0}25.0%{opacity:1}37.5%{opacity:0}100%{opacity:0}}
+@keyframes bdF3{0%,25.0%{opacity:0}37.5%{opacity:1}50.0%{opacity:0}100%{opacity:0}}
+@keyframes bdF4{0%,37.5%{opacity:0}50.0%{opacity:1}62.5%{opacity:0}100%{opacity:0}}
+@keyframes bdF5{0%,50.0%{opacity:0}62.5%{opacity:1}75.0%{opacity:0}100%{opacity:0}}
+@keyframes bdF6{0%,62.5%{opacity:0}75.0%{opacity:1}87.5%{opacity:0}100%{opacity:0}}
+@keyframes bdF7{0%,75.0%{opacity:0}87.5%{opacity:1}100.0%{opacity:0}100%{opacity:0}}
+@keyframes bdF8{0%,87.5%{opacity:0}100%{opacity:1}}
 .bd-cl .st{transform-origin:50% 0}
 .bdg.bend .bd-cl .st{animation:bdTw .85s ease-in-out}
 @keyframes bdTw{0%{transform:scaleX(1)}50%{transform:scaleX(.72) skewX(4deg)}100%{transform:scaleX(1)}}
@@ -2622,7 +2634,7 @@ section.block:has(.fnp){padding-top:30px}
     var sit=String(t.sit||''), st='';
     if(/travaille/i.test(sit)) st=t.poste||'En emploi'; else if(/études/i.test(sit)) st='En études'+(t.etype?' · '+t.etype:''); else if(/cherche/i.test(sit)) st='Jeune diplômé(e)';
     return '<article class="tm bdg"'+tsaDa(t)+' style="--dl:'+(-(i%5)*1.1).toFixed(1)+'s"><div class="bd-sw"><div class="bd-k">'+
-      '<span class="bd-cl bk" aria-hidden="true"><img class="cp cp0" src="cp-0.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp1" src="cp-1.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp2" src="cp-2.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp3" src="cp-3.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp4" src="cp-4.webp" alt="" width="60" height="173" draggable="false"></span><span class="bd-cl fr" aria-hidden="true"><img class="st" src="cs.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp0" src="cp-0.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp1" src="cp-1.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp2" src="cp-2.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp3" src="cp-3.webp" alt="" width="60" height="173" draggable="false"><img class="cp cp4" src="cp-4.webp" alt="" width="60" height="173" draggable="false"></span>'+
+      '<span class="bd-cl bk" aria-hidden="true"><img class="cp cp0" src="cp-0.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp1" src="cp-1.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp2" src="cp-2.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp3" src="cp-3.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp4" src="cp-4.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp5" src="cp-5.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp6" src="cp-6.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp7" src="cp-7.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp8" src="cp-8.webp" alt="" width="63" height="173" draggable="false"></span><span class="bd-cl fr" aria-hidden="true"><img class="st" src="cs.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp0" src="cp-0.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp1" src="cp-1.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp2" src="cp-2.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp3" src="cp-3.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp4" src="cp-4.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp5" src="cp-5.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp6" src="cp-6.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp7" src="cp-7.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp8" src="cp-8.webp" alt="" width="63" height="173" draggable="false"></span>'+
       '<div class="bd-card">'+
       '<button type="button" class="bd-f bd-front" aria-expanded="false" aria-label="Retourner le badge de '+a(t.n)+'"><span class="bd-fi">'+
         '<span class="bd-ph"'+(ph?' style="background-image:url('+a(ph)+')"':'')+'>'+(ph?'':'<em aria-hidden="true">'+a(String(t.n||'?').charAt(0))+'</em>')+'</span>'+
