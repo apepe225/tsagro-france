@@ -150,10 +150,6 @@ video.hv-layer,.hv[data-dir=prev] video.hv-layer,video.hv-layer.on,video.hv-laye
 .hero h1{font-size:clamp(44px,8vw,92px);line-height:1;letter-spacing:-.03em;font-weight:800}
 .hero .lead{margin:22px auto 0;max-width:54ch;font-size:18.5px;opacity:.92}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
-.tem-only{display:none}
-body[data-page="temoignages"] .tem-only{display:block}
-body[data-page="temoignages"] header.hero{position:relative;overflow:hidden;aspect-ratio:2576/1438;min-height:0;display:flex;flex-direction:column;padding-bottom:0!important;background:linear-gradient(180deg,rgba(14,70,200,.30) 0%,rgba(14,70,200,0) 38%),url(temoignages-bg.webp) center bottom/cover no-repeat,#5a9ae8}
-.tem-show,body[data-page="temoignages"] header.hero .tem-show{display:none!important}
 #items li.grp{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:22px 0 10px;background:none;border:0}
 #items li.grp:first-child{padding-top:4px}
 #items li.grp b{font-size:17px;letter-spacing:-.02em}
@@ -166,18 +162,8 @@ body[data-page="temoignages"] header.hero{position:relative;overflow:hidden;aspe
 .cur button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .cur button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cardx ul.fl2{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14.5px}
-.tem-show::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,50,160,.62) 0%,rgba(10,50,160,.28) 38%,rgba(10,50,160,0) 62%)}
-.tem-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:0;transition:opacity 1.2s ease-in-out}
-.tem-show img.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.tem-show img{transition:none}}
-body[data-page="temoignages"] header.hero .tem-only{position:relative;z-index:2;padding:0 clamp(16px,4vw,32px) 0}
 section[data-route="temoignages"] .tintro,section[data-route="temoignages"] .tcta{display:none!important}
-body[data-page="temoignages"] header.hero>nav,body[data-page="temoignages"] header.hero>.nav{position:relative;z-index:3}
-body[data-page="temoignages"] header.hero .tem-only .hero-body{margin-top:clamp(28px,5vw,56px)}
-body[data-page="temoignages"] header.hero .tem-only h1{text-shadow:0 2px 24px rgba(10,50,150,.35)}
-body[data-page="temoignages"] header.hero .tem-only .lead{opacity:1;font-weight:500;text-shadow:0 1px 3px rgba(10,50,150,.55),0 2px 18px rgba(10,50,150,.6)}
 body[data-page="temoignages"] section[data-route="temoignages"] .head{display:none}
-@media (max-width:700px){body[data-page="temoignages"] header.hero{aspect-ratio:auto;min-height:680px;background-position:center bottom,58% bottom}body[data-page="temoignages"] header.hero .tem-only{padding-bottom:300px}}
 
 /* 3D card deck */
 .deck{display:flex;justify-content:center;gap:12px;perspective:1300px;margin:64px auto 0;max-width:1120px;padding-bottom:6px;min-height:250px;align-items:center}
@@ -1239,17 +1225,6 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       </div>
     </div>
   </div>
-  <div class="tem-only" id="temHero">
-    <div class="hero-body">
-      <h1>Ce que les binguistes disent</h1>
-      <p class="lead">Des parcours de TSA devenus étudiants en France : leur voie, leur difficulté, leur conseil.</p>
-      <div class="ctas">
-        <a class="btn lime" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener">Partage ton témoignage</a>
-        <button type="button" class="btn light" onclick="var e=document.getElementById('tF');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">Lire les témoignages</button>
-      </div>
-    </div>
-  </div>
-<div class="tem-show" id="temShow" aria-hidden="true"><img class="on" src="tem-s1.webp" alt=""><img src="tem-s2.webp" alt="" loading="lazy"><img src="tem-s3.webp" alt="" loading="lazy"><img src="tem-s4.webp" alt="" loading="lazy"><img src="tem-s5.webp" alt="" loading="lazy"><img src="tem-s6.webp" alt="" loading="lazy"><img src="tem-s7.webp" alt="" loading="lazy"><img src="tem-s8.webp" alt="" loading="lazy"><img src="tem-s9.webp" alt="" loading="lazy"></div>
 </header>
 
 <main>
@@ -1380,20 +1355,6 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       </div>
     </div>
     <div class="fn-photo"><img src="hx-projet.webp" alt="Étudiant souriant lisant des papiers avec son ordinateur dans un parc" loading="lazy" style="object-position:50% 35%"></div>
-    <div class="fx" id="hx-projet">
-      <div class="fx-top">
-        <div>
-          <span class="fx-chip"><i></i>Ton projet</span>
-          <h3>Comprendre, s'inspirer, <em>trouver le sien</em></h3>
-        </div>
-        <div class="fx-r">
-          <p>Trois portes d'entrée : la différence entre projet d'études et projet professionnel, trois parcours de TSA et cinq étapes pour construire le tien.</p>
-          <button type="button" class="fx-btn">Explorer <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="fx-row"></div>
-      <div class="mj-list fx-list"></div>
-    </div>
 
     <div class="pjd" id="pjd" data-dir="pp">
       <div class="pjd-toggle" role="tablist" aria-label="Sens de lecture">
@@ -1452,20 +1413,6 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       </div>
     </div>
     <div class="fn-photo"><img src="hx-debouches.webp" alt="Étudiants travaillant ensemble autour d'un ordinateur dans une bibliothèque" loading="lazy" style="object-position:50% 40%"></div>
-    <div class="fx" id="hx-debouches">
-      <div class="fx-top">
-        <div>
-          <span class="fx-chip"><i></i>Débouchés</span>
-          <h3>Chiffres, secteurs, <em>métiers et salaires</em></h3>
-        </div>
-        <div class="fx-r">
-          <p>Les repères d'insertion des ingénieurs des écoles agricoles, puis les sept domaines avec leurs métiers.</p>
-          <button type="button" class="fx-btn">Explorer <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="fx-row"></div>
-      <div class="mj-list fx-list"></div>
-    </div>
     <div class="db-stats">
       <div class="db-stat"><b>37 686 €</b><span>salaire brut annuel moyen des ingénieurs des écoles agricoles, promotion 2023</span></div>
       <div class="db-stat"><b>92,5 %</b><span>de taux net d'emploi environ 18 mois après le diplôme</span></div>
@@ -1532,20 +1479,6 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       </div>
     </div>
     <div class="fn-photo"><img src="hx-ecoles.webp" alt="Trois étudiants souriants dans un couloir lumineux" loading="lazy" style="object-position:50% 30%"></div>
-    <div class="fx" id="hx-ecoles">
-      <div class="fx-top">
-        <div>
-          <span class="fx-chip"><i></i>Les formations</span>
-          <h3>Ingénieur, licence ou master : <em>choisis ta voie</em></h3>
-        </div>
-        <div class="fx-r">
-          <p>Un clic filtre la liste des écoles ci-dessous. Chaque commission décide au cas par cas : vérifie les conditions sur la fiche de l'établissement.</p>
-          <button type="button" class="fx-btn">Voir la liste <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="fx-row"></div>
-      <div class="mj-list fx-list"></div>
-    </div>
     <div class="mapbox" id="mapbox">
       <div class="mapsvg">
         <svg viewBox="-6 -6 652 640" role="img" aria-label="Carte de France par région avec les villes d'écoles" id="frmap"></svg>
@@ -2868,7 +2801,6 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   cards(); select(-1,false);
 })();
 </script>
-<script>(function(){var box=document.getElementById('temShow');if(!box)return;var im=box.querySelectorAll('img'),i=0,t=null;function nx(){im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')}function go(){if(t||document.hidden||document.body.getAttribute('data-page')!=='temoignages')return;t=setInterval(nx,4500)}function stop(){clearInterval(t);t=null}document.addEventListener('visibilitychange',function(){document.hidden?stop():go()});setInterval(function(){document.body.getAttribute('data-page')==='temoignages'?go():stop()},800);go()})();</script>
 </body>
 </html>
 
@@ -2974,100 +2906,5 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   setCat(0);
 })();
 </script>
-<script>
-/* --- gabarit « hub » des rubriques (cartes floues + liste), même mécanique que Financement --- */
-(function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
-  function $(q){ return document.querySelector(q); }
-  function $$(q){ return [].slice.call(document.querySelectorAll(q)); }
-  function sc(el){ if(el) el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
-  function txt(q){ var e=$(q); return e?e.textContent.trim():''; }
-  var IC={
-    a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>',
-    b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg>',
-    c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-    d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
-  };
-  function hub(id,cards){
-    var root=document.getElementById(id); if(!root) return;
-    var row=root.querySelector('.fx-row'), list=root.querySelector('.fx-list'), btn=root.querySelector('.fx-btn'), cur=-1;
-    row.innerHTML=cards.map(function(c,i){
-      return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false"><img src="'+c.img+'" alt="" loading="lazy">'
-        +'<span class="fx-num">0'+(i+1)+'</span><span class="fx-ico">'+IC[c.ic]+'</span><span class="fx-lab">'+esc(c.t)+'</span>'
-        +'<div class="fx-body"><h4>'+esc(c.t)+'</h4><p>'+esc(c.d)+'</p>'+(c.act?'<div class="fx-aids"><button type="button" data-act="'+i+'">'+esc(c.act[0])+' →</button></div>':'')+'</div></div>';
-    }).join('');
-    function render(c){
-      var its=cards[c].items||[];
-      list.style.display=its.length?'':'none';
-      list.innerHTML=its.map(function(it,k){
-        return '<div class="mj-it"><button type="button" class="mj-h" aria-expanded="false"><i>'+(k+1<10?'0':'')+(k+1)+'</i><span>'+it.t+'</span><u></u></button><div class="mj-b"><div class="mj-bi"><p>'+it.html+'</p>'
-          +(it.go?'<p style="margin-top:14px"><button type="button" class="db-pill sm" data-k="'+k+'">'+esc(it.go[0])+' <i>→</i></button></p>':'')+'</div></div></div>';
-      }).join('');
-    }
-    function setCat(c){ cur=c; render(c); [].forEach.call(row.children,function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); }
-    list.addEventListener('click',function(e){
-      var g=e.target.closest('[data-k]'); if(g){ var f=cards[cur].items[+g.getAttribute('data-k')].go[1]; f(); return; }
-      var h=e.target.closest('.mj-h'); if(!h) return; var it=h.parentNode, on=!it.classList.contains('on');
-      [].forEach.call(list.children,function(x){ x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded','false'); });
-      if(on){ it.classList.add('on'); h.setAttribute('aria-expanded','true'); }
-    });
-    row.addEventListener('click',function(e){
-      var a=e.target.closest('[data-act]'); if(a){ cards[+a.getAttribute('data-act')].act[1](); return; }
-      var k=e.target.closest('.fx-card'); if(k) setCat(+k.getAttribute('data-c'));
-    });
-    row.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fx-card')){ e.preventDefault(); setCat(+e.target.getAttribute('data-c')); } });
-    if(btn) btn.addEventListener('click',function(){ row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
-    setCat(0);
-  }
 
-  /* Projet : comprendre, trois profils, trouver le sien */
-  (function(){
-    if(!$('#pjd')) return;
-    var steps=$$('#bubs2 .bub');
-    hub('hx-projet',[
-      {t:'Comprendre', d:"Projet professionnel et projet d'études : deux notions à ne pas confondre.", img:'hc-pj1.webp', ic:'b', items:[
-        {t:'Projet professionnel : le métier que tu veux faire', html:txt('.pjd-card.pp p'), go:['Voir le schéma',function(){ sc($('#pjd')); }]},
-        {t:"Projet d'études : les cours et diplômes pour y arriver", html:txt('.pjd-card.pe p'), go:['Voir le schéma',function(){ sc($('#pjd')); }]}
-      ]},
-      {t:'Trois profils', d:'Trois TSA qui avaient chacun une destination différente.', img:'hc-pj2.webp', ic:'a', items:$$('.pjc').map(function(c,k){
-        return {t:esc(c.querySelector('h3').textContent)+' · '+esc(c.querySelector('.pjc-dest').textContent.toLowerCase()), html:esc(c.querySelector('.pjc-tx p').textContent), go:['Voir son parcours',function(){ c.click(); sc($('#pjs')); }]};
-      })},
-      {t:'Trouver le sien', d:'Cinq étapes pour clarifier ton projet.', img:'hc-pj3.webp', ic:'c', items:steps.map(function(o){
-        return {t:esc(o.querySelector('.op h3').textContent), html:o.querySelector('.op p').innerHTML, go:['Voir les étapes',function(){ sc($('#cf2')); }]};
-      })}
-    ]);
-  })();
-
-  /* Débouchés : chiffres, secteurs, domaines */
-  (function(){
-    var tabs=$$('#dbTabs .db-tab'); if(!tabs.length) return;
-    var doms=tabs.filter(function(t){ return t.getAttribute('data-i')!=='all'; });
-    var grid=$$('#dmGrid .dm');
-    hub('hx-debouches',[
-      {t:'Chiffres clés', d:"Salaire, emploi, contrats et lieux de travail des jeunes ingénieurs des écoles agricoles.", img:'hc-db1.webp', ic:'d', items:$$('.db-stat').map(function(o){
-        return {t:esc(o.querySelector('b').textContent), html:esc(o.querySelector('span').textContent), go:['Voir les chiffres',function(){ sc($('.db-stats')); }]};
-      })},
-      {t:'Où ils travaillent', d:'Les secteurs d\'activité et la façon de lire les salaires.', img:'hc-db2.webp', ic:'c', items:[
-        {t:'Où travaillent les jeunes ingénieurs ?', html:txt('.db-sect p'), go:['Voir les secteurs',function(){ sc($('.db-sect')); }]},
-        {t:'Lire les salaires', html:($('.db-how')?$('.db-how').innerHTML:''), go:['Voir les repères',function(){ sc($('.db-how')); }]}
-      ]},
-      {t:'Domaines et métiers', d:'Sept domaines, leurs métiers et leurs salaires.', img:'hc-db3.webp', ic:'a', items:doms.map(function(t,k){
-        var best=grid[k]?grid[k].innerText.split('\n').filter(function(x){ return /Mieux payé|moyenne des/.test(x); })[0]||'':'';
-        return {t:esc(t.textContent.trim()), html:'Les métiers de ce domaine, leurs salaires à la sortie, vers 3 ans et vers 5 ans.'+(best?' '+esc(best):''), go:['Voir ses métiers',function(){ t.click(); }]};
-      })}
-    ]);
-  })();
-
-  /* Écoles : un clic filtre la liste par type de formation */
-  (function(){
-    function show(t){ return function(){ if(window.__ecType) window.__ecType(t); sc($('.ec-tool')||$('#ecList')); }; }
-    hub('hx-ecoles',[
-      {t:"Écoles d'ingénieurs", d:"L'admission parallèle en école d'ingénieurs est l'un des deux chemins réalistes après un TSA.", img:'hc-ec1.webp', ic:'b', act:['Voir les écoles',show('Ingénieur')]},
-      {t:'Licences', d:'L\'autre chemin réaliste : une licence en sciences du vivant, agronomie ou agroalimentaire.', img:'hc-ec2.webp', ic:'a', act:['Voir les licences',show('Licence')]},
-      {t:'Masters', d:'Les masters listés ici s\'ouvrent dès BAC+3, en entrée de première année (M1).', img:'hc-ec3.webp', ic:'d', act:['Voir les masters',show('Master')]}
-    ]);
-  })();
-})();
-</script>
 </body></html>
