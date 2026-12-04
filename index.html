@@ -1110,6 +1110,7 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .fn-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start;margin:12px 0 30px}
 .fn-hl h2{font-family:var(--font);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.08;letter-spacing:-.055em;margin:14px 0 0}
 .fn-hl h2 em,.fn-sec h3 em,.fnd-h h3 em{font-style:normal;color:var(--blue)}
+.fn-mid{align-items:center}
 .fn-hr p{font-size:14.5px;line-height:1.55;color:#3b4350;margin:6px 0 20px}
 .fn-hr p a{color:var(--blue);text-decoration:underline}
 .fn-pills{display:flex;flex-wrap:wrap;gap:8px}
@@ -1330,30 +1331,16 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 
 <section class="block view" data-route="pourquoi">
   <div class="wrap fnp">
-    <div class="fn-hero">
+    <div class="fn-hero fn-mid">
       <div class="fn-hl">
         <span class="fn-eb">Pourquoi la France</span>
         <h2>Pourquoi la France&nbsp;? <em>Dix raisons de venir étudier ici</em></h2>
       </div>
       <div class="fn-hr">
-        <p>Un pays qui forme à tous les maillons de la filière, « de la fourche à la fourchette », et qui a besoin de profils dans tout le secteur.</p>
+        <p>Des champs à l'assiette, la France forme à tous les métiers de la filière : des écoles reconnues, une recherche de pointe et des diplômes qui ouvrent les portes de l'Europe. Voici pourquoi elle t'attend.</p>
       </div>
     </div>
-    <div class="fn-photo"><img src="hx-why.webp" alt="Trois étudiants souriants devant de grandes fenêtres" loading="lazy" style="object-position:50% 30%"></div>
-    <div class="fx" id="hx-pourquoi">
-      <div class="fx-top">
-        <div>
-          <span class="fx-chip"><i></i>Les raisons</span>
-          <h3>Trois familles, <em>dix raisons</em></h3>
-        </div>
-        <div class="fx-r">
-          <p>Les dix raisons sont regroupées en trois familles. Choisis une famille, puis ouvre la raison qui t'intéresse.</p>
-          <button type="button" class="fx-btn">Explorer les raisons <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="fx-row"></div>
-      <div class="mj-list fx-list"></div>
-    </div>
+    <div class="fn-photo"><img src="hx-why.webp" alt="La tour Eiffel sous un ciel bleu, à Paris" loading="lazy" style="object-position:50% 10%"></div>
     <h3 class="part"><i>1</i>Parce que la France est une puissance agricole</h3>
     <p class="part-sub">Un pays qui forme à tous les maillons de la filière, « de la fourche à la fourchette », et qui a besoin de profils dans tout le secteur.</p>
     <div class="medals">
@@ -1361,7 +1348,8 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
       <div class="mcol s"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#d5dbe5" stroke="#4a5568" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#f4f6fa" stroke="#4a5568" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#4a5568" font-family="sans-serif">2</text></svg><div><b>2e rang</b><small>3 filières</small></div></header><ul><li><b>Vin</b><span>2e producteur mondial, derrière l'Italie</span></li><li><b>Industries agroalimentaires</b><span>2e de l'UE, derrière l'Allemagne</span></li><li><b>Pêche et aquaculture</b><span>2e de l'UE, derrière l'Espagne</span></li></ul></div>
       <div class="mcol b"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#e0996a" stroke="#6b3410" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#f8dcc5" stroke="#6b3410" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#6b3410" font-family="sans-serif">3</text></svg><div><b>3e rang</b><small>2 filières</small></div></header><ul><li><b>Boulangerie-viennoiserie</b><span>3e exportateur mondial</span></li><li><b>Légumes frais</b><span>3e producteur de l'UE</span></li></ul></div>
     </div>
-    <div class="cf" id="cf" hidden>
+    <h3 class="part" style="margin-top:20px"><i>2</i>Parce que ces 10 raisons existent</h3>
+    <div class="cf" id="cf">
       <div class="cf-stage" id="bubs" role="group" aria-roledescription="carrousel" aria-label="Dix raisons de choisir la France" tabindex="0">
         <button class="bub" type="button" aria-expanded="false" style="background-image:url(why-01.webp)"><span class="cl"><i>01</i><b>Une réputation mondiale</b></span><span class="op"><i>01 / 10</i><h3>Une réputation mondiale</h3><p>Fromage, vin, blé, et premier exportateur mondial de vins et spiritueux : la France a de la réputation, et elle ne s'est pas faite en un jour ! Étudier ici, c'est apprendre auprès de ceux qui ont transformé le terroir en savoir-faire connu partout. Rassure-toi : un diplôme français parle à beaucoup de recruteurs dans le monde. Et oui, goûter les fromages, c'est « pour la science ».</p></span></button>
         <button class="bub" type="button" aria-expanded="false" style="background-image:url(why-02.webp)"><span class="cl"><i>02</i><b>Des programmes de qualité</b></span><span class="op"><i>02 / 10</i><h3>Des programmes de qualité</h3><p>Du premier cycle au doctorat, les programmes sont mis à jour régulièrement pour coller aux besoins de la filière. Tu n'es pas seul : les écoles ont un réseau professionnel pour t'aider à décrocher tes stages. Ton carnet d'adresses démarre avant même ton premier cours.</p></span></button>
@@ -3032,17 +3020,6 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(btn) btn.addEventListener('click',function(){ row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
     setCat(0);
   }
-
-  /* Pourquoi la France : les dix raisons regroupées en trois familles */
-  (function(){
-    var b=$$('#bubs .bub'); if(!b.length) return;
-    function it(i){ var o=b[i]; return {t:esc(o.querySelector('.op h3').textContent), html:o.querySelector('.op p').innerHTML}; }
-    hub('hx-pourquoi',[
-      {t:'Une puissance agricole', d:'Réputation mondiale, accès au marché européen et salaires : ce qui fait de la France une destination solide pour la filière.', img:'hc-why1.webp', ic:'a', items:[0,4,9].map(it)},
-      {t:'Des études reconnues', d:'Programmes de qualité, recherche, pratique et technologies : ce que tu apprends et comment.', img:'hc-why2.webp', ic:'b', items:[1,2,3,6].map(it)},
-      {t:'Une vie en France', d:'Qualité de vie, vie étudiante et expérience internationale : ce que tu vis à côté des cours.', img:'hc-why3.webp', ic:'c', items:[5,7,8].map(it)}
-    ]);
-  })();
 
   /* Projet : comprendre, trois profils, trouver le sien */
   (function(){
