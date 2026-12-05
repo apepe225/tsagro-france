@@ -1470,7 +1470,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
 }
 
 /* ===== mobile : passe tailles (téléphone) ===== */
-.bnav a.sel,.bnav a:active{background:var(--ink);color:#fff}
+.bnav a:active{background:var(--ink);color:#fff}
 @media (max-width:640px){
   section.block{padding-top:22px;padding-bottom:40px}
   section.block h2{font-size:clamp(24px,7vw,28px);line-height:1.12}
@@ -2026,17 +2026,37 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
 (function(){
   var nav=document.getElementById('bnav'),inn=nav&&nav.firstElementChild,top=document.querySelector('.top .menu');
   if(!nav||!top) return;
+  var volA=inn.querySelector('[data-vol]'),homeA=inn.querySelector('[data-r="accueil"]:not([data-vol])'),forced=false;
   function route(){ return (location.hash||'#accueil').replace('#','')||'accueil'; }
+  function inVol(){
+    if(route()!=='accueil') return false;
+    var v=document.getElementById('vol'); if(!v) return false;
+    var r=v.getBoundingClientRect(),h=window.innerHeight;
+    return r.top<h*.55 && r.bottom>h*.35;
+  }
   function mark(){
-    var r=route(),cur=null;
-    [].forEach.call(inn.querySelectorAll('a'),function(a){ var on=a.getAttribute('data-r')===r&&!a.hasAttribute('data-vol'); a.classList.toggle('on',on); if(on) cur=a; });
+    var r=route(),cur=null,vol=inVol()||(forced&&r==='accueil');
+    [].forEach.call(inn.querySelectorAll('a'),function(a){
+      var on;
+      if(a.hasAttribute('data-vol')) on=vol;
+      else if(a.getAttribute('data-r')==='accueil') on=(r==='accueil'&&!vol);
+      else on=a.getAttribute('data-r')===r;
+      a.classList.toggle('on',on); if(on) cur=a;
+    });
     if(cur){ var x=cur.offsetLeft-(inn.clientWidth-cur.offsetWidth)/2; if(inn.scrollTo) inn.scrollTo({left:x,behavior:'smooth'}); else inn.scrollLeft=x; }
   }
-  window.addEventListener('hashchange',mark);
-  inn.querySelector('[data-vol]').addEventListener('click',function(e){
-    e.preventDefault(); var self=this; self.classList.add('sel'); setTimeout(function(){self.classList.remove('sel');},2200);
-    function go(){ var v=document.getElementById('vol'); if(v) v.scrollIntoView({behavior:'smooth',block:'start'}); }
-    if(route()==='accueil'){ go(); } else { location.hash='#accueil'; setTimeout(go,350); }
+  var last=null;
+  function tick(){ var k=inVol(); if(k!==last){ last=k; if(!k) forced=false; mark(); } }
+  window.addEventListener('scroll',tick,{passive:true});
+  window.addEventListener('hashchange',function(){ forced=false; last=null; mark(); });
+  function goVol(){ var v=document.getElementById('vol'); if(v) v.scrollIntoView({behavior:'smooth',block:'start'}); }
+  volA.addEventListener('click',function(e){
+    e.preventDefault(); forced=true; mark();
+    if(route()==='accueil'){ goVol(); } else { location.hash='#accueil'; forced=true; setTimeout(function(){ goVol(); mark(); },350); }
+  });
+  homeA.addEventListener('click',function(e){
+    e.preventDefault(); forced=false;
+    if(route()==='accueil'){ window.scrollTo({top:0,behavior:'smooth'}); setTimeout(mark,50); } else { location.hash='#accueil'; setTimeout(function(){ window.scrollTo(0,0); mark(); },60); }
   });
   /* fondu : la barre du bas n'apparaît que lorsque le menu du haut est sorti de l'écran, et inversement */
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ nav.classList.toggle('off',es[0].isIntersecting); },{threshold:.15}).observe(top); } else { nav.classList.remove('off'); }
