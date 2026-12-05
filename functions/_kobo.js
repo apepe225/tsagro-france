@@ -117,6 +117,18 @@ export async function toRecord(env, s0) {
     q: (s.phrase || '').trim(), par, dif: (s.difficulte || '').trim(), con: (s.saurais || '').trim(),
     photo: photoOk ? '/api/photo/' + s._id : '',
     c: amb ? c : '',
+    _h: (s.code_secret && String(s.code_secret).trim().length >= 4) ? await hashCode(env, s._id, s.code_secret) : '',
     _att: photoOk ? (att.download_large_url || att.download_url || '') : ''
   };
+}
+
+// --- codes de modification ---
+async function hex(str){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+export async function hashCode(env,id,code){ return hex((env.EDIT_SECRET||'tsagro')+'|'+id+'|'+String(code||'').trim().toLowerCase()); }
+// code de secours (pour les fiches sans code choisi) : dérivé de l'identifiant, communiqué par l'administrateur
+export async function derivedCode(env,id){ if(!env.EDIT_SECRET) return ''; return (await hex('D|'+env.EDIT_SECRET+'|'+id)).slice(0,6); }
+export async function codeOk(env,rec,id,code){
+  const c=String(code||'').trim().toLowerCase(); if(c.length<4) return false;
+  if(rec&&rec._h&&rec._h===await hashCode(env,id,c)) return true;
+  const d=await derivedCode(env,id); return !!d&&c===d;
 }

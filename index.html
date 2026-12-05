@@ -1490,6 +1490,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
   .hero{min-height:0}
 }
 .warn{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff1e6;border-left:4px solid #e8590c;color:#7a2e0e;font-weight:500;line-height:1.5}.warn strong{color:#c2410c;font-weight:800}
+.bd-edit{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:999px;border:1px dashed rgba(255,255,255,.5);background:none;color:inherit;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;opacity:.9}
+.ed-ov{position:fixed;inset:0;z-index:100;background:rgba(10,20,48,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.ed-ov[hidden]{display:none}
+.ed-box{width:min(460px,100%);max-height:90vh;overflow:auto;background:#fff;color:#0a1430;border-radius:22px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.ed-box h3{margin:0 0 6px;font-size:20px}.ed-box p{margin:0 0 12px;font-size:14px;line-height:1.45;color:#46506a}
+.ed-box label{display:block;margin:10px 0 4px;font-size:12.5px;font-weight:700}
+.ed-box input,.ed-box textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cfd6e4;border-radius:12px;font:inherit;font-size:15px}
+.ed-box textarea{min-height:90px;resize:vertical}
+.ed-row{display:flex;gap:8px;margin-top:14px}.ed-row button{flex:1;padding:12px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.ed-ok{background:#0a1430;color:#fff}.ed-no{background:#eef1f6;color:#0a1430}
+.ed-msg{margin-top:10px;font-size:13px;color:#c2410c;min-height:1em}
 </style>
 </head>
 <body>
@@ -2942,7 +2953,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function sec(h,t,who){return '<div><h5>'+h+'</h5>'+(t?'<p>'+esc(t)+'</p>':'<p class="todo">À compléter avec '+esc(who)+'</p>')+'</div>';}
     function backT(t,home){ var first=t.n.split(' ')[0];
-      return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
+      return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(t.k&&t.id?'<button type="button" class="bd-edit" data-id="'+t.id+'">✎ Modifier ma fiche</button>':'')+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
     function drawT(){ box.innerHTML=T.map(function(t,i){ return tsaBadge(t,i,'t',backT(t)); }).join(''); }
     function drawHome(){ var h=document.getElementById('hTem'), bx=document.getElementById('hTemBox'); if(!h||!bx) return;
       var L=T.filter(function(t){return t.q;}).slice().reverse().slice(0,12); if(!L.length){ bx.hidden=true; return; }
@@ -3470,7 +3481,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     }catch(e){}
     var T=[],A=[];
     j.items.forEach(function(x){
-      var o={n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con,spec:x.spec||'',sit:x.sit||'',doms:x.doms||[],poste:x.poste||'',etype:x.etype||'',k:1};
+      var o={id:x.id,n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',q:x.q,par:x.par,dif:x.dif,con:x.con,spec:x.spec||'',sit:x.sit||'',doms:x.doms||[],poste:x.poste||'',etype:x.etype||'',k:1};
       T.push(o);
       if(x.amb) A.push({n:x.n,r:x.r,s:x.s,v:x.v,res:x.res,photo:x.photo||'',c:x.c||'',spec:x.spec||'',sit:x.sit||'',doms:x.doms||[],poste:x.poste||'',etype:x.etype||''});
     });
@@ -3606,4 +3617,32 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 })();
 </script>
 
+
+<div class="ed-ov" id="edOv" hidden><div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="edT"><h3 id="edT">Modifier ma fiche</h3><div id="edB"></div></div></div>
+<script>
+(function(){
+  var ov=document.getElementById('edOv'),B=document.getElementById('edB'),cur=null;
+  function e(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function close(){ ov.hidden=true; B.innerHTML=''; cur=null; }
+  function post(b){ return fetch('/api/modifier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {ok:false,err:'erreur'};}); }); }
+  function askCode(id,msg){
+    cur={id:id};
+    B.innerHTML='<p>Entre le code secret que tu as choisi en remplissant le questionnaire. Tu l\'as perdu ? Écris à l\'administrateur du site.</p><label for="edC">Code secret</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
+    ov.hidden=false; document.getElementById('edC').focus();
+    document.getElementById('edX').onclick=close;
+    document.getElementById('edV').onclick=function(){ var c=document.getElementById('edC').value; this.disabled=true;
+      post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; form(j.f); }); };
+  }
+  function form(f){
+    B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea><div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
+    document.getElementById('edX').onclick=close;
+    document.getElementById('edS').onclick=function(){ var btn=this; btn.disabled=true;
+      post({id:cur.id,code:cur.code,patch:{q:document.getElementById('edq').value,dif:document.getElementById('edd').value,con:document.getElementById('edn').value}}).then(function(j){
+        if(j.ok){ B.innerHTML='<p><b>C\'est enregistré.</b> Recharge la page pour voir ta fiche à jour.</p><div class="ed-row"><button class="ed-ok" type="button" id="edX">Fermer</button></div>'; document.getElementById('edX').onclick=function(){ close(); location.reload(); }; }
+        else { btn.disabled=false; document.getElementById('edM').textContent='Enregistrement impossible : '+(j.err||'erreur'); } }); };
+  }
+  document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.bd-edit'); if(b){ ev.preventDefault(); ev.stopPropagation(); askCode(parseInt(b.getAttribute('data-id'),10)); } else if(ev.target===ov) close(); },true);
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!ov.hidden) close(); });
+})();
+</script>
 </body></html>

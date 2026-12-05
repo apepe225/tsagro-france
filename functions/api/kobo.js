@@ -8,7 +8,7 @@ export async function onRequestPost({ request, env }) {
   if (!id) return new Response('no id', { status: 400 });
   let s;
   try { s = await koboJson(env, '/api/v2/assets/' + UID + '/data/' + id + '/?format=json'); }
-  catch (e) { await env.TEMOIGNAGES.delete('s:' + id); return new Response('introuvable : retirée', { status: 404 }); }
+  catch (e) { await env.TEMOIGNAGES.delete('s:' + id); await env.TEMOIGNAGES.delete('o:' + id); return new Response('introuvable : retirée', { status: 404 }); }
   const rec = await toRecord(env, s);
   if (!rec) { await env.TEMOIGNAGES.delete('s:' + id); return new Response('ignoré', { status: 200 }); }
   await env.TEMOIGNAGES.put('s:' + id, JSON.stringify(rec));

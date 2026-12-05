@@ -6,12 +6,16 @@ export async function onRequestGet({ env }) {
     const l = await env.TEMOIGNAGES.list({ prefix: 's:', cursor });
     for (const k of l.keys) {
       const r = await env.TEMOIGNAGES.get(k.name, 'json');
-      if (r) { delete r._att; out.push(r); }
+      if (r) {
+        const o = await env.TEMOIGNAGES.get('o:' + r.id, 'json');
+        if (o) for (const f of ['q', 'dif', 'con']) if (typeof o[f] === 'string') r[f] = o[f];
+        delete r._att; delete r._h; out.push(r);
+      }
     }
     cursor = l.list_complete ? null : l.cursor;
   } while (cursor);
   out.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   return new Response(JSON.stringify({ items: out }), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' }
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }
   });
 }
