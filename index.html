@@ -1403,6 +1403,72 @@ section.block:has(.fnp){padding-top:30px}
  .fnd-txt{padding:24px}
 }
 @media (min-width:901px){.menu a{padding:9px 8px;font-size:11px;letter-spacing:.02em}.top{flex-wrap:nowrap}.top .menu{min-width:0}.top>.btn{flex:none;padding:8px 8px 8px 16px;font-size:13px;gap:8px}.top>.btn i{width:30px;height:30px}}
+
+/* ===== fond flou épuré + cartes en verre ===== */
+body{position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) url(bg-blur.webp) center/cover no-repeat;pointer-events:none}
+:root{--card:rgba(255,255,255,.74)}
+.bc,.faq details,.res,.plan.white{-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+@media (prefers-reduced-transparency:reduce){:root{--card:#fff}.bc,.faq details,.res,.plan.white{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ===== sources et crédits (page Réponses) ===== */
+.src-all{max-width:820px;margin:56px auto 0}
+.src-all summary{list-style:none;cursor:pointer;font-weight:600;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.src-all summary::-webkit-details-marker{display:none}
+.src-all summary::after{content:"+";font-size:24px;line-height:1;color:var(--muted)}
+.src-all[open] summary::after{content:"−"}
+.src-all .src-b{padding:18px 22px;color:var(--muted);font-size:15px;line-height:1.6}
+.src-all .src-b h4{color:var(--ink);font-size:15px;margin:14px 0 4px}
+.src-all .src-b h4:first-child{margin-top:0}
+
+/* ===== barre du bas (mobile) ===== */
+.bnav{display:none}
+@media (max-width:900px){
+  body{padding-bottom:78px}
+  .bnav{display:flex;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:60;gap:2px;padding:6px;border-radius:26px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 10px 30px rgba(10,20,48,.18),0 0 0 1px rgba(10,20,48,.06);width:min(calc(100% - 24px),420px);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  .bnav.off{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+  .bnav a,.bnav button{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:20px;font-size:10.5px;font-weight:600;color:#6c7488;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .bnav .on{background:var(--ink);color:#fff}
+  .bnav a:focus-visible,.bnav button:focus-visible{outline:2px solid var(--blue)}
+  .bsheet{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:61;width:min(calc(100% - 24px),420px);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:24px;padding:8px;box-shadow:0 16px 40px rgba(10,20,48,.22);display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+  .bsheet.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  .bsheet a{padding:13px 14px;border-radius:16px;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:none;background:rgba(10,20,48,.04)}
+}
+@media (min-width:901px){.bsheet{display:none}}
+
+/* ===== mobile : plus compact, toujours lisible ===== */
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.5}
+  .wrap{padding:0 16px}
+  section.block{padding-top:52px}
+  h2{font-size:clamp(25px,7.4vw,32px)}
+  .head{gap:10px;margin-bottom:22px}
+  .head .sub{font-size:15.5px}
+  .bc{padding:18px;min-height:200px;border-radius:22px}
+  .bento{margin-top:28px;gap:10px}
+  .grid:has(.pg){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  a.cardx.pg{min-height:150px;padding:14px;border-radius:22px;gap:6px}
+  .pg h3{font-size:17px;line-height:1.08}
+  .pg p{display:none}
+  .grid:has(.pg) .pg:last-child{grid-column:1/-1;min-height:92px}
+  .pg-go{font-size:0;gap:0}
+  .pg-go i{width:34px;height:34px}
+  .pg-img{width:60%;height:58%;right:4px;top:auto;bottom:4px;transform:none}
+  a.cardx.pg:hover .pg-img{transform:scale(1.05)}
+  .grid:has(.pg) .pg:last-child .pg-img{height:80%;width:36%;bottom:50%;transform:translateY(50%)}
+  .medals{padding:14px 4px;gap:12px;margin-bottom:28px}
+  .mcol{padding:16px 16px 10px;border-radius:22px}
+  .mcol header{margin-bottom:6px;padding-bottom:10px}
+  .mcol header svg{width:42px;height:42px}
+  .mcol header b{font-size:19px}
+  .mcol li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0}
+  .mcol li b{font-size:15px}
+  .mcol li span{font-size:12.5px;text-align:right}
+  .fn-photo{display:none}
+  .faq details{padding:0 16px;border-radius:16px}
+  .faq summary{padding:14px 0;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1872,6 +1938,15 @@ section.block:has(.fnp){padding-top:30px}
       <article class="res" data-c="Formations"><h4>Chlorofil</h4><p>Portail de l'enseignement agricole : écoles, diplômes, statistiques d'insertion.</p><a href="https://chlorofil.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
     </div>
     <p class="res-empty" id="resEmpty" hidden>Aucune ressource ne correspond. Essaie un autre mot.</p>
+    <details class="src-all" id="srcAll">
+      <summary>Sources et crédits</summary>
+      <div class="src-b">
+        <h4>Débouchés et salaires</h4>
+        <p><a href="https://chlorofil.fr/fileadmin/user_upload/stats/statea/sup/insertion-pro-inge-2510.pdf" target="_blank" rel="noopener">Enquête d'insertion des ingénieurs 2023</a> · <a href="https://www.onisep.fr/ressources/univers-metier/metiers/agronome" target="_blank" rel="noopener">Onisep</a> · <a href="https://travail-industrie.com/simulateur-salaire/agriculture-agroalimentaire/ingenieur-agronome/junior" target="_blank" rel="noopener">travail-industrie.com</a> · <a href="https://www.cidj.com/metiers/ingenieur-ingenieure-ecologue" target="_blank" rel="noopener">CIDJ</a> · <a href="https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/ingenieur-agroalimentaire.html" target="_blank" rel="noopener">Apec</a> · <a href="https://candidat.francetravail.fr" target="_blank" rel="noopener">offres France Travail</a> · Talent.com. Quand un métier n'a pas de grille publiée, la valeur est estimée et la fiche le dit.</p>
+        <h4>Images et vidéos</h4>
+        <p>Photos des villes et des métiers : Unsplash et Pexels, crédits des photographes sur l'accueil. Vidéo du drapeau générée avec Google Flow. Vidéo de Montpellier : Mathieu Maxime Prod et « Vias Plage 2025 (Hérault) ».</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1912,10 +1987,41 @@ section.block:has(.fnp){padding-top:30px}
     <p class="bigname">TSAGRO France</p>
     <div class="row">
       <span>Fait par des étudiants et diplômés TSA de l'ESA / INP-HB, pour les futurs candidats.</span>
-      <span>Photos des villes et des métiers : Unsplash et Pexels, crédits des photographes sur l'accueil. Vidéo du drapeau générée avec Google Flow. Vidéo de Montpellier : Mathieu Maxime Prod et « Vias Plage 2025 (Hérault) ».</span>
+      <span><a href="#questions" onclick="setTimeout(function(){var e=document.getElementById('srcAll');if(e){e.open=true;e.scrollIntoView({behavior:'smooth',block:'center'})}},120)" style="color:inherit;text-decoration:underline">Sources et crédits</a></span>
     </div>
   </div>
 </footer>
+<nav class="bnav off" id="bnav" aria-label="Accès rapide">
+  <a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</a>
+  <a href="#accueil" data-vol><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7z"/></svg>Parcours</a>
+  <a href="#ecoles" data-r="ecoles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Écoles</a>
+  <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
+  <button type="button" id="bMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>Plus</button>
+</nav>
+<div class="bsheet" id="bsheet" role="menu">
+  <a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Projet</a><a href="#debouches" data-r="debouches">Débouchés</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a>
+</div>
+<script>
+(function(){
+  var nav=document.getElementById('bnav'),sh=document.getElementById('bsheet'),more=document.getElementById('bMore'),top=document.querySelector('.top .menu');
+  if(!nav||!top) return;
+  function route(){ return (location.hash||'#accueil').replace('#','')||'accueil'; }
+  function mark(){ var r=route(); [].forEach.call(document.querySelectorAll('#bnav a[data-r]'),function(a){ a.classList.toggle('on',a.getAttribute('data-r')===r); }); more.classList.toggle('on',!!sh.querySelector('a[data-r="'+r+'"]')); }
+  function closeS(){ sh.classList.remove('open'); more.setAttribute('aria-expanded','false'); }
+  more.addEventListener('click',function(e){ e.stopPropagation(); var o=sh.classList.toggle('open'); more.setAttribute('aria-expanded',o?'true':'false'); });
+  document.addEventListener('click',function(e){ if(!sh.contains(e.target)) closeS(); });
+  sh.addEventListener('click',closeS);
+  window.addEventListener('hashchange',function(){ closeS(); mark(); });
+  nav.querySelector('[data-vol]').addEventListener('click',function(e){
+    e.preventDefault(); closeS();
+    function go(){ var v=document.getElementById('vol'); if(v) v.scrollIntoView({behavior:'smooth',block:'start'}); }
+    if(route()==='accueil'){ go(); } else { location.hash='#accueil'; setTimeout(go,350); }
+  });
+  /* la barre du bas n'apparaît que lorsque le menu du haut est sorti de l'écran */
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var vis=es[0].isIntersecting; nav.classList.toggle('off',vis); if(vis) closeS(); },{threshold:.2}).observe(top); } else { nav.classList.remove('off'); }
+  mark();
+})();
+</script>
 
 <script>
 (function(){
