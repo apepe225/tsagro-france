@@ -9,7 +9,7 @@ export async function onRequestGet({ env }) {
       if (r) {
         const o = await env.TEMOIGNAGES.get('o:' + r.id, 'json');
         if (o) for (const f of ['q', 'dif', 'con']) if (typeof o[f] === 'string') r[f] = o[f];
-        delete r._att; delete r._h; out.push(r);
+        delete r._att; delete r._h; delete r._e; out.push(r);
       }
     }
     cursor = l.list_complete ? null : l.cursor;

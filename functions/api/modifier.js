@@ -1,4 +1,4 @@
-import { codeOk } from '../_kobo.js';
+import { codeOk, mailCodeOk, sendMailCode } from '../_kobo.js';
 
 const FIELDS = { q: 400, dif: 1200, con: 1200 };
 // valeurs de départ des fiches statiques : fournies par le site au moment de la vérification
@@ -14,7 +14,17 @@ export async function onRequestPost({ request, env }) {
   const rec = stat ? null : await env.TEMOIGNAGES.get('s:' + id, 'json');
   // délai fixe pour freiner les essais en série
   await new Promise(r => setTimeout(r, 400));
-  if ((!stat && !rec) || !(await codeOk(env, rec, id, b.code))) return J({ ok: false, err: 'code incorrect' }, 403);
+  if (b.action === 'send') {
+    const mail = rec && rec._e;
+    if (!mail) return J({ ok: false, err: 'pas d’e-mail' }, 404);
+    if (await env.TEMOIGNAGES.get('r:' + id)) return J({ ok: false, err: 'patiente une minute' }, 429);
+    await env.TEMOIGNAGES.put('r:' + id, '1', { expirationTtl: 60 });
+    const e = await sendMailCode(env, id, mail);
+    if (e) return J({ ok: false, err: 'envoi impossible' }, 502);
+    const [u, d] = mail.split('@');
+    return J({ ok: true, to: u.slice(0, 2) + '***@' + d });
+  }
+  if ((!stat && !rec) || !((await codeOk(env, rec, id, b.code)) || (!stat && await mailCodeOk(env, id, b.code)))) return J({ ok: false, err: 'code incorrect' }, 403);
   const cur = (await env.TEMOIGNAGES.get('o:' + id, 'json')) || {};
   const base = rec || {};
   if (!b.patch) return J({ ok: true, f: { q: cur.q != null ? cur.q : base.q, dif: cur.dif != null ? cur.dif : base.dif, con: cur.con != null ? cur.con : base.con } });
@@ -22,5 +32,6 @@ export async function onRequestPost({ request, env }) {
   for (const k of Object.keys(FIELDS)) if (typeof b.patch[k] === 'string') next[k] = b.patch[k].trim().slice(0, FIELDS[k]);
   next.ts = new Date().toISOString();
   await env.TEMOIGNAGES.put('o:' + id, JSON.stringify(next));
+  await env.TEMOIGNAGES.delete('c:' + id);
   return J({ ok: true });
 }

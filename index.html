@@ -1490,6 +1490,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
   .hero{min-height:0}
 }
 .warn{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff1e6;border-left:4px solid #e8590c;color:#7a2e0e;font-weight:500;line-height:1.5}.warn strong{color:#c2410c;font-weight:800}
+.ed-ml{display:block;margin:0 0 10px;padding:8px 12px;border-radius:10px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .bd-edit{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:999px;border:1px dashed rgba(255,255,255,.5);background:none;color:inherit;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;opacity:.9}
 .ed-ov{position:fixed;inset:0;z-index:100;background:rgba(10,20,48,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .ed-ov[hidden]{display:none}
@@ -3630,9 +3631,12 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function post(b){ return fetch('/api/modifier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {ok:false,err:'erreur'};}); }); }
   function askCode(id,msg){
     cur={id:id};
-    B.innerHTML='<p>Entre le code secret que tu as choisi en remplissant le questionnaire. Tu l\'as perdu ? Écris à l\'administrateur du site.</p><label for="edC">Code secret</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
+    B.innerHTML='<p>Entre ton code secret (celui choisi dans le questionnaire) ou le code à 6 chiffres reçu par e-mail.</p><button type="button" class="ed-ml" id="edE">Recevoir un code par e-mail</button><label for="edC">Code</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
     ov.hidden=false; document.getElementById('edC').focus();
     document.getElementById('edX').onclick=close;
+    document.getElementById('edE').onclick=function(){ var b=this,m=document.getElementById('edM'); b.disabled=true; m.textContent='Envoi…';
+      post({id:id,action:'send'}).then(function(j){ if(j.ok){ m.textContent='Code envoyé à '+j.to+' (valable 10 minutes). Pense aux courriers indésirables.'; }
+        else { b.disabled=false; m.textContent=j.err==='pas d’e-mail'?'Aucune adresse e-mail enregistrée pour cette fiche : utilise ton code secret ou écris à l’administrateur.':(j.err==='patiente une minute'?'Un code vient d’être envoyé : patiente une minute.':'Envoi impossible pour le moment.'); } }); };
     document.getElementById('edV').onclick=function(){ var c=document.getElementById('edC').value; this.disabled=true;
       post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } form(f); }); };
   }

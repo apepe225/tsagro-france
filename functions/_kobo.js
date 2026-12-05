@@ -117,6 +117,7 @@ export async function toRecord(env, s0) {
     q: (s.phrase || '').trim(), par, dif: (s.difficulte || '').trim(), con: (s.saurais || '').trim(),
     photo: photoOk ? '/api/photo/' + s._id : '',
     c: amb ? c : '',
+    _e: (function(m){ m=String(m||'').trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)&&m.length<=120?m:''; })(s.email_modif||s.email),
     _h: (s.code_secret && String(s.code_secret).trim().length >= 4) ? await hashCode(env, s._id, s.code_secret) : '',
     _att: photoOk ? (att.download_large_url || att.download_url || '') : ''
   };
@@ -131,4 +132,24 @@ export async function codeOk(env,rec,id,code){
   const c=String(code||'').trim().toLowerCase(); if(c.length<4) return false;
   if(rec&&rec._h&&rec._h===await hashCode(env,id,c)) return true;
   const d=await derivedCode(env,id); return !!d&&c===d;
+}
+
+// --- code à usage unique envoyé par e-mail (valable 10 min, 5 essais) ---
+export async function mailCodeOk(env,id,code){
+  const c=String(code||'').trim(); if(!/^\d{6}$/.test(c)) return false;
+  const k='c:'+id, r=await env.TEMOIGNAGES.get(k,'json'); if(!r) return false;
+  if(r.n>=5){ await env.TEMOIGNAGES.delete(k); return false; }
+  if(r.h===await hashCode(env,id,'mail'+c)) return true;
+  r.n=(r.n||0)+1; await env.TEMOIGNAGES.put(k,JSON.stringify(r),{expirationTtl:Math.max(60,Math.round((r.exp-Date.now())/1000))});
+  return false;
+}
+export async function sendMailCode(env,id,to){
+  if(!env.BREVO_KEY||!env.MAIL_FROM) return 'config';
+  const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');
+  const r=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_KEY,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+    sender:{name:'TSAGRO France',email:env.MAIL_FROM},to:[{email:to}],subject:'Ton code pour modifier ta fiche : '+code,
+    htmlContent:'<p>Bonjour,</p><p>Voici ton code pour modifier ta fiche sur TSAGRO France :</p><p style="font-size:28px;letter-spacing:6px"><b>'+code+'</b></p><p>Il est valable 10 minutes. Si tu n\'as rien demandé, ignore ce message.</p>'})});
+  if(!r.ok) return 'envoi';
+  await env.TEMOIGNAGES.put('c:'+id,JSON.stringify({h:await hashCode(env,id,'mail'+code),n:0,exp:Date.now()+600e3}),{expirationTtl:600});
+  return '';
 }
