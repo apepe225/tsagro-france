@@ -2922,8 +2922,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
   (function(){
     /* Ajouter un ambassadeur : n (nom), r (promo), s (école ou poste), v (ville), c (contact), photo (nom de fichier sans .webp, facultatif). */
     var A=[
-      {n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",c:"salome.nedioula@gmail.com"},
-      {n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",c:"https://www.linkedin.com/in/salomon-konan-2b1298327"}
+      {id:"st-salome-nedioula",n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",c:"salome.nedioula@gmail.com"},
+      {id:"st-kouassi-salomon-konan",n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",c:"https://www.linkedin.com/in/salomon-konan-2b1298327"}
     ];
     var box=document.getElementById('aCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -2953,7 +2953,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function sec(h,t,who){return '<div><h5>'+h+'</h5>'+(t?'<p>'+esc(t)+'</p>':'<p class="todo">À compléter avec '+esc(who)+'</p>')+'</div>';}
     function backT(t,home){ var first=t.n.split(' ')[0];
-      return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(t.k&&t.id?'<button type="button" class="bd-edit" data-id="'+t.id+'">✎ Modifier ma fiche</button>':'')+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
+      return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(t.id?'<button type="button" class="bd-edit" data-id="'+t.id+'">✎ Modifier ma fiche</button>':'')+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
     function drawT(){ box.innerHTML=T.map(function(t,i){ return tsaBadge(t,i,'t',backT(t)); }).join(''); }
     function drawHome(){ var h=document.getElementById('hTem'), bx=document.getElementById('hTemBox'); if(!h||!bx) return;
       var L=T.filter(function(t){return t.q;}).slice().reverse().slice(0,12); if(!L.length){ bx.hidden=true; return; }
@@ -2967,6 +2967,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
       ['mouseleave','focusout','touchend'].forEach(function(e){ w.addEventListener(e,function(){ hold=false; },{passive:true}); });
       run(); })();
     window.__tsaStaticT=T.length; drawT(); drawHome(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); drawHome(); };
+    window.__tsaOverride=function(ov){ var ch=false; T.forEach(function(t){ var o=t.id&&ov[t.id]; if(o){ ['q','dif','con'].forEach(function(f){ if(typeof o[f]==='string'){ t[f]=o[f]; ch=true; } }); } }); if(ch){ drawT(); drawHome(); if(window.__tsaRefilter) window.__tsaRefilter(); } };
+    window.__tsaStaticVals=function(id){ for(var i=0;i<T.length;i++) if(T[i].id===id) return {q:T[i].q||'',dif:T[i].dif||'',con:T[i].con||''}; return null; };
     tsaFlipInit(box); tsaRail('tGrid'); (function(){ var h=document.getElementById('hTem'); if(h) tsaFlipInit(h); })();
   })();
 
@@ -3469,6 +3471,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 (function(){
   if(!window.fetch||location.protocol==='file:') return;
   fetch('/api/temoignages',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(j&&j.ov&&window.__tsaOverride) window.__tsaOverride(j.ov);
     if(!j||!j.items||!j.items.length) return;
     try{
       var n=j.items.length,em=0,et=0,rc=0,am=0,dm={};
@@ -3631,7 +3634,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     ov.hidden=false; document.getElementById('edC').focus();
     document.getElementById('edX').onclick=close;
     document.getElementById('edV').onclick=function(){ var c=document.getElementById('edC').value; this.disabled=true;
-      post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; form(j.f); }); };
+      post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } form(f); }); };
   }
   function form(f){
     B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea><div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
@@ -3641,7 +3644,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
         if(j.ok){ B.innerHTML='<p><b>C\'est enregistré.</b> Recharge la page pour voir ta fiche à jour.</p><div class="ed-row"><button class="ed-ok" type="button" id="edX">Fermer</button></div>'; document.getElementById('edX').onclick=function(){ close(); location.reload(); }; }
         else { btn.disabled=false; document.getElementById('edM').textContent='Enregistrement impossible : '+(j.err||'erreur'); } }); };
   }
-  document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.bd-edit'); if(b){ ev.preventDefault(); ev.stopPropagation(); askCode(parseInt(b.getAttribute('data-id'),10)); } else if(ev.target===ov) close(); },true);
+  document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.bd-edit'); if(b){ ev.preventDefault(); ev.stopPropagation(); var rid=b.getAttribute('data-id'); askCode(/^\d+$/.test(rid)?parseInt(rid,10):rid); } else if(ev.target===ov) close(); },true);
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!ov.hidden) close(); });
 })();
 </script>

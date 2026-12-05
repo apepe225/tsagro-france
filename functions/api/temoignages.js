@@ -15,7 +15,15 @@ export async function onRequestGet({ env }) {
     cursor = l.list_complete ? null : l.cursor;
   } while (cursor);
   out.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
-  return new Response(JSON.stringify({ items: out }), {
+  // modifications des fiches écrites à la main (identifiants st-…)
+  const ov = {};
+  let c2;
+  do {
+    const l = await env.TEMOIGNAGES.list({ prefix: 'o:st-', cursor: c2 });
+    for (const k of l.keys) { const o = await env.TEMOIGNAGES.get(k.name, 'json'); if (o) ov[k.name.slice(2)] = { q: o.q, dif: o.dif, con: o.con }; }
+    c2 = l.list_complete ? null : l.cursor;
+  } while (c2);
+  return new Response(JSON.stringify({ items: out, ov }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }
   });
 }
