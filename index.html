@@ -2052,7 +2052,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
   function goVol(){ var v=document.getElementById('vol'); if(v) v.scrollIntoView({behavior:'smooth',block:'start'}); }
   volA.addEventListener('click',function(e){
     e.preventDefault(); forced=true; mark();
-    if(route()==='accueil'){ goVol(); } else { location.hash='#accueil'; forced=true; setTimeout(function(){ goVol(); mark(); },350); }
+    if(route()==='accueil'){ goVol(); } else { location.hash='#accueil'; forced=true; setTimeout(function(){ var v=document.getElementById('vol'); if(v) window.scrollTo({top:v.getBoundingClientRect().top+window.pageYOffset,behavior:'instant'}); mark(); },0); }
   });
   homeA.addEventListener('click',function(e){
     e.preventDefault(); forced=false;
