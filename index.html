@@ -2975,7 +2975,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
       ['mouseenter','focusin','touchstart'].forEach(function(e){ w.addEventListener(e,function(){ hold=true; },{passive:true}); });
       ['mouseleave','focusout','touchend'].forEach(function(e){ w.addEventListener(e,function(){ hold=false; },{passive:true}); });
       run(); })();
-    window.__tsaStaticT=T.length; drawT(); drawHome(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); drawHome(); };
+    window.__tsaStaticT=T.length; window.__tsaStaticS=T.map(function(t){return t.s;}); drawT(); drawHome(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); drawHome(); };
     window.__tsaOverride=function(ov){ var ch=false; T.forEach(function(t){ var o=t.id&&ov[t.id]; if(o){ ['q','dif','con'].forEach(function(f){ if(typeof o[f]==='string'){ t[f]=o[f]; ch=true; } }); } }); if(ch){ drawT(); drawHome(); if(window.__tsaRefilter) window.__tsaRefilter(); } };
     window.__tsaStaticVals=function(id){ for(var i=0;i<T.length;i++) if(T[i].id===id) return {q:T[i].q||'',dif:T[i].dif||'',con:T[i].con||''}; return null; };
     tsaFlipInit(box); tsaRail('tGrid'); (function(){ var h=document.getElementById('hTem'); if(h) tsaFlipInit(h); })();
@@ -3483,9 +3483,10 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(j&&j.ov&&window.__tsaOverride) window.__tsaOverride(j.ov);
     if(!j||!j.items||!j.items.length) return;
     try{
-      var n=j.items.length,em=0,et=0,rc=0,am=0,dm={};
-      j.items.forEach(function(x){ var q=String(x.sit||''); if(/travaille/i.test(q))em++; else if(/études/i.test(q))et++; else if(/cherche/i.test(q))rc++; if(x.amb)am++; (x.doms||[]).forEach(function(d){dm[d]=(dm[d]||0)+1;}); });
-      var c=[[am+(window.__tsaStaticA||0),'ambassadeurs'],[em,'en emploi'],[et,'en études'],[rc,'en recherche']].filter(function(z){return z[0]>0;});
+      var am=0,dm={},sc={},nk=function(x){return String(x||'').trim().toLowerCase();};
+      (window.__tsaStaticS||[]).forEach(function(x){ if(nk(x)) sc[nk(x)]=1; });
+      j.items.forEach(function(x){ if(x.amb)am++; if(nk(x.s)) sc[nk(x.s)]=1; (x.doms||[]).forEach(function(d){dm[d]=(dm[d]||0)+1;}); });
+      var c=[[j.items.length+(window.__tsaStaticT||0),'TSA en France'],[am+(window.__tsaStaticA||0),'ambassadeurs'],[Object.keys(sc).length,'établissements fréquentés']].filter(function(z){return z[0]>0;});
       var r=document.getElementById('hRow'), d=document.getElementById('hDom'), bx=document.getElementById('hStatsBox');
       if(r&&bx){ r.innerHTML=c.map(function(z){return '<div class="hs"><b>'+z[0]+'</b><small>'+z[1]+'</small></div>';}).join('');
         d.innerHTML=Object.keys(dm).sort(function(a,b){return dm[b]-dm[a];}).map(function(k){return '<span>'+k.replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];})+'<i>'+dm[k]+'</i></span>';}).join('');
