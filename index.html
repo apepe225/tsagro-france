@@ -2965,7 +2965,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
       return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(t.id?'<button type="button" class="bd-edit" data-id="'+t.id+'">✎ Modifier ma fiche</button>':'')+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
     function drawT(){ box.innerHTML=T.map(function(t,i){ return tsaBadge(t,i,'t',backT(t)); }).join(''); }
     function drawHome(){ var h=document.getElementById('hTem'), bx=document.getElementById('hTemBox'); if(!h||!bx) return;
-      var L=T.filter(function(t){return t.q;}).slice().reverse().slice(0,12); if(!L.length){ bx.hidden=true; return; }
+      var L=T.slice().reverse().slice(0,12); if(!L.length){ bx.hidden=true; return; }
       h.innerHTML=L.map(function(t,i){ return tsaBadge(t,i,'t',backT(t,true)); }).join(''); bx.hidden=false; h.scrollLeft=0; var ov=h.scrollWidth>h.clientWidth+4; [].slice.call(h.parentNode.querySelectorAll('.htem-ar')).forEach(function(a){ a.style.display=ov?'':'none'; }); }
     (function(){ var h=document.getElementById('hTem'); if(!h) return; var w=h.parentNode, tm=null, hold=false;
       function step(d){ var c=h.firstElementChild; if(!c) return; var s=c.offsetWidth+(parseFloat(getComputedStyle(h).columnGap)||26), max=h.scrollWidth-h.clientWidth; var tgt=h.scrollLeft+d*s; if(d>0&&h.scrollLeft>=max-4) tgt=0; if(d<0&&h.scrollLeft<=4) tgt=max; h.scrollTo({left:tgt,behavior:'smooth'}); }
