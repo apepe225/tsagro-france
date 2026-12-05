@@ -145,6 +145,7 @@ video.hv-layer,.hv[data-dir=prev] video.hv-layer,video.hv-layer.on,video.hv-laye
 .logo b{width:22px;height:22px;border-radius:7px;background:var(--lime);display:inline-block}
 .menu{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .menu::-webkit-scrollbar{display:none}
+@media (max-width:900px){.top{width:100%;min-width:0}.top .menu{flex:1 1 100%;min-width:0;max-width:100%;margin:0;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain}}
 .menu a{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap;opacity:.92}
 .hero-body{max-width:860px;margin:64px auto 0;text-align:center}
 .hero h1{font-size:clamp(44px,8vw,92px);line-height:1;letter-spacing:-.03em;font-weight:800}
@@ -612,6 +613,42 @@ html.b3d .bd-fi::before{content:'';position:absolute;inset:0;z-index:5;pointer-e
 .items label{flex:1;cursor:pointer;font-weight:500}
 .items small{display:block;color:var(--muted);font-size:13.5px;font-weight:400}
 .items .amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+
+.bq-tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.bq-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.bq-leg span{display:inline-flex;align-items:center;gap:6px}
+.bq-dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;background:#e4572e}
+.bq-dot.c{background:#f0a21b}.bq-dot.o{background:#9aa3b2}
+.bq-btns{display:flex;gap:8px}
+.bq-ph{border-top:1px solid var(--line)}
+.bq-ph:last-child{border-bottom:1px solid var(--line)}
+.bq-hd{display:grid;grid-template-columns:22px 1fr auto 28px;align-items:center;gap:12px;padding:20px 0}
+.bq-hd input{width:20px;height:20px;accent-color:var(--ink);cursor:pointer;margin:0}
+.bq-tg{all:unset;box-sizing:border-box;cursor:pointer;text-align:left;color:#a3abb8;transition:color .35s;min-width:0}
+.bq-tg:hover,.bq-ph.on .bq-tg{color:var(--ink)}
+.bq-tg:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.bq-tg b{display:block;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.03em;line-height:1.15;font-weight:500}
+.bq-tg small{display:block;font-size:13px;color:var(--muted);margin-top:3px;font-weight:400;letter-spacing:0}
+.bq-sub{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bq-pm{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:22px;height:22px;justify-self:end;color:#a3abb8;transition:color .35s}
+.bq-ph.on .bq-pm,.bq-pm:hover{color:var(--ink)}
+.bq-pm:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.bq-pm::before,.bq-pm::after{content:"";position:absolute;left:3px;right:3px;top:10px;height:2px;background:currentColor;border-radius:2px;transition:transform .35s}
+.bq-pm::after{transform:rotate(90deg)}
+.bq-ph.on .bq-pm::after{transform:rotate(0)}
+.bq-bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.bq-ph.on .bq-bd{grid-template-rows:1fr}
+.bq-bi{overflow:hidden;min-height:0;opacity:0;transition:opacity .35s}
+.bq-ph.on .bq-bi{opacity:1;padding-bottom:12px;transition-delay:.1s}
+.bq-bi ul{list-style:none;margin:0;padding:0 0 0 34px}
+.bq-bi li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.bq-bi li:first-child{border-top:0}
+.bq-bi input{width:20px;height:20px;accent-color:var(--ink);flex:none;cursor:pointer}
+.bq-bi label{flex:1;cursor:pointer;font-weight:500;min-width:0}
+.bq-bi label small{display:block;color:var(--muted);font-size:13.5px;font-weight:400}
+.bq-bi .amt{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end}
+.bq-bi .amt em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.2}
+@media (max-width:560px){.bq-bi ul{padding-left:0}.bq-hd{grid-template-columns:22px 1fr 28px;gap:10px}.bq-sub{grid-column:2;grid-row:2;font-size:14px}.bq-hd .bq-pm{grid-column:3;grid-row:1}}
 .plan .big{font-family:var(--display);font-size:clamp(32px,4.2vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .plan .eur{font-size:19px;margin-top:8px;font-variant-numeric:tabular-nums}
 .plan ul.nb{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;color:#33420a}
@@ -1648,12 +1685,16 @@ section.block:has(.fnp){padding-top:30px}
     <div class="head">
       <span class="label">Procédure et coût</span>
       <h2>Ton budget, en trois temps</h2>
-      <p class="sub">Ce n'est pas la même dépense au même moment : d'abord la préparation du dossier, ensuite ce que tu paies une fois accepté, puis tes premiers frais en France. Décoche ce qui ne te concerne pas ; les lignes optionnelles (dossiers de bourse) sont à cocher. Montants minimums en FCFA, conversion approximative en euros (1 € = 655,957 FCFA).</p>
+      <p class="sub">Ce n'est pas la même dépense au même moment : d'abord la préparation du dossier, ensuite ce que tu paies une fois accepté, puis tes premiers frais en France. Ouvre chaque étape et coche ce qui te concerne : tout est décoché au départ, tu construis ton budget. Montants minimums en FCFA, conversion approximative en euros (1 € = 655,957 FCFA).</p>
     </div>
     <div class="cur" role="group" aria-label="Devise d'affichage"><button type="button" data-c="F" aria-pressed="true">FCFA</button><button type="button" data-c="E" aria-pressed="false">Euro (€)</button></div>
     <div class="calc">
       <div class="plan white">
-        <ul class="items" id="items"></ul>
+        <div class="bq-tool">
+          <div class="bq-leg" aria-label="Légende"><span><i class="bq-dot"></i>Obligatoire</span><span><i class="bq-dot c"></i>Selon ta situation</span><span><i class="bq-dot o"></i>Optionnel</span></div>
+          <div class="bq-btns"><button type="button" class="mj-all" id="bdOpen">Tout ouvrir</button><button type="button" class="mj-all" id="bdClr">Tout décocher</button></div>
+        </div>
+        <div id="items"></div>
       </div>
       <aside class="plan limec" aria-live="polite">
         <div>
@@ -1666,10 +1707,9 @@ section.block:has(.fnp){padding-top:30px}
           <li>Pour le visa, il faut justifier d'au moins 615 € par mois de ressources (service-public.gouv.fr).</li>
           <li>Passeport : 40 000 à 45 000 FCFA, le minimum est retenu.</li>
         </ul>
-        <a class="btn dark" href="#ecoles" style="align-self:flex-start">Voir les écoles <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i></a>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-self:flex-start"><a class="btn dark" href="#financement">Voir les financements <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><a class="btn dark" href="#ecoles">Voir les écoles <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i></a></div>
       </aside>
     </div>
-    <div class="funding"><div class="cardx"><span class="tag">Financement</span><h3>Comment financer tes études ?</h3><p>Bourses ivoiriennes et françaises, bourse Eiffel, repas Crous à 1 €, aide alimentaire, caution gratuite : tout est réuni sur la page Financement.</p><a class="btn lime" href="#financement" style="margin-top:12px">Voir le financement</a></div></div>
   </div>
 </section>
 
@@ -1771,8 +1811,8 @@ section.block:has(.fnp){padding-top:30px}
     <div id="fnSrc" hidden>
 <h4 class="fg-h" style="font-size:18px;margin-top:22px">En Côte d'Ivoire : les bourses</h4>
     <div class="funding">
-      <div class="cardx"><span class="tag">Enseignement supérieur</span><h3>Bourse de la DOB</h3><p>Gérée par la Direction de l'orientation et des bourses. Dossier déposé à Abidjan, frais de dossier de 15 000 FCFA, et au moins 6 500 000 FCFA par an (chiffres de terrain, à confirmer). La DOB indique que les bourses hors Côte d'Ivoire sont réservées au Master et au Doctorat, et aux spécialités utiles au pays (critères 2024-2025). Les campagnes s'ouvrent en général à l'automne : suis <a href="https://www.dob-mesrs.ci" target="_blank" rel="noopener">dob-mesrs.ci</a>.</p></div>
-      <div class="cardx"><span class="tag">Enseignement technique</span><h3>Bourse du ministère de l'Enseignement technique</h3><p>Frais de dossier de 10 000 FCFA, à payer via Trésorpay, et 7 500 000 FCFA par an (chiffre de terrain, à confirmer). Profils visés : CAP, BEP, BTS, licence professionnelle ou bac avec mention Assez bien, âge maximum 27 ans (1er cycle) ou 30 ans (2e cycle). Dossier de 7 pièces, dont un engagement de revenir servir 10 ans dans l'enseignement technique public. Portail : <a href="https://www.dobmfp.com" target="_blank" rel="noopener">dobmfp.com</a>.</p></div>
+      <div class="cardx"><span class="tag">Enseignement supérieur</span><h3>Bourse de la DOB</h3><p>Gérée par la Direction de l'orientation et des bourses. Dossier déposé à Abidjan, frais de dossier de 15 000 FCFA, et au moins 6 500 000 FCFA par an (chiffres de terrain, à confirmer). La DOB indique que les bourses hors Côte d'Ivoire sont réservées au Master et au Doctorat, et aux spécialités utiles au pays (critères 2024-2025). Les campagnes s'ouvrent en général à l'automne : suis <a href="https://www.dob-mesrs.ci" target="_blank" rel="noopener">dob-mesrs.ci</a>.<br><br><b>Ne compte pas trop dessus.</b> On sait pourquoi on te le dit : entre les délais, les montants et les versements, la bourse a parfois son propre calendrier. Prévois un plan B, au cas où elle jouerait à cache-cache.</p></div>
+      <div class="cardx"><span class="tag">Enseignement technique</span><h3>Bourse du ministère de l'Enseignement technique</h3><p>Frais de dossier de 10 000 FCFA, à payer via Trésorpay, et 7 500 000 FCFA par an (chiffre de terrain, à confirmer). Profils visés : CAP, BEP, BTS, licence professionnelle ou bac avec mention Assez bien, âge maximum 27 ans (1er cycle) ou 30 ans (2e cycle). Dossier de 7 pièces, dont un engagement de revenir servir 10 ans dans l'enseignement technique public. Portail : <a href="https://www.dobmfp.com" target="_blank" rel="noopener">dobmfp.com</a>.<br><br><b>Ne compte pas trop dessus.</b> On sait pourquoi on te le dit : entre les délais, les montants et les versements, la bourse a parfois son propre calendrier. Prévois un plan B, au cas où elle jouerait à cache-cache.</p></div>
       <div class="cardx"><span class="tag">Financement</span><h3>Bourse de l'INP-HB</h3><p>Les étudiants de l'INP-HB sont boursiers, sauf les étudiants internationaux. Le conseil : épargner cette bourse pour les frais Campus France, le passeport et le billet d'avion.</p></div>
     </div>
     <h4 class="fg-h" style="font-size:18px;margin-top:22px">Bourses françaises</h4>
@@ -1806,7 +1846,7 @@ section.block:has(.fnp){padding-top:30px}
     <div class="fn-photo"><img src="hx-faq.webp" alt="Deux étudiants en train de réviser dans une salle claire" loading="lazy" style="object-position:50% 40%"></div>
     <div class="faq">
       <details><summary>Qui peut candidater via Études en France ?</summary><p>Ce guide s'adresse aux étudiants et diplômés TSA de l'ESA / INP-HB qui veulent poursuivre en cycle ingénieur, en Master ou en Licence en sciences du vivant. Les conditions exactes dépendent de chaque école : vérifie-les sur la fiche de l'établissement et auprès de Campus France.</p></details>
-      <details><summary>Combien ça coûte ?</summary><p>Le calculateur de la page <a href="#procedure">Procédure et coût</a> détaille les postes obligatoires en FCFA : frais de dossier Campus France, visa VLS-TS, assurance logement, réservation CROUS. Tu peux cocher ce qui te concerne et voir ton total.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>Le calculateur de la page <a href="#procedure">Procédure et coût</a> détaille les postes obligatoires en FCFA : frais de dossier Campus France, dépôt du dossier de visa, assurance et réservation de logement, validation du visa. Tu coches ce qui te concerne et tu vois ton total.</p></details>
       <details><summary>Quelles écoles puis-je viser ?</summary><p>La page <a href="#ecoles">Écoles</a> en recense 20, à filtrer par statut, frais et procédure, avec une carte de France pour les situer.</p></details>
       <details><summary>Existe-t-il des bourses ?</summary><p>Oui, plusieurs pistes existent : la bourse de l'INP-HB, la Bourse Hors CI, la Bourse de l'Ambassade de France et la Bourse de mobilité. Leurs conditions changent et restent à vérifier avant de compter dessus.</p></details>
       <details><summary>Quelles sont les dates limites ?</summary><p>Nous ne donnons pas de date ici, parce qu'elles changent chaque année. Consulte le calendrier Campus France de ton pays dès l'ouverture de la campagne.</p></details>
@@ -1886,53 +1926,81 @@ section.block:has(.fnp){padding-top:30px}
   function toF(str){ return str.replace(/\d(?:[\d\u00a0\u202f ]*\d)?/g,function(m){ var v=parseInt(m.replace(/\D/g,''),10); return nf.format(Math.round(v*RATE/1000)*1000); }).replace('€','FCFA'); }
 
   /* --- cost calculator --- */
+  /* m: 1 obligatoire, 2 selon la situation, 3 optionnel ; f: "à partir de" */
   var ITEMS = [
-    {id:'cf', ph:1, t:'Frais de dossier Campus France', d:'Obligatoire, payables à la Société Générale', a:80100},
-    {id:'pp', ph:1, t:'Passeport', d:'Obligatoire, 40 000 à 45 000 FCFA', a:40000},
-    {id:'photo', ph:1, t:'Photocopies et photos', d:'À partir de', a:1000},
-    {id:'bk', ph:1, t:'Déplacement Yamoussoukro ↔ Bouaké', d:'2 500 FCFA l\'aller, 5 000 FCFA l\'aller-retour', a:5000},
-    {id:'ab', ph:1, t:'Déplacement Yamoussoukro ↔ Abidjan', d:'Prévu : 5 000 FCFA par trajet, 10 000 FCFA l\'aller-retour', a:10000},
-    {id:'dob', ph:1, off:1, t:'Dossier de bourse, enseignement supérieur (DOB)', d:'Optionnel : 15 000 FCFA, à confirmer', a:15000},
-    {id:'btp', ph:1, off:1, t:'Dossier de bourse, enseignement technique', d:'Optionnel : 10 000 FCFA, payables via Trésorpay', a:10000},
-    {id:'vfs', ph:2, t:'Rendez-vous VFS', d:'Obligatoire', a:23000},
-    {id:'vls', ph:2, t:'Visa VLS-TS', d:'Obligatoire', a:33000},
-    {id:'ass', ph:2, t:'Assurance logement', d:'À partir de, selon l\'assurance', a:18000},
-    {id:'crous', ph:2, t:'Réservation CROUS', d:'Selon le logement trouvé', a:66000},
-    {id:'carte', ph:2, t:'Carte Djamo ou UBA', d:'5 000 à 10 000 FCFA', a:5000},
-    {id:'avion', ph:2, t:'Billet d\'avion', d:'Obligatoire, à partir de', a:300000},
-    {id:'cvec', ph:3, t:'CVEC 2026-2027', d:'105 €, exonération pour les boursiers sur critères sociaux', a:68876},
-    {id:'vie', ph:3, t:'Vie courante, premier mois', d:'À partir de 600 € hors Paris (Campus France)', a:393574}
+    {id:'cf', ph:1, m:1, t:'Frais de dossier Campus France', d:'Payables à la Société Générale', a:80100},
+    {id:'pp', ph:1, m:1, t:'Passeport', d:'40 000 à 45 000 FCFA, le minimum est retenu', a:40000},
+    {id:'photo', ph:1, m:1, f:1, t:'Photocopies et photos', d:'Pièces du dossier', a:1000},
+    {id:'bk', ph:1, m:2, t:'Déplacement Yamoussoukro ↔ Bouaké', d:'2 500 FCFA l\'aller, 5 000 FCFA l\'aller-retour', a:5000},
+    {id:'ab', ph:1, m:2, t:'Déplacement Yamoussoukro ↔ Abidjan', d:'Prévu : 5 000 FCFA par trajet, 10 000 FCFA l\'aller-retour', a:10000},
+    {id:'dob', ph:1, m:3, t:'Dossier de bourse, enseignement supérieur (DOB)', d:'15 000 FCFA, à confirmer', a:15000},
+    {id:'btp', ph:1, m:3, t:'Dossier de bourse, enseignement technique', d:'10 000 FCFA, payables via Trésorpay', a:10000},
+    {id:'vfs', ph:2, m:1, t:'Dépôt Dossier de VISA', d:'Rendez-vous et dépôt au centre VFS', a:60000},
+    {id:'ass', ph:2, m:1, f:1, t:'Assurance logement', d:'Selon l\'assurance', a:18000},
+    {id:'crous', ph:2, m:2, t:'Réservation logement', d:'Selon le logement trouvé', a:66000},
+    {id:'carte', ph:2, m:3, t:'Carte Djamo ou UBA', d:'5 000 à 10 000 FCFA', a:5000},
+    {id:'avion', ph:2, m:1, f:1, t:'Billet d\'avion', d:'Prix variable selon la date', a:300000},
+    {id:'vls', ph:3, m:1, t:'Validation VISA (VISA VLS TS)', d:'À faire à ton arrivée en France', a:33000},
+    {id:'cvec', ph:3, m:1, t:'CVEC 2026-2027', d:'105 €, exonération pour les boursiers sur critères sociaux', a:68876},
+    {id:'vie', ph:3, m:1, f:1, t:'Vie courante, premier mois', d:'600 € hors Paris (Campus France)', a:393574}
   ];
+  var MLAB = {1:'Obligatoire',2:'Selon ta situation',3:'Optionnel'}, MCLS = {1:'',2:' c',3:' o'};
   var list = document.getElementById('items');
   var PH = [
     {k:1, t:'1. Préparation', d:'Avant et pendant la procédure : dossier, démarches, déplacements en Côte d\'Ivoire'},
     {k:2, t:'2. Après l\'acceptation', d:'Visa, billet, logement : une fois ton admission obtenue'},
-    {k:3, t:'3. En France', d:'Premiers frais sur place, à l\'arrivée'}
+    {k:3, t:'3. En France', d:'Validation du visa et premiers frais sur place, à l\'arrivée'}
   ];
   PH.forEach(function(p){
-    var h = document.createElement('li'); h.className = 'grp';
-    h.innerHTML = '<div><b>'+p.t+'</b><small>'+p.d+'</small></div><span class="amt" id="sub'+p.k+'">0</span>';
-    list.appendChild(h);
-    ITEMS.filter(function(it){ return it.ph === p.k; }).forEach(function(it){
-      var li = document.createElement('li');
-      li.innerHTML = '<input type="checkbox" id="c-'+it.id+'"'+(it.off?'':' checked')+'><label for="c-'+it.id+'">'+it.t+'<small>'+it.d+'</small></label><span class="amt" data-a="'+it.a+'">'+fmt(it.a)+'</span>';
-      list.appendChild(li);
-    });
+    var d = document.createElement('div'); d.className = 'bq-ph'; d.setAttribute('data-k', p.k);
+    var lis = ITEMS.filter(function(it){ return it.ph === p.k; }).map(function(it){
+      return '<li><input type="checkbox" id="c-'+it.id+'"><label for="c-'+it.id+'"><i class="bq-dot'+MCLS[it.m]+'" title="'+MLAB[it.m]+'" style="margin-right:7px"></i>'+it.t+'<small>'+MLAB[it.m]+' · '+it.d+'</small></label><span class="amt" data-a="'+it.a+'"'+(it.f?' data-f="1"':'')+'></span></li>';
+    }).join('');
+    d.innerHTML = '<div class="bq-hd"><input type="checkbox" id="g'+p.k+'" aria-label="Tout cocher : '+p.t+'"><button type="button" class="bq-tg" aria-expanded="false" aria-controls="bb'+p.k+'"><b>'+p.t+'</b><small>'+p.d+'</small></button><span class="bq-sub" id="sub'+p.k+'">0</span><button type="button" class="bq-pm" tabindex="-1" aria-hidden="true"></button></div><div class="bq-bd" id="bb'+p.k+'"><div class="bq-bi"><ul>'+lis+'</ul></div></div>';
+    list.appendChild(d);
   });
+  function amtHtml(it){ var v = fmt(it.a); return it.f ? '<em>à partir de</em>'+v : v; }
   function total(){
     var s = 0, sp = {1:0,2:0,3:0};
     ITEMS.forEach(function(it){ if(document.getElementById('c-'+it.id).checked){ s += it.a; sp[it.ph] += it.a; } });
-    [1,2,3].forEach(function(k){ document.getElementById('sub'+k).textContent = fmt(sp[k]); });
+    PH.forEach(function(p){
+      var k = p.k, its = ITEMS.filter(function(it){ return it.ph === k; }), n = its.filter(function(it){ return document.getElementById('c-'+it.id).checked; }).length, g = document.getElementById('g'+k);
+      g.checked = n === its.length; g.indeterminate = n > 0 && n < its.length;
+      document.getElementById('sub'+k).textContent = n ? fmt(sp[k]) : '–';
+    });
     document.getElementById('totalF').textContent = fmt(s);
     document.getElementById('totalE').textContent = cur === 'F' ? 'Soit environ '+nf.format(Math.round(s/RATE))+' €' : 'Soit environ '+nf.format(Math.round(s/1000)*1000)+' FCFA';
   }
-  list.addEventListener('change', total);
+  function setPh(d, on){ d.classList.toggle('on', on); d.querySelector('.bq-tg').setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  list.addEventListener('change', function(e){
+    var t = e.target;
+    if(t.id && /^g\d$/.test(t.id)){
+      var k = parseInt(t.id.slice(1), 10);
+      ITEMS.forEach(function(it){ if(it.ph === k) document.getElementById('c-'+it.id).checked = t.checked; });
+      if(t.checked) setPh(t.closest('.bq-ph'), true);
+    }
+    total();
+  });
+  list.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.bq-tg'); if(!b) return;
+    var d = b.closest('.bq-ph'); setPh(d, !d.classList.contains('on'));
+  });
+  document.getElementById('bdClr').addEventListener('click', function(){
+    var any = ITEMS.some(function(it){ return document.getElementById('c-'+it.id).checked; });
+    ITEMS.forEach(function(it){ document.getElementById('c-'+it.id).checked = !any; });
+    total(); this.textContent = any ? 'Tout cocher' : 'Tout décocher';
+  });
+  document.getElementById('bdOpen').addEventListener('click', function(){
+    var ds = [].slice.call(list.querySelectorAll('.bq-ph')), open = ds.every(function(d){ return d.classList.contains('on'); });
+    ds.forEach(function(d){ setPh(d, !open); }); this.textContent = open ? 'Tout ouvrir' : 'Tout fermer';
+  });
+  list.querySelectorAll('.amt[data-a]').forEach(function(a){ var id = a.parentNode.querySelector('input').id.slice(2); var it = ITEMS.filter(function(x){ return x.id === id; })[0]; a._it = it; a.innerHTML = amtHtml(it); });
   total();
   document.querySelectorAll('.cur button').forEach(function(b){
     b.addEventListener('click', function(){
       cur = b.getAttribute('data-c');
       document.querySelectorAll('.cur button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      list.querySelectorAll('.amt[data-a]').forEach(function(a){ a.textContent = fmt(parseInt(a.getAttribute('data-a'), 10)); });
+      list.querySelectorAll('.amt[data-a]').forEach(function(a){ a.innerHTML = amtHtml(a._it); });
       total();
     });
   });
@@ -3291,7 +3359,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CATS=["Bourses Côte d'Ivoire","Bourses françaises","Manger, se loger, travailler"];
   var IMG=['why-10','r2','why-08','ph-paris','p30688593','ph-lyon','r7','r5','ph-dijon','r1','ph-toulouse','why-02','why-09'];
-  var SH=["Dossier à Abidjan, bourses hors Côte d'Ivoire réservées surtout au Master et au Doctorat.","Pour CAP, BEP, BTS, licence pro ou bac mention Assez bien, sous conditions d'âge.","Les étudiants de l'INP-HB sont boursiers, sauf les étudiants internationaux.","Master, ingénieur et doctorat : 1 200 € par mois en master, transport et assurance inclus.","Bourse de l'Ambassade de France et Bourse de mobilité : conditions à documenter.","Pas d'aide générale : écris à l'école que tu vises pour connaître ses aides.","Un repas complet à 1 € pour tous les étudiants inscrits, avec un compte Izly.","Nourriture gratuite sous plafond de ressources, et épiceries solidaires.","Une caution locative 100 % gratuite, à la place du garant.","Jusqu'à 964 heures par an avec ton visa étudiant.","Depuis juillet 2026, l'APL est ouverte aux étudiants hors UE qui travaillent ou ont une bourse sociale.","2 902 € en licence et 3 950 € en master, pour un étudiant hors UE en université publique.","Les dates changent chaque année : suis le calendrier Campus France de ton pays."];
+  var SH=["Dossier à Abidjan, surtout pour le Master et le Doctorat. Ne compte pas trop dessus : on sait pourquoi on te le dit.","Pour CAP, BEP, BTS, licence pro ou bac mention Assez bien. Même conseil : prévois un plan B.","Les étudiants de l'INP-HB sont boursiers, sauf les étudiants internationaux.","Master, ingénieur et doctorat : 1 200 € par mois en master, transport et assurance inclus.","Bourse de l'Ambassade de France et Bourse de mobilité : conditions à documenter.","Pas d'aide générale : écris à l'école que tu vises pour connaître ses aides.","Un repas complet à 1 € pour tous les étudiants inscrits, avec un compte Izly.","Nourriture gratuite sous plafond de ressources, et épiceries solidaires.","Une caution locative 100 % gratuite, à la place du garant.","Jusqu'à 964 heures par an avec ton visa étudiant.","Depuis juillet 2026, l'APL est ouverte aux étudiants hors UE qui travaillent ou ont une bourse sociale.","2 902 € en licence et 3 950 € en master, pour un étudiant hors UE en université publique.","Les dates changent chaque année : suis le calendrier Campus France de ton pays."];
   var TONE=['dark','photo','sky'], items=[], cat=-1, open=-1;
   [].forEach.call(src.querySelectorAll('.fg-h'),function(h,ci){
     var grp=h.nextElementSibling; if(!grp) return;
