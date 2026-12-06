@@ -1442,6 +1442,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
   .bs-in{display:flex;flex-direction:column;padding:8px;border-radius:22px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(10,20,48,.22),0 0 0 1px rgba(10,20,48,.06)}
   .bs-in a{padding:13px 16px;border-radius:14px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none}
   .bs-in a.on{background:var(--ink);color:#fff}
+  .bs-sep{border:0;border-top:1px solid rgba(10,20,48,.1);margin:6px 8px}
+  .bs-inst{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;padding:13px 16px;border-radius:14px;border:0;background:none;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer}
+  .bs-inst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bs-help{margin:2px 8px 8px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:13.5px;line-height:1.45;color:var(--ink)}
 }
 
 /* ===== mobile : plus compact, toujours lisible ===== */
@@ -2054,7 +2058,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
   <button type="button" id="bnMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
-<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a></div></div>
+<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
 (function(){
   var nav=document.getElementById('bnav'),sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore'); if(!nav) return;
@@ -2081,6 +2085,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if(route()==='accueil'){ window.scrollTo({top:0,behavior:'smooth'}); setTimeout(mark,50); } else { location.hash='#accueil'; setTimeout(function(){ window.scrollTo(0,0); mark(); },60); } });
   more.addEventListener('click',function(){ var o=sheet.hidden; sheet.hidden=!o; more.setAttribute('aria-expanded',String(o)); });
   document.addEventListener('click',function(e){ if(!sheet.hidden&&!e.target.closest('#bsheet')&&!e.target.closest('#bnMore')) closeS(); });
+  /* installer l'appli */
+  (function(){ var bi=document.getElementById('bsInstall'), hp=document.getElementById('bsHelp'); if(!bi) return; var dp=null;
+    var std=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+    if(std){ bi.hidden=true; var sp=sheet.querySelector('.bs-sep'); if(sp) sp.hidden=true; return; }
+    window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; });
+    window.addEventListener('appinstalled',function(){ bi.hidden=true; hp.hidden=true; });
+    bi.addEventListener('click',function(){
+      if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; closeS(); }); return; }
+      var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      hp.textContent=ios?'Sur iPhone : touche le bouton Partager de Safari, puis « Sur l\u2019écran d\u2019accueil ».':'Ouvre le menu de ton navigateur (les trois points), puis choisis « Installer l\u2019application » ou « Ajouter à l\u2019écran d\u2019accueil ».';
+      hp.hidden=!hp.hidden;
+    });
+    more.addEventListener('click',function(){ hp.hidden=true; });
+  })();
   mark();
 })();
 </script>
