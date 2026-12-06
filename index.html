@@ -1539,9 +1539,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .bd-sch{margin-top:auto;padding-top:7px;border-top:1px solid rgba(255,255,255,.22);opacity:.9;font-weight:500;-webkit-line-clamp:3}
 .bd-front .bd-fi>.bd-sch+.bd-fl{}
 /* parcours mobile : la fiche ouverte s'affiche en pleine largeur, en bas de l'écran */
-.flight.mob .fc.on{position:fixed!important;left:10px!important;right:10px!important;top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;transform:none!important;max-height:56vh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:60}
-.flight.mob .fc.on .fh{flex-wrap:wrap}
-.flight.mob .fc.on .fh b{font-size:17px;line-height:1.25}
+.flight.mob.pop .fc.on{position:fixed!important;left:10px!important;right:10px!important;top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;transform:none!important;max-height:56vh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:60}
+.flight.mob.pop .fc.on .fh{flex-wrap:wrap}
+.flight.mob.pop .fc.on .fh b{font-size:17px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -2800,8 +2800,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       function settle(){ turn(180); place(target); if(Math.abs(((180-ang+540)%360)-180)>0.5) rafId=requestAnimationFrame(settle); else { ang=180; place(target); } }
       rafId=requestAnimationFrame(step);
     }
-    function sel(i,move){
-      cur=i;
+    function sel(i,move,keep){
+      cur=i; if(!keep) fl.classList.toggle('pop',!!move);
       nodes.forEach(function(n,j){ n.classList.toggle('on',j===i); n.classList.toggle('passed',j<i); n.classList.toggle('done',!!done[j]); });
       cards.forEach(function(c,j){ var on=j===i; c.classList.toggle('on',on); c.querySelector('.fh').setAttribute('aria-expanded',on?'true':'false'); c.querySelector('input').checked=!!done[j]; });
       if(move&&ys.length) fly(i);
@@ -2811,8 +2811,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     function shut(i){ var c=cards[i]; if(!c) return; c.classList.remove('on'); c.querySelector('.fh').setAttribute('aria-expanded','false'); }
     cards.forEach(function(c,i){ var xb=document.createElement('button'); xb.type='button'; xb.className='fx'; xb.setAttribute('aria-label','Fermer la fiche'); xb.textContent='\u00d7'; c.appendChild(xb); xb.addEventListener('click',function(e){ e.stopPropagation(); shut(i); }); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') cards.forEach(function(c,i){ if(c.classList.contains('on')) shut(i); }); });
-    cards.forEach(function(c,i){ c.querySelector('.fh').addEventListener('click',function(){ if(c.classList.contains('on')){ shut(i); return; } sel(i,true); }); c.querySelector('input').addEventListener('change',function(e){ done[i]=e.target.checked; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(x){} sel(cur,false); }); });
-    document.getElementById('fReset').addEventListener('click',function(){ done=[]; try{ localStorage.removeItem(KEY); }catch(e){} sel(cur,false); });
+    cards.forEach(function(c,i){ c.querySelector('.fh').addEventListener('click',function(){ if(c.classList.contains('on')){ shut(i); return; } sel(i,true); }); c.querySelector('input').addEventListener('change',function(e){ done[i]=e.target.checked; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(x){} sel(cur,false,true); }); });
+    document.getElementById('fReset').addEventListener('click',function(){ done=[]; try{ localStorage.removeItem(KEY); }catch(e){} sel(cur,false,true); });
     function init(){ layout(); if(ys.length&&!init.d){ init.d=1; curY=ys[0]; place(curY); } else if(ys.length&&!rafId){ curY=ys[cur]; place(curY);} }
     window.addEventListener('resize',function(){ var W=fl.clientWidth; if(W!==G.lastW){ G.lastW=W; layout(); if(ys.length) { curY=ys[cur]; place(curY);} } });
     window.addEventListener('hashchange',function(){ setTimeout(init,60); });
@@ -2991,8 +2991,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   (function(){
     /* Ajouter un ambassadeur : n (nom), r (promo), s (école ou poste), v (ville), c (contact), photo (nom de fichier sans .webp, facultatif). */
     var A=[
-      {n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",c:"salome.nedioula@gmail.com"},
-      {n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",c:"https://www.linkedin.com/in/salomon-konan-2b1298327"}
+      {n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",sit:"En études",etype:"École d'ingénieur",c:"salome.nedioula@gmail.com"},
+      {n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",sit:"En études",etype:"École d'ingénieur",c:"https://www.linkedin.com/in/salomon-konan-2b1298327"}
     ];
     var box=document.getElementById('aCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -3022,8 +3022,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   (function(){
     /* Ajouter un témoignage : copier une ligne, remplir les champs (photo = nom de fichier .webp, facultatif). */
     var T=[
-      {id:"st-salome-nedioula",n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",q:"Faites-le, au pire vous découvrirez vos limites et apprendrez, mais rien ne sera jamais perdu sur ce chemin qui vous éclaire.",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"Je dirais mieux comprendre le système en amont. J'avais beau avoir des réponses à toutes mes questions, le budget a été une vraie épreuve de terrain où j'ai appris sur le tas à trouver ce qui me correspondait et à m'épanouir.",con:"Ton histoire singulière est la base de tout. N’aie pas peur d'aller de l'avant et garde bien tes objectifs en tête. Ose essayer et faire ce que personne n’a fait et si tu ne sais pas encore ce que tu aimes, tu sauras au moins ce que tu n'aimes pas."},
-      {id:"st-kouassi-salomon-konan",n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",q:"Le diplôme TSA c’est bon mais le diplôme de l’ingénieur en encore mieux, c’est vrai aussi que le diplôme ingénieur est bon mais accompagné avec un réseau à côté c’est 1000x mieux. Travail un et cherche ton réseau à côté et demain sera à toi !!",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"",con:""}
+      {id:"st-salome-nedioula",n:"Salomé NEDIOULA",g:"f",r:"4e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Paris",photo:"salome-nedioula",sit:"En études",etype:"École d'ingénieur",q:"Faites-le, au pire vous découvrirez vos limites et apprendrez, mais rien ne sera jamais perdu sur ce chemin qui vous éclaire.",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"Je dirais mieux comprendre le système en amont. J'avais beau avoir des réponses à toutes mes questions, le budget a été une vraie épreuve de terrain où j'ai appris sur le tas à trouver ce qui me correspondait et à m'épanouir.",con:"Ton histoire singulière est la base de tout. N’aie pas peur d'aller de l'avant et garde bien tes objectifs en tête. Ose essayer et faire ce que personne n’a fait et si tu ne sais pas encore ce que tu aimes, tu sauras au moins ce que tu n'aimes pas."},
+      {id:"st-kouassi-salomon-konan",n:"Kouassi Salomon KONAN",g:"m",r:"7e Promo TSA",s:"Institut Agro Montpellier",v:"Montpellier",res:"Montpellier",photo:"kouassi-salomon-konan",sit:"En études",etype:"École d'ingénieur",q:"Le diplôme TSA c’est bon mais le diplôme de l’ingénieur en encore mieux, c’est vrai aussi que le diplôme ingénieur est bon mais accompagné avec un réseau à côté c’est 1000x mieux. Travail un et cherche ton réseau à côté et demain sera à toi !!",par:"Ingénieur systèmes agricoles et agroalimentaires durables au Sud",dif:"",con:""}
     ];
     var box=document.getElementById('tCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
