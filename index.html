@@ -1,9 +1,17 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a1430">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TSAGRO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>TSAGRO France</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -395,7 +403,7 @@ section.block{padding:110px 0 0}
 .flight.mob .fc{transform:translateY(-50%);width:auto}
 .flight.mob .fh{padding:9px 12px;gap:8px}
 .flight.mob .fh b{font-size:14px}
-.flight.mob .fc.on{transform:none;margin-top:30px;left:8px!important;width:calc(100% - 16px)!important;max-width:none!important}
+.flight.mob .fc.on{transform:translateY(-22px)}
 .flight.mob .fc.on .fh b{font-size:16px}
 .flight.mob .fcn{display:none}
 @media (prefers-reduced-motion: reduce){.fn,.fc,.flight .cl,.flight .plane img{transition:none;animation:none}}
@@ -1179,8 +1187,6 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 @media (max-width:860px){
 .dm-grid{grid-template-columns:1fr 1fr;grid-template-rows:none}
 .dm{grid-column:auto!important;grid-row:auto!important;min-height:190px;padding:20px}
-.dm.c1,.dm.c2{grid-column:1/-1!important}
-.dm.c1{min-height:380px}
 .dm .num{font-size:clamp(38px,11vw,52px)}
 }
 .dm-grid.dd .dm{cursor:default}
@@ -1503,6 +1509,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
 .ed-ok{background:#0a1430;color:#fff}.ed-no{background:#eef1f6;color:#0a1430}
 .ed-msg{margin-top:10px;font-size:13px;color:#c2410c;min-height:1em}
 .bd-bk .ct.ct-wa{background:#25D366;color:#fff}
+
+/* --- v. téléphone et ajustements --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:900px){body{touch-action:manipulation}.bnav{padding-bottom:env(safe-area-inset-bottom)}}
+.db-pill,.ec-go{display:inline;background:none!important;color:var(--blue)!important;padding:0!important;border:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:0;gap:0;white-space:normal}
+.db-pill:hover,.ec-go:hover{transform:none;text-decoration-thickness:2px}
+.db-pill i,.ec-go i{display:none}
+.ec-tb thead th:nth-child(6),.ec-r .ec-c6{display:none!important}
+@media (min-width:761px){.ec-fbar{display:flex;justify-content:flex-start;margin-top:-6px}.ec-fbar .ec-fh:not([data-f="dom"]){display:none}}
+.fc .fx{display:none;position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;place-items:center;padding:0}
+.fc.on .fx{display:grid}
+.fc.on .fh{padding-right:48px}
+.flight.mob .fc.on{transform:translateY(-22px)!important;margin-top:0!important;width:auto}
+@media (max-width:860px){.dm{min-height:250px!important;padding:0!important}#dmGrid .dm .tl{left:14px;right:14px;top:14px;font-size:14px}#dmGrid .dm .tl b{width:32px;height:32px;border-radius:10px}#dmGrid .dm .pn{left:10px!important;right:10px!important;bottom:10px!important;padding:12px 14px!important;border-radius:18px!important}#dmGrid .dm .pn .num{font-size:34px}#dmGrid .dm .pn .lab{font-size:12.5px}#dmGrid .dm .pn .txt{font-size:12px}}
+.fc.on{background:#fff}
 </style>
 </head>
 <body>
@@ -1768,7 +1789,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
     </div>
     <div class="db-tabs" id="dbTabs" role="group" aria-label="Choisir un domaine"></div>
     <div class="dm-grid" id="dmGrid"></div>
-    <p class="dm-hint" id="dmHint">Cliquez sur un domaine pour voir ses métiers, leurs salaires et le poste suivant.</p>
+    <p class="dm-hint" id="dmHint">Pour voir les métiers, les salaires et le poste suivant d'un domaine, clique sur « tous les domaines » en haut de la section et choisis-en un.</p>
     <div id="dbPanel" aria-live="polite"></div>
     <div class="db-how"><b>Lire les salaires.</b> Bruts annuels, en France, niveau bac + 5. « À la sortie » : fourchette publiée pour un débutant. « Vers 3 ans » : bas de la fourchette confirmé. « Vers 5 ans » : son milieu. Ce sont des repères, pas des promesses (Île-de-France environ 15 % plus haut). Net estimé à 78 % du brut.</div>
     <div class="db-sect">
@@ -1776,7 +1797,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
       <p>Part des diplômés 2023 par grand type de secteur, et salaire brut annuel moyen (primes incluses). Clique sur une icône pour voir le détail.</p>
       <div id="dbSect"></div>
     </div>
-    <p class="db-src"><b>Sources.</b> <a href="https://chlorofil.fr/fileadmin/user_upload/stats/statea/sup/insertion-pro-inge-2510.pdf" target="_blank" rel="noopener">Enquête d'insertion des ingénieurs 2023</a> · <a href="https://www.onisep.fr/ressources/univers-metier/metiers/agronome" target="_blank" rel="noopener">Onisep</a> · <a href="https://travail-industrie.com/simulateur-salaire/agriculture-agroalimentaire/ingenieur-agronome/junior" target="_blank" rel="noopener">travail-industrie.com</a> · <a href="https://www.cidj.com/metiers/ingenieur-ingenieure-ecologue" target="_blank" rel="noopener">CIDJ</a> · <a href="https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/ingenieur-agroalimentaire.html" target="_blank" rel="noopener">Apec</a> · <a href="https://candidat.francetravail.fr" target="_blank" rel="noopener">offres France Travail</a> · Talent.com. Quand un métier n'a pas de grille publiée, la valeur est estimée et la fiche le dit. Novembre 2026.</p>
   </div>
 </section>
 
@@ -1803,7 +1823,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
           <p class="eur" id="totalE">≈ 0 €</p>
         </div>
         <ul class="nb">
-          <li>Non inclus : frais de dossier des écoles, droits d'inscription (voir Écoles), loyer au-delà du premier mois, valise.</li>
+          <li>Non inclus : frais de dossier des écoles, droits d'inscription (voir Écoles) et loyer au-delà du premier mois.</li>
+          <li>Les lignes « à définir » (acompte, loyer, dépôt de garantie, valise, matériel…) dépendent de l'école ou du logement : elles ne sont pas dans le total.</li>
           <li>Pour le visa, il faut justifier d'au moins 615 € par mois de ressources (service-public.gouv.fr).</li>
           <li>Passeport : 40 000 à 45 000 FCFA, le minimum est retenu.</li>
         </ul>
@@ -2079,15 +2100,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
     {id:'photo', ph:1, m:1, f:1, t:'Photocopies et photos', d:'Pièces du dossier', a:1000},
     {id:'bk', ph:1, m:2, t:'Déplacement Yamoussoukro ↔ Bouaké', d:'2 500 FCFA l\'aller, 5 000 FCFA l\'aller-retour', a:5000},
     {id:'ab', ph:1, m:2, t:'Déplacement Yamoussoukro ↔ Abidjan', d:'Prévu : 5 000 FCFA par trajet, 10 000 FCFA l\'aller-retour', a:10000},
+    {id:'permis', ph:1, m:3, v:1, t:'Permis de conduire à internationaliser', d:'Très conseillé : le faire avant de partir coûte bien moins cher que de le passer en France', a:0},
     {id:'dob', ph:1, m:3, t:'Dossier de bourse, enseignement supérieur (DOB)', d:'15 000 FCFA, à confirmer', a:15000},
     {id:'btp', ph:1, m:3, t:'Dossier de bourse, enseignement technique', d:'10 000 FCFA, payables via Trésorpay', a:10000},
     {id:'vfs', ph:2, m:1, t:'Dépôt Dossier de VISA', d:'Rendez-vous et dépôt au centre VFS', a:60000},
-    {id:'ass', ph:2, m:1, f:1, t:'Assurance logement', d:'Selon l\'assurance', a:18000},
-    {id:'crous', ph:2, m:2, t:'Réservation logement', d:'Selon le logement trouvé', a:66000},
+    {id:'ass', ph:2, m:1, f:1, t:'Assurance habitation', d:'Exigée par le bailleur, selon l\'assurance', a:18000},
+    {id:'acompte', ph:2, m:2, v:1, t:'Acompte de l\'école', d:'Demande à l\'école le montant et l\'échéance', a:0},
+    {id:'crous', ph:2, m:2, t:'Frais de dossier ou réservation de logement', d:'Selon le logement trouvé', a:66000},
     {id:'carte', ph:2, m:3, t:'Carte Djamo ou UBA', d:'5 000 à 10 000 FCFA', a:5000},
     {id:'avion', ph:2, m:1, f:1, t:'Billet d\'avion', d:'Prix variable selon la date', a:300000},
+    {id:'aero', ph:2, m:2, f:1, t:'Transport jusqu\'à l\'aéroport', d:'1 000 FCFA au minimum, selon ta ville de départ', a:1000},
+    {id:'balance', ph:2, m:3, v:1, t:'Balance électronique pour peser les valises', d:'Évite les mauvaises surprises au comptoir de l\'aéroport', a:0},
+    {id:'valise', ph:2, m:2, v:1, t:'Valise et sacs', d:'Achats avant le départ', a:0},
+    {id:'info', ph:2, m:3, v:1, t:'Matériel informatique', d:'Ordinateur et accessoires, achats avant le départ', a:0},
+    {id:'four', ph:2, m:3, v:1, t:'Fournitures scolaires', d:'Cahiers, stylos et une bonne calculatrice scientifique', a:0},
+    {id:'temp', ph:2, m:2, v:1, t:'Logement temporaire', d:'Pour les premiers jours, le temps de trouver un logement', a:0},
     {id:'vls', ph:3, m:1, t:'Validation VISA (VISA VLS TS)', d:'À faire à ton arrivée en France', a:33000},
     {id:'cvec', ph:3, m:1, t:'CVEC 2026-2027', d:'105 €, exonération pour les boursiers sur critères sociaux', a:68876},
+    {id:'loyer', ph:3, m:2, v:1, t:'Premier mois de loyer', d:'Selon le logement', a:0},
+    {id:'depot', ph:3, m:2, v:1, t:'Dépôt de garantie', d:'Souvent un à deux mois de loyer, selon le logement', a:0},
     {id:'vie', ph:3, m:1, f:1, t:'Vie courante, premier mois', d:'600 € hors Paris (Campus France)', a:393574}
   ];
   var MLAB = {1:'Obligatoire',2:'Selon ta situation',3:'Optionnel'}, MCLS = {1:'',2:' c',3:' o'};
@@ -2105,7 +2136,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
     d.innerHTML = '<div class="bq-hd"><input type="checkbox" id="g'+p.k+'" aria-label="Tout cocher : '+p.t+'"><button type="button" class="bq-tg" aria-expanded="false" aria-controls="bb'+p.k+'"><b>'+p.t+'</b><small>'+p.d+'</small></button><span class="bq-sub" id="sub'+p.k+'">0</span><button type="button" class="bq-pm" tabindex="-1" aria-hidden="true"></button></div><div class="bq-bd" id="bb'+p.k+'"><div class="bq-bi"><ul>'+lis+'</ul></div></div>';
     list.appendChild(d);
   });
-  function amtHtml(it){ var v = fmt(it.a); return it.f ? '<em>à partir de</em>'+v : v; }
+  function amtHtml(it){ if(it.v) return '<em>montant</em>à définir'; var v = fmt(it.a); return it.f ? '<em>à partir de</em>'+v : v; }
   function total(){
     var s = 0, sp = {1:0,2:0,3:0};
     ITEMS.forEach(function(it){ if(document.getElementById('c-'+it.id).checked){ s += it.a; sp[it.ph] += it.a; } });
@@ -2128,7 +2159,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
     total();
   });
   list.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('.bq-tg'); if(!b) return;
+    var b = e.target.closest && e.target.closest('.bq-hd'); if(!b || (e.target.closest && e.target.closest('input'))) return;
     var d = b.closest('.bq-ph'); setPh(d, !d.classList.contains('on'));
   });
   document.getElementById('bdClr').addEventListener('click', function(){
@@ -2340,7 +2371,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
 "ISARA Lyon":[{n:"Ingénieur agronome ISARA (Lyon, Avignon)", sp:["Agriculture, environnement et gestion des ressources","Agroalimentaire, alimentation et management industriel","Marchés, filières et management d'entreprise","Territoires et développement durable","Vigne et vin"], d:"Admission en 3e année avec BAC+2 (128 places en 2026 : 64 à Lyon, 64 à Avignon). Apprentissage sur les campus de Lyon et d'Avignon.", u:"https://isara.fr/formations/formation-ingenieur-agronome/"}],
 "ISTOM":[{n:"Ingénieur ISTOM, agro-développement international", sp:["Agronomie","Écologie","Agroalimentaire et énergie","Conduite de projets de développement","14 domaines d'approfondissement en 3e année (dont agrobiosciences à Gembloux, Belgique)"], d:"Formation tournée vers les pays du Sud et les stages à l'international.", u:"https://www.istom.net/index.php/fr/ingenieur"}],
 "Institut Agro Dijon":[{n:"Ingénieur spécialité Agronomie", sp:["AGIR : agir sur les territoires (agriculture, gouvernance, ruralités)","APOGÉE : agroécologie pour des productions végétales durables"], d:"8 spécialisations en 3e année (2 citées ici).", u:"https://institut-agro-dijon.fr/fileadmin/user_upload/DEVE/livrets/Ingenieur_Institut_Agro_Dijon_Formation_Initiale_1A.pdf"},{n:"Ingénieur spécialité Agroalimentaire", e:"BAC+4 (concours réservé aux étrangers, 5 places en 2026)", d:"Apprentissage possible. Un cycle préparatoire intégré de 2 ans (agronomie ou agroalimentaire) existe aussi.", u:"https://applis.institut-agro-dijon.fr/wp-content/uploads/2025/10/Ingenieur-Institut-Agro-Dijon-Formation-Initiale-1ere-annee_2025-2026.pdf"}],
-"Institut Agro Montpellier":[{n:"Ingénieur en agronomie", sp:["Conception d'agrosystèmes durables","Chimie et bioprocédés pour un développement durable","Systèmes d'élevage (SYSTEL)","Agro-Managers : gestion d'entreprise"], d:"15 options en 3e année, regroupées en 6 bouquets. Apprentissage possible dès la 3e année.", u:"https://www.institut-agro-montpellier.fr/sites/supagro/files/documents/2025/07/07/Panorama%20de%20formations%20-%20Institut%20Agro%20Montpellier%20-%202025-2026.pdf"},{n:"Ingénieur en agronomie et agroalimentaire : systèmes agricoles et agroalimentaires durables au Sud (SAADS)", e:"BAC+4 (M1 ou M2 scientifique, concours étrangers : 17 places en 2026)", sp:["Option IDéAL : cadres pour le développement durable des secteurs agricole et agroalimentaire","Innover, développer et entreprendre dans l'agroalimentaire (régions méditerranéennes et tropicales)","Marchés, organisations, qualité et services en appui aux agricultures du Sud"], u:"https://www.institut-agro-montpellier.fr/formations/catalogue-des-formations/recherche-d-une-formation/ingenieur-saads"},{n:"Bachelor agro : génie agronomique et transitions (parcours AGIEE)", e:"Non indiqué", d:"Agriculture, gestion durable intégrée et enjeux environnementaux.", u:"https://www.institut-agro-montpellier.fr/formations/catalogue-des-formations/recherche-d-une-formation/bachelor-agro-parcours-agriculture-gestion-durable"}],
+"Institut Agro Montpellier":[{n:"Ingénieur en agronomie et agroalimentaire : systèmes agricoles et agroalimentaires durables au Sud (SAADS)", e:"BAC+4 (M1 ou M2 scientifique, concours étrangers : 17 places en 2026)", sp:["Option IDéAL : cadres pour le développement durable des secteurs agricole et agroalimentaire","Innover, développer et entreprendre dans l'agroalimentaire (régions méditerranéennes et tropicales)","Marchés, organisations, qualité et services en appui aux agricultures du Sud"], u:"https://www.institut-agro-montpellier.fr/formations/catalogue-des-formations/recherche-d-une-formation/ingenieur-saads"},{n:"Bachelor agro : génie agronomique et transitions (parcours AGIEE)", e:"Non indiqué", d:"Agriculture, gestion durable intégrée et enjeux environnementaux.", u:"https://www.institut-agro-montpellier.fr/formations/catalogue-des-formations/recherche-d-une-formation/bachelor-agro-parcours-agriculture-gestion-durable"}],
 "Institut Agro Rennes – Angers":[{"n": "Ingénieur agronome", "e": "BAC+3 (concours BE, 4 places) ou BAC+4 (concours DE, 6 places)", "sp": ["Agroecology (en anglais)", "Agroéconomie et politiques publiques", "Eau, énergie, climat", "Génie de l'environnement", "Ingénierie des espaces végétalisés urbains", "Protection des plantes et environnement", "Sciences de l'alimentation et management des entreprises", "Sciences et ingénierie du végétal", "Sciences et ingénierie en productions animales", "Sciences des données"], "d": "12 spécialisations au choix (10 citées ici). Cursus de 3 ans (L3 à M2). Concours étrangers BE (L3, 180 ECTS) et DE (M1) : 4 et 6 places prévisionnelles, niveau B2 en français et B1 en anglais, frais de dossier 100 €. Apprentissage possible dès la L3.", "u": "https://www.institut-agro-rennes-angers.fr/formation/ingenieurs/ingenieur-agronome"},{"n": "Ingénieur en alimentation", "e": "BAC+3 (concours BE, 3 places) ou BAC+4 (concours DE, 4 places)", "sp": ["Agroéconomie et politiques publiques", "Biologie moléculaire et cellulaire", "Eau, énergie, climat", "Sciences des données", "Sciences de l'alimentation et management des entreprises", "Parcours de master Nutrition Santé (co-accrédité)"], "d": "Cursus de 6 semestres pour les entrants en L3. Concours étrangers BE (L3) et DE (M1) : niveau B2 en français et B1 en anglais, frais de dossier 100 €. Apprentissage possible dès la L3.", "u": "https://www.institut-agro-rennes-angers.fr/formation/ingenieurs/ingenieur-en-alimentation"},{"n": "Ingénieur en horticulture", "e": "BAC+3 (concours BE, 3 places) ou BAC+4 (concours DE, 4 places)", "sp": ["Ingénierie des espaces végétalisés urbains", "Protection des plantes et environnement, appliquée à l'horticulture", "Sciences et ingénierie du végétal"], "d": "Cursus de 3 ans (L3 à M2) ou 5 ans (L1 à M2). Tronc commun avec le paysage jusqu'en L3, choix horticulture ou paysage au début du M1. Concours étrangers BE et DE : niveau B2 en français et B1 en anglais, frais de dossier 100 €. Apprentissage possible dès la L3.", "u": "https://www.institut-agro-rennes-angers.fr/formation/ingenieurs/ingenieur-en-horticulture"},{"n": "Ingénieur en paysage", "e": "BAC+3 (concours BE, 3 places) ou BAC+4 (concours DE, 4 places)", "sp": ["Paysage : opérationnalité et projet", "Projet de paysage, site et territoire", "Ingénierie des espaces végétalisés urbains", "Génie de l'environnement", "Agroéconomie et politiques publiques", "Eau, énergie, climat", "Sciences des données"], "d": "Cursus de 3 ans (L3 à M2) ou 5 ans (L1 à M2). Concours étrangers BE et DE : niveau B2 en français et B1 en anglais, frais de dossier 100 €. Apprentissage possible dès la L3.", "u": "https://www.institut-agro-rennes-angers.fr/formation/ingenieurs/ingenieur-en-paysage"}],
 "ONIRIS":[{n:"Ingénieur Oniris, agroalimentaire et alimentation", sp:["Agroalimentaire","Alimentation","Bio-industries","Industries connexes : cosmétique, pharmacie"], d:"4 domaines d'approfondissement en 3e année. Apprentissage possible. Admission en 2e année avec BAC+4.", u:"https://www.oniris-nantes.fr/etudier-a-oniris/la-formation-ingenieur/contenu-de-la-formation"}],
 "Bordeaux INP – ENSCBP":[{n:"Ingénieur spécialité Sciences et techniques des aliments", e:"Bac+3 ou Bac+4", sp:["Sciences et techniques des aliments"], d:"Candidatures ouvertes jusqu'au 15/03/2027 sur Études en France.", u:"https://enscbp.bordeaux-inp.fr/fr/agroalimentaire-genie-biologique"}],
@@ -2408,7 +2439,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
     return '<div class="ec-sp">'+s+(l.length > max ? '<span class="more">+'+(l.length-max)+'</span>' : '')+'</div>';
   }
   function rowOf(f, x){
-    return '<tr><td><span class="ec-ty">'+f.t+'</span><div class="ec-fn">'+(f.n ? esc(f.n) : 'Formation')+'</div></td><td><span class="ec-ent">'+esc(f.e || x.e)+'</span></td><td>'+(f.dom.length ? '<div class="ec-dt">'+f.dom.map(function(k){ return '<span>'+DN[k]+'</span>'; }).join('')+'</div>' : '')+(f.sp ? '<p class="ec-sptx">'+f.sp.map(esc).join(' · ')+'</p>' : '')+(f.sp ? '<p class="ec-note">'+(f.t==='Ingénieur' ? 'Ces spécialités sont des options proposées en dernière année du cycle ingénieur.' : 'Ces spécialités sont des parcours proposés au sein de la formation.')+' La liste est indicative : consulte le site de l\'école pour le détail.</p>' : '')+(f.d && !f.sp ? '<p class="ec-d">'+esc(f.d)+'</p>' : '')+'</td><td><a class="ec-go" href="'+attr(f.u)+'" target="_blank" rel="noopener">Voir la formation <i>→</i></a></td></tr>';
+    return '<tr><td><span class="ec-ty">'+f.t+'</span><div class="ec-fn">'+(f.n ? esc(f.n) : 'Formation')+'</div></td><td><span class="ec-ent">'+esc(f.e || x.e)+'</span></td><td>'+(f.dom.length ? '<div class="ec-dt">'+f.dom.map(function(k){ return '<span>'+DN[k]+'</span>'; }).join('')+'</div>' : '')+(f.sp ? '<p class="ec-sptx">'+f.sp.map(esc).join(' · ')+'</p>' : '')+(f.sp ? '<p class="ec-note">'+(f.t==='Ingénieur' ? 'Ces spécialités sont des options proposées en dernière année du cycle ingénieur.' : 'Ces spécialités sont des parcours proposés au sein de la formation.')+' La liste est indicative : consulte le site de l\'école pour le détail.</p>' : '')+(f.d && !f.sp ? '<p class="ec-d">'+esc(f.d)+'</p>' : '')+'</td><td><a class="ec-go" href="'+attr(f.u)+'" target="_blank" rel="noopener">Voir la formation</a></td></tr>';
   }
   function syncAll(){
     var its = rows.querySelectorAll('tr.ec-r'), b = document.getElementById('ecAll');
@@ -2427,7 +2458,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
         +'<td class="ec-c3" data-l="Statut"><span class="badge '+(x.s==='Publique'?'pub':'pri')+'">'+x.s+'</span></td>'
         +'<td class="ec-c4 ec-fee" data-l="Frais / an">'+feeCell(x, ty)+'</td>'
         +'<td class="ec-c5 ec-nf" data-l="Formations">'+fs.length+' formation'+(fs.length>1?'s':'')+'</td>'
-        +'<td class="ec-c6" data-l="Spécialités">'+domChips(fs, 3)+'</td>'
+        +'<td class="ec-c6" data-l="Spécialités">'+'</td>'
         +'<td class="ec-pm"><u></u></td></tr>'
         +'<tr class="ec-dr"><td colspan="7"><div class="ec-x"><div class="ec-xi"><p class="ec-proc"><b>Procédure :</b> '+ty.filter(function(t){ return x.fees[t]; }).map(function(t){ return (ty.length>1 ? t+' : ' : '')+procOf(x.fees[t])+(x.fees[t].an ? ' (frais '+x.fees[t].an+')' : ''); }).join(' · ')+'</p>'
         +'<table class="ec-ft"><thead><tr><th>Formation</th><th>Entrée</th><th>Spécialités</th><th></th></tr></thead><tbody>'+fs.map(function(f){ return rowOf(f, x); }).join('')+'</tbody></table></div></div></td></tr>';
@@ -2693,7 +2724,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
         var y=G.pad+i*G.sp, x=xAt(y); ys[i]=y; xs[i]=x;
         nodes[i].style.left=x+'px'; nodes[i].style.top=y+'px';
         var c=cards[i], k=conns[i]; c.style.top=y+'px';
-        if(mob){ c.style.left=(x+28)+'px'; c.style.width=''; c.style.maxWidth=(W-x-36)+'px'; }
+        if(mob){ var xm=Math.max(x,xAt(y+G.sp*0.5),xAt(y+G.sp)); c.style.left=(xm+30)+'px'; c.style.width=''; c.style.maxWidth=(W-xm-38)+'px'; }
         else { c.style.maxWidth=''; c.style.width=cw+'px'; var right=i%2===0; var cl=right?W-cw-12:12; c.style.left=cl+'px';
           var x1=right?x+24:cl+cw, x2=right?cl:x-24; k.style.top=y+'px'; k.style.left=Math.min(x1,x2)+'px'; k.style.width=Math.max(0,Math.abs(x2-x1))+'px'; }
       }
@@ -2743,8 +2774,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
       if(move&&ys.length) fly(i);
       var n=done.filter(Boolean).length; document.getElementById('fprog').textContent=n?('Étapes marquées : '+n+'/'+N+'.'):'';
     }
-    nodes.forEach(function(n,i){ n.addEventListener('click',function(){ sel(i,true); }); });
-    cards.forEach(function(c,i){ c.querySelector('.fh').addEventListener('click',function(){ sel(i,true); }); c.querySelector('input').addEventListener('change',function(e){ done[i]=e.target.checked; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(x){} sel(cur,false); }); });
+    nodes.forEach(function(n,i){ n.addEventListener('click',function(){ if(cur===i&&cards[i].classList.contains('on')){ shut(i); return; } sel(i,true); }); });
+    function shut(i){ var c=cards[i]; if(!c) return; c.classList.remove('on'); c.querySelector('.fh').setAttribute('aria-expanded','false'); }
+    cards.forEach(function(c,i){ var xb=document.createElement('button'); xb.type='button'; xb.className='fx'; xb.setAttribute('aria-label','Fermer la fiche'); xb.textContent='\u00d7'; c.appendChild(xb); xb.addEventListener('click',function(e){ e.stopPropagation(); shut(i); }); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') cards.forEach(function(c,i){ if(c.classList.contains('on')) shut(i); }); });
+    cards.forEach(function(c,i){ c.querySelector('.fh').addEventListener('click',function(){ if(c.classList.contains('on')){ shut(i); return; } sel(i,true); }); c.querySelector('input').addEventListener('change',function(e){ done[i]=e.target.checked; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(x){} sel(cur,false); }); });
     document.getElementById('fReset').addEventListener('click',function(){ done=[]; try{ localStorage.removeItem(KEY); }catch(e){} sel(cur,false); });
     function init(){ layout(); if(ys.length&&!init.d){ init.d=1; curY=ys[0]; place(curY); } else if(ys.length&&!rafId){ curY=ys[cur]; place(curY);} }
     window.addEventListener('resize',function(){ var W=fl.clientWidth; if(W!==G.lastW){ G.lastW=W; layout(); if(ys.length) { curY=ys[cur]; place(curY);} } });
@@ -3471,6 +3505,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   cards(); select(-1,false);
 })();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
 </html>
 
@@ -3569,7 +3604,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       +'<div class="fnd-grid"><div class="fnd-img"><img src="'+it.img+'.webp" alt="" loading="lazy"><span>'+esc(CATS[it.c])+'</span></div>'
       +'<div class="fnd-txt"><span class="lab">Le détail</span><p>'+it.html+'</p></div></div>'
       +(more?'<div class="fnd-more"><h5>Dans la même catégorie</h5><div class="fnd-chips">'+more+'</div></div>':'')
-      +'<div class="fnd-back"><button type="button" class="db-pill" data-back>Toutes les aides <i>→</i></button></div>';
+      +'<div class="fnd-back"><button type="button" class="db-pill" data-back>Toutes les aides</button></div>';
     if(scroll) panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
   function pick(c,scroll){ closePanel(); setCat(c<0?0:c); if(scroll) car.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
