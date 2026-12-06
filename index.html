@@ -1516,14 +1516,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .db-pill,.ec-go{display:inline;background:none!important;color:var(--blue)!important;padding:0!important;border:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:0;gap:0;white-space:normal}
 .db-pill:hover,.ec-go:hover{transform:none;text-decoration-thickness:2px}
 .db-pill i,.ec-go i{display:none}
-.ec-tb thead th:nth-child(6),.ec-r .ec-c6{display:none!important}
-@media (min-width:761px){.ec-fbar{display:flex;justify-content:flex-start;margin-top:-6px}.ec-fbar .ec-fh:not([data-f="dom"]){display:none}}
+.ec-r .ec-c6{padding:0}
+
 .fc .fx{display:none;position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;place-items:center;padding:0}
 .fc.on .fx{display:grid}
 .fc.on .fh{padding-right:48px}
 .flight.mob .fc.on{transform:translateY(-22px)!important;margin-top:0!important;width:auto}
 @media (max-width:860px){.dm{min-height:250px!important;padding:0!important}#dmGrid .dm .tl{left:14px;right:14px;top:14px;font-size:14px}#dmGrid .dm .tl b{width:32px;height:32px;border-radius:10px}#dmGrid .dm .pn{left:10px!important;right:10px!important;bottom:10px!important;padding:12px 14px!important;border-radius:18px!important}#dmGrid .dm .pn .num{font-size:34px}#dmGrid .dm .pn .lab{font-size:12.5px}#dmGrid .dm .pn .txt{font-size:12px}}
 .fc.on{background:#fff}
+.btn i{display:none!important}.btn{padding:12px 22px!important}.top>.btn{padding:9px 16px!important}
 </style>
 </head>
 <body>
@@ -2100,11 +2101,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     {id:'photo', ph:1, m:1, f:1, t:'Photocopies et photos', d:'Pièces du dossier', a:1000},
     {id:'bk', ph:1, m:2, t:'Déplacement Yamoussoukro ↔ Bouaké', d:'2 500 FCFA l\'aller, 5 000 FCFA l\'aller-retour', a:5000},
     {id:'ab', ph:1, m:2, t:'Déplacement Yamoussoukro ↔ Abidjan', d:'Prévu : 5 000 FCFA par trajet, 10 000 FCFA l\'aller-retour', a:10000},
-    {id:'permis', ph:1, m:3, v:1, t:'Permis de conduire à internationaliser', d:'Très conseillé : le faire avant de partir coûte bien moins cher que de le passer en France', a:0},
+    {id:'permis', ph:1, m:3, v:1, t:'Permis de conduire', d:'Très conseillé : le faire avant de partir et penser à l\'internationaliser car ça coûte bien moins cher que de le passer en France', a:0},
     {id:'dob', ph:1, m:3, t:'Dossier de bourse, enseignement supérieur (DOB)', d:'15 000 FCFA, à confirmer', a:15000},
     {id:'btp', ph:1, m:3, t:'Dossier de bourse, enseignement technique', d:'10 000 FCFA, payables via Trésorpay', a:10000},
     {id:'vfs', ph:2, m:1, t:'Dépôt Dossier de VISA', d:'Rendez-vous et dépôt au centre VFS', a:60000},
-    {id:'ass', ph:2, m:1, f:1, t:'Assurance habitation', d:'Exigée par le bailleur, selon l\'assurance', a:18000},
+    {id:'ass', ph:2, m:2, f:1, t:'Assurance habitation', d:'Selon l\'assurance', a:18000},
     {id:'acompte', ph:2, m:2, v:1, t:'Acompte de l\'école', d:'Demande à l\'école le montant et l\'échéance', a:0},
     {id:'crous', ph:2, m:2, t:'Frais de dossier ou réservation de logement', d:'Selon le logement trouvé', a:66000},
     {id:'carte', ph:2, m:3, t:'Carte Djamo ou UBA', d:'5 000 à 10 000 FCFA', a:5000},
@@ -2113,7 +2114,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     {id:'balance', ph:2, m:3, v:1, t:'Balance électronique pour peser les valises', d:'Évite les mauvaises surprises au comptoir de l\'aéroport', a:0},
     {id:'valise', ph:2, m:2, v:1, t:'Valise et sacs', d:'Achats avant le départ', a:0},
     {id:'info', ph:2, m:3, v:1, t:'Matériel informatique', d:'Ordinateur et accessoires, achats avant le départ', a:0},
-    {id:'four', ph:2, m:3, v:1, t:'Fournitures scolaires', d:'Cahiers, stylos et une bonne calculatrice scientifique', a:0},
+    {id:'four', ph:2, m:3, v:1, t:'Fournitures scolaires', d:'Calculatrice (stylos et cahiers s\'achètent sur place)', a:0},
+    {id:'vet', ph:2, m:3, v:1, t:'Vêtements', d:'Jeans, pantalons, robes, jupes, vestes : plus chers en France', a:0},
     {id:'temp', ph:2, m:2, v:1, t:'Logement temporaire', d:'Pour les premiers jours, le temps de trouver un logement', a:0},
     {id:'vls', ph:3, m:1, t:'Validation VISA (VISA VLS TS)', d:'À faire à ton arrivée en France', a:33000},
     {id:'cvec', ph:3, m:1, t:'CVEC 2026-2027', d:'105 €, exonération pour les boursiers sur critères sociaux', a:68876},
@@ -2453,7 +2455,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     rows.innerHTML = out.length ? out.map(function(r, k){
       var x = r.x, fs = r.fs, on = OPEN[KEY(x)], ty = typesOf(fs);
       return '<tr class="ec-r'+(on?' on':'')+'" data-k="'+attr(KEY(x))+'" tabindex="0" role="button" aria-expanded="'+(on?'true':'false')+'">'
-        +'<td class="ec-c1"><div class="ec-nm"><i>'+(k<9?'0':'')+(k+1)+'</i><span><b>'+esc(x.n)+'</b><small>'+ty.join(' · ')+'</small></span></div></td>'
+        +'<td class="ec-c1"><div class="ec-nm"><span><b>'+esc(x.n)+'</b><small>'+ty.join(' · ')+'</small></span></div></td>'
         +'<td class="ec-c2" data-l="Ville">'+esc(x.v)+'</td>'
         +'<td class="ec-c3" data-l="Statut"><span class="badge '+(x.s==='Publique'?'pub':'pri')+'">'+x.s+'</span></td>'
         +'<td class="ec-c4 ec-fee" data-l="Frais / an">'+feeCell(x, ty)+'</td>'
