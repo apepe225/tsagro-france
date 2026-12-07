@@ -1543,6 +1543,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight .sky,.flight .ground,.flight .trail{clip-path:inset(0 round 30px)}
 #fclouds{position:absolute;inset:0;overflow:hidden;border-radius:30px;pointer-events:none;z-index:2}
 .flight.mob .fc.on{z-index:30}
+/* badges : la situation tient sur une ligne, l'école reste visible en bas */
+.bd-sit{padding-right:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -2287,7 +2289,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   });
   var rows = document.getElementById('ecList'), q = document.getElementById('q');
   function norm(x){ return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  var CUR = 'FCFA', DSEL = [], F = {kind:'', city:[], st:'', ty:[]}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
+  var CUR = 'FCFA', DSEL = [], F = {kind:'', city:[], st:'', ty:[], max:0}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
   function kindOf(x){ return /universit/i.test(x.n) ? 'Université' : 'Grande école'; }
   function render(){
     var term = norm(q.value.trim());
@@ -2310,6 +2312,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       if(fs.length) out.push({x:r.x, fs:fs});
     });
     function fv(r){ var v = 1e9; r.fs.forEach(function(f){ var d = r.x.fees[f.t]; if(d && d.f < v) v = d.f; }); return v; }
+    if(F.max){ out = out.filter(function(r){ return fv(r) <= F.max; }); }
     out.sort(function(a,b){
       var d = 0;
       if(SORT.k === 'fee'){ var fa = fv(a), fb = fv(b); if((fa >= 1e9) !== (fb >= 1e9)) return fa >= 1e9 ? 1 : -1; d = fa - fb; }
@@ -2323,10 +2326,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   var FLAB = {kind:'Grande école ou université', city:'Ville', st:'Statut', fee:'Frais / an', nf:'Formations', dom:'Spécialités'};
   function drawHead(){
     var lab = {kind:F.kind || FLAB.kind, city:F.city.length ? (F.city.length > 1 ? F.city[0]+' +'+(F.city.length-1) : F.city[0]) : FLAB.city, st:F.st || FLAB.st,
-      fee:'Frais / an'+(CUR === 'EUR' ? ' (€)' : '')+(SORT.k === 'fee' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : ''),
+      fee:'Frais / an'+(CUR === 'EUR' ? ' (€)' : '')+(F.max ? ' ≤ '+nf.format(F.max)+' €' : (SORT.k === 'fee' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : '')),
       nf:(F.ty.length ? (F.ty.length > 1 ? F.ty.length+' types' : F.ty[0]) : 'Formations')+(SORT.k === 'nf' ? (SORT.d === 'asc' ? ' A-Z' : ' Z-A') : ''),
       dom:DSEL.length ? (DSEL.length > 1 ? DN[DSEL[0]]+' +'+(DSEL.length-1) : DN[DSEL[0]]) : FLAB.dom};
-    var act = {kind:!!F.kind, city:!!F.city.length, st:!!F.st, fee:SORT.k === 'fee' && SORT.d === 'desc', nf:SORT.k === 'nf' || !!F.ty.length, dom:!!DSEL.length};
+    var act = {kind:!!F.kind, city:!!F.city.length, st:!!F.st, fee:(SORT.k === 'fee' && SORT.d === 'desc') || !!F.max, nf:SORT.k === 'nf' || !!F.ty.length, dom:!!DSEL.length};
     document.querySelectorAll('.ec-fh').forEach(function(b){
       var k = b.getAttribute('data-f'); b.firstChild.textContent = lab[k]; b.classList.toggle('act', act[k]);
     });
@@ -2343,6 +2346,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     else if(k === 'st'){ [['','Toutes'],['Publique','Publique'],['Privée','Privée']].forEach(function(o){ add('st', o[0], o[1], '', F.st === o[0]); }); }
     else if(k === 'fee'){
       it.push({h:'Trier'}); add('fee','asc','Croissant','',SORT.k==='fee'&&SORT.d==='asc'); add('fee','desc','Décroissant','',SORT.k==='fee'&&SORT.d==='desc');
+      it.push({h:'Budget maximum par an'}); [[0,'Tous les budgets'],[2000,'Jusqu\'à 2 000 €'],[3000,'Jusqu\'à 3 000 €'],[4000,'Jusqu\'à 4 000 €'],[6000,'Jusqu\'à 6 000 €'],[10000,'Jusqu\'à 10 000 €']].forEach(function(o){ add('max', String(o[0]), o[1], o[0] ? '≈ '+nf.format(Math.round(o[0]*RATE/1000)*1000)+' FCFA' : '', F.max === o[0]); });
       it.push({h:'Devise'}); add('cur','FCFA','FCFA','',CUR==='FCFA'); add('cur','EUR','Euro (€)','',CUR==='EUR');
     }
     else if(k === 'nf'){
@@ -2375,6 +2379,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if(mi && MENU){
       var g = mi.getAttribute('data-g'), v = mi.getAttribute('data-v');
       if(g === 'cur'){ CUR = v; }
+      else if(g === 'max'){ F.max = +v || 0; }
       else if(g === 'fee' || g === 'nf'){ SORT = {k:g, d:v}; }
       else if(g === 'dom' || g === 'city' || g === 'ty'){
         var arr = g === 'dom' ? DSEL : F[g];
@@ -2972,6 +2977,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     try{
       if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var cn=navigator.connection||{}; if(cn.saveData||(navigator.deviceMemory&&navigator.deviceMemory<2)) return;
+      /* iPhone/iPad : WebKit peint mal les badges (photos incomplètes) avec le rendu 3D, on reste sur le rendu 2D */
+      if(/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)) return;
       var t=document.createElement('canvas'); if(!(t.getContext('webgl2')||t.getContext('webgl'))) return;
       var loading=false;
       function load(){ if(loading) return; loading=true; var sc=document.createElement('script'); sc.src='badge3d.js'; sc.async=true; sc.onload=function(){ if(window.TSA3D) window.TSA3D.start(''); }; document.head.appendChild(sc); }
