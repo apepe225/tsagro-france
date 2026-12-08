@@ -106,7 +106,11 @@ export async function toRecord(env, s0) {
   const opt = s.apres_ok === 'o1';
   const sit = opt ? L('situation', s.situation) : '';
   const dq = s.situation === 'sit1' ? 'emploi_domaines' : (s.situation === 'sit2' ? 'etudes_domaines' : '');
-  const doms = (opt && dq && s[dq]) ? String(s[dq]).split(/\s+/).map(x => L(dq, x).replace(/\s*\(.*\)\s*$/, '')).filter(Boolean) : [];
+  const domAutre = String(s[dq + '_autre'] || s.domaine_autre || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const doms = (opt && dq && s[dq]) ? String(s[dq]).split(/\s+/).map(x => {
+    const lab = L(dq, x).replace(/\s*\(.*\)\s*$/, '');
+    return /^autres?\b/i.test(lab) ? (domAutre || 'Autres') : lab;
+  }).filter(Boolean) : [];
   return {
     spec: s.spec_tsa ? L('spec_tsa', s.spec_tsa) : '',
     sit, doms,
