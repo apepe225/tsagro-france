@@ -1545,6 +1545,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight.mob .fc.on{z-index:30}
 /* badges : la situation tient sur une ligne, l'école reste visible en bas */
 .bd-sit{padding-right:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* bulle questionnaire sur la photo (témoignages, ambassadeurs) */
+.fn-photo{position:relative}
+.pcta{position:absolute;top:18px;right:18px;width:clamp(150px,19vw,212px);aspect-ratio:1/1;box-sizing:border-box;padding:16px;border-radius:22px;background:linear-gradient(158deg,#2b6b73,#1d5058);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:0 14px 34px rgba(8,30,40,.35);transition:transform .2s}
+.pcta:hover{transform:translateY(-3px)}
+.pcta b{font-family:var(--display);font-size:clamp(16px,1.7vw,20px);line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.pcta span{font-size:12px;line-height:1.35;opacity:.85}
+.pcta em{font-style:normal;font-size:12px;font-weight:700;text-align:center;background:var(--lime);color:var(--lime-ink);border-radius:99px;padding:8px 6px}
+@media(max-width:560px){.pcta{top:10px;right:10px;width:132px;padding:12px;border-radius:18px}.pcta span{display:none}.pcta b{font-size:15px}.pcta em{font-size:11px;padding:7px 4px}}
 </style>
 </head>
 <body>
@@ -1901,7 +1909,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <p>Des parcours de TSA devenus étudiants en France : leur voie, leur difficulté, leur conseil.</p>
       </div>
     </div>
-    <div class="fn-photo"><img src="hx-tem.webp" alt="Deux jeunes femmes échangent en terrasse d'un café, un téléphone et une carte bancaire à la main" loading="lazy" style="object-position:50% 14%"></div>
+    <div class="fn-photo"><img src="hx-tem.webp" alt="Deux jeunes femmes échangent en terrasse d'un café, un téléphone et une carte bancaire à la main" loading="lazy" style="object-position:50% 14%"><a class="pcta" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener"><b>Partage ton témoignage</b><span>Tu as fait le TSA et tu es en France ? Réponds en 5 minutes.</span><em>Remplir le questionnaire</em></a></div>
     <div class="nstats" id="tStats" hidden></div>
     <div class="tools fbar fsb" id="tF" role="group" aria-label="Filtrer" data-sent="Je recherche le témoignage d'un(e) aîné(e) TSA issu(e) de la |p| qui a fait |e| et qui vit à |v|">
       <select data-k="p" aria-label="Filtrer par promotion"></select>
@@ -1916,7 +1924,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <p class="fine fnone" hidden>Aucun résultat avec ces filtres.</p>
     <div class="brail" id="tGrid">
       <div class="tm tintro"><h3>Ils sont partis. Ils racontent.</h3><p>Des anciens TSA, aujourd'hui en école ou en poste en France, répondent aux questions que tu te poses : comment ils sont partis, ce qui a été dur, ce qu'ils referaient.</p></div>
-      <div class="tm tcta"><h3>Partage aussi ton témoignage</h3><p>Tu as fait le TSA et tu es en France ? Réponds en 5 minutes à notre questionnaire : ton récit aidera les prochains candidats.</p><a class="btn lg2" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener">Remplir le questionnaire</a></div>
       <div id="tCards" style="display:contents"></div>
     </div>
   </div>
@@ -2037,7 +2044,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <p>Un ambassadeur est un ancien TSA, aujourd'hui dans une école en France, qui accepte de partager son parcours et de répondre aux candidats.</p>
       </div>
     </div>
-    <div class="fn-photo"><img src="hx-amb.webp" alt="Étudiant souriant assis dans un escalier, téléphone en main" loading="lazy" style="object-position:50% 40%"></div>
+    <div class="fn-photo"><img src="hx-amb.webp" alt="Étudiant souriant assis dans un escalier, téléphone en main" loading="lazy" style="object-position:50% 40%"><a class="pcta" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener"><b>Devenir ambassadeur</b><span>Tu es en France après le TSA ? Réponds aux futurs candidats.</span><em>Remplir le questionnaire</em></a></div>
     <div class="tools fbar fsb" id="aF" role="group" aria-label="Filtrer" data-sent="Je cherche à contacter un(e) aîné(e) TSA issu(e) de la |p| qui a fait |e|, qui évolue dans le domaine |d| et qui vit à |v|">
       <select data-k="p" aria-label="Filtrer par promotion"></select>
       <select data-k="e" aria-label="Filtrer par école"></select>
@@ -2052,7 +2059,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="brail" id="aGrid">
       <div id="aCards" style="display:contents"></div>
       <div class="tm tintro" id="aEmpty"><h3>La liste arrive.</h3><p>Chaque ambassadeur sera présenté ici : son école, sa ville, sa promotion TSA et la façon de le contacter.</p></div>
-      <div class="tm tcta"><h3>Devenir ambassadeur</h3><p>Tu es en France après le TSA ? Partage ton parcours et accepte de répondre aux futurs candidats : une case à cocher dans le questionnaire.</p><a class="btn lg2" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener">Remplir le questionnaire</a></div>
     </div>
   </div>
 </section>
