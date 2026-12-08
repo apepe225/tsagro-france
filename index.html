@@ -1545,6 +1545,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight.mob .fc.on{z-index:30}
 /* badges : la situation tient sur une ligne, l'école reste visible en bas */
 .bd-sit{padding-right:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* budget : curseur min / max */
+.ec-bud{background:#fff;border:1px solid var(--line,#e3e3dd);border-radius:22px;padding:16px 18px 18px;margin:0 0 14px}
+.ec-bh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ec-bh b{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.02em}
+.ec-cur{display:inline-flex;background:#eef0f3;border-radius:99px;padding:3px}
+.ec-cur button{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px;color:#5e6366}
+.ec-cur button.on{background:var(--ink,#0a1430);color:#fff}
+.ec-rg{position:relative;height:30px;margin:0 11px}
+.ec-rt{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:99px;background:#dcdfe5}
+.ec-rt i{position:absolute;top:0;bottom:0;background:var(--blue,#1d5be6);border-radius:99px}
+.ec-rg input[type=range]{position:absolute;left:-11px;width:calc(100% + 22px);top:0;height:30px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.ec-rg input[type=range]::-webkit-slider-runnable-track{background:none;height:30px}
+.ec-rg input[type=range]::-moz-range-track{background:none}
+.ec-rg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;margin-top:3px;border-radius:50%;background:#fff;border:1px solid #c9ced6;box-shadow:0 2px 6px rgba(0,0,0,.22);cursor:grab}
+.ec-rg input[type=range]::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #c9ced6;box-shadow:0 2px 6px rgba(0,0,0,.22);cursor:grab}
+.ec-bi{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.ec-bi label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted,#5e6366);flex:1;min-width:0}
+.ec-bi input{font:inherit;font-size:15px;color:var(--ink,#0a1430);padding:10px 14px;border:1px solid #d4d8de;border-radius:99px;background:#fff;width:100%;min-width:0;text-align:center}
+.ec-bi label:last-child{align-items:flex-end}.ec-bi label:last-child input{text-align:center}
 </style>
 </head>
 <body>
@@ -1880,6 +1899,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
     <div class="tools">
       <input type="search" id="q" placeholder="Rechercher une école ou une ville" aria-label="Rechercher une école ou une ville">
+    </div>
+    <div class="ec-bud" id="ecBud">
+      <div class="ec-bh"><b>Budget par an</b><div class="ec-cur" role="group" aria-label="Devise"><button type="button" data-c="FCFA">FCFA</button><button type="button" data-c="EUR">€</button></div></div>
+      <div class="ec-rg"><div class="ec-rt"><i id="ecRf"></i></div><input type="range" id="ecR1" min="0" step="100" value="0" aria-label="Budget minimum"><input type="range" id="ecR2" min="0" step="100" aria-label="Budget maximum"></div>
+      <div class="ec-bi"><label>Minimum<input id="ecM1" inputmode="numeric" autocomplete="off"></label><label>Maximum<input id="ecM2" inputmode="numeric" autocomplete="off"></label></div>
     </div>
     <div class="ec-fbar" id="ecFbar"></div>
     <div class="ec-tool"><span class="ec-count" id="ecCount" aria-live="polite"></span><button type="button" class="mj-all" id="ecAll">Tout ouvrir</button></div>
@@ -2289,7 +2313,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   });
   var rows = document.getElementById('ecList'), q = document.getElementById('q');
   function norm(x){ return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  var CUR = 'FCFA', DSEL = [], F = {kind:'', city:[], st:'', ty:[], max:0}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
+  var CUR = 'FCFA', DSEL = [], F = {kind:'', city:[], st:'', ty:[], min:0, max:0}, SORT = {k:'fee', d:'asc'}, LASTCNT = {};
   function kindOf(x){ return /universit/i.test(x.n) ? 'Université' : 'Grande école'; }
   function render(){
     var term = norm(q.value.trim());
@@ -2312,7 +2336,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       if(fs.length) out.push({x:r.x, fs:fs});
     });
     function fv(r){ var v = 1e9; r.fs.forEach(function(f){ var d = r.x.fees[f.t]; if(d && d.f < v) v = d.f; }); return v; }
-    if(F.max){ out = out.filter(function(r){ return fv(r) <= F.max; }); }
+    if(F.min || F.max){ out = out.filter(function(r){ var v = fv(r); return (!F.min || (v < 1e9 && v >= F.min)) && (!F.max || v <= F.max); }); }
     out.sort(function(a,b){
       var d = 0;
       if(SORT.k === 'fee'){ var fa = fv(a), fb = fv(b); if((fa >= 1e9) !== (fb >= 1e9)) return fa >= 1e9 ? 1 : -1; d = fa - fb; }
@@ -2325,11 +2349,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
   var FLAB = {kind:'Grande école ou université', city:'Ville', st:'Statut', fee:'Frais / an', nf:'Formations', dom:'Spécialités'};
   function drawHead(){
+    if(window.__ecBud) window.__ecBud();
     var lab = {kind:F.kind || FLAB.kind, city:F.city.length ? (F.city.length > 1 ? F.city[0]+' +'+(F.city.length-1) : F.city[0]) : FLAB.city, st:F.st || FLAB.st,
-      fee:'Frais / an'+(CUR === 'EUR' ? ' (€)' : '')+(F.max ? ' ≤ '+nf.format(F.max)+' €' : (SORT.k === 'fee' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : '')),
+      fee:'Frais / an'+(CUR === 'EUR' ? ' (€)' : '')+(SORT.k === 'fee' ? (SORT.d === 'asc' ? ' ↑' : ' ↓') : ''),
       nf:(F.ty.length ? (F.ty.length > 1 ? F.ty.length+' types' : F.ty[0]) : 'Formations')+(SORT.k === 'nf' ? (SORT.d === 'asc' ? ' A-Z' : ' Z-A') : ''),
       dom:DSEL.length ? (DSEL.length > 1 ? DN[DSEL[0]]+' +'+(DSEL.length-1) : DN[DSEL[0]]) : FLAB.dom};
-    var act = {kind:!!F.kind, city:!!F.city.length, st:!!F.st, fee:(SORT.k === 'fee' && SORT.d === 'desc') || !!F.max, nf:SORT.k === 'nf' || !!F.ty.length, dom:!!DSEL.length};
+    var act = {kind:!!F.kind, city:!!F.city.length, st:!!F.st, fee:SORT.k === 'fee' && SORT.d === 'desc', nf:SORT.k === 'nf' || !!F.ty.length, dom:!!DSEL.length};
     document.querySelectorAll('.ec-fh').forEach(function(b){
       var k = b.getAttribute('data-f'); b.firstChild.textContent = lab[k]; b.classList.toggle('act', act[k]);
     });
@@ -2346,7 +2371,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     else if(k === 'st'){ [['','Toutes'],['Publique','Publique'],['Privée','Privée']].forEach(function(o){ add('st', o[0], o[1], '', F.st === o[0]); }); }
     else if(k === 'fee'){
       it.push({h:'Trier'}); add('fee','asc','Croissant','',SORT.k==='fee'&&SORT.d==='asc'); add('fee','desc','Décroissant','',SORT.k==='fee'&&SORT.d==='desc');
-      it.push({h:'Budget maximum par an'}); [[0,'Tous les budgets'],[2000,'Jusqu\'à 2 000 €'],[3000,'Jusqu\'à 3 000 €'],[4000,'Jusqu\'à 4 000 €'],[6000,'Jusqu\'à 6 000 €'],[10000,'Jusqu\'à 10 000 €']].forEach(function(o){ add('max', String(o[0]), o[1], o[0] ? '≈ '+nf.format(Math.round(o[0]*RATE/1000)*1000)+' FCFA' : '', F.max === o[0]); });
       it.push({h:'Devise'}); add('cur','FCFA','FCFA','',CUR==='FCFA'); add('cur','EUR','Euro (€)','',CUR==='EUR');
     }
     else if(k === 'nf'){
@@ -2356,6 +2380,41 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     else if(k === 'dom'){ add('dom','','Toutes','',!DSEL.length); DOMS.forEach(function(d){ if(LASTCNT[d[0]] || DSEL.indexOf(d[0]) > -1) add('dom', d[0], d[1], LASTCNT[d[0]] || 0, DSEL.indexOf(d[0]) > -1); }); }
     return it;
   }
+  /* --- curseur de budget (min / max) --- */
+  (function(){
+    var BM = 0;
+    var r1 = document.getElementById('ecR1'), r2 = document.getElementById('ecR2'), m1 = document.getElementById('ecM1'), m2 = document.getElementById('ecM2'), fill = document.getElementById('ecRf');
+    if(!r1) return;
+    function show(v, plus){ var t = CUR === 'EUR' ? nf.format(Math.round(v))+' €' : nf.format(Math.round(v*RATE/1000)*1000)+' FCFA'; return plus ? t.replace(/( €| FCFA)$/, '+$1') : t; }
+    function initBM(){
+      var bm = 0; S.forEach(function(x){ Object.keys(x.fees||{}).forEach(function(t){ var f = x.fees[t] && x.fees[t].f; if(f > bm) bm = f; }); });
+      BM = Math.max(1000, Math.ceil(bm/500)*500); r1.max = r2.max = BM; r1.value = 0; r2.value = BM;
+    }
+    function paintBud(){
+      if(!BM) initBM();
+      var a = +r1.value, b = +r2.value;
+      fill.style.left = (a/BM*100)+'%'; fill.style.right = (100 - b/BM*100)+'%';
+      if(document.activeElement !== m1) m1.value = show(a, false);
+      if(document.activeElement !== m2) m2.value = show(b, b >= BM);
+      document.querySelectorAll('#ecBud .ec-cur button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-c') === CUR); });
+    }
+    window.__ecBud = paintBud;
+    function apply(){ F.min = +r1.value; F.max = +r2.value >= BM ? 0 : +r2.value; render(); }
+    r1.addEventListener('input', function(){ if(+r1.value > +r2.value) r1.value = r2.value; apply(); });
+    r2.addEventListener('input', function(){ if(+r2.value < +r1.value) r2.value = r1.value; apply(); });
+    function parse(el, rv){
+      var n = parseFloat(String(el.value).replace(/[^\d]/g,'')); if(isNaN(n)){ paintBud(); return; }
+      var eur = CUR === 'EUR' ? n : n/RATE; rv.value = Math.max(0, Math.min(BM, Math.round(eur/100)*100));
+      if(+r1.value > +r2.value){ if(rv === r1) r1.value = r2.value; else r2.value = r1.value; }
+      el.blur(); apply();
+    }
+    [[m1,r1],[m2,r2]].forEach(function(p){
+      p[0].addEventListener('focus', function(){ p[0].select(); });
+      p[0].addEventListener('change', function(){ parse(p[0], p[1]); });
+      p[0].addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); parse(p[0], p[1]); } });
+    });
+    document.querySelector('#ecBud .ec-cur').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; CUR = b.getAttribute('data-c'); render(); });
+  })();
   var MENU = null, MBTN = null;
   function closeMenu(){ if(MENU){ MENU.remove(); MENU = null; } if(MBTN){ MBTN.setAttribute('aria-expanded','false'); MBTN = null; } }
   function openMenu(btn){
@@ -2379,7 +2438,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if(mi && MENU){
       var g = mi.getAttribute('data-g'), v = mi.getAttribute('data-v');
       if(g === 'cur'){ CUR = v; }
-      else if(g === 'max'){ F.max = +v || 0; }
       else if(g === 'fee' || g === 'nf'){ SORT = {k:g, d:v}; }
       else if(g === 'dom' || g === 'city' || g === 'ty'){
         var arr = g === 'dom' ? DSEL : F[g];
