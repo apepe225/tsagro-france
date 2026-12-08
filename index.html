@@ -3717,12 +3717,12 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function post(b){ return fetch('/api/modifier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {ok:false,err:'erreur'};}); }); }
   function askCode(id,msg){
     cur={id:id};
-    B.innerHTML='<p>Entre ton code secret (celui choisi dans le questionnaire) ou le code à 6 chiffres reçu par e-mail.</p><button type="button" class="ed-ml" id="edE">Recevoir un code par e-mail</button><label for="edC">Code</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
+    B.innerHTML='<p>Reçois un code à 6 chiffres par e-mail, puis saisis-le ci-dessous. Si tu avais choisi un code secret dans l’ancien questionnaire, il fonctionne toujours.</p><button type="button" class="ed-ml" id="edE">Recevoir un code par e-mail</button><label for="edC">Code</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
     ov.hidden=false; document.getElementById('edC').focus();
     document.getElementById('edX').onclick=close;
     document.getElementById('edE').onclick=function(){ var b=this,m=document.getElementById('edM'); b.disabled=true; m.textContent='Envoi…';
       post({id:id,action:'send'}).then(function(j){ if(j.ok){ m.textContent='Code envoyé à '+j.to+' (valable 10 minutes). Pense aux courriers indésirables.'; }
-        else { b.disabled=false; m.textContent=j.err==='pas d’e-mail'?'Aucune adresse e-mail enregistrée pour cette fiche : utilise ton code secret ou écris à l’administrateur.':(j.err==='patiente une minute'?'Un code vient d’être envoyé : patiente une minute.':'Envoi impossible pour le moment.'); } }); };
+        else { b.disabled=false; m.textContent=j.err==='pas d’e-mail'?'Aucune adresse e-mail enregistrée pour cette fiche : écris à l’administrateur.':(j.err==='patiente une minute'?'Un code vient d’être envoyé : patiente une minute.':'Envoi impossible pour le moment.'); } }); };
     document.getElementById('edV').onclick=function(){ var c=document.getElementById('edC').value; this.disabled=true;
       post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } form(f); }); };
   }
