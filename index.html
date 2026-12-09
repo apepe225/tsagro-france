@@ -1568,6 +1568,12 @@ html.ios2d .bd-cl .cp{animation:none!important;opacity:0}
 html.ios2d .bd-cl .cp0,html.ios2d .bdg.open .bd-cl .cp0{opacity:1}
 html.ios2d .bdg.open .bd-cl .cp8{opacity:0}
 html.ios2d .bd-k::after{display:none}
+/* iOS : pas de filtre/masque/balancement continu (WebKit ne repeint pas les photos du badge) */
+html.ios2d .bd-sw{animation:none}
+html.ios2d .bd-f{filter:none;-webkit-filter:none}
+html.ios2d .bd-fi{-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.16),0 14px 22px -6px rgba(10,30,36,.32),0 2px 4px rgba(10,30,36,.25);-webkit-transform:translateZ(0)}
+html.ios2d .bd-ph{-webkit-transform:translateZ(0);isolation:isolate}
+html.ios2d .bd-fi::after{display:none}
 </style>
 </head>
 <body>
