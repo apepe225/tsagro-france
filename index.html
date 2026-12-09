@@ -1574,6 +1574,9 @@ html.ios2d .bd-f{filter:none;-webkit-filter:none}
 html.ios2d .bd-fi{-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.16),0 14px 22px -6px rgba(10,30,36,.32),0 2px 4px rgba(10,30,36,.25);-webkit-transform:translateZ(0)}
 html.ios2d .bd-ph{-webkit-transform:translateZ(0);isolation:isolate}
 html.ios2d .bd-fi::after{display:none}
+.bd-pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:26px;display:block;-webkit-user-drag:none;user-select:none}
+html.ios2d .bd-ph{overflow:visible}
+html.ios2d .bd-pi{-webkit-transform:translateZ(0);transform:translateZ(0)}
 </style>
 </head>
 <body>
@@ -2979,7 +2982,7 @@ html.ios2d .bd-fi::after{display:none}
       '<span class="bd-cl bk" aria-hidden="true"><img class="cp cp0" src="cp-0.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp1" src="cp-1.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp2" src="cp-2.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp3" src="cp-3.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp4" src="cp-4.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp5" src="cp-5.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp6" src="cp-6.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp7" src="cp-7.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp8" src="cp-8.webp" alt="" width="63" height="173" draggable="false"></span><span class="bd-cl fr" aria-hidden="true"><img class="st" src="cs.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp0" src="cp-0.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp1" src="cp-1.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp2" src="cp-2.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp3" src="cp-3.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp4" src="cp-4.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp5" src="cp-5.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp6" src="cp-6.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp7" src="cp-7.webp" alt="" width="63" height="173" draggable="false"><img class="cp cp8" src="cp-8.webp" alt="" width="63" height="173" draggable="false"></span>'+
       '<div class="bd-card">'+
       '<button type="button" class="bd-f bd-front" aria-expanded="false" aria-label="Retourner le badge de '+a(t.n)+'"><span class="bd-fi">'+
-        '<span class="bd-ph"'+(ph?' style="background-image:url('+a(ph)+')"':'')+'>'+(ph?'':'<em aria-hidden="true">'+a(String(t.n||'?').charAt(0))+'</em>')+'</span>'+
+        '<span class="bd-ph">'+(ph?'<img class="bd-pi" src="'+a(ph)+'" alt="" decoding="sync" loading="eager" draggable="false">':'<em aria-hidden="true">'+a(String(t.n||'?').charAt(0))+'</em>')+'</span>'+
         '<span class="bd-id"><span class="bd-fn">'+a(parts.join(' '))+'</span><span class="bd-ln">'+a(tc(ln.join(' ')))+'</span></span>'+
         (pr?'<span class="bd-role">'+a(pr)+'</span>':'')+(st?'<span class="bd-sit">'+a(st)+'</span>':'')+(sc?'<span class="bd-sch">'+a(sc)+'</span>':'')+
         '<span class="bd-fl" aria-hidden="true">'+icon+'</span></span><span class="bd-ring"></span></button>'+
