@@ -132,8 +132,11 @@ async function hex(str){ const b=await crypto.subtle.digest('SHA-256',new TextEn
 export async function hashCode(env,id,code){ return hex((env.EDIT_SECRET||'tsagro')+'|'+id+'|'+String(code||'').trim().toLowerCase()); }
 // code de secours (pour les fiches sans code choisi) : dérivé de l'identifiant, communiqué par l'administrateur
 export async function derivedCode(env,id){ if(!env.EDIT_SECRET) return ''; return (await hex('D|'+env.EDIT_SECRET+'|'+id)).slice(0,6); }
+// codes choisis pour des fiches écrites dans le site (seule l'empreinte est conservée)
+const STATIC_CODES={'st-kouassi-salomon-konan':'602558ca514b9c04804850b1d0780ea5296f4b845ae65c5c5c0f9112ca9cdfec'};
 export async function codeOk(env,rec,id,code){
   const c=String(code||'').trim().toLowerCase(); if(c.length<4) return false;
+  if(typeof id==='string'&&STATIC_CODES[id]&&STATIC_CODES[id]===await hex('S|tsagro|'+id+'|'+c)) return true;
   if(rec&&rec._h&&rec._h===await hashCode(env,id,c)) return true;
   const d=await derivedCode(env,id); return !!d&&c===d;
 }
