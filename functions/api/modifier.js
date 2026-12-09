@@ -15,7 +15,8 @@ export async function onRequestPost({ request, env }) {
   // délai fixe pour freiner les essais en série
   await new Promise(r => setTimeout(r, 400));
   if (b.action === 'send') {
-    const mail = rec && rec._e;
+    let mail = rec && rec._e;
+    if (stat) { try { mail = String(JSON.parse(env.EDIT_EMAILS || '{}')[raw] || '').trim().toLowerCase(); } catch (e) { mail = ''; } if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) mail = ''; } // fiches écrites dans le site : adresses dans la variable EDIT_EMAILS (JSON {"st-…":"mail"}), jamais dans le code
     if (!mail) return J({ ok: false, err: 'pas d’e-mail' }, 404);
     if (await env.TEMOIGNAGES.get('r:' + id)) return J({ ok: false, err: 'patiente une minute' }, 429);
     await env.TEMOIGNAGES.put('r:' + id, '1', { expirationTtl: 60 });
@@ -24,7 +25,7 @@ export async function onRequestPost({ request, env }) {
     const [u, d] = mail.split('@');
     return J({ ok: true, to: u.slice(0, 2) + '***@' + d });
   }
-  if ((!stat && !rec) || !((await codeOk(env, rec, id, b.code)) || (!stat && await mailCodeOk(env, id, b.code)))) return J({ ok: false, err: 'code incorrect' }, 403);
+  if ((!stat && !rec) || !((await codeOk(env, rec, id, b.code)) || (await mailCodeOk(env, id, b.code)))) return J({ ok: false, err: 'code incorrect' }, 403);
   const cur = (await env.TEMOIGNAGES.get('o:' + id, 'json')) || {};
   const base = rec || {};
   if (!b.patch) return J({ ok: true, f: { q: cur.q != null ? cur.q : base.q, dif: cur.dif != null ? cur.dif : base.dif, con: cur.con != null ? cur.con : base.con } });
