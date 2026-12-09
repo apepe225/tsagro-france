@@ -1555,19 +1555,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pcta em{font-style:normal;font-size:12px;font-weight:700;text-align:center;background:var(--lime);color:var(--lime-ink);border-radius:99px;padding:8px 6px}
 @media(max-width:560px){.pcta{top:10px;right:10px;width:132px;padding:12px;border-radius:18px}.pcta span{display:none}.pcta b{font-size:15px}.pcta em{font-size:11px;padding:7px 4px}}
 /* iPhone/iPad : WebKit gère mal le retournement 3D (attache qui disparaît) -> retournement à plat, attache toujours visible */
-html.ios2d .bd-k{perspective:none}
-html.ios2d .bd-card{transform-style:flat;-webkit-transform-style:flat;transition:none}
-html.ios2d .bdg.open .bd-card{transform:none}
-html.ios2d .bd-back{transform:none}
-html.ios2d .bd-f{-webkit-backface-visibility:visible;backface-visibility:visible}
-html.ios2d .bd-front{visibility:visible;transition:none}
-html.ios2d .bdg.open .bd-front{visibility:hidden}
-html.ios2d .bd-back{visibility:hidden;transition:none}
-html.ios2d .bdg.open .bd-back{visibility:visible}
-html.ios2d .bd-cl .cp{animation:none!important;opacity:0}
-html.ios2d .bd-cl .cp0,html.ios2d .bdg.open .bd-cl .cp0{opacity:1}
-html.ios2d .bdg.open .bd-cl .cp8{opacity:0}
-html.ios2d .bd-k::after{display:none}
+html.ios2d:not(.b3d) .bd-k{perspective:none}
+html.ios2d:not(.b3d) .bd-card{transform-style:flat;-webkit-transform-style:flat;transition:none}
+html.ios2d:not(.b3d) .bdg.open .bd-card{transform:none}
+html.ios2d:not(.b3d) .bd-back{transform:none}
+html.ios2d:not(.b3d) .bd-f{-webkit-backface-visibility:visible;backface-visibility:visible}
+html.ios2d:not(.b3d) .bd-front{visibility:visible;transition:none}
+html.ios2d:not(.b3d) .bdg.open .bd-front{visibility:hidden}
+html.ios2d:not(.b3d) .bd-back{visibility:hidden;transition:none}
+html.ios2d:not(.b3d) .bdg.open .bd-back{visibility:visible}
+html.ios2d:not(.b3d) .bd-cl .cp{animation:none!important;opacity:0}
+html.ios2d:not(.b3d) .bd-cl .cp0,html.ios2d:not(.b3d) .bdg.open .bd-cl .cp0{opacity:1}
+html.ios2d:not(.b3d) .bdg.open .bd-cl .cp8{opacity:0}
+html.ios2d:not(.b3d) .bd-k::after{display:none}
 /* iOS : pas de filtre/masque/balancement continu (WebKit ne repeint pas les photos du badge) */
 html.ios2d .bd-sw{animation:none}
 html.ios2d .bd-f{filter:none;-webkit-filter:none}
@@ -3020,7 +3020,7 @@ html.ios2d .bd-fi::after{display:none}
       if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var cn=navigator.connection||{}; if(cn.saveData||(navigator.deviceMemory&&navigator.deviceMemory<2)) return;
       /* iPhone/iPad : WebKit peint mal les badges (photos incomplètes) avec le rendu 3D, on reste sur le rendu 2D */
-      if(/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)) return;
+      if(/[?&]2d\b/.test(location.search)) return;
       var t=document.createElement('canvas'); if(!(t.getContext('webgl2')||t.getContext('webgl'))) return;
       var loading=false;
       function load(){ if(loading) return; loading=true; var sc=document.createElement('script'); sc.src='badge3d.js'; sc.async=true; sc.onload=function(){ if(window.TSA3D) window.TSA3D.start(''); }; document.head.appendChild(sc); }
