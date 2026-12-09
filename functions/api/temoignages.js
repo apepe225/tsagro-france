@@ -16,6 +16,12 @@ export async function onRequestGet({ env }) {
     cursor = l.list_complete ? null : l.cursor;
   } while (cursor);
   out.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  // photos ajoutées à la main par l'administrateur (sans code de la personne) : appliquées seulement si UNE seule fiche porte ce prénom
+  const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  for (const m of [{ re: /^stephanie\b/, photo: '/photo-stephanie.jpg' }]) {
+    const hit = out.filter(r => m.re.test(norm(r.n)));
+    if (hit.length === 1 && !String(hit[0].photo || '').includes('?v=')) hit[0].photo = m.photo;
+  }
   // modifications des fiches écrites à la main (identifiants st-…)
   const ov = {};
   let c2;
