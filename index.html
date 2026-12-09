@@ -1509,6 +1509,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
 .ed-box label{display:block;margin:10px 0 4px;font-size:12.5px;font-weight:700}
 .ed-box input,.ed-box textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cfd6e4;border-radius:12px;font:inherit;font-size:15px}
 .ed-box textarea{min-height:90px;resize:vertical}
+.ed-pv img{display:block;width:96px;height:96px;object-fit:cover;border-radius:12px;margin-top:8px}
 .ed-row{display:flex;gap:8px;margin-top:14px}.ed-row button{flex:1;padding:12px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer}
 .ed-ok{background:#0a1430;color:#fff}.ed-no{background:#eef1f6;color:#0a1430}
 .ed-msg{margin-top:10px;font-size:13px;color:#c2410c;min-height:1em}
@@ -3731,10 +3732,20 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } form(f); }); };
   }
   function form(f){
-    B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea><div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
+    B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea>'+(typeof cur.id==='number'?'<label for="edp">Ma photo (facultatif)</label><input type="file" id="edp" accept="image/*"><div class="ed-pv" id="edPv"></div>':'')+'<div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
     document.getElementById('edX').onclick=close;
+    var newPhoto='', fp=document.getElementById('edp');
+    if(fp) fp.onchange=function(){ var fl=fp.files&&fp.files[0], m=document.getElementById('edM'), pv=document.getElementById('edPv'); newPhoto=''; pv.innerHTML=''; if(!fl) return; m.textContent='';
+      var img=new Image(), u=URL.createObjectURL(fl);
+      img.onload=function(){ var k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); newPhoto=c.toDataURL('image/jpeg',0.85);
+        if(newPhoto.length>900000) newPhoto=c.toDataURL('image/jpeg',0.7);
+        pv.innerHTML='<img alt="" src="'+newPhoto+'">'; };
+      img.onerror=function(){ URL.revokeObjectURL(u); fp.value=''; m.textContent='Cette image ne peut pas être lue : essaie un fichier JPG ou PNG.'; };
+      img.src=u; };
     document.getElementById('edS').onclick=function(){ var btn=this; btn.disabled=true;
-      post({id:cur.id,code:cur.code,patch:{q:document.getElementById('edq').value,dif:document.getElementById('edd').value,con:document.getElementById('edn').value}}).then(function(j){
+      var patch={q:document.getElementById('edq').value,dif:document.getElementById('edd').value,con:document.getElementById('edn').value}; if(newPhoto) patch.photo=newPhoto;
+      post({id:cur.id,code:cur.code,patch:patch}).then(function(j){
         if(j.ok){ B.innerHTML='<p><b>C\'est enregistré.</b> Recharge la page pour voir ta fiche à jour.</p><div class="ed-row"><button class="ed-ok" type="button" id="edX">Fermer</button></div>'; document.getElementById('edX').onclick=function(){ close(); location.reload(); }; }
         else { btn.disabled=false; document.getElementById('edM').textContent='Enregistrement impossible : '+(j.err||'erreur'); } }); };
   }

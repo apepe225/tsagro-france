@@ -9,6 +9,7 @@ export async function onRequestGet({ env }) {
       if (r) {
         const o = await env.TEMOIGNAGES.get('o:' + r.id, 'json');
         if (o) for (const f of ['q', 'dif', 'con']) if (typeof o[f] === 'string') r[f] = o[f];
+        if (o && o.ph) r.photo = '/api/photo/' + r.id + '?v=' + o.ph;
         delete r._att; delete r._h; delete r._e; out.push(r);
       }
     }

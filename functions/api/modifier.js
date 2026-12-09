@@ -30,6 +30,14 @@ export async function onRequestPost({ request, env }) {
   const base = rec || {};
   if (!b.patch) return J({ ok: true, f: { q: cur.q != null ? cur.q : base.q, dif: cur.dif != null ? cur.dif : base.dif, con: cur.con != null ? cur.con : base.con } });
   const next = { ...cur };
+  // photo (fiches du questionnaire seulement) : JPEG réduit par le navigateur, 700 Ko maximum
+  if (!stat && typeof b.patch.photo === 'string' && b.patch.photo) {
+    const m = /^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/.exec(b.patch.photo);
+    let bin = null; try { bin = m && Uint8Array.from(atob(m[1]), c => c.charCodeAt(0)); } catch (e) {}
+    if (!bin || bin.length > 700000 || bin[0] !== 0xFF || bin[1] !== 0xD8 || bin[2] !== 0xFF) return J({ ok: false, err: 'photo invalide' }, 400);
+    await env.TEMOIGNAGES.put('p:' + id, bin);
+    next.ph = Date.now();
+  }
   for (const k of Object.keys(FIELDS)) if (typeof b.patch[k] === 'string') next[k] = b.patch[k].trim().slice(0, FIELDS[k]);
   next.ts = new Date().toISOString();
   await env.TEMOIGNAGES.put('o:' + id, JSON.stringify(next));
