@@ -3040,7 +3040,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     ];
     var box=document.getElementById('tCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-    function sec(h,t,who){return '<div><h5>'+h+'</h5>'+(t?'<p>'+esc(t)+'</p>':'<p class="todo">À compléter avec '+esc(who)+'</p>')+'</div>';}
+    function sec(h,t,who){return t?'<div><h5>'+h+'</h5><p>'+esc(t)+'</p></div>':'';}
     function backT(t,home){ var first=t.n.split(' ')[0];
       return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(t.id?'<button type="button" class="bd-edit" data-id="'+t.id+'">✎ Modifier ma fiche</button>':'')+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
     function drawT(){ box.innerHTML=T.map(function(t,i){ return tsaBadge(t,i,'t',backT(t)); }).join(''); }
