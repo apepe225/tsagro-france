@@ -1577,6 +1577,9 @@ html.ios2d .bd-fi::after{display:none}
 .bd-pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:26px;display:block;-webkit-user-drag:none;user-select:none}
 html.ios2d .bd-ph{overflow:visible}
 html.ios2d .bd-pi{-webkit-transform:translateZ(0);transform:translateZ(0)}
+/* 3D : face visible choisie selon l'angle (WebKit ignore backface-visibility -> recto en miroir) */
+html.b3d .bdg.flb .bd-front{visibility:hidden!important}
+html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 </style>
 </head>
 <body>
