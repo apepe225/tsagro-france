@@ -1613,6 +1613,35 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .of-add button:disabled{opacity:.55;cursor:wait}
 .of-prop{border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 18px;font:600 15px var(--font);color:var(--ink);cursor:pointer}
 .of-prop:hover{background:#0a1430;color:#fff}
+
+/* Offres : cartes, tags, voir plus / moins */
+#ofList .ec-go{display:inline-flex!important;background:var(--ink)!important;color:#fff!important;text-decoration:none;border-radius:999px;padding:5px 5px 5px 14px!important;gap:10px}
+#ofList .ec-go i{display:grid!important}
+.of-tags{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;font-style:normal}
+.of-t{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#eef2fb;color:#34406a;font:600 12px var(--font);letter-spacing:0}
+.of-t.of-s{background:#f1f9c6;color:#3b4a00}
+.of-more{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.of-mb{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 20px 8px 8px;font:600 15px var(--font);cursor:pointer;transition:transform .2s,background .2s}
+.of-mb:hover{transform:translateY(-2px);background:#0a1430;color:#fff}
+.of-mb i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-size:20px;font-weight:700;line-height:1}
+.of-mb[hidden]{display:none}
+.of-mc{flex-basis:100%;text-align:center;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){
+  #ofList .ec-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:18px 16px;margin:0 0 12px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(10,20,48,.05)}
+  #ofList .ec-r td.ec-c1{flex:1 1 100%}
+  #ofList .ec-r td.ec-c2,#ofList .ec-r td.ec-c3,#ofList .ec-r td.ec-c5{flex:0 0 auto;font-size:13px}
+  #ofList .ec-r td.ec-c2::before,#ofList .ec-r td.ec-c3::before,#ofList .ec-r td.ec-c5::before{display:none}
+  #ofList .ec-r td.ec-c2{color:var(--muted)}
+  #ofList .ec-r td.ec-c4{flex:1 1 100%;font-size:13px;color:var(--muted)}
+  #ofList .ec-r td.ec-c4::before{display:none}
+  #ofList .ec-r td.ec-c5{margin-left:auto}
+  #ofList .ec-r td.ec-c6{flex:1 1 100%;margin-top:4px}
+  #ofList .ec-go{display:flex!important;width:100%;box-sizing:border-box;justify-content:space-between;align-items:center;background:var(--ink)!important;color:#fff!important;text-decoration:none;border-radius:999px;padding:8px 8px 8px 18px!important;font-size:14px;gap:10px}
+  #ofList .ec-go i{display:grid!important}
+  #ofList .ec-empty{display:block;padding:20px 0}
+  #ofList .ec-empty td{display:block}
+  #ofF select{flex:1 1 calc(50% - 6px)}
+}
 </style>
 </head>
 <body>
@@ -1986,6 +2015,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     </div>
     <div class="tools fbar" id="ofF" role="group" aria-label="Filtrer les offres">
       <select data-k="c" aria-label="Filtrer par contrat"></select>
+      <select data-k="e" aria-label="Filtrer par entreprise"></select>
       <select data-k="v" aria-label="Filtrer par ville"></select>
       <select data-k="d" aria-label="Filtrer par domaine"></select>
       <button type="button" class="fx" id="ofX" hidden>Réinitialiser</button>
@@ -1993,9 +2023,10 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div id="ofChip"></div>
     <div class="ec-tool"><span class="ec-count" id="ofCount" aria-live="polite"></span></div>
     <div class="ec-wrap"><table class="ec-tb"><thead><tr><th>Poste</th><th>Ville</th><th>Contrat</th><th>Domaine</th><th>Publiée</th><th></th></tr></thead><tbody id="ofList"></tbody></table></div>
+    <div class="of-more" id="ofMore" hidden><button type="button" class="of-mb" id="ofPlus"><i>+</i><span>Voir plus</span></button><button type="button" class="of-mb of-mm" id="ofMoins" hidden><i>−</i><span>Voir moins</span></button><span class="of-mc" id="ofMc"></span></div>
     <div class="of-add" id="ofAdd">
       <h3>Tu as trouvé une offre ?</h3>
-      <p>Colle le lien de l'annonce : on lit la page et on pré-remplit la fiche. Vérifie les champs, puis ajoute l'offre pour aider les autres. Seules les offres de niveau bac+4 minimum, dans le domaine agro, sont acceptées.</p>
+      <p>Colle le lien de l'annonce : on lit la page et on pré-remplit la fiche. Entreprise, ville, contrat, durée, salaire et domaine sont lus automatiquement. Vérifie, corrige si besoin, puis ajoute l'offre pour aider les autres.</p>
       <p><b>Astuce :</b> les liens LinkedIn et Indeed ne peuvent pas être lus automatiquement. Va plutôt chercher l'offre sur le site de l'entreprise elle-même et colle ce lien-là.</p>
       <div class="of-row"><input type="url" id="ofU" placeholder="https://… lien de l'offre" aria-label="Lien de l'offre" autocomplete="off"><button type="button" class="of-all" id="ofRead" style="margin:0">Lire le lien</button></div>
       <div id="ofForm" hidden>
@@ -2004,8 +2035,10 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
           <input type="text" id="ofE" placeholder="Entreprise" aria-label="Entreprise" maxlength="80">
           <input type="text" id="ofV" placeholder="Ville" aria-label="Ville" maxlength="80">
           <select id="ofC" aria-label="Type de contrat"><option>Stage</option><option>Alternance</option><option>CDI</option><option>CDD</option><option>Emploi</option></select>
+          <input type="text" id="ofDu" placeholder="Durée (ex. 6 mois)" aria-label="Durée" maxlength="30">
+          <input type="text" id="ofS" placeholder="Salaire / gratification" aria-label="Salaire" maxlength="40">
+          <select id="ofD" class="w2" aria-label="Domaine"><option value="">Domaine (détecté automatiquement)</option></select>
         </div>
-        <label class="of-ck"><input type="checkbox" id="ofN4"><span>Je confirme que cette offre vise un niveau bac+4 minimum (ingénieur, master) et correspond au domaine agro.</span></label>
         <button type="button" class="of-all" id="ofSend" style="margin:0">Ajouter l'offre</button>
       </div>
       <p id="ofMsg" role="status" aria-live="polite"></p>
@@ -3915,11 +3948,11 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   var OFFRES = [];
   var rows=document.getElementById('ofList'); if(!rows) return;
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var F={c:'',v:'',d:'',r:''}, Q='';
-  var LAB={c:['Tous les contrats','c'],v:['Toutes les villes','v'],d:['Tous les domaines','d']};
+  var F={c:'',e:'',v:'',d:'',r:''}, Q='', SHOWN=10, STEP=10;
+  var LAB={c:['Tous les contrats','c'],e:['Toutes les entreprises','e'],v:['Toutes les villes','v'],d:['Tous les domaines','d']};
   function uniq(k){ var u={}; OFFRES.forEach(function(o){ if(o[k]) u[o[k]]=1; }); return Object.keys(u).sort(function(a,b){return a.localeCompare(b,'fr');}); }
   function fillSel(){
-    ['c','v','d'].forEach(function(k){
+    ['c','e','v','d'].forEach(function(k){
       var el=document.querySelector('#ofF select[data-k="'+k+'"]'); var l=uniq(k);
       el.innerHTML='<option value="">'+LAB[k][0]+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');
       el.value=F[k]; el.disabled=!l.length;
@@ -3933,25 +3966,32 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function paint(){
     var q=Q.toLowerCase();
     var out=OFFRES.filter(function(o){
-      return (!F.c||o.c===F.c)&&(!F.v||o.v===F.v)&&(!F.d||o.d===F.d)&&(!F.r||o._r===F.r)&&(!q||[o.t,o.e,o.v].join(' ').toLowerCase().indexOf(q)>=0);
+      return (!F.c||o.c===F.c)&&(!F.e||o.e===F.e)&&(!F.v||o.v===F.v)&&(!F.d||o.d===F.d)&&(!F.r||o._r===F.r)&&(!q||[o.t,o.e,o.v].join(' ').toLowerCase().indexOf(q)>=0);
     }).sort(function(a,b){ return String(b.dt||'').localeCompare(String(a.dt||'')); });
     document.getElementById('ofCount').textContent=OFFRES.length?(out.length+' offre'+(out.length>1?'s':'')):'';
-    document.getElementById('ofX').hidden=!(F.c||F.v||F.d||F.r||Q);
+    document.getElementById('ofX').hidden=!(F.c||F.e||F.v||F.d||F.r||Q);
     var ch=document.getElementById('ofChip'); if(ch){ ch.innerHTML=F.r?'<span class="of-chip">Région : '+esc(F.r)+' <button type="button" id="ofChipX" aria-label="Retirer le filtre région">×</button></span>':''; var cx=document.getElementById('ofChipX'); if(cx) cx.onclick=function(){ setRegion(''); }; }
     if(window.__ofMapSync) window.__ofMapSync();
-    rows.innerHTML=out.length?out.map(function(o){
+    var vis=out.slice(0,SHOWN);
+    rows.innerHTML=out.length?vis.map(function(o){
+      var tags=(o.du?'<span class="of-t">'+esc(o.du)+'</span>':'')+(o.s?'<span class="of-t of-s">'+esc(o.s)+'</span>':'');
       return '<tr class="ec-r" tabindex="0">'
-        +'<td class="ec-c1"><div class="ec-nm"><span><b>'+esc(o.t)+'</b><small>'+esc(o.e)+'</small></span></div></td>'
+        +'<td class="ec-c1"><div class="ec-nm"><span><b>'+esc(o.t)+'</b><small>'+esc(o.e)+'</small>'+(tags?'<em class="of-tags">'+tags+'</em>':'')+'</span></div></td>'
         +'<td class="ec-c2" data-l="Ville">'+esc(o.v)+'</td>'
         +'<td class="ec-c3" data-l="Contrat"><span class="badge pub">'+esc(o.c)+'</span></td>'
         +'<td class="ec-c4" data-l="Domaine">'+(o.d?'<div class="ec-sp"><span>'+esc(o.d)+'</span></div>':'')+'</td>'
         +'<td class="ec-c5 ec-nf" data-l="Publiée">'+esc(fdate(o.dt))+'</td>'
         +'<td class="ec-c6">'+(o.u?'<a class="ec-go" href="'+esc(o.u)+'" target="_blank" rel="noopener">Voir l\'offre <i>→</i></a>':'')+'</td></tr>';
     }).join(''):'<tr class="ec-empty"><td colspan="6">'+(OFFRES.length?'Aucune offre avec ces filtres.':'Les premières offres arrivent bientôt. Cette page se remplit au fur et à mesure.')+'</td></tr>';
+    var mo=document.getElementById('ofMore'); mo.hidden=out.length<=STEP;
+    document.getElementById('ofPlus').hidden=SHOWN>=out.length; document.getElementById('ofMoins').hidden=SHOWN<=STEP;
+    document.getElementById('ofMc').textContent=out.length>STEP?(Math.min(SHOWN,out.length)+' sur '+out.length):'';
   }
-  document.getElementById('ofF').addEventListener('change',function(e){ var k=e.target.getAttribute('data-k'); if(k){ F[k]=e.target.value; paint(); } });
-  document.getElementById('ofQ').addEventListener('input',function(e){ Q=e.target.value.trim(); paint(); });
-  document.getElementById('ofX').addEventListener('click',function(){ F={c:'',v:'',d:'',r:''}; Q=''; document.getElementById('ofQ').value=''; fillSel(); paint(); });
+  document.getElementById('ofPlus').addEventListener('click',function(){ SHOWN+=STEP; paint(); });
+  document.getElementById('ofMoins').addEventListener('click',function(){ SHOWN=STEP; paint(); var t=document.getElementById('ofCount'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); });
+  document.getElementById('ofF').addEventListener('change',function(e){ var k=e.target.getAttribute('data-k'); if(k){ F[k]=e.target.value; SHOWN=STEP; paint(); } });
+  document.getElementById('ofQ').addEventListener('input',function(e){ Q=e.target.value.trim(); SHOWN=STEP; paint(); });
+  document.getElementById('ofX').addEventListener('click',function(){ F={c:'',e:'',v:'',d:'',r:''}; Q=''; SHOWN=STEP; document.getElementById('ofQ').value=''; fillSel(); paint(); });
 
   /* --- carte des offres : régions colorées selon le nombre d'offres, clic = filtre --- */
   var GEO=null, RPATH={}, RNAMES=[];
@@ -3964,7 +4004,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     for(var j=0;j<RNAMES.length;j++) if(h.indexOf(nrm(RNAMES[j]))>=0) return RNAMES[j];
     return '';
   }
-  function setRegion(r){ F.r=r; paint(); if(r){ var t=document.getElementById('ofCount'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); } }
+  function setRegion(r){ F.r=r; SHOWN=STEP; paint(); if(r){ var t=document.getElementById('ofCount'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); } }
   function drawMap(){
     var box=document.getElementById('ofMapBox'), svg=document.getElementById('ofMap'), panel=document.getElementById('ofPanel'); if(!box||!svg||!OFFRES.length) return;
     function go(){
@@ -4028,6 +4068,8 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 
   /* --- proposer une offre : lire un lien, puis ajouter --- */
   (function(){
+    var DOMN=['Productions végétales','Productions animales','Agroalimentaire','Qualité et sécurité','R&D et innovation','Supply chain et achats','Marketing et communication','Commercial et vente','Data et digital','Production et industrie','Finance, RH et gestion','Conseil'];
+    var sd=document.getElementById('ofD'); DOMN.forEach(function(n){ var o=document.createElement('option'); o.textContent=n; sd.appendChild(o); });
     var u=document.getElementById('ofU'), rd=document.getElementById('ofRead'), fm=document.getElementById('ofForm'), msg=document.getElementById('ofMsg'), send=document.getElementById('ofSend'), cur={};
     if(!u||!rd) return;
     function say(t,k){ msg.textContent=t||''; msg.className=k||''; }
@@ -4041,16 +4083,17 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
         if(d.error){ say(d.error,'err'); return; }
         cur=d.offre||{}; cur.u=cur.u||v;
         document.getElementById('ofT').value=cur.t||''; document.getElementById('ofE').value=cur.e||''; document.getElementById('ofV').value=cur.v||'';
+        document.getElementById('ofDu').value=cur.du||''; document.getElementById('ofS').value=cur.s||''; document.getElementById('ofD').value=cur.d||'';
         document.getElementById('ofC').value=['Stage','Alternance','CDI','CDD','Emploi'].indexOf(cur.c)>-1?cur.c:'Stage';
         fm.hidden=false; say(d.note||'Vérifie les informations, corrige-les si besoin, puis ajoute l\'offre.', d.note?'err':'');
       }).catch(function(){ rd.disabled=false; say('Impossible de lire le lien pour le moment.','err'); });
     });
     send.addEventListener('click',function(){
       send.disabled=true; say('Ajout en cours…');
-      post({action:'ajouter',u:cur.u||u.value.trim(),n4:document.getElementById('ofN4').checked,offre:{t:document.getElementById('ofT').value,e:document.getElementById('ofE').value,v:document.getElementById('ofV').value,c:document.getElementById('ofC').value,dt:cur.dt||''}}).then(function(d){
+      post({action:'ajouter',u:cur.u||u.value.trim(),offre:{du:document.getElementById('ofDu').value,s:document.getElementById('ofS').value,d:document.getElementById('ofD').value,t:document.getElementById('ofT').value,e:document.getElementById('ofE').value,v:document.getElementById('ofV').value,c:document.getElementById('ofC').value,dt:cur.dt||''}}).then(function(d){
         send.disabled=false;
         if(d.error){ say(d.error,'err'); return; }
-        say('Merci ! L\'offre est ajoutée à la liste.','ok'); fm.hidden=true; u.value=''; document.getElementById('ofN4').checked=false; cur={};
+        say('Merci ! L\'offre est ajoutée à la liste.','ok'); fm.hidden=true; u.value=''; cur={};
         if(window.__ofLoad) window.__ofLoad();
       }).catch(function(){ send.disabled=false; say('L\'ajout a échoué. Réessaie dans un instant.','err'); });
     });

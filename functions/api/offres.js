@@ -37,14 +37,53 @@ const pt = (lon, lat) => (isFinite(lon) && isFinite(lat) && lon && lat) ? [r3(lo
 const clean = x => String(x || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 const DOMS = [
-  ['Productions végétales', /végétal|vegetal|cultur|semence|céréal|cereal|maraîch|horti|vigne|viticol|fruit|légume|phyto|grandes cultures|agronom/i],
-  ['Productions animales', /élevage|elevage|animal|bovin|porcin|volaille|laiti|avicol/i],
-  ['Agroalimentaire', /agroalimentaire|agro-alimentaire|aliment|industrie alimentaire|production alimentaire|boulang|viande|brasser/i],
-  ['Qualité et sécurité', /qualité|qualite|sécurité alimentaire|hygiène|haccp|réglementaire|r&d/i],
-  ['Supply chain et achats', /supply|logisti|achat|approvision|planification/i],
-  ['Conseil et commerce', /conseil|commercial|technico|vente|business/i],
+  ['Productions végétales', /végétal|vegetal|cultur|semence|céréal|cereal|maraîch|horti|vigne|viticol|fruit|légume|phyto|grandes cultures|agronom|sol\b|engrais/gi],
+  ['Productions animales', /élevage|elevage|animal|bovin|porcin|volaille|laiti|avicol|nutrition animale|aquacul/gi],
+  ['Agroalimentaire', /agroalimentaire|agro-alimentaire|aliment|industrie alimentaire|production alimentaire|boulang|viande|brasser|boisson|laiterie|fromag|biscuit|conserv/gi],
+  ['Qualité et sécurité', /qualité|qualite|sécurité alimentaire|hygiène|haccp|réglementaire|reglementaire|conformité|audit|certification|\bhse\b|\bqhse\b/gi],
+  ['R&D et innovation', /\br&d\b|recherche|innovation|développement produit|nouveaux produits|formulation|laboratoire|ingrédient|procédé|process/gi],
+  ['Supply chain et achats', /supply|logisti|achat|approvision|planification|transport|sourcing|procurement|demand planning/gi],
+  ['Marketing et communication', /marketing|communication|marque|brand|chef de produit|trade|community|digital|réseaux sociaux|contenu|\bcrm\b|packaging/gi],
+  ['Commercial et vente', /commercial|vente|business developer|développement commercial|key account|grands comptes|key-account|account manager|export|category manager|\bkam\b|technico/gi],
+  ['Data et digital', /\bdata\b|donnée|analyste|\bbi\b|power bi|\bit\b|informatique|\bsap\b|\berp\b|digital|numérique|intelligence artificielle|\bia\b|\bsi\b/gi],
+  ['Production et industrie', /production|usine|industriel|fabrication|maintenance|amélioration continue|lean|méthodes|atelier|\bhse\b|performance industrielle/gi],
+  ['Finance, RH et gestion', /financ|comptab|contrôle de gestion|controle de gestion|\brh\b|ressources humaines|paie|juridique|gestion|trésorerie|audit/gi],
+  ['Conseil', /conseil|consultant|stratégie|strategy|transformation|conduite du changement/gi],
 ];
-const domOf = s => { for (const [n, re] of DOMS) if (re.test(s)) return n; return ''; };
+const cnt = (t, re) => (String(t).match(re) || []).length;
+// le domaine le plus présent : l'intitulé compte triple, le reste de l'annonce une fois
+const domOf = (title, body) => {
+  let best = '', top = 0;
+  for (const [n, re] of DOMS) { const sc = cnt(title, re) * 3 + cnt(body || '', re); if (sc > top) { top = sc; best = n; } }
+  return best;
+};
+const DOMN = DOMS.map(x => x[0]);
+
+// durée et rémunération lues dans le texte de l'annonce
+function duree(txt) {
+  const t = String(txt || '').replace(/ /g, ' ');
+  let m = /(\d{1,2})\s*(?:à|a|-|–|et)\s*(\d{1,2})\s*mois/i.exec(t); if (m) return m[1] + ' à ' + m[2] + ' mois';
+  m = /(\d{1,2})\s*(?:mois|months)\b/i.exec(t); if (m && +m[1] >= 1 && +m[1] <= 36) return m[1] + ' mois';
+  m = /(\d)\s*(?:ans?|years?)\b/i.exec(t.replace(/\d+\s*ans? d'exp[^.]*/gi, '')); if (m && /alternan|apprentissage|contrat/i.test(t) && +m[1] <= 3) return m[1] + (+m[1] > 1 ? ' ans' : ' an');
+  return '';
+}
+function salaire(txt) {
+  const t = String(txt || '').replace(/ /g, ' ');
+  const per = x => /mois|month|mensuel/i.test(x) ? '/mois' : /\ban\b|annuel|year|annum/i.test(x) ? '/an' : /heure|hour/i.test(x) ? '/h' : '';
+  let m = /(\d[\d \.]{2,7})\s*(?:€|euros?)?\s*(?:à|-|–|et)\s*(\d[\d \.]{2,7})\s*(?:€|euros?|k€)\s*(?:brut|net)?\s*(?:\/|par|sur)?\s*(mois|an|ans|année|annuel|heure|h)?/i.exec(t);
+  if (m) { const a = +m[1].replace(/[ .]/g, ''), b = +m[2].replace(/[ .]/g, ''); if (a >= 300 && b >= a && b <= 300000) return a.toLocaleString('fr-FR') + ' à ' + b.toLocaleString('fr-FR') + ' €' + per(m[3] || t.slice(m.index, m.index + 80)); }
+  m = /(\d[\d \.]{2,6})\s*(?:€|euros?)\s*(?:brut|net)?\s*(?:\/|par|sur)?\s*(mois|an|année|annuel|heure|h)?/i.exec(t);
+  if (m) { const a = +m[1].replace(/[ .]/g, ''); if (a >= 300 && a <= 300000) return a.toLocaleString('fr-FR') + ' €' + per(m[2] || t.slice(m.index, m.index + 60)); }
+  m = /(\d{2,3})\s*k\s*€/i.exec(t); if (m) return m[1] + ' k€/an';
+  return '';
+}
+function sal$(v, cur) {   // schema.org baseSalary
+  if (!v) return ''; const val = v.value || v, mn = val.minValue, mx = val.maxValue, one = val.value, u = String(val.unitText || '').toUpperCase();
+  const per = u === 'MONTH' ? '/mois' : u === 'YEAR' ? '/an' : u === 'HOUR' ? '/h' : u === 'WEEK' ? '/sem.' : '';
+  const f = n => (+n).toLocaleString('fr-FR'), c = !cur || cur === 'EUR' ? ' €' : ' ' + cur;
+  if (mn && mx && +mn !== +mx) return f(mn) + ' à ' + f(mx) + c + per;
+  const x = one || mn || mx; return x && isFinite(+x) ? f(x) + c + per : '';
+}
 
 function contrat(titre, type, nature) {
   const t = norm(titre + ' ' + (type || '') + ' ' + (nature || ''));
@@ -74,7 +113,7 @@ async function adzuna(env) {
       const t = clean(r.title), cat = r.category && r.category.label || '';
       out.push({ id: 'az' + r.id, t, e: clean(r.company && r.company.display_name), v: clean(r.location && r.location.display_name),
         c: contrat(t + ' ' + clean(r.description).slice(0, 200), r.contract_type === 'permanent' ? 'CDI' : r.contract_type === 'contract' ? 'CDD' : '', ''),
-        d: domOf(t + ' ' + cat + ' ' + clean(r.description)), dt: String(r.created || '').slice(0, 10), u: r.redirect_url, src: 'Adzuna', _d: clean(r.description).slice(0, 400), g: pt(+r.longitude, +r.latitude), ar: ((r.location && r.location.area) || []).slice(1).map(clean), _s: t + ' ' + cat + ' ' + (r.company && r.company.display_name || '') });
+        d: domOf(t + ' ' + cat + ' ' + clean(r.description)), dt: String(r.created || '').slice(0, 10), u: r.redirect_url, src: 'Adzuna', s: r.salary_min ? (+r.salary_min >= 1000 && +r.salary_max > +r.salary_min ? Math.round(r.salary_min).toLocaleString('fr-FR') + ' à ' + Math.round(r.salary_max).toLocaleString('fr-FR') + ' €/an' : '') : '', _d: clean(r.description).slice(0, 400), g: pt(+r.longitude, +r.latitude), ar: ((r.location && r.location.area) || []).slice(1).map(clean), _s: t + ' ' + cat + ' ' + (r.company && r.company.display_name || '') });
     }
   }
   return { items: out };
@@ -205,6 +244,11 @@ async function refresh(env) {
     if (!fresh(o) || !niveauOk(o)) continue;
     if (/^stage$/i.test(o.e)) o.e = 'Entreprise non précisée';
     if (!o.e) o.e = 'Entreprise non précisée';
+    const txt = o.t + ' ' + (o._d || '');
+    if (!o.du) { const d = duree(txt); if (d) o.du = d; }
+    if (!o.s) { const sa = salaire(txt); if (sa) o.s = sa; }
+    if (!o.d) o.d = domOf(o.t, (o._d || '') + ' ' + (o._s || ''));
+    if (!o.s) delete o.s;
     const k = norm(o.t + '|' + o.e + '|' + o.v);
     if (seen[k]) continue; seen[k] = 1; delete o._s; delete o._d; delete o._dp; delete o._co; delete o._prev; out.push(o);
   }
@@ -286,44 +330,75 @@ async function lireATS(url) {
     const site = seg.shift(), i = seg.indexOf('job'); if (!site || i < 0) return null;
     const d = await hj('https://' + h + '/wday/cxs/' + tenant + '/' + site + '/job/' + seg.slice(i + 1).join('/')), j = d.jobPostingInfo || {};
     const t = clean(j.title);
-    return { u: url, t, e: clean(d.hiringOrganization && d.hiringOrganization.name) || tenant, v: clean(String(j.location || '').replace(/^FR[- ]*/i, '')), c: contrat(t, j.timeType, ''), dt: String(j.startDate || '').slice(0, 10) };
+    return { u: url, t, e: clean(d.hiringOrganization && d.hiringOrganization.name) || tenant, v: clean(String(j.location || '').replace(/^FR[- ]*/i, '')), c: contrat(t, j.timeType, ''), dt: String(j.startDate || '').slice(0, 10), _x: clean(decode(j.jobDescription)) };
   }
   if ((m = /^(?:job-)?boards\.greenhouse\.io$/.exec(h)) && seg[1] === 'jobs' && seg[2]) {   // Greenhouse
     const d = await hj('https://boards-api.greenhouse.io/v1/boards/' + seg[0] + '/jobs/' + seg[2].replace(/\D.*$/, '')), t = clean(d.title);
-    return { u: url, t, e: clean(d.company_name) || seg[0], v: clean(d.location && d.location.name), c: contrat(t, '', ''), dt: String(d.first_published || d.updated_at || '').slice(0, 10) };
+    return { u: url, t, e: clean(d.company_name) || seg[0], v: clean(d.location && d.location.name), c: contrat(t, '', ''), dt: String(d.first_published || d.updated_at || '').slice(0, 10), _x: clean(decode(d.content)) };
   }
   if (h === 'jobs.lever.co' && seg[0] && seg[1]) {                                           // Lever
     const d = await hj('https://api.lever.co/v0/postings/' + seg[0] + '/' + seg[1]), t = clean(d.text), cat = d.categories || {};
-    return { u: url, t, e: seg[0], v: clean(cat.location), c: contrat(t, cat.commitment, ''), dt: d.createdAt ? new Date(d.createdAt).toISOString().slice(0, 10) : '' };
+    return { u: url, t, e: seg[0], v: clean(cat.location), c: contrat(t, cat.commitment, ''), dt: d.createdAt ? new Date(d.createdAt).toISOString().slice(0, 10) : '', _x: clean(d.descriptionPlain) + ' ' + clean(d.additionalPlain) };
   }
   if ((h === 'jobs.smartrecruiters.com' || h === 'www.smartrecruiters.com') && seg[0] && seg[1]) {   // SmartRecruiters
     const d = await hj('https://api.smartrecruiters.com/v1/companies/' + seg[0] + '/postings/' + seg[1].replace(/-.*$/, '')), t = clean(d.name), l = d.location || {};
-    return { u: url, t, e: clean(d.company && d.company.name) || seg[0], v: clean(l.city), c: contrat(t, d.typeOfEmployment && d.typeOfEmployment.label, ''), dt: String(d.releasedDate || '').slice(0, 10) };
+    return { u: url, t, e: clean(d.company && d.company.name) || seg[0], v: clean(l.city), c: contrat(t, d.typeOfEmployment && d.typeOfEmployment.label, ''), dt: String(d.releasedDate || '').slice(0, 10), _x: Object.values((d.jobAd && d.jobAd.sections) || {}).map(x => clean(x && x.text)).join(' ') };
   }
   return null;
 }
 
+// nom d'entreprise de secours : « Poste - Entreprise », « Poste | Entreprise », « chez Entreprise », puis le nom de domaine
+function entrepriseDe(titre, host) {
+  const t = String(titre || '');
+  let m = /\s(?:\||–|—|-|·)\s([^|–—\-·]{2,40})$/.exec(t); if (m && !/emploi|offre|recrut|carri|job|stage|alternance/i.test(m[1])) return m[1].trim();
+  m = /\b(?:chez|at)\s+([A-ZÀ-Ý][^|–—\-·,(]{1,40})/.exec(t); if (m) return m[1].trim();
+  const lab = String(host || '').toLowerCase().replace(/^www\./, '').split('.');
+  let n = lab.length > 2 && /^(co|com|org)$/.test(lab[lab.length - 2]) ? lab[lab.length - 3] : lab[lab.length - 2];
+  if (/^(myworkdayjobs|smartrecruiters|greenhouse|lever|welcometothejungle|jobteaser|teamtailor|recruitee|workable|taleo|successfactors|talent|hellowork|apec|indeed|linkedin)$/.test(n || '')) n = lab[0];
+  if (!n || /^(careers?|jobs?|recrutement|emploi|carrieres?|rejoignez-nous|talents?)$/.test(n)) n = lab[lab.length - 2];
+  return n ? n.charAt(0).toUpperCase() + n.slice(1) : '';
+}
+const texteDe = html => decode(String(html).replace(/<(script|style|noscript|svg|nav|footer|header)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).slice(0, 12000);
+
 async function lire(url) {
-  try { const a = await lireATS(url); if (a && a.t) return a; } catch (e) { /* on retombe sur la lecture de la page */ }
+  let ats = null;
+  try { ats = await lireATS(url); } catch (e) { /* on retombe sur la lecture de la page */ }
+  if (ats && ats.t) { const x = ats._x || ''; delete ats._x; return enrichir(ats, x, ''); }
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000); let html = '';
   try {
     const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TSAGRO-France/1.0; +https://tsagro-france.pages.dev)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'fr-FR,fr;q=0.9' } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     html = (await r.text()).slice(0, 700000);
   } finally { clearTimeout(to); }
-  const jp = jobPosting(html), out = { u: url, t: '', e: '', v: '', c: '', dt: '' };
+  const jp = jobPosting(html), out = { u: url, t: '', e: '', v: '', c: '', dt: '', s: '', du: '', d: '' }; let corps = '';
   if (jp) {
     out.t = decode(jp.title);
-    const org = jp.hiringOrganization; out.e = decode(typeof org === 'string' ? org : org && org.name);
+    const org = jp.hiringOrganization; out.e = decode(typeof org === 'string' ? org : org && (org.name || org.legalName));
     const loc = [].concat(jp.jobLocation || [])[0], ad = loc && loc.address;
-    out.v = decode(ad && (ad.addressLocality || ad.addressRegion) || '');
+    out.v = decode(ad && (ad.addressLocality || ad.addressRegion) || (typeof ad === 'string' ? ad : '') || '');
     out.c = contrat(out.t, [].concat(jp.employmentType || []).join(' '), '');
     out.dt = String(jp.datePosted || '').slice(0, 10);
+    out.s = sal$(jp.baseSalary, jp.baseSalary && jp.baseSalary.currency);
+    corps = decode(String(jp.description || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/<[^>]+>/g, ' '));
   }
-  if (!out.t) out.t = (meta(html, 'og:title') || decode((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1])).slice(0, 140);
-  if (!out.e) out.e = meta(html, 'og:site_name');
-  if (!out.c) out.c = contrat(out.t, '', '');
-  return out;
+  const titrePage = meta(html, 'og:title') || decode((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1]);
+  if (!out.t) out.t = titrePage.slice(0, 140);
+  if (!out.e) out.e = meta(html, 'og:site_name') || meta(html, 'application-name') || meta(html, 'author');
+  if (!out.e || /^(careers?|jobs?|emploi|recrutement|carri)/i.test(out.e)) out.e = entrepriseDe(titrePage, new URL(url).hostname) || out.e;
+  if (!out.v) { const m = /(?:[Ll]ieu|[Vv]ille|[Ll]ocalisation|[Ll]ocation)\s*:?\s*([A-ZÀ-Ý][\p{L}'-]+)/u.exec(texteDe(html).slice(0, 4000)); if (m) out.v = m[1].trim(); }
+  if (!corps) corps = meta(html, 'og:description') + ' ' + meta(html, 'description') + ' ' + texteDe(html);
+  out.c = contrat(out.t, out.c && !/^(Stage|Alternance|CDI|CDD|Intérim)$/.test(out.c) ? '' : out.c, corps.slice(0, 1500));
+  if (['Stage', 'Alternance', 'CDI', 'CDD', 'Intérim'].indexOf(out.c) < 0) out.c = 'Emploi';
+  return enrichir(out, corps, titrePage);
+}
+function enrichir(o, corps, titrePage) {
+  const txt = o.t + ' ' + corps;
+  if (!o.du) o.du = duree(o.t + ' ' + corps.slice(0, 3000));
+  if (!o.s) o.s = salaire(corps.slice(0, 6000));
+  o.d = domOf(o.t, corps.slice(0, 5000));
+  if (o.e) { const re = new RegExp('\\s*(?:-|\\||–|—)\\s*' + o.e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$', 'i'); o.t = o.t.replace(re, '').trim(); }
+  if (o.e) o.e = o.e.replace(/\s*(?:-|\||–)\s*(?:carri[eè]res?|emplois?|recrutement|jobs?|careers?).*$/i, '').slice(0, 80);
+  o.du = o.du || ''; o.s = o.s || ''; return o;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -347,7 +422,6 @@ export async function onRequestPost({ request, env }) {
   if (b.action === 'ajouter') {
     const o = b.offre || {};
     if (u.indexOf('https://') !== 0) return J({ error: 'Seuls les liens https sont acceptés.' }, 400);
-    if (!b.n4) return J({ error: 'Confirme que l\'offre vise un niveau bac+4 minimum.' }, 400);
     const t = clean(o.t).slice(0, 140), e = clean(o.e).slice(0, 80) || 'Entreprise non précisée', v = clean(o.v).slice(0, 80);
     const c = ['Stage', 'Alternance', 'CDI', 'CDD', 'Emploi'].indexOf(o.c) > -1 ? o.c : 'Emploi';
     if (t.length < 5) return J({ error: 'Indique l\'intitulé du poste.' }, 400);
@@ -357,7 +431,8 @@ export async function onRequestPost({ request, env }) {
     const auto = (await env.TEMOIGNAGES.get('offres:data', 'json')) || [];
     const com = (await env.TEMOIGNAGES.get('offres:com', 'json')) || [];
     if (auto.concat(com).some(x => urlKey(x.u) === key || x.id === id)) return J({ error: 'Cette offre est déjà dans la liste.' }, 409);
-    const item = { id, t, e, v, c, d: domOf(t), dt, u, src: 'Communauté' };
+    const du = clean(o.du).slice(0, 30), sa = clean(o.s).slice(0, 40), d = DOMN.indexOf(o.d) > -1 ? o.d : domOf(t);
+    const item = { id, t, e, v, c, d, dt, u, src: 'Communauté' }; if (du) item.du = du; if (sa) item.s = sa;
     await env.TEMOIGNAGES.put('offres:com', JSON.stringify(com.concat(item).filter(fresh).slice(-300)));
     return J({ ok: true, offre: item });
   }
