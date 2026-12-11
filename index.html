@@ -1951,6 +1951,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     </div>
     <div class="ec-tool"><span class="ec-count" id="ofCount" aria-live="polite"></span></div>
     <div class="ec-wrap"><table class="ec-tb"><thead><tr><th>Poste</th><th>Ville</th><th>Contrat</th><th>Domaine</th><th>Publiée</th><th></th></tr></thead><tbody id="ofList"></tbody></table></div>
+    <p class="fine" id="ofSrc" hidden></p>
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
   </div>
 </section>
@@ -3890,6 +3891,16 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   document.getElementById('ofQ').addEventListener('input',function(e){ Q=e.target.value.trim(); paint(); });
   document.getElementById('ofX').addEventListener('click',function(){ F={c:'',v:'',d:''}; Q=''; document.getElementById('ofQ').value=''; fillSel(); paint(); });
   fillSel(); stats(); paint();
+  fetch('/api/offres').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d) return;
+    OFFRES = (d.items||[]).filter(function(o){ return o && o.t && o.u; });
+    fillSel(); stats(); paint();
+    var n=document.getElementById('ofSrc'); if(!n) return;
+    var src={}; OFFRES.forEach(function(o){ if(o.src) src[o.src]=1; });
+    var l=Object.keys(src); var dt=d.maj?new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
+    n.innerHTML=l.length?'<b>Sources :</b> '+l.map(esc).join(', ')+(dt?'. Mise à jour le '+dt+'.':'.'):'';
+    n.hidden=!l.length;
+  }).catch(function(){});
 })();
 </script>
 </body></html>
