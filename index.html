@@ -1581,6 +1581,22 @@ html.ios2d .bd-pi{-webkit-transform:translateZ(0);transform:translateZ(0)}
 html.b3d .bdg.flb .bd-front{visibility:hidden!important}
 html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 @media (min-width:901px){.menu a{padding:9px 6.5px}}
+
+/* carte des offres */
+#ofMap{width:100%;height:auto;display:block;max-height:560px;margin:0 auto}
+#ofMap .rg{stroke:#fff;stroke-width:1.4;stroke-linejoin:round;cursor:pointer;transition:filter .2s,stroke .2s}
+#ofMap .rg:hover,#ofMap .rg.on{filter:brightness(.82);stroke:#0a1430;stroke-width:2}
+#ofMap .rn{font:700 13px var(--font);fill:#0a1430;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.of-leg{display:flex;align-items:center;gap:8px;font:600 12px var(--font);color:var(--muted);margin:8px 4px 0}
+.of-leg i{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,#d6e4ff,#1d5be6);max-width:160px}
+.of-top{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.of-top button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font:600 13px var(--font);color:var(--ink);cursor:pointer}
+.of-top button b{color:var(--blue)}
+.of-top button:hover{background:#0a1430;color:#fff}.of-top button:hover b{color:#c9f23b}
+.of-all{margin-top:12px;border:0;background:#0a1430;color:#fff;border-radius:99px;padding:10px 16px;font:600 14px var(--font);cursor:pointer}
+.of-all:hover{background:#1d5be6}
+.of-chip{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 8px 7px 14px;border-radius:99px;background:#0a1430;color:#fff;font:600 13px var(--font)}
+.of-chip button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:50%;width:22px;height:22px;line-height:1;cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
@@ -1940,6 +1956,14 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     </div>
     <div class="fn-photo"><img src="hx-debouches.webp" alt="" loading="lazy" style="object-position:50% 40%"></div>
     <div class="db-stats ec-stats" id="ofStats" aria-label="Les offres en chiffres"></div>
+    <p class="fn-mini" id="ofMapNote" hidden>La carte répartit les offres par région. <b>Touche une région</b> pour voir les offres récentes et filtrer la liste en dessous.</p>
+    <div class="mapbox" id="ofMapBox" hidden>
+      <div class="mapsvg">
+        <svg viewBox="0 0 640 600" role="img" aria-label="Carte de France par région avec le nombre d'offres" id="ofMap"></svg>
+        <div class="of-leg"><span>Moins</span><i></i><span>Plus d'offres</span></div>
+      </div>
+      <aside class="mappanel" id="ofPanel" aria-live="polite"></aside>
+    </div>
     <div class="tools">
       <input type="search" id="ofQ" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre">
     </div>
@@ -1949,6 +1973,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <select data-k="d" aria-label="Filtrer par domaine"></select>
       <button type="button" class="fx" id="ofX" hidden>Réinitialiser</button>
     </div>
+    <div id="ofChip"></div>
     <div class="ec-tool"><span class="ec-count" id="ofCount" aria-live="polite"></span></div>
     <div class="ec-wrap"><table class="ec-tb"><thead><tr><th>Poste</th><th>Ville</th><th>Contrat</th><th>Domaine</th><th>Publiée</th><th></th></tr></thead><tbody id="ofList"></tbody></table></div>
     <p class="fine" id="ofSrc" hidden></p>
@@ -3855,7 +3880,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   var OFFRES = [];
   var rows=document.getElementById('ofList'); if(!rows) return;
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var F={c:'',v:'',d:''}, Q='';
+  var F={c:'',v:'',d:'',r:''}, Q='';
   var LAB={c:['Tous les contrats','c'],v:['Toutes les villes','v'],d:['Tous les domaines','d']};
   function uniq(k){ var u={}; OFFRES.forEach(function(o){ if(o[k]) u[o[k]]=1; }); return Object.keys(u).sort(function(a,b){return a.localeCompare(b,'fr');}); }
   function fillSel(){
@@ -3873,10 +3898,12 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function paint(){
     var q=Q.toLowerCase();
     var out=OFFRES.filter(function(o){
-      return (!F.c||o.c===F.c)&&(!F.v||o.v===F.v)&&(!F.d||o.d===F.d)&&(!q||[o.t,o.e,o.v].join(' ').toLowerCase().indexOf(q)>=0);
+      return (!F.c||o.c===F.c)&&(!F.v||o.v===F.v)&&(!F.d||o.d===F.d)&&(!F.r||o._r===F.r)&&(!q||[o.t,o.e,o.v].join(' ').toLowerCase().indexOf(q)>=0);
     }).sort(function(a,b){ return String(b.dt||'').localeCompare(String(a.dt||'')); });
     document.getElementById('ofCount').textContent=OFFRES.length?(out.length+' offre'+(out.length>1?'s':'')):'';
-    document.getElementById('ofX').hidden=!(F.c||F.v||F.d||Q);
+    document.getElementById('ofX').hidden=!(F.c||F.v||F.d||F.r||Q);
+    var ch=document.getElementById('ofChip'); if(ch){ ch.innerHTML=F.r?'<span class="of-chip">Région : '+esc(F.r)+' <button type="button" id="ofChipX" aria-label="Retirer le filtre région">×</button></span>':''; var cx=document.getElementById('ofChipX'); if(cx) cx.onclick=function(){ setRegion(''); }; }
+    if(window.__ofMapSync) window.__ofMapSync();
     rows.innerHTML=out.length?out.map(function(o){
       return '<tr class="ec-r" tabindex="0">'
         +'<td class="ec-c1"><div class="ec-nm"><span><b>'+esc(o.t)+'</b><small>'+esc(o.e)+'</small></span></div></td>'
@@ -3889,12 +3916,71 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   }
   document.getElementById('ofF').addEventListener('change',function(e){ var k=e.target.getAttribute('data-k'); if(k){ F[k]=e.target.value; paint(); } });
   document.getElementById('ofQ').addEventListener('input',function(e){ Q=e.target.value.trim(); paint(); });
-  document.getElementById('ofX').addEventListener('click',function(){ F={c:'',v:'',d:''}; Q=''; document.getElementById('ofQ').value=''; fillSel(); paint(); });
+  document.getElementById('ofX').addEventListener('click',function(){ F={c:'',v:'',d:'',r:''}; Q=''; document.getElementById('ofQ').value=''; fillSel(); paint(); });
+
+  /* --- carte des offres : régions colorées selon le nombre d'offres, clic = filtre --- */
+  var GEO=null, RPATH={}, RNAMES=[];
+  function nrm(x){ return String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+  function inRing(p,ring){ var x=p[0],y=p[1],c=false; for(var i=0,j=ring.length-1;i<ring.length;j=i++){ var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1]; if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; }
+  function inGeom(p,g){ var polys=g.type==='Polygon'?[g.coordinates]:g.coordinates; for(var k=0;k<polys.length;k++){ if(inRing(p,polys[k][0])){ var hole=false; for(var h=1;h<polys[k].length;h++) if(inRing(p,polys[k][h])) hole=true; if(!hole) return true; } } return false; }
+  function regionOf(o){
+    if(o.g){ for(var i=0;i<GEO.features.length;i++) if(inGeom(o.g,GEO.features[i].geometry)) return GEO.features[i].properties.nom; }
+    var h=nrm([o.v].concat(o.ar||[]).join(' '));
+    for(var j=0;j<RNAMES.length;j++) if(h.indexOf(nrm(RNAMES[j]))>=0) return RNAMES[j];
+    return '';
+  }
+  function setRegion(r){ F.r=r; paint(); if(r){ var t=document.getElementById('ofCount'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); } }
+  function drawMap(){
+    var box=document.getElementById('ofMapBox'), svg=document.getElementById('ofMap'), panel=document.getElementById('ofPanel'); if(!box||!svg||!OFFRES.length) return;
+    function go(){
+      RNAMES=GEO.features.map(function(f){ return f.properties.nom; });
+      var cnt={}, loc=0; OFFRES.forEach(function(o){ o._r=regionOf(o); if(o._r){ cnt[o._r]=(cnt[o._r]||0)+1; loc++; } });
+      if(!loc) return;
+      var max=Math.max.apply(null,Object.keys(cnt).map(function(k){return cnt[k];})), pinned=null;
+      /* projection simple, adaptée à la France */
+      var b=[1e9,1e9,-1e9,-1e9]; GEO.features.forEach(function(f){ (function w(c){ if(typeof c[0]==='number'){ b[0]=Math.min(b[0],c[0]); b[1]=Math.min(b[1],c[1]); b[2]=Math.max(b[2],c[0]); b[3]=Math.max(b[3],c[1]); } else c.forEach(w); })(f.geometry.coordinates); });
+      var cs=Math.cos(46.5*Math.PI/180), K=Math.min(600/((b[2]-b[0])*cs),560/(b[3]-b[1])), W=(b[2]-b[0])*cs*K, H=(b[3]-b[1])*K, ox=(640-W)/2, oy=(600-H)/2;
+      function P(c){ return (ox+(c[0]-b[0])*cs*K).toFixed(1)+','+(oy+(b[3]-c[1])*K).toFixed(1); }
+      function mix(t){ var a=[214,228,255], z=[29,91,230]; return 'rgb('+a.map(function(v,i){ return Math.round(v+(z[i]-v)*t); }).join(',')+')'; }
+      var h='';
+      GEO.features.forEach(function(f){
+        var n=f.properties.nom, polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+        var d=polys.map(function(pl){ return pl.map(function(r){ return 'M'+r.map(P).join('L')+'Z'; }).join(''); }).join('');
+        var c=cnt[n]||0, t=c?Math.sqrt(c/max):0;
+        h+='<path class="rg" data-r="'+esc(n)+'" style="fill:'+(c?mix(.08+.92*t):'#eef3fb')+'" d="'+d+'" tabindex="0" role="button" aria-label="'+esc(n)+', '+c+' offre(s)"><title>'+esc(n)+' · '+c+' offre'+(c>1?'s':'')+'</title></path>';
+        RPATH[n]={c:c};
+      });
+      svg.innerHTML=h; box.hidden=false; document.getElementById('ofMapNote').hidden=false;
+      function offersIn(r){ return OFFRES.filter(function(o){ return o._r===r; }).sort(function(a,b2){ return String(b2.dt||'').localeCompare(String(a.dt||'')); }); }
+      function defPanel(){
+        var top=Object.keys(cnt).sort(function(a,b2){ return cnt[b2]-cnt[a]; }).slice(0,6), un=OFFRES.length-loc;
+        panel.innerHTML='<h3>La France des offres</h3><p class="hint">Survole ou touche une région pour voir ses offres les plus récentes. Un clic filtre la liste en dessous.</p>'
+          +'<div class="of-top">'+top.map(function(r){ return '<button type="button" data-r="'+esc(r)+'">'+esc(r)+' <b>'+cnt[r]+'</b></button>'; }).join('')+'</div>'
+          +(un>0?'<p class="meta" style="margin-top:12px">'+un+' offre'+(un>1?'s':'')+' sans région précise (« France » ou lieu non indiqué) : visible'+(un>1?'s':'')+' dans la liste.</p>':'');
+      }
+      function regPanel(r){
+        var l=offersIn(r);
+        panel.innerHTML='<h3>'+esc(r)+'</h3><p class="meta">Région · '+l.length+' offre'+(l.length>1?'s':'')+'</p>'
+          +(l.length?l.slice(0,5).map(function(o){ return '<div class="mp-s"><div><b><a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(o.t)+'</a></b><small>'+esc(o.e)+' · '+esc(o.v)+' · '+esc(o.c)+'</small></div></div>'; }).join('')+'<button type="button" class="of-all" data-all="'+esc(r)+'">Voir les '+l.length+' offres dans la liste</button>':'<p class="hint">Aucune offre dans cette région pour l\'instant.</p>');
+      }
+      function show(){ if(pinned) regPanel(pinned); else defPanel(); }
+      function mark(){ svg.querySelectorAll('.rg').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-r')===F.r); }); }
+      window.__ofMapSync=function(){ pinned=F.r||null; mark(); show(); };
+      svg.addEventListener('mouseover',function(e){ var t=e.target; if(F.r||!t.classList.contains('rg')) return; regPanel(t.getAttribute('data-r')); });
+      svg.addEventListener('mouseleave',function(){ show(); });
+      svg.addEventListener('click',function(e){ var t=e.target; if(t.classList.contains('rg')){ var r=t.getAttribute('data-r'); setRegion(F.r===r?'':r); } else if(F.r){ setRegion(''); } });
+      svg.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('rg')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
+      panel.addEventListener('click',function(e){ var t=e.target.closest?e.target.closest('button'):null; if(!t) return; if(t.getAttribute('data-all')){ setRegion(t.getAttribute('data-all')); } else if(t.getAttribute('data-r')){ setRegion(t.getAttribute('data-r')); } });
+      defPanel(); paint();
+    }
+    if(GEO) return go();
+    fetch('fr-regions.json').then(function(r){ return r.json(); }).then(function(g){ GEO=g; go(); }).catch(function(){});
+  }
   fillSel(); stats(); paint();
   fetch('/api/offres').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d) return;
     OFFRES = (d.items||[]).filter(function(o){ return o && o.t && o.u; });
-    fillSel(); stats(); paint();
+    fillSel(); stats(); paint(); drawMap();
     var n=document.getElementById('ofSrc'); if(!n) return;
     var src={}; OFFRES.forEach(function(o){ if(o.src) src[o.src]=1; });
     var l=Object.keys(src); var dt=d.maj?new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';

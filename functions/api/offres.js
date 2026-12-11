@@ -14,6 +14,8 @@ const REL = /agr[oi]|aliment|végétal|vegetal|élevage|elevage|semence|cultur|v
 const EXCL = /mécanicien|mecanicien|\bSAV\b|maintenance|pneumatique|chauffeur|conducteur|ouvrier|ouvrière|agent (polyvalent|de propreté)|propreté|soigneur|tuyauteur|comptable|ressources humaines|talent acquisition|\bRH\b|vendeur|vendeuse|démonstrateur|formateur|aide[- ]technicien|préparateur|manutention|cariste|banc|bancaire|finance|abattoir|boucher|caissier/i;
 
 const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const r3 = x => Math.round(x * 1000) / 1000;
+const pt = (lon, lat) => (isFinite(lon) && isFinite(lat) && lon && lat) ? [r3(lon), r3(lat)] : undefined;
 const clean = x => String(x || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 const DOMS = [
@@ -54,7 +56,7 @@ async function adzuna(env) {
       const t = clean(r.title), cat = r.category && r.category.label || '';
       out.push({ id: 'az' + r.id, t, e: clean(r.company && r.company.display_name), v: clean(r.location && r.location.display_name),
         c: contrat(t + ' ' + clean(r.description).slice(0, 200), r.contract_type === 'permanent' ? 'CDI' : r.contract_type === 'contract' ? 'CDD' : '', ''),
-        d: domOf(t + ' ' + cat + ' ' + clean(r.description)), dt: String(r.created || '').slice(0, 10), u: r.redirect_url, src: 'Adzuna', _s: t + ' ' + cat + ' ' + (r.company && r.company.display_name || '') });
+        d: domOf(t + ' ' + cat + ' ' + clean(r.description)), dt: String(r.created || '').slice(0, 10), u: r.redirect_url, src: 'Adzuna', g: pt(+r.longitude, +r.latitude), ar: ((r.location && r.location.area) || []).slice(1).map(clean), _s: t + ' ' + cat + ' ' + (r.company && r.company.display_name || '') });
     }
   }
   return { items: out };
@@ -88,9 +90,10 @@ async function bonneAlternance(env) {
     const id = j.identifier && (j.identifier.id || j.identifier.partner_job_id); const of = j.offer || {}, w = j.workplace || {};
     const t = clean(of.title); if (!t) continue;
     const ad = w.location && (w.location.address || w.location.label) || '';
+    const gp = w.location && w.location.geopoint; const co = gp && (Array.isArray(gp) ? gp : gp.coordinates);
     const ville = clean(String(ad).replace(/^.*\b\d{5}\s*/, ''));
     out.push({ id: 'lba' + id, t, e: clean(w.name) || 'Entreprise non précisée', v: ville, c: 'Alternance', d: domOf(t + ' ' + clean(of.description)),
-      dt: String(of.publication && of.publication.creation || '').slice(0, 10), u: (j.apply && j.apply.url) || ('https://labonnealternance.apprentissage.beta.gouv.fr/recherche-apprentissage?romes=' + ROMES), src: 'La bonne alternance', _s: t });
+      dt: String(of.publication && of.publication.creation || '').slice(0, 10), u: (j.apply && j.apply.url) || ('https://labonnealternance.apprentissage.beta.gouv.fr/recherche-apprentissage?romes=' + ROMES), src: 'La bonne alternance', g: co ? pt(+co[0], +co[1]) : undefined, _s: t });
   }
   return { items: out };
 }
