@@ -230,6 +230,9 @@ export async function onRequestPost({ request, env }) {
   if (!u) return J({ error: 'Ce lien n\'est pas valide.' }, 400);
 
   if (b.action === 'lire') {
+    if (/(^|\.)(linkedin|indeed|glassdoor)\./i.test(new URL(u).hostname)) {
+      return J({ ok: true, offre: { u, t: '', e: '', v: '', c: '', dt: '' }, note: 'LinkedIn, Indeed et Glassdoor bloquent la lecture automatique. Colle plutôt le lien de l\'offre sur le site de l\'entreprise, ou remplis les champs à la main.' });
+    }
     try { return J({ ok: true, offre: await lire(u) }); }
     catch (e) { return J({ ok: true, offre: { u, t: '', e: '', v: '', c: '', dt: '' }, note: 'Le site n\'a pas permis la lecture automatique : remplis les champs à la main.' }); }
   }
