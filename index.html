@@ -1580,6 +1580,7 @@ html.ios2d .bd-pi{-webkit-transform:translateZ(0);transform:translateZ(0)}
 /* 3D : face visible choisie selon l'angle (WebKit ignore backface-visibility -> recto en miroir) */
 html.b3d .bdg.flb .bd-front{visibility:hidden!important}
 html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
+@media (min-width:901px){.menu a{padding:9px 6.5px}}
 </style>
 </head>
 <body>
@@ -1594,6 +1595,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <a href="#projet">Projet</a>
       <a href="#debouches">Débouchés</a>
       <a href="#ecoles">Écoles</a>
+      <a href="#offres">Offres</a>
       <a href="#financement">Financement</a>
       <a href="#temoignages">Témoignages</a>
       <a href="#ambassadeurs">Ambassadeurs</a>
@@ -1925,6 +1927,34 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   </div>
 </section>
 
+<section class="block view" data-route="offres">
+  <div class="wrap fnp">
+    <div class="fn-hero">
+      <div class="fn-hl">
+        <span class="fn-eb">Offres</span>
+        <h2>Stages, alternances <em>et emplois</em></h2>
+      </div>
+      <div class="fn-hr">
+        <p>Les offres de stage, d'alternance et d'emploi proches du parcours TSA, à filtrer par contrat, ville et domaine. La liste se remplit au fur et à mesure : repasse régulièrement.</p>
+      </div>
+    </div>
+    <div class="fn-photo"><img src="hx-debouches.webp" alt="" loading="lazy" style="object-position:50% 40%"></div>
+    <div class="db-stats ec-stats" id="ofStats" aria-label="Les offres en chiffres"></div>
+    <div class="tools">
+      <input type="search" id="ofQ" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre">
+    </div>
+    <div class="tools fbar" id="ofF" role="group" aria-label="Filtrer les offres">
+      <select data-k="c" aria-label="Filtrer par contrat"></select>
+      <select data-k="v" aria-label="Filtrer par ville"></select>
+      <select data-k="d" aria-label="Filtrer par domaine"></select>
+      <button type="button" class="fx" id="ofX" hidden>Réinitialiser</button>
+    </div>
+    <div class="ec-tool"><span class="ec-count" id="ofCount" aria-live="polite"></span></div>
+    <div class="ec-wrap"><table class="ec-tb"><thead><tr><th>Poste</th><th>Ville</th><th>Contrat</th><th>Domaine</th><th>Publiée</th><th></th></tr></thead><tbody id="ofList"></tbody></table></div>
+    <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
+  </div>
+</section>
+
 <section class="block view" data-route="temoignages">
   <div class="wrap fnp">
     <div class="fn-hero">
@@ -2107,7 +2137,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
   <button type="button" id="bnMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
-<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
+<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
 (function(){
   var nav=document.getElementById('bnav'),sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore'); if(!nav) return;
@@ -3338,8 +3368,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   }
 
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','financement','temoignages','questions','ambassadeurs'];
-  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs'];
+  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
@@ -3816,6 +3846,50 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   window.addEventListener('resize',function(){ document.querySelectorAll('.bd-id[data-ft]').forEach(function(e){e.removeAttribute('data-ft');var f=e.querySelector('.bd-fn');if(f)f.textContent=f.getAttribute('data-full');}); sched(); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ document.querySelectorAll('.bd-id[data-ft]').forEach(function(e){e.removeAttribute('data-ft');}); sched(); });
   window.addEventListener('load',sched);
+})();
+</script>
+<script>
+/* Rubrique Offres : liste à remplir au fur et à mesure (champs : t poste, e entreprise, v ville, c contrat, d domaine, dt date AAAA-MM-JJ, u lien) */
+(function(){
+  var OFFRES = [];
+  var rows=document.getElementById('ofList'); if(!rows) return;
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var F={c:'',v:'',d:''}, Q='';
+  var LAB={c:['Tous les contrats','c'],v:['Toutes les villes','v'],d:['Tous les domaines','d']};
+  function uniq(k){ var u={}; OFFRES.forEach(function(o){ if(o[k]) u[o[k]]=1; }); return Object.keys(u).sort(function(a,b){return a.localeCompare(b,'fr');}); }
+  function fillSel(){
+    ['c','v','d'].forEach(function(k){
+      var el=document.querySelector('#ofF select[data-k="'+k+'"]'); var l=uniq(k);
+      el.innerHTML='<option value="">'+LAB[k][0]+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');
+      el.value=F[k]; el.disabled=!l.length;
+    });
+  }
+  function fdate(d){ if(!d) return ''; var t=new Date(d); return isNaN(t)?'':t.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}); }
+  function stats(){
+    var box=document.getElementById('ofStats');
+    box.innerHTML=[[OFFRES.length,'offres dans la liste'],[uniq('c').length,'types de contrat (stage, alternance, emploi…)'],[uniq('v').length,'villes']].map(function(a){return '<div class="db-stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('');
+  }
+  function paint(){
+    var q=Q.toLowerCase();
+    var out=OFFRES.filter(function(o){
+      return (!F.c||o.c===F.c)&&(!F.v||o.v===F.v)&&(!F.d||o.d===F.d)&&(!q||[o.t,o.e,o.v].join(' ').toLowerCase().indexOf(q)>=0);
+    }).sort(function(a,b){ return String(b.dt||'').localeCompare(String(a.dt||'')); });
+    document.getElementById('ofCount').textContent=OFFRES.length?(out.length+' offre'+(out.length>1?'s':'')):'';
+    document.getElementById('ofX').hidden=!(F.c||F.v||F.d||Q);
+    rows.innerHTML=out.length?out.map(function(o){
+      return '<tr class="ec-r" tabindex="0">'
+        +'<td class="ec-c1"><div class="ec-nm"><span><b>'+esc(o.t)+'</b><small>'+esc(o.e)+'</small></span></div></td>'
+        +'<td class="ec-c2" data-l="Ville">'+esc(o.v)+'</td>'
+        +'<td class="ec-c3" data-l="Contrat"><span class="badge pub">'+esc(o.c)+'</span></td>'
+        +'<td class="ec-c4" data-l="Domaine">'+(o.d?'<div class="ec-sp"><span>'+esc(o.d)+'</span></div>':'')+'</td>'
+        +'<td class="ec-c5 ec-nf" data-l="Publiée">'+esc(fdate(o.dt))+'</td>'
+        +'<td class="ec-c6">'+(o.u?'<a class="ec-go" href="'+esc(o.u)+'" target="_blank" rel="noopener">Voir l\'offre <i>→</i></a>':'')+'</td></tr>';
+    }).join(''):'<tr class="ec-empty"><td colspan="6">'+(OFFRES.length?'Aucune offre avec ces filtres.':'Les premières offres arrivent bientôt. Cette page se remplit au fur et à mesure.')+'</td></tr>';
+  }
+  document.getElementById('ofF').addEventListener('change',function(e){ var k=e.target.getAttribute('data-k'); if(k){ F[k]=e.target.value; paint(); } });
+  document.getElementById('ofQ').addEventListener('input',function(e){ Q=e.target.value.trim(); paint(); });
+  document.getElementById('ofX').addEventListener('click',function(){ F={c:'',v:'',d:''}; Q=''; document.getElementById('ofQ').value=''; fillSel(); paint(); });
+  fillSel(); stats(); paint();
 })();
 </script>
 </body></html>
