@@ -2986,7 +2986,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       '<div class="bd-card">'+
       '<button type="button" class="bd-f bd-front" aria-expanded="false" aria-label="Retourner le badge de '+a(t.n)+'"><span class="bd-fi">'+
         '<span class="bd-ph">'+(ph?'<img class="bd-pi" src="'+a(ph)+'" alt="" decoding="sync" loading="eager" draggable="false">':'<em aria-hidden="true">'+a(String(t.n||'?').charAt(0))+'</em>')+'</span>'+
-        '<span class="bd-id"><span class="bd-fn">'+a(parts.join(' '))+'</span><span class="bd-ln">'+a(tc(ln.join(' ')))+'</span></span>'+
+        '<span class="bd-id"><span class="bd-fn" data-full="'+a(parts.slice(-3).join(' '))+'">'+a(parts.slice(-3).join(' '))+'</span><span class="bd-ln">'+a(tc(ln.join(' ')))+'</span></span>'+
         (pr?'<span class="bd-role">'+a(pr)+'</span>':'')+(st?'<span class="bd-sit">'+a(st)+'</span>':'')+(sc?'<span class="bd-sch">'+a(sc)+'</span>':'')+
         '<span class="bd-fl" aria-hidden="true">'+icon+'</span></span><span class="bd-ring"></span></button>'+
       '<div class="bd-f bd-back" role="group" aria-label="Verso du badge de '+a(t.n)+'"><div class="bd-fi"><div class="bd-bk">'+back+'</div></div><span class="bd-ring"></span><button type="button" class="bd-rt">Retourner</button></div>'+
@@ -3792,6 +3792,30 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   }
   document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.bd-edit'); if(b){ ev.preventDefault(); ev.stopPropagation(); var rid=b.getAttribute('data-id'); askCode(/^\d+$/.test(rid)?parseInt(rid,10):rid); } else if(ev.target===ov) close(); },true);
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!ov.hidden) close(); });
+})();
+</script>
+<script>
+/* Faces avant : prénoms (3 max) + NOM sur 2 lignes ; sinon on retire les prénoms les plus à gauche (min. 2) */
+(function(){
+  var busy=false;
+  function fit(){
+    busy=true;
+    document.querySelectorAll('.bd-id').forEach(function(id){
+      var fn=id.querySelector('.bd-fn'); if(!fn||!id.offsetHeight||id.getAttribute('data-ft')==='1') return;
+      var w=(fn.getAttribute('data-full')||'').split(' ').filter(Boolean);
+      var lh=parseFloat(getComputedStyle(fn).lineHeight)||27;
+      function ok(){ return id.offsetHeight<=lh*2.4; }
+      fn.textContent=w.join(' ');
+      while(w.length>2 && !ok()){ w.shift(); fn.textContent=w.join(' '); }
+      id.setAttribute('data-ft','1');
+    });
+    busy=false;
+  }
+  var t; function sched(){ if(busy) return; clearTimeout(t); t=setTimeout(fit,60); }
+  new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('resize',function(){ document.querySelectorAll('.bd-id[data-ft]').forEach(function(e){e.removeAttribute('data-ft');var f=e.querySelector('.bd-fn');if(f)f.textContent=f.getAttribute('data-full');}); sched(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ document.querySelectorAll('.bd-id[data-ft]').forEach(function(e){e.removeAttribute('data-ft');}); sched(); });
+  window.addEventListener('load',sched);
 })();
 </script>
 </body></html>

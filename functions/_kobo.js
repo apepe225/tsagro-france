@@ -55,7 +55,14 @@ async function labels(env) {
   return m;
 }
 
+// Corrections de nom (saisie ambiguë) : repérées par des mots présents dans la saisie
+const NOM_FIX = [
+  { all: ['kouassi', 'colombe'], nom: 'Sombo Sopie Ange Maria Colombe KOUASSI' },
+  { all: ['dongo', 'auxil'], nom: 'Koffi Jean Auxil DONGO' },
+];
 function nomAffiche(raw) {
+  const flat = String(raw || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  for (const f of NOM_FIX) if (f.all.every(w => flat.includes(w))) return f.nom;
   const t = String(raw || '').trim().replace(/\s+/g, ' ').split(' ').filter(Boolean);
   if (!t.length) return '';
   const caps = w => w.length > 1 && w === w.toUpperCase() && w !== w.toLowerCase();
