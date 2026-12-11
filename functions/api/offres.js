@@ -10,6 +10,9 @@ const QUERIES = ['agronome', 'agronomie', 'agroalimentaire', 'technicien agricol
 const ROMES = 'A1301,A1302,A1303,A1411,A1412,A1413,A1414,A1416,A1101,H1502,H1506,H2102,N1301';
 const REL = /agr[oi]|aliment|végétal|vegetal|élevage|elevage|semence|cultur|vit[ic]|horti|maraîch|phyto|viande|laiti|boulang|brasser|céréal|cereal|fruit|légume|vigne|vin\b|oléagin|sucre|plant|sol\b|agri/i;
 
+// intitulés sans rapport avec le parcours TSA (mécanique, manutention, RH, etc.)
+const EXCL = /mécanicien|mecanicien|\bSAV\b|maintenance|pneumatique|chauffeur|conducteur|ouvrier|ouvrière|agent (polyvalent|de propreté)|propreté|soigneur|tuyauteur|comptable|ressources humaines|talent acquisition|\bRH\b|vendeur|vendeuse|démonstrateur|formateur|aide[- ]technicien|préparateur|manutention|cariste|banc|bancaire|finance|abattoir|boucher|caissier/i;
+
 const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const clean = x => String(x || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -101,7 +104,9 @@ async function refresh(env) {
   const seen = {}, out = [];
   for (const o of all) {
     if (!o.t || !o.u) continue;
-    if (!REL.test(o._s || o.t)) continue;
+    if (!REL.test(o._s || o.t) || EXCL.test(o.t)) continue;
+    if (/^stage$/i.test(o.e)) o.e = 'Entreprise non précisée';
+    if (!o.e) o.e = 'Entreprise non précisée';
     const k = norm(o.t + '|' + o.e + '|' + o.v);
     if (seen[k]) continue; seen[k] = 1; delete o._s; out.push(o);
   }
