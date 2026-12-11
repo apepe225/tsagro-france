@@ -3,6 +3,8 @@
 // (aucun appel aux services à chaque visite). Chaque source est facultative : sans clé, elle est ignorée.
 // Variables (Cloudflare, à créer par le propriétaire) : ADZUNA_APP_ID, ADZUNA_APP_KEY, FT_CLIENT_ID, FT_CLIENT_SECRET, LBA_TOKEN
 
+import { ENTREPRISES } from '../_entreprises.js';
+
 const DAY = 24 * 3600 * 1000;
 const MAX = 600;
 const QUERIES = ['agronome', 'agronomie', 'agroalimentaire', 'technicien agricole', 'qualité agroalimentaire', 'production végétale', 'semences', 'supply chain agroalimentaire'];
@@ -78,6 +80,30 @@ async function adzuna(env) {
   return { items: out };
 }
 
+// Offres d'une tranche d'entreprises (rotation quotidienne pour rester sous le quota gratuit d'Adzuna)
+const PAR_JOUR = 12;
+async function adzunaEntreprises(env, noms) {
+  if (!env.ADZUNA_APP_ID || !env.ADZUNA_APP_KEY) return { skip: 'clé absente' };
+  const out = [];
+  for (const nom of noms) {
+    try {
+      const u = 'https://api.adzuna.com/v1/api/jobs/fr/search/1?app_id=' + encodeURIComponent(env.ADZUNA_APP_ID) + '&app_key=' + encodeURIComponent(env.ADZUNA_APP_KEY)
+        + '&results_per_page=30&sort_by=date&content-type=application/json&company=' + encodeURIComponent(nom);
+      const d = await jget(u);
+      for (const r of d.results || []) {
+        const emp = clean(r.company && r.company.display_name);
+        if (!emp || norm(emp).indexOf(norm(nom)) < 0) continue; // on ne garde que les offres vraiment publiées par cette entreprise
+        const t = clean(r.title);
+        out.push({ id: 'az' + r.id, t, e: emp, v: clean(r.location && r.location.display_name),
+          c: contrat(t + ' ' + clean(r.description).slice(0, 200), r.contract_type === 'permanent' ? 'CDI' : r.contract_type === 'contract' ? 'CDD' : '', ''),
+          d: domOf(t + ' ' + clean(r.description)), dt: String(r.created || '').slice(0, 10), u: r.redirect_url, src: 'Adzuna', _co: 1, _d: clean(r.description).slice(0, 400),
+          g: pt(+r.longitude, +r.latitude), ar: ((r.location && r.location.area) || []).slice(1).map(clean) });
+      }
+    } catch (e) { /* une entreprise en échec n'arrête pas les autres */ }
+  }
+  return { items: out };
+}
+
 async function franceTravail(env) {
   if (!env.FT_CLIENT_ID || !env.FT_CLIENT_SECRET) return { skip: 'clé absente' };
   const body = new URLSearchParams({ grant_type: 'client_credentials', client_id: env.FT_CLIENT_ID, client_secret: env.FT_CLIENT_SECRET, scope: 'api_offresdemploiv2 o2dsoffre' });
@@ -120,15 +146,25 @@ async function refresh(env) {
     try { const r = await fn(env); if (r.skip) meta[nom] = r.skip; else { meta[nom] = r.items.length + ' offres'; all.push(...r.items); } }
     catch (e) { meta[nom] = 'erreur : ' + e.message; }
   }
+  // entreprises : une tranche différente chaque jour
+  try {
+    const rot = +(await env.TEMOIGNAGES.get('offres:rot')) || 0, noms = [];
+    for (let i = 0; i < PAR_JOUR; i++) noms.push(ENTREPRISES[(rot + i) % ENTREPRISES.length]);
+    const r = await adzunaEntreprises(env, noms);
+    if (r.skip) meta['Entreprises'] = r.skip; else { meta['Entreprises'] = r.items.length + ' offres (' + noms.join(', ') + ')'; all.push(...r.items); await env.TEMOIGNAGES.put('offres:rot', String((rot + PAR_JOUR) % ENTREPRISES.length)); }
+  } catch (e) { meta['Entreprises'] = 'erreur : ' + e.message; }
+  // on garde aussi les offres encore valides de la liste précédente (les entreprises tournent, la liste s'accumule)
+  const prev = ((await env.TEMOIGNAGES.get('offres:data', 'json')) || []).filter(o => o && o.t && o.u && fresh(o)).map(o => Object.assign({}, o, { _prev: 1, _co: 1 }));
+  all.push(...prev);
   const seen = {}, out = [];
   for (const o of all) {
     if (!o.t || !o.u) continue;
-    if (!REL.test(o._s || o.t) || EXCL.test(o.t)) continue;
+    if (!(o._co || REL.test(o._s || o.t)) || EXCL.test(o.t)) continue;
     if (!fresh(o) || !niveauOk(o)) continue;
     if (/^stage$/i.test(o.e)) o.e = 'Entreprise non précisée';
     if (!o.e) o.e = 'Entreprise non précisée';
     const k = norm(o.t + '|' + o.e + '|' + o.v);
-    if (seen[k]) continue; seen[k] = 1; delete o._s; delete o._d; delete o._dp; out.push(o);
+    if (seen[k]) continue; seen[k] = 1; delete o._s; delete o._d; delete o._dp; delete o._co; delete o._prev; out.push(o);
   }
   out.sort((a, b) => String(b.dt).localeCompare(String(a.dt)));
   const items = out.slice(0, MAX);
