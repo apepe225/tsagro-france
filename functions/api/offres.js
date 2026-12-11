@@ -119,7 +119,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
   let items = await env.TEMOIGNAGES.get('offres:data', 'json');
   let m = await env.TEMOIGNAGES.get('offres:meta', 'json');
   const age = m ? Date.now() - m.ts : Infinity;
-  if (age > (force ? 3600 * 1000 : DAY) && !(await env.TEMOIGNAGES.get('offres:lock'))) {
+  const vide = !items || !items.length;
+  // forcer = 1 minute ; liste vide ou sources en échec = on réessaie au bout de 10 minutes ; sinon une fois par jour
+  const ttl = force ? 60 * 1000 : vide ? 10 * 60 * 1000 : DAY;
+  if (age > ttl && !(await env.TEMOIGNAGES.get('offres:lock'))) {
     await env.TEMOIGNAGES.put('offres:lock', '1', { expirationTtl: 120 });
     const job = refresh(env).catch(() => null);
     if (!items) { const r = await job; if (r) items = r; m = await env.TEMOIGNAGES.get('offres:meta', 'json'); } else if (waitUntil) waitUntil(job);
