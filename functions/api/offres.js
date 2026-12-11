@@ -3,7 +3,7 @@
 // (aucun appel aux services à chaque visite). Chaque source est facultative : sans clé, elle est ignorée.
 // Variables (Cloudflare, à créer par le propriétaire) : ADZUNA_APP_ID, ADZUNA_APP_KEY, FT_CLIENT_ID, FT_CLIENT_SECRET, LBA_TOKEN
 
-import { ENTREPRISES } from '../_entreprises.js';
+import { ENTREPRISES, CARRIERES } from '../_entreprises.js';
 
 const DAY = 24 * 3600 * 1000;
 const MAX = 600;
@@ -104,6 +104,39 @@ async function adzunaEntreprises(env, noms) {
   return { items: out };
 }
 
+// ---------- pages carrières des entreprises (API publiques des plateformes de recrutement) ----------
+const FR = /france|\bFR\b|paris|lyon|marseille|toulouse|bordeaux|lille|nantes|rennes|strasbourg|montpellier|nice|grenoble|rouen|dijon|angers|reims|nancy|brest|clermont|orléans|tours|amiens|caen|le mans|saint-|île-de-france|rueil|nanterre|boulogne|levallois|courbevoie/i;
+function posted(txt) {            // « Posted Today », « Posted 5 Days Ago »…
+  const t = String(txt || '').toLowerCase(); if (/today|aujourd/.test(t)) return new Date().toISOString().slice(0, 10); if (/yesterday|hier/.test(t)) return new Date(Date.now() - DAY).toISOString().slice(0, 10);
+  const m = /(\d+)\+?\s*(day|jour)/.exec(t); if (m && !/\+/.test(t)) return new Date(Date.now() - m[1] * DAY).toISOString().slice(0, 10); return '';
+}
+async function carriere(c) {
+  const out = [];
+  if (c.t === 'workday') {
+    const d = await hj('https://' + c.host + '/wday/cxs/' + c.tenant + '/' + c.site + '/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: 'France' }) });
+    for (const j of d.jobPostings || []) { if (!FR.test(j.locationsText || '')) continue; const t = clean(j.title);
+      out.push({ id: 'wd' + c.tenant + (j.bulletFields && j.bulletFields[0] || j.externalPath), t, e: c.n, v: clean(String(j.locationsText || '').replace(/^FR[- ]*/i, '')), c: contrat(t, '', ''), d: domOf(t), dt: posted(j.postedOn), u: 'https://' + c.host + '/' + c.site + j.externalPath, src: c.n }); }
+  } else if (c.t === 'smartrecruiters') {
+    const d = await hj('https://api.smartrecruiters.com/v1/companies/' + encodeURIComponent(c.id) + '/postings?country=fr&limit=100');
+    for (const j of d.content || []) { const t = clean(j.name); const l = j.location || {};
+      out.push({ id: 'sr' + j.id, t, e: c.n, v: clean(l.city), c: contrat(t, j.typeOfEmployment && j.typeOfEmployment.label, ''), d: domOf(t), dt: String(j.releasedDate || '').slice(0, 10), u: 'https://jobs.smartrecruiters.com/' + c.id + '/' + j.id, src: c.n, g: l.longitude ? pt(+l.longitude, +l.latitude) : undefined }); }
+  } else if (c.t === 'greenhouse') {
+    const d = await hj('https://boards-api.greenhouse.io/v1/boards/' + c.id + '/jobs');
+    for (const j of d.jobs || []) { if (!FR.test(j.location && j.location.name || '')) continue; const t = clean(j.title);
+      out.push({ id: 'gh' + j.id, t, e: c.n, v: clean(j.location.name), c: contrat(t, '', ''), d: domOf(t), dt: String(j.updated_at || '').slice(0, 10), u: j.absolute_url, src: c.n }); }
+  } else if (c.t === 'lever') {
+    const d = await hj('https://api.lever.co/v0/postings/' + c.id + '?mode=json');
+    for (const j of d || []) { const cat = j.categories || {}; if (!FR.test(cat.location || '')) continue; const t = clean(j.text);
+      out.push({ id: 'lv' + j.id, t, e: c.n, v: clean(cat.location), c: contrat(t, cat.commitment, ''), d: domOf(t), dt: j.createdAt ? new Date(j.createdAt).toISOString().slice(0, 10) : '', u: j.hostedUrl, src: c.n }); }
+  }
+  return out.map(o => Object.assign(o, { _co: 1 }));
+}
+async function carrieres(env, liste) {
+  const out = [], rap = [];
+  for (const c of liste) { try { const r = await carriere(c); out.push(...r); rap.push(c.n + ' ' + r.length); } catch (e) { rap.push(c.n + ' ' + e.message); } }
+  return { items: out, rap };
+}
+
 async function franceTravail(env) {
   if (!env.FT_CLIENT_ID || !env.FT_CLIENT_SECRET) return { skip: 'clé absente' };
   const body = new URLSearchParams({ grant_type: 'client_credentials', client_id: env.FT_CLIENT_ID, client_secret: env.FT_CLIENT_SECRET, scope: 'api_offresdemploiv2 o2dsoffre' });
@@ -153,6 +186,15 @@ async function refresh(env) {
     const r = await adzunaEntreprises(env, noms);
     if (r.skip) meta['Entreprises'] = r.skip; else { meta['Entreprises'] = r.items.length + ' offres (' + noms.join(', ') + ')'; all.push(...r.items); await env.TEMOIGNAGES.put('offres:rot', String((rot + PAR_JOUR) % ENTREPRISES.length)); }
   } catch (e) { meta['Entreprises'] = 'erreur : ' + e.message; }
+  // pages carrières : 6 par jour, en tournant
+  try {
+    if (CARRIERES.length) {
+      const rot = +(await env.TEMOIGNAGES.get('offres:rotc')) || 0, liste = [];
+      for (let i = 0; i < Math.min(6, CARRIERES.length); i++) liste.push(CARRIERES[(rot + i) % CARRIERES.length]);
+      const r = await carrieres(env, liste); all.push(...r.items); meta['Carrières'] = r.rap.join(' · ');
+      await env.TEMOIGNAGES.put('offres:rotc', String((rot + 6) % CARRIERES.length));
+    }
+  } catch (e) { meta['Carrières'] = 'erreur : ' + e.message; }
   // on garde aussi les offres encore valides de la liste précédente (les entreprises tournent, la liste s'accumule)
   const prev = ((await env.TEMOIGNAGES.get('offres:data', 'json')) || []).filter(o => o && o.t && o.u && fresh(o)).map(o => Object.assign({}, o, { _prev: 1, _co: 1 }));
   all.push(...prev);
@@ -233,7 +275,36 @@ function urlOk(u) {
   if (!h.includes('.') || /^(localhost|.*\.local|.*\.internal)$/.test(h) || /^[\d.]+$/.test(h) || h.includes(':')) return null;
   x.hash = ''; return x.toString();
 }
+// Lecture d'une offre unique via l'API publique de la plateforme de recrutement (plus fiable que la page HTML)
+const hj = async (u, init) => { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+  try { const r = await fetch(u, Object.assign({ signal: ctl.signal, headers: { Accept: 'application/json' } }, init)); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(to); } };
+async function lireATS(url) {
+  const x = new URL(url), h = x.hostname.toLowerCase(), seg = x.pathname.split('/').filter(Boolean);
+  let m;
+  if ((m = /^([\w-]+)\.wd\d+\.myworkdayjobs\.com$/.exec(h))) {                       // Workday
+    const tenant = m[1]; if (/^[a-z]{2}([-_][A-Za-z]{2})?$/.test(seg[0] || '')) seg.shift();
+    const site = seg.shift(), i = seg.indexOf('job'); if (!site || i < 0) return null;
+    const d = await hj('https://' + h + '/wday/cxs/' + tenant + '/' + site + '/job/' + seg.slice(i + 1).join('/')), j = d.jobPostingInfo || {};
+    const t = clean(j.title);
+    return { u: url, t, e: clean(d.hiringOrganization && d.hiringOrganization.name) || tenant, v: clean(String(j.location || '').replace(/^FR[- ]*/i, '')), c: contrat(t, j.timeType, ''), dt: String(j.startDate || '').slice(0, 10) };
+  }
+  if ((m = /^(?:job-)?boards\.greenhouse\.io$/.exec(h)) && seg[1] === 'jobs' && seg[2]) {   // Greenhouse
+    const d = await hj('https://boards-api.greenhouse.io/v1/boards/' + seg[0] + '/jobs/' + seg[2].replace(/\D.*$/, '')), t = clean(d.title);
+    return { u: url, t, e: clean(d.company_name) || seg[0], v: clean(d.location && d.location.name), c: contrat(t, '', ''), dt: String(d.first_published || d.updated_at || '').slice(0, 10) };
+  }
+  if (h === 'jobs.lever.co' && seg[0] && seg[1]) {                                           // Lever
+    const d = await hj('https://api.lever.co/v0/postings/' + seg[0] + '/' + seg[1]), t = clean(d.text), cat = d.categories || {};
+    return { u: url, t, e: seg[0], v: clean(cat.location), c: contrat(t, cat.commitment, ''), dt: d.createdAt ? new Date(d.createdAt).toISOString().slice(0, 10) : '' };
+  }
+  if ((h === 'jobs.smartrecruiters.com' || h === 'www.smartrecruiters.com') && seg[0] && seg[1]) {   // SmartRecruiters
+    const d = await hj('https://api.smartrecruiters.com/v1/companies/' + seg[0] + '/postings/' + seg[1].replace(/-.*$/, '')), t = clean(d.name), l = d.location || {};
+    return { u: url, t, e: clean(d.company && d.company.name) || seg[0], v: clean(l.city), c: contrat(t, d.typeOfEmployment && d.typeOfEmployment.label, ''), dt: String(d.releasedDate || '').slice(0, 10) };
+  }
+  return null;
+}
+
 async function lire(url) {
+  try { const a = await lireATS(url); if (a && a.t) return a; } catch (e) { /* on retombe sur la lecture de la page */ }
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000); let html = '';
   try {
     const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TSAGRO-France/1.0; +https://tsagro-france.pages.dev)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'fr-FR,fr;q=0.9' } });
