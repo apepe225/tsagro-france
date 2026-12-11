@@ -1597,6 +1597,22 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .of-all:hover{background:#1d5be6}
 .of-chip{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 8px 7px 14px;border-radius:99px;background:#0a1430;color:#fff;font:600 13px var(--font)}
 .of-chip button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:50%;width:22px;height:22px;line-height:1;cursor:pointer;font-size:14px}
+
+/* proposer une offre */
+.of-add{margin:26px 0 8px;padding:24px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.of-add h3{margin:0 0 6px;font-size:24px}
+.of-add p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
+.of-row{display:flex;flex-wrap:wrap;gap:10px}
+.of-add input[type=url],.of-add input[type=text],.of-add select{font:inherit;font-size:16px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);min-width:0}
+.of-row input[type=url]{flex:1 1 280px}
+.of-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.of-grid .w2{grid-column:1/-1}
+.of-ck{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.of-ck input{margin-top:3px;width:18px;height:18px;flex:none}
+#ofMsg{margin:12px 0 0;font-weight:600;color:var(--ink)}#ofMsg.err{color:#c0392b}#ofMsg.ok{color:#1d7a3a}
+.of-add button:disabled{opacity:.55;cursor:wait}
+.of-prop{border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 18px;font:600 15px var(--font);color:var(--ink);cursor:pointer}
+.of-prop:hover{background:#0a1430;color:#fff}
 </style>
 </head>
 <body>
@@ -1951,7 +1967,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
         <h2>Stages, alternances <em>et emplois</em></h2>
       </div>
       <div class="fn-hr">
-        <p>Les offres de stage, d'alternance et d'emploi proches du parcours TSA, à filtrer par contrat, ville et domaine. La liste se remplit au fur et à mesure : repasse régulièrement.</p>
+        <p>Les offres de stage, d'alternance et d'emploi proches du parcours TSA, de niveau bac+4 minimum, à filtrer par contrat, région, ville et domaine. Chaque offre disparaît 3 semaines après sa publication.</p>
       </div>
     </div>
     <div class="fn-photo"><img src="hx-offres.webp" alt="Trois jeunes professionnels souriants à leur bureau, avec ordinateurs portables et plantes autour d'eux" loading="lazy" style="object-position:50% 38%"></div>
@@ -1966,6 +1982,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     </div>
     <div class="tools">
       <input type="search" id="ofQ" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre">
+      <button type="button" class="of-prop" id="ofGo">+ Proposer une offre</button>
     </div>
     <div class="tools fbar" id="ofF" role="group" aria-label="Filtrer les offres">
       <select data-k="c" aria-label="Filtrer par contrat"></select>
@@ -1976,6 +1993,23 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div id="ofChip"></div>
     <div class="ec-tool"><span class="ec-count" id="ofCount" aria-live="polite"></span></div>
     <div class="ec-wrap"><table class="ec-tb"><thead><tr><th>Poste</th><th>Ville</th><th>Contrat</th><th>Domaine</th><th>Publiée</th><th></th></tr></thead><tbody id="ofList"></tbody></table></div>
+    <div class="of-add" id="ofAdd">
+      <h3>Tu as trouvé une offre ?</h3>
+      <p>Colle le lien de l'annonce : on lit la page et on pré-remplit la fiche. Vérifie les champs, puis ajoute l'offre pour aider les autres. Seules les offres de niveau bac+4 minimum, dans le domaine agro, sont acceptées.</p>
+      <div class="of-row"><input type="url" id="ofU" placeholder="https://… lien de l'offre" aria-label="Lien de l'offre" autocomplete="off"><button type="button" class="of-all" id="ofRead" style="margin:0">Lire le lien</button></div>
+      <div id="ofForm" hidden>
+        <div class="of-grid">
+          <input type="text" id="ofT" class="w2" placeholder="Intitulé du poste" aria-label="Intitulé du poste" maxlength="140">
+          <input type="text" id="ofE" placeholder="Entreprise" aria-label="Entreprise" maxlength="80">
+          <input type="text" id="ofV" placeholder="Ville" aria-label="Ville" maxlength="80">
+          <select id="ofC" aria-label="Type de contrat"><option>Stage</option><option>Alternance</option><option>CDI</option><option>CDD</option><option>Emploi</option></select>
+        </div>
+        <label class="of-ck"><input type="checkbox" id="ofN4"><span>Je confirme que cette offre vise un niveau bac+4 minimum (ingénieur, master) et correspond au domaine agro.</span></label>
+        <button type="button" class="of-all" id="ofSend" style="margin:0">Ajouter l'offre</button>
+      </div>
+      <p id="ofMsg" role="status" aria-live="polite"></p>
+      <p class="fine" style="margin:6px 0 0">Les offres sont retirées automatiquement 3 semaines après leur publication.</p>
+    </div>
     <p class="fine" id="ofSrc" hidden></p>
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
   </div>
@@ -3933,6 +3967,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function drawMap(){
     var box=document.getElementById('ofMapBox'), svg=document.getElementById('ofMap'), panel=document.getElementById('ofPanel'); if(!box||!svg||!OFFRES.length) return;
     function go(){
+      var nsv=svg.cloneNode(false); svg.parentNode.replaceChild(nsv,svg); svg=nsv; var npn=panel.cloneNode(false); panel.parentNode.replaceChild(npn,panel); panel=npn;
       RNAMES=GEO.features.map(function(f){ return f.properties.nom; });
       var cnt={}, loc=0; OFFRES.forEach(function(o){ o._r=regionOf(o); if(o._r){ cnt[o._r]=(cnt[o._r]||0)+1; loc++; } });
       if(!loc) return;
@@ -3977,7 +4012,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     fetch('fr-regions.json').then(function(r){ return r.json(); }).then(function(g){ GEO=g; go(); }).catch(function(){});
   }
   fillSel(); stats(); paint();
-  fetch('/api/offres').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  function load(){ return fetch('/api/offres').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d) return;
     OFFRES = (d.items||[]).filter(function(o){ return o && o.t && o.u; });
     fillSel(); stats(); paint(); drawMap();
@@ -3986,7 +4021,39 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var l=Object.keys(src); var dt=d.maj?new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
     n.innerHTML=l.length?'<b>Sources :</b> '+l.map(esc).join(', ')+(dt?'. Mise à jour le '+dt+'.':'.'):'';
     n.hidden=!l.length;
-  }).catch(function(){});
+  }).catch(function(){}); }
+  load();
+  window.__ofLoad=load;
+
+  /* --- proposer une offre : lire un lien, puis ajouter --- */
+  (function(){
+    var u=document.getElementById('ofU'), rd=document.getElementById('ofRead'), fm=document.getElementById('ofForm'), msg=document.getElementById('ofMsg'), send=document.getElementById('ofSend'), cur={};
+    if(!u||!rd) return;
+    function say(t,k){ msg.textContent=t||''; msg.className=k||''; }
+    function post(b){ return fetch('/api/offres',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {error:'Réponse inattendue.'};}); }); }
+    document.getElementById('ofGo').addEventListener('click',function(){ var a=document.getElementById('ofAdd'); a.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ u.focus(); },500); });
+    rd.addEventListener('click',function(){
+      var v=u.value.trim(); if(!v){ say('Colle d\'abord le lien de l\'offre.','err'); return; }
+      rd.disabled=true; say('Lecture de la page…');
+      post({action:'lire',u:v}).then(function(d){
+        rd.disabled=false;
+        if(d.error){ say(d.error,'err'); return; }
+        cur=d.offre||{}; cur.u=cur.u||v;
+        document.getElementById('ofT').value=cur.t||''; document.getElementById('ofE').value=cur.e||''; document.getElementById('ofV').value=cur.v||'';
+        document.getElementById('ofC').value=['Stage','Alternance','CDI','CDD','Emploi'].indexOf(cur.c)>-1?cur.c:'Stage';
+        fm.hidden=false; say(d.note||'Vérifie les informations, corrige-les si besoin, puis ajoute l\'offre.', d.note?'err':'');
+      }).catch(function(){ rd.disabled=false; say('Impossible de lire le lien pour le moment.','err'); });
+    });
+    send.addEventListener('click',function(){
+      send.disabled=true; say('Ajout en cours…');
+      post({action:'ajouter',u:cur.u||u.value.trim(),n4:document.getElementById('ofN4').checked,offre:{t:document.getElementById('ofT').value,e:document.getElementById('ofE').value,v:document.getElementById('ofV').value,c:document.getElementById('ofC').value,dt:cur.dt||''}}).then(function(d){
+        send.disabled=false;
+        if(d.error){ say(d.error,'err'); return; }
+        say('Merci ! L\'offre est ajoutée à la liste.','ok'); fm.hidden=true; u.value=''; document.getElementById('ofN4').checked=false; cur={};
+        if(window.__ofLoad) window.__ofLoad();
+      }).catch(function(){ send.disabled=false; say('L\'ajout a échoué. Réessaie dans un instant.','err'); });
+    });
+  })();
 })();
 </script>
 </body></html>

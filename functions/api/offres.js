@@ -13,6 +13,22 @@ const REL = /agr[oi]|aliment|végétal|vegetal|élevage|elevage|semence|cultur|v
 // intitulés sans rapport avec le parcours TSA (mécanique, manutention, RH, etc.)
 const EXCL = /mécanicien|mecanicien|\bSAV\b|maintenance|pneumatique|chauffeur|conducteur|ouvrier|ouvrière|agent (polyvalent|de propreté)|propreté|soigneur|tuyauteur|comptable|ressources humaines|talent acquisition|\bRH\b|vendeur|vendeuse|démonstrateur|formateur|aide[- ]technicien|préparateur|manutention|cariste|banc|bancaire|finance|abattoir|boucher|caissier/i;
 
+const MAXAGE = 21 * DAY; // une offre disparaît 3 semaines après sa publication
+const fresh = o => { const t = Date.parse(o.dt); return isFinite(t) && Date.now() - t <= MAXAGE && t - Date.now() < 2 * DAY; };
+
+// niveau visé : bac+4 minimum. Les services ne donnent pas le diplôme de façon fiable : on lit l'intitulé et l'extrait d'annonce.
+const HIGH = /bac ?\+ ?[45]\b|\bm[12]\b|master|ing[ée]nieur|doctora|\bthèse\b|\bthese\b/i;
+const NEG = /\b(cap|bep|bts|bac pro|dut|but)\b|bac ?\+ ?[23]\b|technicien|technicienne|op[ée]rat(eur|rice)|\bagent\b|employ[ée]|agriculteur|agricultrice|assistant(e)? (technique|administratif|commercial)|technico[- ]commercial|conseiller (vendeur|commercial)|chef de culture|ouvrier|apprenti agricole/i;
+const POS = /responsable|chef de (projet|produit|service|secteur|mission|groupe)|charg[ée](e)? (de|d')|consultant|manager|directeur|directrice|acheteur|acheteuse|analyste|data|r&d|recherche|expert|coordinat|approvisionneur|planificat|qualiticien|r[ée]f[ée]rent|conseiller|stagiaire|stage\b/i;
+function niveauOk(o) {
+  if (o._dp) return o._dp >= 7;                 // niveau européen 7 = bac+5 (quand La bonne alternance le donne)
+  const t = o.t || '', ext = t + ' ' + (o._d || '');
+  if (HIGH.test(ext)) return true;
+  if (NEG.test(t)) return false;
+  if (POS.test(t)) return true;
+  return o.c === 'Stage' || o.c === 'Alternance'; // sans indice : on garde seulement stages et alternances
+}
+
 const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const r3 = x => Math.round(x * 1000) / 1000;
 const pt = (lon, lat) => (isFinite(lon) && isFinite(lat) && lon && lat) ? [r3(lon), r3(lat)] : undefined;
@@ -56,7 +72,7 @@ async function adzuna(env) {
       const t = clean(r.title), cat = r.category && r.category.label || '';
       out.push({ id: 'az' + r.id, t, e: clean(r.company && r.company.display_name), v: clean(r.location && r.location.display_name),
         c: contrat(t + ' ' + clean(r.description).slice(0, 200), r.contract_type === 'permanent' ? 'CDI' : r.contract_type === 'contract' ? 'CDD' : '', ''),
-        d: domOf(t + ' ' + cat + ' ' + clean(r.description)), dt: String(r.created || '').slice(0, 10), u: r.redirect_url, src: 'Adzuna', g: pt(+r.longitude, +r.latitude), ar: ((r.location && r.location.area) || []).slice(1).map(clean), _s: t + ' ' + cat + ' ' + (r.company && r.company.display_name || '') });
+        d: domOf(t + ' ' + cat + ' ' + clean(r.description)), dt: String(r.created || '').slice(0, 10), u: r.redirect_url, src: 'Adzuna', _d: clean(r.description).slice(0, 400), g: pt(+r.longitude, +r.latitude), ar: ((r.location && r.location.area) || []).slice(1).map(clean), _s: t + ' ' + cat + ' ' + (r.company && r.company.display_name || '') });
     }
   }
   return { items: out };
@@ -76,7 +92,7 @@ async function franceTravail(env) {
       const t = clean(o.intitule);
       out.push({ id: 'ft' + o.id, t, e: clean(o.entreprise && o.entreprise.nom) || 'Entreprise non précisée', v: clean((o.lieuTravail && o.lieuTravail.libelle || '').replace(/^\d+\s*-\s*/, '')),
         c: contrat(t, o.typeContrat, o.natureContrat), d: domOf(t + ' ' + clean(o.secteurActiviteLibelle) + ' ' + clean(o.description)), dt: String(o.dateCreation || '').slice(0, 10),
-        u: (o.origineOffre && o.origineOffre.urlOrigine) || ('https://candidat.francetravail.fr/offres/recherche/detail/' + o.id), src: 'France Travail', _s: t + ' ' + clean(o.secteurActiviteLibelle) });
+        u: (o.origineOffre && o.origineOffre.urlOrigine) || ('https://candidat.francetravail.fr/offres/recherche/detail/' + o.id), src: 'France Travail', _d: clean(o.description).slice(0, 400), _s: t + ' ' + clean(o.secteurActiviteLibelle) });
     }
   }
   return { items: out };
@@ -93,7 +109,7 @@ async function bonneAlternance(env) {
     const gp = w.location && w.location.geopoint; const co = gp && (Array.isArray(gp) ? gp : gp.coordinates);
     const ville = clean(String(ad).replace(/^.*\b\d{5}\s*/, ''));
     out.push({ id: 'lba' + id, t, e: clean(w.name) || 'Entreprise non précisée', v: ville, c: 'Alternance', d: domOf(t + ' ' + clean(of.description)),
-      dt: String(of.publication && of.publication.creation || '').slice(0, 10), u: (j.apply && j.apply.url) || ('https://labonnealternance.apprentissage.beta.gouv.fr/recherche-apprentissage?romes=' + ROMES), src: 'La bonne alternance', g: co ? pt(+co[0], +co[1]) : undefined, _s: t });
+      dt: String(of.publication && of.publication.creation || '').slice(0, 10), u: (j.apply && j.apply.url) || ('https://labonnealternance.apprentissage.beta.gouv.fr/recherche-apprentissage?romes=' + ROMES), src: 'La bonne alternance', _d: clean(of.description).slice(0, 400), _dp: +(of.target_diploma && (of.target_diploma.european || of.target_diploma.level)) || 0, g: co ? pt(+co[0], +co[1]) : undefined, _s: t });
   }
   return { items: out };
 }
@@ -108,10 +124,11 @@ async function refresh(env) {
   for (const o of all) {
     if (!o.t || !o.u) continue;
     if (!REL.test(o._s || o.t) || EXCL.test(o.t)) continue;
+    if (!fresh(o) || !niveauOk(o)) continue;
     if (/^stage$/i.test(o.e)) o.e = 'Entreprise non précisée';
     if (!o.e) o.e = 'Entreprise non précisée';
     const k = norm(o.t + '|' + o.e + '|' + o.v);
-    if (seen[k]) continue; seen[k] = 1; delete o._s; out.push(o);
+    if (seen[k]) continue; seen[k] = 1; delete o._s; delete o._d; delete o._dp; out.push(o);
   }
   out.sort((a, b) => String(b.dt).localeCompare(String(a.dt)));
   const items = out.slice(0, MAX);
@@ -122,8 +139,23 @@ async function refresh(env) {
   return items;
 }
 
+const J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' } });
+const sha = async x => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(x)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const urlKey = u => { try { const x = new URL(u); x.hash = ''; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid'].forEach(k => x.searchParams.delete(k)); return (x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, '') + x.search).toLowerCase(); } catch (e) { return String(u); } };
+
 export async function onRequestGet({ request, env, waitUntil }) {
-  const force = new URL(request.url).searchParams.get('refresh') === '1';
+  const qs = new URL(request.url).searchParams;
+  // réservé à l'administrateur : /api/offres?suppr=<id>&k=<EDIT_SECRET> retire une offre (et l'empêche de revenir)
+  if (qs.get('suppr')) {
+    if (!env.EDIT_SECRET || qs.get('k') !== env.EDIT_SECRET) return J({ error: 'non' }, 403);
+    const id = qs.get('suppr');
+    const ban = (await env.TEMOIGNAGES.get('offres:ban', 'json')) || []; if (ban.indexOf(id) < 0) ban.push(id);
+    await env.TEMOIGNAGES.put('offres:ban', JSON.stringify(ban.slice(-500)));
+    const com = ((await env.TEMOIGNAGES.get('offres:com', 'json')) || []).filter(o => o.id !== id);
+    await env.TEMOIGNAGES.put('offres:com', JSON.stringify(com));
+    return J({ ok: true, retiree: id });
+  }
+  const force = qs.get('refresh') === '1';
   let items = await env.TEMOIGNAGES.get('offres:data', 'json');
   let m = await env.TEMOIGNAGES.get('offres:meta', 'json');
   const age = m ? Date.now() - m.ts : Infinity;
@@ -135,7 +167,89 @@ export async function onRequestGet({ request, env, waitUntil }) {
     const job = refresh(env).catch(() => null);
     if (!items) { const r = await job; if (r) items = r; m = await env.TEMOIGNAGES.get('offres:meta', 'json'); } else if (waitUntil) waitUntil(job);
   }
-  return new Response(JSON.stringify({ items: items || [], sources: (m && m.meta) || {}, maj: m ? m.ts : null }), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }
-  });
+  const ban = (await env.TEMOIGNAGES.get('offres:ban', 'json')) || [];
+  const com = (await env.TEMOIGNAGES.get('offres:com', 'json')) || [];
+  const tous = (items || []).concat(com).filter(o => fresh(o) && ban.indexOf(o.id) < 0)
+    .sort((x, y) => String(y.dt).localeCompare(String(x.dt)));
+  return J({ items: tous, sources: (m && m.meta) || {}, maj: m ? m.ts : null });
+}
+
+// ---------- ajout par un visiteur : lecture d'un lien, puis ajout ----------
+const ENT = { eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë', agrave: 'à', acirc: 'â', ccedil: 'ç', ocirc: 'ô', icirc: 'î', iuml: 'ï', ucirc: 'û', ugrave: 'ù', Eacute: 'É', Egrave: 'È', Agrave: 'À', Ccedil: 'Ç', rsquo: '’', lsquo: '‘', ndash: '–', mdash: '—', hellip: '…', oelig: 'œ', euro: '€' };
+const decode = x => String(x || '').replace(/&([A-Za-z]+);/g, (m, n) => ENT[n] || m).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0*39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+  .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/\s+/g, ' ').trim();
+function meta(html, name) {
+  const a = new RegExp('<meta[^>]+(?:property|name)=["\']' + name + '["\'][^>]*content=["\']([^"\']*)["\']', 'i').exec(html);
+  const b = new RegExp('<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']' + name + '["\']', 'i').exec(html);
+  return decode((a && a[1]) || (b && b[1]) || '');
+}
+function jobPosting(html) {
+  const re = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi; let m, found = null;
+  const walk = n => { if (!n || found) return; if (Array.isArray(n)) return n.forEach(walk); if (typeof n !== 'object') return;
+    const ty = [].concat(n['@type'] || []); if (ty.indexOf('JobPosting') > -1) { found = n; return; } Object.keys(n).forEach(k => walk(n[k])); };
+  while ((m = re.exec(html)) && !found) { try { walk(JSON.parse(m[1].trim())); } catch (e) {} }
+  return found;
+}
+function urlOk(u) {
+  let x; try { x = new URL(u); } catch (e) { return null; }
+  if (x.protocol !== 'https:' && x.protocol !== 'http:') return null;
+  const h = x.hostname.toLowerCase();
+  if (!h.includes('.') || /^(localhost|.*\.local|.*\.internal)$/.test(h) || /^[\d.]+$/.test(h) || h.includes(':')) return null;
+  x.hash = ''; return x.toString();
+}
+async function lire(url) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000); let html = '';
+  try {
+    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TSAGRO-France/1.0; +https://tsagro-france.pages.dev)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'fr-FR,fr;q=0.9' } });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    html = (await r.text()).slice(0, 700000);
+  } finally { clearTimeout(to); }
+  const jp = jobPosting(html), out = { u: url, t: '', e: '', v: '', c: '', dt: '' };
+  if (jp) {
+    out.t = decode(jp.title);
+    const org = jp.hiringOrganization; out.e = decode(typeof org === 'string' ? org : org && org.name);
+    const loc = [].concat(jp.jobLocation || [])[0], ad = loc && loc.address;
+    out.v = decode(ad && (ad.addressLocality || ad.addressRegion) || '');
+    out.c = contrat(out.t, [].concat(jp.employmentType || []).join(' '), '');
+    out.dt = String(jp.datePosted || '').slice(0, 10);
+  }
+  if (!out.t) out.t = (meta(html, 'og:title') || decode((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1])).slice(0, 140);
+  if (!out.e) out.e = meta(html, 'og:site_name');
+  if (!out.c) out.c = contrat(out.t, '', '');
+  return out;
+}
+
+export async function onRequestPost({ request, env }) {
+  const b = await request.json().catch(() => null); if (!b) return J({ error: 'requête invalide' }, 400);
+  // limite par visiteur : 25 opérations par jour
+  const ip = request.headers.get('CF-Connecting-IP') || 'x', rk = 'offres:rl:' + (await sha(ip)).slice(0, 20);
+  const n = +(await env.TEMOIGNAGES.get(rk)) || 0;
+  if (n >= 25) return J({ error: 'Trop de demandes aujourd\'hui. Réessaie demain.' }, 429);
+  await env.TEMOIGNAGES.put(rk, String(n + 1), { expirationTtl: 86400 });
+  const u = urlOk(String(b.u || '').trim());
+  if (!u) return J({ error: 'Ce lien n\'est pas valide.' }, 400);
+
+  if (b.action === 'lire') {
+    try { return J({ ok: true, offre: await lire(u) }); }
+    catch (e) { return J({ ok: true, offre: { u, t: '', e: '', v: '', c: '', dt: '' }, note: 'Le site n\'a pas permis la lecture automatique : remplis les champs à la main.' }); }
+  }
+
+  if (b.action === 'ajouter') {
+    const o = b.offre || {};
+    if (u.indexOf('https://') !== 0) return J({ error: 'Seuls les liens https sont acceptés.' }, 400);
+    if (!b.n4) return J({ error: 'Confirme que l\'offre vise un niveau bac+4 minimum.' }, 400);
+    const t = clean(o.t).slice(0, 140), e = clean(o.e).slice(0, 80) || 'Entreprise non précisée', v = clean(o.v).slice(0, 80);
+    const c = ['Stage', 'Alternance', 'CDI', 'CDD', 'Emploi'].indexOf(o.c) > -1 ? o.c : 'Emploi';
+    if (t.length < 5) return J({ error: 'Indique l\'intitulé du poste.' }, 400);
+    if (EXCL.test(t)) return J({ error: 'Cette offre ne semble pas correspondre au parcours (niveau bac+4 minimum, domaine agro).' }, 400);
+    let dt = String(o.dt || '').slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(dt) || !fresh({ dt })) dt = new Date().toISOString().slice(0, 10);
+    const key = urlKey(u), id = 'com' + (await sha(key)).slice(0, 12);
+    const auto = (await env.TEMOIGNAGES.get('offres:data', 'json')) || [];
+    const com = (await env.TEMOIGNAGES.get('offres:com', 'json')) || [];
+    if (auto.concat(com).some(x => urlKey(x.u) === key || x.id === id)) return J({ error: 'Cette offre est déjà dans la liste.' }, 409);
+    const item = { id, t, e, v, c, d: domOf(t), dt, u, src: 'Communauté' };
+    await env.TEMOIGNAGES.put('offres:com', JSON.stringify(com.concat(item).filter(fresh).slice(-300)));
+    return J({ ok: true, offre: item });
+  }
+  return J({ error: 'action inconnue' }, 400);
 }
