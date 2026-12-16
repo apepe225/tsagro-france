@@ -1647,6 +1647,32 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .of-file{display:inline-block;cursor:pointer;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .of-or small{font-size:12.5px}
 
+/* Offres : deux cartes (candidater / spontanée) et fenêtres plein écran */
+.oc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 44px}
+.oc-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:10px;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.oc-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.oc-card img{display:block;width:100%;height:clamp(210px,25vw,330px);object-fit:cover;border-radius:22px;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .5s}
+.oc-card{overflow:hidden}
+.oc-tx{display:flex;flex-direction:column;gap:4px;padding:16px 14px 10px}
+.oc-tx small{font-size:14px;color:var(--muted)}
+.oc-tx b{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.15}
+.oc-tx i{font-style:normal;font-weight:700;font-size:15px;margin-top:8px;align-self:flex-start;background:var(--lime);color:var(--lime-ink);padding:9px 16px;border-radius:99px}
+@media (hover:hover){.oc-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,20,48,.14)}.oc-card:hover img{transform:scale(1.05)}}
+.oc[data-act="A"] .oc-card[data-open="B"] img,.oc[data-act="B"] .oc-card[data-open="A"] img{filter:grayscale(1)}
+.oc[data-act="A"] .oc-card[data-open="B"],.oc[data-act="B"] .oc-card[data-open="A"]{opacity:.82}
+.oc[data-act="A"] .oc-card[data-open="B"]:hover,.oc[data-act="B"] .oc-card[data-open="A"]:hover{opacity:1}
+.oc-card:active{transform:scale(.99)}
+.of-modal{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.of-modal::backdrop{background:rgba(10,20,48,.6)}
+.of-modal[open]{animation:ofIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes ofIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+.of-modal .wrap{padding-top:70px;padding-bottom:70px}
+.of-mx{position:fixed;top:14px;right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(10,20,48,.18);display:grid;place-items:center;padding:0 0 3px}
+.of-mx:hover{background:var(--lime)}
+.of-mx:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html.oc-lock{overflow:hidden}
+@media (max-width:760px){.oc{grid-template-columns:1fr;gap:14px;margin-bottom:30px}.oc-card{border-radius:24px}.oc-card img{height:210px;border-radius:18px}.of-modal .wrap{padding-top:64px}}
+@media (prefers-reduced-motion:reduce){.of-modal[open]{animation:none}.oc-card,.oc-card img{transition:none}}
 /* Candidatures spontanées */
 .of-sp{text-decoration:none;display:inline-flex;align-items:center}
 .en-sub{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
@@ -2038,7 +2064,22 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
         <p>Les offres de stage, d'alternance et d'emploi proches du parcours TSA, de niveau bac+4 minimum, à filtrer par contrat, région, ville et domaine. Chaque offre disparaît 3 semaines après sa publication.</p>
       </div>
     </div>
-    <div class="fn-photo"><img src="hx-offres.webp" alt="Trois jeunes professionnels souriants à leur bureau, avec ordinateurs portables et plantes autour d'eux" loading="lazy" style="object-position:50% 38%"></div>
+    <div class="oc" id="ocBox" role="group" aria-label="Choisis ce que tu veux faire">
+      <button type="button" class="oc-card" data-open="A" aria-haspopup="dialog">
+        <img src="of-candidater.webp" alt="Mains d'une personne qui tape sur un ordinateur portable, avec des collègues autour d'une table" loading="lazy" width="1400" height="933">
+        <span class="oc-tx"><small>Offres en France, mises à jour chaque jour</small><b>Candidater à une offre</b><i aria-hidden="true">Voir les offres →</i></span>
+      </button>
+      <button type="button" class="oc-card" data-open="B" aria-haspopup="dialog">
+        <img src="of-spontanee.webp" alt="Un jeune homme en gilet et cravate tend un dossier de candidature à travers un bureau" loading="lazy" width="667" height="1000" style="object-position:50% 33%">
+        <span class="oc-tx"><small>371 entreprises agroalimentaires</small><b>Candidature spontanée</b><i aria-hidden="true">Voir les entreprises →</i></span>
+      </button>
+    </div>
+  </div>
+<dialog class="of-modal" id="ofDlgA" aria-labelledby="ofDlgAt">
+  <button type="button" class="of-mx" data-close aria-label="Fermer">×</button>
+  <div class="wrap fnp">
+    <div class="fn-hero"><div class="fn-hl"><span class="fn-eb">Offres</span><h2 id="ofDlgAt">Candidater <em>à une offre</em></h2></div>
+    <div class="fn-hr"><p>Les offres de stage, d'alternance et d'emploi proches du parcours TSA, de niveau bac+4 minimum, à filtrer par contrat, région, ville et domaine. Chaque offre disparaît 3 semaines après sa publication.</p></div></div>
     <div class="db-stats ec-stats" id="ofStats" aria-label="Les offres en chiffres"></div>
     <p class="fn-mini" id="ofMapNote" hidden>La carte répartit les offres par région. <b>Touche une région</b> pour voir les offres récentes et filtrer la liste en dessous.</p>
     <div class="mapbox" id="ofMapBox" hidden>
@@ -2051,7 +2092,6 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div class="tools">
       <input type="search" id="ofQ" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre">
       <button type="button" class="of-prop" id="ofGo">+ Proposer une offre</button>
-      <a class="of-prop of-sp" href="#offres/entreprises">Candidatures spontanées →</a>
     </div>
     <div class="tools fbar" id="ofF" role="group" aria-label="Filtrer les offres">
       <select data-k="c" aria-label="Filtrer par contrat"></select>
@@ -2088,11 +2128,14 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <p class="fine" id="ofSrc" hidden></p>
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
   </div>
-<div class="wrap fnp en-sub" id="enTop">
+</dialog>
+<dialog class="of-modal" id="ofDlgB" aria-labelledby="ofDlgBt">
+  <button type="button" class="of-mx" data-close aria-label="Fermer">×</button>
+  <div class="wrap fnp" id="enTop">
     <div class="fn-hero">
       <div class="fn-hl">
         <span class="fn-eb">Entreprises</span>
-        <h2>Candidatures <em>spontanées</em></h2>
+        <h2 id="ofDlgBt">Candidatures <em>spontanées</em></h2>
       </div>
       <div class="fn-hr">
         <p>Beaucoup de stages et d'alternances ne sont jamais publiés. Voici 371 entreprises de l'agroalimentaire en France, classées par région, pour leur écrire directement. Choisis une entreprise, copie le message modèle, envoie ta candidature et coche-la pour ne pas l'oublier.</p>
@@ -2126,6 +2169,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div class="of-more" id="enMore" hidden><button type="button" class="of-mb" id="enPlus"><i>+</i><span>Voir plus</span></button><button type="button" class="of-mb of-mm" id="enMoins" hidden><i>−</i><span>Voir moins</span></button><span class="of-mc" id="enMc"></span></div>
     <p class="zsp-note"><b>Bon à savoir.</b> Une candidature spontanée marche mieux quand elle est personnalisée : cite un produit, une marque ou un site de l'entreprise, et précise le stage ou l'alternance que tu cherches, avec les dates. Cherche aussi sur la page recrutement de l'entreprise : beaucoup ont un formulaire dédié.</p>
   </div>
+</dialog>
 </section>
 
 
@@ -3579,7 +3623,9 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   }
   function showPage(){
     var h = (location.hash || '#accueil').slice(1), sub = '';
-    if(h === 'entreprises' || h === 'offres/entreprises'){ h = 'offres'; sub = 'enTop'; }
+    var want = '';
+    if(h === 'entreprises' || h === 'offres/entreprises'){ h = 'offres'; want = 'B'; }
+    else if(h === 'offres/candidater'){ h = 'offres'; want = 'A'; }
     if(ROUTES.indexOf(h) < 0) h = 'accueil';
     document.body.setAttribute('data-page', h);
     views.forEach(function(v){ v.hidden = v.getAttribute('data-route') !== h; });
@@ -3588,9 +3634,36 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     });
     moveBubble(false);
     document.title = h === 'accueil' ? TITLES.accueil : TITLES[h] + ' · TSAGRO France';
-    var tg = sub && document.getElementById(sub);
-    if(tg){ setTimeout(function(){ tg.scrollIntoView(); }, 60); setTimeout(function(){ if(location.hash.indexOf('entreprises')>0) tg.scrollIntoView(); }, 1200); } else window.scrollTo(0, 0);
+    var opened = false;
+    ['A','B'].forEach(function(k){
+      var d = document.getElementById('ofDlg'+k);
+      if(!d) return;
+      if(want === k && h === 'offres'){
+        opened = true;
+        if(!d.open){ d.showModal(); document.documentElement.classList.add('oc-lock'); }
+        var bx = document.getElementById('ocBox'); if(bx) bx.setAttribute('data-act', k);
+      } else if(d.open){ d.close(); }
+    });
+    if(!opened) document.documentElement.classList.remove('oc-lock');
+    if(!want) window.scrollTo(0, 0);
   }
+  (function(){
+    var box = document.getElementById('ocBox');
+    if(box) box.addEventListener('click', function(e){
+      var b = e.target.closest('.oc-card'); if(!b) return;
+      location.hash = b.getAttribute('data-open') === 'A' ? '#offres/candidater' : '#offres/entreprises';
+    });
+    ['A','B'].forEach(function(k){
+      var d = document.getElementById('ofDlg'+k); if(!d) return;
+      d.addEventListener('click', function(e){
+        if(e.target === d || (e.target.closest && e.target.closest('[data-close]'))) d.close();
+      });
+      d.addEventListener('close', function(){
+        document.documentElement.classList.remove('oc-lock');
+        if(/^#(offres\/(candidater|entreprises)|entreprises)$/.test(location.hash)) history.replaceState(null, '', '#offres');
+      });
+    });
+  })();
   window.addEventListener('hashchange', showPage);
   showPage(); moveBubble(true);
   window.addEventListener('resize', function(){ moveBubble(true); });
