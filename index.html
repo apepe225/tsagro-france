@@ -1649,6 +1649,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 
 /* Candidatures spontanées */
 .of-sp{text-decoration:none;display:inline-flex;align-items:center}
+.en-sub{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .en-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .en-c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
 .en-c:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,20,48,.08)}
@@ -1695,7 +1696,6 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <a href="#debouches">Débouchés</a>
       <a href="#ecoles">Écoles</a>
       <a href="#offres">Offres</a>
-      <a href="#entreprises">Entreprises</a>
       <a href="#financement">Financement</a>
       <a href="#temoignages">Témoignages</a>
       <a href="#ambassadeurs">Ambassadeurs</a>
@@ -2051,7 +2051,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div class="tools">
       <input type="search" id="ofQ" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre">
       <button type="button" class="of-prop" id="ofGo">+ Proposer une offre</button>
-      <a class="of-prop of-sp" href="#entreprises">Candidatures spontanées →</a>
+      <a class="of-prop of-sp" href="#offres/entreprises">Candidatures spontanées →</a>
     </div>
     <div class="tools fbar" id="ofF" role="group" aria-label="Filtrer les offres">
       <select data-k="c" aria-label="Filtrer par contrat"></select>
@@ -2088,10 +2088,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <p class="fine" id="ofSrc" hidden></p>
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
   </div>
-</section>
-
-<section class="block view" data-route="entreprises">
-  <div class="wrap fnp">
+<div class="wrap fnp en-sub" id="enTop">
     <div class="fn-hero">
       <div class="fn-hl">
         <span class="fn-eb">Entreprises</span>
@@ -2130,6 +2127,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <p class="zsp-note"><b>Bon à savoir.</b> Une candidature spontanée marche mieux quand elle est personnalisée : cite un produit, une marque ou un site de l'entreprise, et précise le stage ou l'alternance que tu cherches, avec les dates. Cherche aussi sur la page recrutement de l'entreprise : beaucoup ont un formulaire dédié.</p>
   </div>
 </section>
+
 
 <dialog class="en-dlg" id="enDlg" aria-labelledby="enDt">
   <form method="dialog" class="en-df">
@@ -2334,7 +2332,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
   <button type="button" id="bnMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
-<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#entreprises" data-r="entreprises">Entreprises</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
+<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
 (function(){
   var nav=document.getElementById('bnav'),sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore'); if(!nav) return;
@@ -3565,8 +3563,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   }
 
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','entreprises','financement','temoignages','questions','ambassadeurs'];
-  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', entreprises:'Candidatures spontanées', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs'];
+  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
@@ -3580,7 +3578,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     if(first){ void bub.offsetWidth; bub.classList.remove('nt'); }
   }
   function showPage(){
-    var h = (location.hash || '#accueil').slice(1);
+    var h = (location.hash || '#accueil').slice(1), sub = '';
+    if(h === 'entreprises' || h === 'offres/entreprises'){ h = 'offres'; sub = 'enTop'; }
     if(ROUTES.indexOf(h) < 0) h = 'accueil';
     document.body.setAttribute('data-page', h);
     views.forEach(function(v){ v.hidden = v.getAttribute('data-route') !== h; });
@@ -3589,7 +3588,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     });
     moveBubble(false);
     document.title = h === 'accueil' ? TITLES.accueil : TITLES[h] + ' · TSAGRO France';
-    window.scrollTo(0, 0);
+    var tg = sub && document.getElementById(sub);
+    if(tg){ setTimeout(function(){ tg.scrollIntoView(); }, 60); setTimeout(function(){ if(location.hash.indexOf('entreprises')>0) tg.scrollIntoView(); }, 1200); } else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', showPage);
   showPage(); moveBubble(true);
