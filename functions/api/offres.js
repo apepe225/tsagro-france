@@ -434,8 +434,9 @@ export async function onRequestPost({ request, env }) {
     const texte = String(b.texte || '').slice(0, 60000); if (texte.trim().length < 30) return J({ error: 'Ce PDF ne contient pas de texte lisible (scan ou image). Remplis les champs à la main.' }, 400);
     return J({ ok: true, offre: lireTexte(texte, urlOk(String(b.u || '').trim()) || '') });
   }
+  const pdfB64 = b.action === 'ajouter' && typeof b.pdf === 'string' ? b.pdf : '';
   const u = urlOk(String(b.u || '').trim());
-  if (!u) return J({ error: 'Ce lien n\'est pas valide.' }, 400);
+  if (!u && !pdfB64) return J({ error: 'Ce lien n\'est pas valide.' }, 400);
 
   if (b.action === 'lire') {
     if (/(^|\.)(linkedin|indeed|glassdoor)\./i.test(new URL(u).hostname)) {
@@ -447,18 +448,29 @@ export async function onRequestPost({ request, env }) {
 
   if (b.action === 'ajouter') {
     const o = b.offre || {};
-    if (u.indexOf('https://') !== 0) return J({ error: 'Seuls les liens https sont acceptés.' }, 400);
+    if (u && u.indexOf('https://') !== 0) return J({ error: 'Seuls les liens https sont acceptés.' }, 400);
+    // PDF facultatif : 5 Mo maximum, doit être un vrai PDF
+    let pdfBytes = null;
+    if (pdfB64) {
+      if (pdfB64.length > 7200000) return J({ error: 'Ce PDF est trop lourd (5 Mo maximum).' }, 413);
+      try { const bin = atob(pdfB64); pdfBytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) pdfBytes[i] = bin.charCodeAt(i); }
+      catch (e) { return J({ error: 'Le PDF est illisible.' }, 400); }
+      if (pdfBytes.length > 5 * 1024 * 1024) return J({ error: 'Ce PDF est trop lourd (5 Mo maximum).' }, 413);
+      if (String.fromCharCode(pdfBytes[0], pdfBytes[1], pdfBytes[2], pdfBytes[3], pdfBytes[4]) !== '%PDF-') return J({ error: 'Ce fichier n\'est pas un PDF.' }, 400);
+    }
     const t = clean(o.t).slice(0, 140), e = clean(o.e).slice(0, 80) || 'Entreprise non précisée', v = clean(o.v).slice(0, 80);
     const c = ['Stage', 'Alternance', 'CDI', 'CDD', 'Emploi'].indexOf(o.c) > -1 ? o.c : 'Emploi';
     if (t.length < 5) return J({ error: 'Indique l\'intitulé du poste.' }, 400);
     if (EXCL.test(t)) return J({ error: 'Cette offre ne semble pas correspondre au parcours (niveau bac+4 minimum, domaine agro).' }, 400);
     let dt = String(o.dt || '').slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(dt) || !fresh({ dt })) dt = new Date().toISOString().slice(0, 10);
-    const key = urlKey(u), id = 'com' + (await sha(key)).slice(0, 12);
+    const key = u ? urlKey(u) : '', id = 'com' + (await sha(u ? key : 'pdf:' + pdfB64)).slice(0, 12);
     const auto = (await env.TEMOIGNAGES.get('offres:data', 'json')) || [];
     const com = (await env.TEMOIGNAGES.get('offres:com', 'json')) || [];
-    if (auto.concat(com).some(x => urlKey(x.u) === key || x.id === id)) return J({ error: 'Cette offre est déjà dans la liste.' }, 409);
+    if (auto.concat(com).some(x => (key && urlKey(x.u) === key) || x.id === id)) return J({ error: 'Cette offre est déjà dans la liste.' }, 409);
     const du = clean(o.du).slice(0, 30), sa = clean(o.s).slice(0, 40), d = DOMN.indexOf(o.d) > -1 ? o.d : domOf(t);
-    const item = { id, t, e, v, c, d, dt, u, src: 'Communauté' }; if (du) item.du = du; if (sa) item.s = sa;
+    const pdfUrl = '/api/offre-pdf?id=' + id;
+    const item = { id, t, e, v, c, d, dt, u: u || pdfUrl, src: 'Communauté' }; if (du) item.du = du; if (sa) item.s = sa;
+    if (pdfBytes) { await env.TEMOIGNAGES.put('offres:pdf:' + id, pdfBytes.buffer, { expirationTtl: 26 * 86400 }); item.pdf = pdfUrl; }
     await env.TEMOIGNAGES.put('offres:com', JSON.stringify(com.concat(item).filter(fresh).slice(-300)));
     return J({ ok: true, offre: item });
   }

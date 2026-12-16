@@ -817,8 +817,9 @@ html.b3d .bd-fi::before{content:'';position:absolute;inset:0;z-index:5;pointer-e
 .ec-tags span{background:#eef3fd;color:#0f3fae;border-radius:999px;padding:4px 11px;font-size:13px;line-height:1.3}
 .ec-d{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .ec-d:first-child{margin-top:0}
-.ec-go{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:5px 5px 5px 14px;border-radius:999px;white-space:nowrap;transition:transform .2s}
+.ec-go{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:8px 15px;border-radius:999px;white-space:nowrap;transition:transform .2s}
 .ec-go:hover{transform:translateY(-2px)}
+.ec-pdf{background:var(--lime);color:var(--lime-ink);margin-left:6px}
 .ec-go i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-weight:800;font-size:13px}
 .ec-empty td{padding:28px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
 @media (max-width:760px){
@@ -1647,32 +1648,26 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .of-file{display:inline-block;cursor:pointer;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .of-or small{font-size:12.5px}
 
-/* Offres : deux cartes (candidater / spontanée) et fenêtres plein écran */
-.oc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 44px}
-.oc-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:10px;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;-webkit-tap-highlight-color:transparent}
-.oc-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.oc-card img{display:block;width:100%;height:clamp(210px,25vw,330px);object-fit:cover;border-radius:22px;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .5s}
-.oc-card{overflow:hidden}
-.oc-tx{display:flex;flex-direction:column;gap:4px;padding:16px 14px 10px}
-.oc-tx small{font-size:14px;color:var(--muted)}
-.oc-tx b{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.15}
-.oc-tx i{font-style:normal;font-weight:700;font-size:15px;margin-top:8px;align-self:flex-start;background:var(--lime);color:var(--lime-ink);padding:9px 16px;border-radius:99px}
-@media (hover:hover){.oc-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,20,48,.14)}.oc-card:hover img{transform:scale(1.05)}}
+/* Offres : deux cartes en verre liquide, contenu en accordéon dessous */
+.oc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 30px;perspective:1200px}
+.oc-card{all:unset;box-sizing:border-box;position:relative;display:block;height:clamp(300px,34vw,440px);border-radius:32px;overflow:hidden;cursor:pointer;isolation:isolate;transform:translate3d(var(--tx,0px),0,0) scale(var(--sc,1));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:0 14px 34px -16px rgba(10,20,48,.35);-webkit-tap-highlight-color:transparent;will-change:transform}
+.oc-card.hov{transition:transform .18s ease-out,box-shadow .3s;z-index:2;box-shadow:0 26px 50px -18px rgba(10,20,48,.5)}
+.oc-card:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.oc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .55s}
+.oc-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,48,0) 45%,rgba(10,20,48,.5) 100%)}
+.oc-card.hov img{transform:scale(1.07)}
+.oc-tx{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:3px;padding:16px 18px 16px;border-radius:24px;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(255,255,255,.18),inset 0 0 18px rgba(255,255,255,.12)}
+.oc-tx small{font-size:14px;color:rgba(255,255,255,.9)}
+.oc-tx b{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.15;text-shadow:0 1px 14px rgba(10,20,48,.35)}
+.oc-tx i{font-style:normal;font-weight:700;font-size:14.5px;margin-top:8px;align-self:flex-start;background:var(--lime);color:var(--lime-ink);padding:8px 16px;border-radius:99px}
+.oc-card.on .oc-tx i{background:#fff}
 .oc[data-act="A"] .oc-card[data-open="B"] img,.oc[data-act="B"] .oc-card[data-open="A"] img{filter:grayscale(1)}
-.oc[data-act="A"] .oc-card[data-open="B"],.oc[data-act="B"] .oc-card[data-open="A"]{opacity:.82}
-.oc[data-act="A"] .oc-card[data-open="B"]:hover,.oc[data-act="B"] .oc-card[data-open="A"]:hover{opacity:1}
-.oc-card:active{transform:scale(.99)}
-.of-modal{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
-.of-modal::backdrop{background:rgba(10,20,48,.6)}
-.of-modal[open]{animation:ofIn .35s cubic-bezier(.2,.7,.2,1)}
-@keyframes ofIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
-.of-modal .wrap{padding-top:70px;padding-bottom:70px}
-.of-mx{position:fixed;top:14px;right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(10,20,48,.18);display:grid;place-items:center;padding:0 0 3px}
-.of-mx:hover{background:var(--lime)}
-.of-mx:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-html.oc-lock{overflow:hidden}
-@media (max-width:760px){.oc{grid-template-columns:1fr;gap:14px;margin-bottom:30px}.oc-card{border-radius:24px}.oc-card img{height:210px;border-radius:18px}.of-modal .wrap{padding-top:64px}}
-@media (prefers-reduced-motion:reduce){.of-modal[open]{animation:none}.oc-card,.oc-card img{transition:none}}
+.oc-card:active{transition-duration:.12s}
+.oc-pane{margin:0 0 40px;animation:ocIn .45s cubic-bezier(.2,.8,.2,1)}
+.oc-pane[hidden]{display:none}
+@keyframes ocIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.oc{grid-template-columns:1fr;gap:14px;margin-bottom:22px}.oc-card{height:250px;border-radius:26px}}
+@media (prefers-reduced-motion:reduce){.oc-pane{animation:none}.oc-card,.oc-card img{transition:none}}
 /* Candidatures spontanées */
 .of-sp{text-decoration:none;display:inline-flex;align-items:center}
 .en-sub{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
@@ -1806,16 +1801,16 @@ html.oc-lock{overflow:hidden}
       <span class="fend" style="top:14px">Décollage</span>
       <span class="fend" id="fland">Atterrissage</span>
       <button class="fn" type="button" data-i="0" aria-label="Étape 1 : Définir ton projet">1</button><button class="fn" type="button" data-i="1" aria-label="Étape 2 : Choisir 3 à 6 écoles">2</button><button class="fn" type="button" data-i="2" aria-label="Étape 3 : Vérifier admission et prérequis">3</button><button class="fn" type="button" data-i="3" aria-label="Étape 4 : Créer ton compte Études en France">4</button><button class="fn" type="button" data-i="4" aria-label="Étape 5 : Préparer CV et lettre de motivation">5</button><button class="fn" type="button" data-i="5" aria-label="Étape 6 : Rassembler les documents">6</button><button class="fn" type="button" data-i="6" aria-label="Étape 7 : Déposer et payer les frais">7</button><button class="fn" type="button" data-i="7" aria-label="Étape 8 : Entretien et réponses des écoles">8</button><button class="fn" type="button" data-i="8" aria-label="Étape 9 : Accepté : CVEC et paiements avant le départ">9</button><button class="fn" type="button" data-i="9" aria-label="Étape 10 : Visa et atterrissage">10</button>
-      <article class="fc" data-i="0"><button class="fh" type="button" aria-expanded="false"><span class="n">01</span><b>Définir ton projet</b></button><div class="fb"><p>Choisis le métier ou le secteur visé, et parle à un ancien TSA avant de t'engager.</p><div class="fl"><a href="#projet">Notre page Projet</a><a href="https://www.onisep.fr" target="_blank" rel="noopener">Onisep ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="1"><button class="fh" type="button" aria-expanded="false"><span class="n">02</span><b>Choisir 3 à 6 écoles</b></button><div class="fb"><p>Compare statut, frais et procédure, et ne te limite pas à une seule école.</p><div class="fl"><a href="#ecoles">Nos écoles</a><a href="https://chlorofil.fr" target="_blank" rel="noopener">Enseignement agricole ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="2"><button class="fh" type="button" aria-expanded="false"><span class="n">03</span><b>Vérifier admission et prérequis</b></button><div class="fb"><p>Chaque formation fixe ses conditions, qui changent selon les années : lis la fiche officielle.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="3"><button class="fh" type="button" aria-expanded="false"><span class="n">04</span><b>Créer ton compte Études en France</b></button><div class="fb"><p>La candidature passe par la plateforme de Campus France, avec une adresse e-mail que tu consultes chaque jour.</p><div class="fl"><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Plateforme Études en France ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="4"><button class="fh" type="button" aria-expanded="false"><span class="n">05</span><b>Préparer CV et lettre de motivation</b></button><div class="fb"><p>Nous ne corrigeons ni ne coachons les CV et lettres : suis les consignes de chaque école et de Campus France.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France ↗</a><a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Mon Master ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="5"><button class="fh" type="button" aria-expanded="false"><span class="n">06</span><b>Rassembler les documents</b></button><div class="fb"><p>Pièce d'identité, diplômes, relevés de notes et traductions si l'école les demande. Prévois large : les délais peuvent être longs.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="6"><button class="fh" type="button" aria-expanded="false"><span class="n">07</span><b>Déposer et payer les frais</b></button><div class="fb"><p>Note les dates limites de ton pays, règle les frais de dossier et garde chaque confirmation. Ne dépose pas le dernier jour.</p><div class="fl"><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Plateforme Études en France ↗</a><a href="#procedure">Notre budget</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="7"><button class="fh" type="button" aria-expanded="false"><span class="n">08</span><b>Entretien et réponses des écoles</b></button><div class="fb"><p>Prépare une présentation courte de ton projet et réponds aux écoles dans les délais.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="8"><button class="fh" type="button" aria-expanded="false"><span class="n">09</span><b>Accepté : CVEC et paiements avant le départ</b></button><div class="fb"><p>Une fois admis, d'autres démarches t'attendent avant de partir. Crée ton compte CVEC et acquitte la contribution (105 € en 2026-27, sauf exonération) : l'attestation est exigée pour t'inscrire. Confirme ta place et règle l'acompte ou les frais de scolarité selon le calendrier de ton école.</p><div class="fl"><a href="https://cvec.etudiant.gouv.fr" target="_blank" rel="noopener">CVEC ↗</a><a href="https://www.etudiant.gouv.fr/fr/cvec-une-demarche-de-rentree-incontournable-955" target="_blank" rel="noopener">Tout sur la CVEC ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
-<article class="fc" data-i="9"><button class="fh" type="button" aria-expanded="false"><span class="n">10</span><b>Visa et atterrissage</b></button><div class="fb"><p>Visa VLS-TS, assurance logement et réservation Crous, puis validation de ton visa à ton arrivée.</p><div class="fl"><a href="https://france-visas.gouv.fr" target="_blank" rel="noopener">France-Visas ↗</a><a href="https://messervices.etudiant.gouv.fr" target="_blank" rel="noopener">Crous ↗</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+      <article class="fc" data-i="0"><button class="fh" type="button" aria-expanded="false"><span class="n">01</span><b>Définir ton projet</b></button><div class="fb"><p>Choisis le métier ou le secteur visé, et parle à un ancien TSA avant de t'engager.</p><div class="fl"><a href="#projet">Notre page Projet</a><a href="https://www.onisep.fr" target="_blank" rel="noopener">Onisep</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="1"><button class="fh" type="button" aria-expanded="false"><span class="n">02</span><b>Choisir 3 à 6 écoles</b></button><div class="fb"><p>Compare statut, frais et procédure, et ne te limite pas à une seule école.</p><div class="fl"><a href="#ecoles">Nos écoles</a><a href="https://chlorofil.fr" target="_blank" rel="noopener">Enseignement agricole</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="2"><button class="fh" type="button" aria-expanded="false"><span class="n">03</span><b>Vérifier admission et prérequis</b></button><div class="fb"><p>Chaque formation fixe ses conditions, qui changent selon les années : lis la fiche officielle.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="3"><button class="fh" type="button" aria-expanded="false"><span class="n">04</span><b>Créer ton compte Études en France</b></button><div class="fb"><p>La candidature passe par la plateforme de Campus France, avec une adresse e-mail que tu consultes chaque jour.</p><div class="fl"><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Plateforme Études en France</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="4"><button class="fh" type="button" aria-expanded="false"><span class="n">05</span><b>Préparer CV et lettre de motivation</b></button><div class="fb"><p>Nous ne corrigeons ni ne coachons les CV et lettres : suis les consignes de chaque école et de Campus France.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France</a><a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Mon Master</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="5"><button class="fh" type="button" aria-expanded="false"><span class="n">06</span><b>Rassembler les documents</b></button><div class="fb"><p>Pièce d'identité, diplômes, relevés de notes et traductions si l'école les demande. Prévois large : les délais peuvent être longs.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="6"><button class="fh" type="button" aria-expanded="false"><span class="n">07</span><b>Déposer et payer les frais</b></button><div class="fb"><p>Note les dates limites de ton pays, règle les frais de dossier et garde chaque confirmation. Ne dépose pas le dernier jour.</p><div class="fl"><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Plateforme Études en France</a><a href="#procedure">Notre budget</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="7"><button class="fh" type="button" aria-expanded="false"><span class="n">08</span><b>Entretien et réponses des écoles</b></button><div class="fb"><p>Prépare une présentation courte de ton projet et réponds aux écoles dans les délais.</p><div class="fl"><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Campus France</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="8"><button class="fh" type="button" aria-expanded="false"><span class="n">09</span><b>Accepté : CVEC et paiements avant le départ</b></button><div class="fb"><p>Une fois admis, d'autres démarches t'attendent avant de partir. Crée ton compte CVEC et acquitte la contribution (105 € en 2026-27, sauf exonération) : l'attestation est exigée pour t'inscrire. Confirme ta place et règle l'acompte ou les frais de scolarité selon le calendrier de ton école.</p><div class="fl"><a href="https://cvec.etudiant.gouv.fr" target="_blank" rel="noopener">CVEC</a><a href="https://www.etudiant.gouv.fr/fr/cvec-une-demarche-de-rentree-incontournable-955" target="_blank" rel="noopener">Tout sur la CVEC</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
+<article class="fc" data-i="9"><button class="fh" type="button" aria-expanded="false"><span class="n">10</span><b>Visa et atterrissage</b></button><div class="fb"><p>Visa VLS-TS, assurance logement et réservation Crous, puis validation de ton visa à ton arrivée.</p><div class="fl"><a href="https://france-visas.gouv.fr" target="_blank" rel="noopener">France-Visas</a><a href="https://messervices.etudiant.gouv.fr" target="_blank" rel="noopener">Crous</a></div><label class="fdone"><input type="checkbox"> Marquer comme fait</label></div></article>
 
       <div class="plane" id="plane" aria-hidden="true"><img id="planeImg" src="avion3d.webp" alt=""></div>
     </div>
@@ -1864,7 +1859,7 @@ html.oc-lock{overflow:hidden}
         </div>
         <div class="fx-r">
           <p>Quatre façons de sortir de la salle de cours pendant tes études en France : stage à l'étranger, alternance, césure et stage rémunéré. Choisis-en une, puis ouvre le point qui t'intéresse.</p>
-          <button type="button" class="fx-btn" id="xpGo">Explorer les pistes <span aria-hidden="true">→</span></button>
+          <button type="button" class="fx-btn" id="xpGo">Explorer les pistes</button>
         </div>
       </div>
       <div class="fx-row" id="xpRow"></div>
@@ -2065,21 +2060,16 @@ html.oc-lock{overflow:hidden}
       </div>
     </div>
     <div class="oc" id="ocBox" role="group" aria-label="Choisis ce que tu veux faire">
-      <button type="button" class="oc-card" data-open="A" aria-haspopup="dialog">
+      <button type="button" class="oc-card" data-open="A" aria-expanded="false" aria-controls="ofDlgA">
         <img src="of-candidater.webp" alt="Mains d'une personne qui tape sur un ordinateur portable, avec des collègues autour d'une table" loading="lazy" width="1400" height="933">
-        <span class="oc-tx"><small>Offres en France, mises à jour chaque jour</small><b>Candidater à une offre</b><i aria-hidden="true">Voir les offres →</i></span>
+        <span class="oc-tx"><small>Offres en France, mises à jour chaque jour</small><b>Candidater à une offre</b><i aria-hidden="true">Voir les offres</i></span>
       </button>
-      <button type="button" class="oc-card" data-open="B" aria-haspopup="dialog">
+      <button type="button" class="oc-card" data-open="B" aria-expanded="false" aria-controls="ofDlgB">
         <img src="of-spontanee.webp" alt="Un jeune homme en gilet et cravate tend un dossier de candidature à travers un bureau" loading="lazy" width="667" height="1000" style="object-position:50% 33%">
-        <span class="oc-tx"><small>371 entreprises agroalimentaires</small><b>Candidature spontanée</b><i aria-hidden="true">Voir les entreprises →</i></span>
+        <span class="oc-tx"><small>371 entreprises</small><b>Candidature spontanée</b><i aria-hidden="true">Voir les entreprises</i></span>
       </button>
     </div>
-  </div>
-<dialog class="of-modal" id="ofDlgA" aria-labelledby="ofDlgAt">
-  <button type="button" class="of-mx" data-close aria-label="Fermer">×</button>
-  <div class="wrap fnp">
-    <div class="fn-hero"><div class="fn-hl"><span class="fn-eb">Offres</span><h2 id="ofDlgAt">Candidater <em>à une offre</em></h2></div>
-    <div class="fn-hr"><p>Les offres de stage, d'alternance et d'emploi proches du parcours TSA, de niveau bac+4 minimum, à filtrer par contrat, région, ville et domaine. Chaque offre disparaît 3 semaines après sa publication.</p></div></div>
+    <div class="oc-pane" id="ofDlgA" role="region" aria-label="Candidater à une offre" hidden>
     <div class="db-stats ec-stats" id="ofStats" aria-label="Les offres en chiffres"></div>
     <p class="fn-mini" id="ofMapNote" hidden>La carte répartit les offres par région. <b>Touche une région</b> pour voir les offres récentes et filtrer la liste en dessous.</p>
     <div class="mapbox" id="ofMapBox" hidden>
@@ -2127,20 +2117,9 @@ html.oc-lock{overflow:hidden}
     </div>
     <p class="fine" id="ofSrc" hidden></p>
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
-  </div>
-</dialog>
-<dialog class="of-modal" id="ofDlgB" aria-labelledby="ofDlgBt">
-  <button type="button" class="of-mx" data-close aria-label="Fermer">×</button>
-  <div class="wrap fnp" id="enTop">
-    <div class="fn-hero">
-      <div class="fn-hl">
-        <span class="fn-eb">Entreprises</span>
-        <h2 id="ofDlgBt">Candidatures <em>spontanées</em></h2>
-      </div>
-      <div class="fn-hr">
-        <p>Beaucoup de stages et d'alternances ne sont jamais publiés. Voici 371 entreprises de l'agroalimentaire en France, classées par région, pour leur écrire directement. Choisis une entreprise, copie le message modèle, envoie ta candidature et coche-la pour ne pas l'oublier.</p>
-      </div>
     </div>
+    <div class="oc-pane" id="ofDlgB" role="region" aria-label="Candidature spontanée" hidden>
+      <p class="fn-mini">Beaucoup de stages et d'alternances ne sont jamais publiés. Voici 371 entreprises de l'agroalimentaire et de l'agriculture en France, classées par région, pour leur écrire directement. Choisis une entreprise, copie le message modèle, envoie ta candidature et coche-la pour ne pas l'oublier.</p>
     <div class="db-stats ec-stats" id="enStats" aria-label="Les entreprises en chiffres"></div>
     <p class="fn-mini">Touche une région sur la carte pour voir ses entreprises. Liste établie d'après la carte « La carte des géants de l'agroalimentaire en France ».</p>
     <div class="mapbox" id="enMapBox">
@@ -2168,8 +2147,8 @@ html.oc-lock{overflow:hidden}
     <div class="en-grid" id="enList"></div>
     <div class="of-more" id="enMore" hidden><button type="button" class="of-mb" id="enPlus"><i>+</i><span>Voir plus</span></button><button type="button" class="of-mb of-mm" id="enMoins" hidden><i>−</i><span>Voir moins</span></button><span class="of-mc" id="enMc"></span></div>
     <p class="zsp-note"><b>Bon à savoir.</b> Une candidature spontanée marche mieux quand elle est personnalisée : cite un produit, une marque ou un site de l'entreprise, et précise le stage ou l'alternance que tu cherches, avec les dates. Cherche aussi sur la page recrutement de l'entreprise : beaucoup ont un formulaire dédié.</p>
+    </div>
   </div>
-</dialog>
 </section>
 
 
@@ -2246,7 +2225,7 @@ html.oc-lock{overflow:hidden}
         </div>
         <div class="fx-r">
           <p>Trois familles d'aides, du dossier à Abidjan jusqu'au repas à 1 € en France. Choisis une famille, puis ouvre l'aide qui t'intéresse.</p>
-          <button type="button" class="fx-btn" id="fnGo">Explorer les aides <span aria-hidden="true">→</span></button>
+          <button type="button" class="fx-btn" id="fnGo">Explorer les aides</button>
         </div>
       </div>
       <div class="fx-row" id="fxRow"></div>
@@ -2305,16 +2284,16 @@ html.oc-lock{overflow:hidden}
     </div>
     <p class="res-count" id="resCount" aria-live="polite"></p>
     <div class="reslist" id="resList">
-      <article class="res" data-c="Officiel"><h4>Campus France</h4><p>Information officielle pour les candidats internationaux : procédure, calendrier, fiches par pays.</p><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Officiel"><h4>Plateforme Études en France</h4><p>Le portail où tu crées ton compte et déposes tes candidatures via Campus France.</p><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Visa"><h4>France-Visas</h4><p>Le site officiel pour demander ton visa étudiant (VLS-TS).</p><a href="https://france-visas.gouv.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Aides et bourses"><h4>Étudiant.gouv.fr</h4><p>Aides, bourses, santé, vie étudiante : le portail officiel.</p><a href="https://www.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Logement"><h4>Mes services étudiants (Crous)</h4><p>Logement en résidence Crous et services aux étudiants.</p><a href="https://messervices.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Aides et bourses"><h4>CVEC</h4><p>Contribution de vie étudiante et de campus : obtenir ton attestation.</p><a href="https://cvec.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Formations"><h4>Onisep</h4><p>Fiches métiers et formations de l'enseignement supérieur.</p><a href="https://www.onisep.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Formations"><h4>Mon Master</h4><p>La plateforme nationale pour candidater en première année de Master.</p><a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Formations"><h4>Ministère de l'Agriculture</h4><p>Informations sur l'enseignement agricole supérieur.</p><a href="https://agriculture.gouv.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
-      <article class="res" data-c="Formations"><h4>Chlorofil</h4><p>Portail de l'enseignement agricole : écoles, diplômes, statistiques d'insertion.</p><a href="https://chlorofil.fr" target="_blank" rel="noopener">Consulter le site ↗</a></article>
+      <article class="res" data-c="Officiel"><h4>Campus France</h4><p>Information officielle pour les candidats internationaux : procédure, calendrier, fiches par pays.</p><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Officiel"><h4>Plateforme Études en France</h4><p>Le portail où tu crées ton compte et déposes tes candidatures via Campus France.</p><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Visa"><h4>France-Visas</h4><p>Le site officiel pour demander ton visa étudiant (VLS-TS).</p><a href="https://france-visas.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Aides et bourses"><h4>Étudiant.gouv.fr</h4><p>Aides, bourses, santé, vie étudiante : le portail officiel.</p><a href="https://www.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Logement"><h4>Mes services étudiants (Crous)</h4><p>Logement en résidence Crous et services aux étudiants.</p><a href="https://messervices.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Aides et bourses"><h4>CVEC</h4><p>Contribution de vie étudiante et de campus : obtenir ton attestation.</p><a href="https://cvec.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Formations"><h4>Onisep</h4><p>Fiches métiers et formations de l'enseignement supérieur.</p><a href="https://www.onisep.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Formations"><h4>Mon Master</h4><p>La plateforme nationale pour candidater en première année de Master.</p><a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Formations"><h4>Ministère de l'Agriculture</h4><p>Informations sur l'enseignement agricole supérieur.</p><a href="https://agriculture.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res" data-c="Formations"><h4>Chlorofil</h4><p>Portail de l'enseignement agricole : écoles, diplômes, statistiques d'insertion.</p><a href="https://chlorofil.fr" target="_blank" rel="noopener">Consulter le site</a></article>
     </div>
     <p class="res-empty" id="resEmpty" hidden>Aucune ressource ne correspond. Essaie un autre mot.</p>
     <details class="src-all" id="srcAll">
@@ -3505,7 +3484,7 @@ html.oc-lock{overflow:hidden}
     var ICO = {"school": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 10 12 5 2 10l10 5 10-5z\"/><path d=\"M6 12v5c3 2 9 2 12 0v-5\"/></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 7a2 2 0 0 1 2-2h13v4\"/><path d=\"M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z\"/><circle cx=\"16.5\" cy=\"14.5\" r=\"1\"/></svg>"};
     function btn(cls,txt,fn,href,ic){
       var a = document.createElement(href ? 'a' : 'button'); a.className = 'btn '+cls;
-      a.innerHTML = txt+' <i>'+(ICO[ic]||'↗')+'</i>'; if(href) a.href = href; else { a.type = 'button'; a.addEventListener('click', fn); } return a;
+      a.innerHTML = txt+' <i>'+(ICO[ic]||'')+'</i>'; if(href) a.href = href; else { a.type = 'button'; a.addEventListener('click', fn); } return a;
     }
     var lastGo = 0, moved = false, glide = null, edge = 0, edgeRaf = null;
     function thumbOf(x){ return x.th || x.p || ''; }
@@ -3634,33 +3613,39 @@ html.oc-lock{overflow:hidden}
     });
     moveBubble(false);
     document.title = h === 'accueil' ? TITLES.accueil : TITLES[h] + ' · TSAGRO France';
-    var opened = false;
-    ['A','B'].forEach(function(k){
-      var d = document.getElementById('ofDlg'+k);
-      if(!d) return;
-      if(want === k && h === 'offres'){
-        opened = true;
-        if(!d.open){ d.showModal(); document.documentElement.classList.add('oc-lock'); }
-        var bx = document.getElementById('ocBox'); if(bx) bx.setAttribute('data-act', k);
-      } else if(d.open){ d.close(); }
+    if(want && h === 'offres'){ ocSet(want, true); } else { window.scrollTo(0, 0); }
+  }
+  /* Offres : deux cartes, contenu en accordéon dessous */
+  function ocSet(k, scroll){
+    var box = document.getElementById('ocBox'); if(!box) return;
+    var cur = box.getAttribute('data-act') || '';
+    var next = (k === cur && !scroll) ? '' : k;
+    ['A','B'].forEach(function(x){
+      var pane = document.getElementById('ofDlg'+x), card = box.querySelector('[data-open="'+x+'"]');
+      var on = next === x;
+      if(pane) pane.hidden = !on;
+      if(card){ card.setAttribute('aria-expanded', on ? 'true' : 'false'); card.classList.toggle('on', on); var t = card.querySelector('i'); if(t) t.textContent = on ? 'Replier' : (x === 'A' ? 'Voir les offres' : 'Voir les entreprises'); }
     });
-    if(!opened) document.documentElement.classList.remove('oc-lock');
-    if(!want) window.scrollTo(0, 0);
+    if(next) box.setAttribute('data-act', next); else box.removeAttribute('data-act');
+    var h = next === 'A' ? '#offres/candidater' : next === 'B' ? '#offres/entreprises' : '#offres';
+    if(location.hash !== h) history.replaceState(null, '', h);
+    if(next && scroll){ var pn = document.getElementById('ofDlg'+next); setTimeout(function(){ if(pn) pn.scrollIntoView({behavior:'smooth', block:'start'}); }, 80); }
+    else if(next){ var pn2 = document.getElementById('ofDlg'+next); setTimeout(function(){ if(pn2) pn2.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 120); }
   }
   (function(){
-    var box = document.getElementById('ocBox');
-    if(box) box.addEventListener('click', function(e){
-      var b = e.target.closest('.oc-card'); if(!b) return;
-      location.hash = b.getAttribute('data-open') === 'A' ? '#offres/candidater' : '#offres/entreprises';
+    var box = document.getElementById('ocBox'); if(!box) return;
+    var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.oc-card'); if(b) ocSet(b.getAttribute('data-open'));
     });
-    ['A','B'].forEach(function(k){
-      var d = document.getElementById('ofDlg'+k); if(!d) return;
-      d.addEventListener('click', function(e){
-        if(e.target === d || (e.target.closest && e.target.closest('[data-close]'))) d.close();
+    if(fine && !calm) box.querySelectorAll('.oc-card').forEach(function(c){
+      c.addEventListener('mousemove', function(e){
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5;
+        c.classList.add('hov'); c.style.setProperty('--tx', (x * 34).toFixed(1) + 'px'); c.style.setProperty('--sc', '1.045');
       });
-      d.addEventListener('close', function(){
-        document.documentElement.classList.remove('oc-lock');
-        if(/^#(offres\/(candidater|entreprises)|entreprises)$/.test(location.hash)) history.replaceState(null, '', '#offres');
+      c.addEventListener('mouseleave', function(){
+        c.classList.remove('hov'); c.style.setProperty('--tx', '0px'); c.style.setProperty('--sc', '1');
       });
     });
   })();
@@ -4019,7 +4004,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
    {c:"Alternance",img:'r7',ico:'<svg viewBox="0 0 24 24" '+ST+'><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg>',d:"Tu alternes cours à l'école et travail en entreprise : tu es payé et tu gagnes des années d'expérience avant le diplôme.",
     it:[["C'est quoi l'alternance ?","Tu alternes école et entreprise.","Le rythme est fixé par ton école. Pendant tout ce temps, tu es salarié de l'entreprise : tu es payé, tu apprends sur le terrain et tu repars avec des années d'expérience avant même ton diplôme."],["Contrat d'apprentissage","Pour préparer un diplôme.","Contrat de 1 à 3 ans, pensé pour préparer un diplôme. Ton salaire est fixé selon ton âge et ton année de contrat."],["Contrat de professionnalisation","Pour acquérir une qualification.","Contrat de 1 à 2 ans en général, pensé pour acquérir une qualification. Son salaire minimum dépend de ton âge et de ton niveau de départ, et il est souvent plus élevé que celui de l'apprentissage entre 21 et 25 ans."],["Lequel choisir ?","Même principe, deux contrats.","L'apprentissage prépare un diplôme et le contrat pro une qualification, mais dans les deux cas tu alternes école et entreprise. Renseigne-toi auprès de ton école sur celui qu'elle propose pour ta formation."],["Conditions","Possible sous conditions, en général après 1 an en France.","Plus d'un an de présence en France est généralement demandé, sauf pour un master ou un diplôme reconnu par la CGE. Prépare-le tôt : renseigne-toi auprès de ton école dès ton arrivée."],["Salaires minimum : apprentissage","Selon ton âge et ton année de contrat.","De 21 à 25 ans : 989,52 € brut par mois la 1re année, 1 138,88 € la 2e et 1 456,28 € la 3e. Dès 26 ans, c'est au moins 1 867,02 € (le SMIC), et beaucoup d'employeurs paient davantage."],["Salaires minimum : contrat pro","Selon ton âge, avec un niveau bac pro ou plus.","Moins de 21 ans : 1 213,56 € brut par mois ; de 21 à 25 ans : 1 493,62 €. Dès 26 ans, c'est au moins 1 867,02 € (le SMIC)."],["Exemples concrets","Ton âge change ton minimum, pas forcément ton salaire.","<strong>Tu as 24 ans et tu fais ta dernière année d'ingénieur en alternance ?</strong> Tu es dans la tranche 21-25 ans : le minimum légal est celui de cette tranche, et beaucoup d'entreprises paient plus.<br><br><strong>Tu as 25 ans à la signature et tu fêtes tes 26 ans pendant le contrat ?</strong> À partir de ton anniversaire, ton minimum passe au niveau des 26 ans (le SMIC). Attention : c'est un plancher, pas une promesse. Ce que tu touches vraiment dépend de ta négociation et de l'entreprise. Discute-le avant de signer."]]},
    {c:"Stage à l'étranger",img:'why-09',ico:'<svg viewBox="0 0 24 24" '+ST+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',d:"Dans la plupart des écoles d'ingénieurs, une expérience internationale est une condition pour être diplômé. Le stage à l'étranger est l'une des façons de la valider.",
-    it:[["Durée","Fixée par chaque école.","Elle va de 12 semaines à un semestre ou plus, selon l'école. Demande-lui tôt ce qu'elle exige pour valider ton expérience internationale."],["Financement (Erasmus+)","Une bourse mensuelle selon le pays d'accueil.","Erasmus+ est le programme européen qui finance la mobilité des étudiants, pour des études ou un stage de 2 à 12 mois dans les pays du programme. La bourse est mensuelle et dépend du coût de la vie du pays d'accueil. Même si tu n'es pas européen, tu y es éligible dès que tu es inscrit dans un établissement français.<br><br><strong>Groupe 1 (coût élevé)</strong> : 292 à 606 € par mois. Allemagne, Autriche, Belgique, Danemark, Finlande, Irlande, Islande, Italie, Liechtenstein, Luxembourg, Norvège, Pays-Bas, Suède, Suisse, Royaume-Uni.<br><br><strong>Groupe 2 (coût moyen)</strong> : 225 à 550 € par mois. Chypre, Espagne, Estonie, Grèce, Lettonie, Malte, Portugal, Slovaquie, Slovénie, Tchéquie.<br><br><strong>Groupe 3 (coût plus bas)</strong> : 225 à 550 € par mois. Bulgarie, Croatie, Hongrie, Lituanie, Macédoine du Nord, Pologne, Roumanie, Serbie, Turquie.<br><br><strong>Pour un stage</strong>, on ajoute 150 € par mois : de 442 à 756 € dans le groupe 1, de 375 à 700 € dans les groupes 2 et 3. Exemple : 6 mois au Luxembourg, de 2 652 à 4 536 €. Le montant exact dans la fourchette est fixé par l'agence nationale et ton école. <a href=\"https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/higher-education-mobility-projects\" target=\"_blank\" rel=\"noopener\">Voir la grille officielle de l'Union européenne →</a>"],["Rémunération","Tu peux aussi être payé par l'entreprise.","Un stage à l'étranger peut être rémunéré par l'entreprise d'accueil. Les règles et les modalités de paiement sont différentes de la France et changent d'un pays à l'autre : renseigne-toi sur le pays visé avant de signer."],["Pour ton CV","Une ligne de CV qui compte.","Une expérience internationale qui se voit sur ton CV, et une langue de plus qui s'entend à l'oral. C'est un vrai argument pour décrocher ton stage de fin d'études ou ton premier poste."]]},
+    it:[["Durée","Fixée par chaque école.","Elle va de 12 semaines à un semestre ou plus, selon l'école. Demande-lui tôt ce qu'elle exige pour valider ton expérience internationale."],["Financement (Erasmus+)","Une bourse mensuelle selon le pays d'accueil.","Erasmus+ est le programme européen qui finance la mobilité des étudiants, pour des études ou un stage de 2 à 12 mois dans les pays du programme. La bourse est mensuelle et dépend du coût de la vie du pays d'accueil. Même si tu n'es pas européen, tu y es éligible dès que tu es inscrit dans un établissement français.<br><br><strong>Groupe 1 (coût élevé)</strong> : 292 à 606 € par mois. Allemagne, Autriche, Belgique, Danemark, Finlande, Irlande, Islande, Italie, Liechtenstein, Luxembourg, Norvège, Pays-Bas, Suède, Suisse, Royaume-Uni.<br><br><strong>Groupe 2 (coût moyen)</strong> : 225 à 550 € par mois. Chypre, Espagne, Estonie, Grèce, Lettonie, Malte, Portugal, Slovaquie, Slovénie, Tchéquie.<br><br><strong>Groupe 3 (coût plus bas)</strong> : 225 à 550 € par mois. Bulgarie, Croatie, Hongrie, Lituanie, Macédoine du Nord, Pologne, Roumanie, Serbie, Turquie.<br><br><strong>Pour un stage</strong>, on ajoute 150 € par mois : de 442 à 756 € dans le groupe 1, de 375 à 700 € dans les groupes 2 et 3. Exemple : 6 mois au Luxembourg, de 2 652 à 4 536 €. Le montant exact dans la fourchette est fixé par l'agence nationale et ton école. <a href=\"https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/higher-education-mobility-projects\" target=\"_blank\" rel=\"noopener\">Voir la grille officielle de l'Union européenne</a>"],["Rémunération","Tu peux aussi être payé par l'entreprise.","Un stage à l'étranger peut être rémunéré par l'entreprise d'accueil. Les règles et les modalités de paiement sont différentes de la France et changent d'un pays à l'autre : renseigne-toi sur le pays visé avant de signer."],["Pour ton CV","Une ligne de CV qui compte.","Une expérience internationale qui se voit sur ton CV, et une langue de plus qui s'entend à l'oral. C'est un vrai argument pour décrocher ton stage de fin d'études ou ton premier poste."]]},
    {c:"Césure",img:'why-06',ico:'<svg viewBox="0 0 24 24" '+ST+'><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',d:"Tu mets tes études en pause, tout en restant inscrit dans ton école, et tu choisis ce que tu en fais.",
     it:[["Liberté","Tu fais vraiment ce que tu veux.","Aller voir les stars de la K-pop en Corée, apprendre l'anglais aux États-Unis (et enfin comprendre les séries sans sous-titres), rentrer en Côte d'Ivoire ou dans ton pays pour te refaire une santé… Tu peux aussi prendre des jobs étudiants ou gagner de l'expérience en entreprise : c'est toi qui choisis. Les modalités changent selon les écoles, mais la liberté, elle, est réelle."],["Aucune année perdue","Que des expériences gagnées.","Une césure n'est pas une année perdue : c'est une année d'expérience en plus, en France ou à l'étranger. Ce qui compte, c'est ce que tu en fais et ce que tu pourras en raconter ensuite à un recruteur."],["Ton point de départ","Ton expérience d'avant ne se voit pas encore ici.","En arrivant, tu as souvent de l'expérience en agriculture ou en agroalimentaire en Côte d'Ivoire, mais pas encore en Europe ni en France. Ici, tes premières lignes de CV sont en général des projets étudiants, des jobs étudiants ou le stage d'imprégnation de ta première année d'école d'ingénieur."],["De l'expérience à vendre","Un an d'expérience de plus.","Avec une césure, tu gagnes un an d'expérience en plus, en France ou à l'étranger. Résultat : tu décroches plus facilement ton alternance, puis ton stage de fin d'études, parce que tu as toujours de l'expérience à vendre."],["Durée et statut","Généralement 1 an, en gardant ton statut étudiant.","Tu restes inscrit dans ton école et tu gardes ton statut étudiant, avec les avantages qui vont avec. Tu reprends ensuite tes études là où tu les avais laissées."],["Accord","L'école donne son accord.","Les modalités changent selon l'école. La césure se prend entre la 1re année et l'avant-dernière, jamais après la dernière."]]}
   ];
@@ -4157,7 +4142,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
         +'<td class="ec-c3" data-l="Contrat"><span class="badge pub">'+esc(o.c)+'</span></td>'
         +'<td class="ec-c4" data-l="Domaine">'+(o.d?'<div class="ec-sp"><span>'+esc(o.d)+'</span></div>':'')+'</td>'
         +'<td class="ec-c5 ec-nf" data-l="Publiée">'+esc(fdate(o.dt))+'</td>'
-        +'<td class="ec-c6">'+(o.u?'<a class="ec-go" href="'+esc(o.u)+'" target="_blank" rel="noopener">Voir l\'offre <i>→</i></a>':'')+'</td></tr>';
+        +'<td class="ec-c6">'+(o.u?'<a class="ec-go" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+(o.pdf&&o.u===o.pdf?'Voir le PDF':'Voir l\'offre')+'</a>':'')+(o.pdf&&o.u!==o.pdf?' <a class="ec-go ec-pdf" href="'+esc(o.pdf)+'" target="_blank" rel="noopener">PDF</a>':'')+'</td></tr>';
     }).join(''):'<tr class="ec-empty"><td colspan="6">'+(OFFRES.length?'Aucune offre avec ces filtres.':'Les premières offres arrivent bientôt. Cette page se remplit au fur et à mesure.')+'</td></tr>';
     var mo=document.getElementById('ofMore'); mo.hidden=out.length<=STEP;
     document.getElementById('ofPlus').hidden=SHOWN>=out.length; document.getElementById('ofMoins').hidden=SHOWN<=STEP;
@@ -4246,7 +4231,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   (function(){
     var DOMN=['Productions végétales','Productions animales','Agroalimentaire','Qualité et sécurité','R&D et innovation','Supply chain et achats','Marketing et communication','Commercial et vente','Data et digital','Production et industrie','Finance, RH et gestion','Conseil'];
     var sd=document.getElementById('ofD'); DOMN.forEach(function(n){ var o=document.createElement('option'); o.textContent=n; sd.appendChild(o); });
-    var u=document.getElementById('ofU'), rd=document.getElementById('ofRead'), fm=document.getElementById('ofForm'), msg=document.getElementById('ofMsg'), send=document.getElementById('ofSend'), cur={};
+    var u=document.getElementById('ofU'), rd=document.getElementById('ofRead'), fm=document.getElementById('ofForm'), msg=document.getElementById('ofMsg'), send=document.getElementById('ofSend'), cur={}, curPdf='';
     if(!u||!rd) return;
     function say(t,k){ msg.textContent=t||''; msg.className=k||''; }
     function post(b){ return fetch('/api/offres',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {error:'Réponse inattendue.'};}); }); }
@@ -4273,7 +4258,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       });
     }
     function analyser(texte,v){
-      return post({action:'analyser',texte:texte,u:v||''}).then(function(d){ rd.disabled=false; if(d.error){ say(d.error,'err'); return; } remplir(d,v); if(!v) say('PDF lu. Vérifie les champs, puis colle aussi le lien où postuler (champ du haut) avant d\'ajouter.','err'); });
+      return post({action:'analyser',texte:texte,u:v||''}).then(function(d){ rd.disabled=false; if(d.error){ say(d.error,'err'); return; } remplir(d,v); if(!v) say('PDF lu. Vérifie les champs, puis ajoute l\'offre. Le PDF sera consultable et téléchargeable par tous. Tu peux aussi coller le lien où postuler.',''); });
     }
     rd.addEventListener('click',function(){
       var v=u.value.trim(); if(!v){ say('Colle d\'abord le lien de l\'offre.','err'); return; }
@@ -4288,18 +4273,20 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var pf=document.getElementById('ofPdf');
     if(pf) pf.addEventListener('change',function(){
       var f=pf.files&&pf.files[0]; if(!f) return;
-      if(f.size>8*1024*1024){ say('Ce PDF est trop lourd (8 Mo maximum).','err'); pf.value=''; return; }
-      rd.disabled=true; say('Lecture du PDF…');
-      f.arrayBuffer().then(function(b){ return pdfTexte(new Uint8Array(b)); }).then(function(t){ return analyser(t,u.value.trim()); })
+      if(f.size>5*1024*1024){ say('Ce PDF est trop lourd (5 Mo maximum).','err'); pf.value=''; return; }
+      rd.disabled=true; say('Lecture du PDF…'); curPdf='';
+      f.arrayBuffer().then(function(b){
+        var by=new Uint8Array(b), bin='', CH=0x8000; for(var i=0;i<by.length;i+=CH) bin+=String.fromCharCode.apply(null, by.subarray(i,i+CH)); curPdf=btoa(bin);
+        return pdfTexte(by); }).then(function(t){ return analyser(t,u.value.trim()); })
         .catch(function(){ rd.disabled=false; say('Impossible de lire ce PDF. Remplis les champs à la main.','err'); fm.hidden=false; }).then(function(){ pf.value=''; });
     });
     send.addEventListener('click',function(){
-      if(!(cur.u||u.value.trim())){ say('Colle le lien où postuler dans le champ du haut avant d\'ajouter.','err'); return; }
+      if(!(cur.u||u.value.trim()||curPdf)){ say('Colle le lien où postuler dans le champ du haut, ou importe le PDF de l\'offre.','err'); return; }
       send.disabled=true; say('Ajout en cours…');
-      post({action:'ajouter',u:cur.u||u.value.trim(),offre:{du:document.getElementById('ofDu').value,s:document.getElementById('ofS').value,d:document.getElementById('ofD').value,t:document.getElementById('ofT').value,e:document.getElementById('ofE').value,v:document.getElementById('ofV').value,c:document.getElementById('ofC').value,dt:cur.dt||''}}).then(function(d){
+      post({action:'ajouter',u:cur.u||u.value.trim(),pdf:curPdf||undefined,offre:{du:document.getElementById('ofDu').value,s:document.getElementById('ofS').value,d:document.getElementById('ofD').value,t:document.getElementById('ofT').value,e:document.getElementById('ofE').value,v:document.getElementById('ofV').value,c:document.getElementById('ofC').value,dt:cur.dt||''}}).then(function(d){
         send.disabled=false;
         if(d.error){ say(d.error,'err'); return; }
-        say('Merci ! L\'offre est ajoutée à la liste.','ok'); fm.hidden=true; u.value=''; cur={};
+        say('Merci ! L\'offre est ajoutée à la liste.','ok'); fm.hidden=true; u.value=''; cur={}; curPdf='';
         if(window.__ofLoad) window.__ofLoad();
       }).catch(function(){ send.disabled=false; say('L\'ajout a échoué. Réessaie dans un instant.','err'); });
     });
