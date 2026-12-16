@@ -3,5 +3,25 @@
   "li": "https://www.linkedin.com/company/danone",
   "car": "https://careers.danone.com/",
   "ct": ""
+ },
+ "Bonduelle": {
+  "li": "https://linkedin.com/company/bonduelle/",
+  "car": "https://jobs.bonduelle.com/",
+  "ct": ""
+ },
+ "Roquette": {
+  "li": "",
+  "car": "https://www.roquette.com/careers",
+  "ct": ""
+ },
+ "Agrial": {
+  "li": "",
+  "car": "https://www.agrial.com/nos-offres-demploi-agricoles-et-agroalimentaires-agrial-cooperative-agricole-et-agroalimentaire/",
+  "ct": ""
+ },
+ "Unilever": {
+  "li": "",
+  "car": "https://careers.unilever.com/fr",
+  "ct": ""
  }
 }
