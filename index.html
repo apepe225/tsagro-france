@@ -1646,6 +1646,40 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .of-or{margin:12px 0 0;font-size:14px;color:var(--muted)}
 .of-file{display:inline-block;cursor:pointer;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .of-or small{font-size:12.5px}
+
+/* Candidatures spontanées */
+.of-sp{text-decoration:none;display:inline-flex;align-items:center}
+.en-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.en-c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.en-c:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,20,48,.08)}
+.en-c.sent{background:#f6fbe3;border-color:#d6ec8c}
+.en-h{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.en-h b{font-size:18px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.en-c small{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.en-t{display:inline-block;padding:3px 10px;border-radius:99px;font:600 11.5px var(--font);background:#eef2fb;color:#34406a}
+.en-t.E{background:#dff3e6;color:#16613a}.en-t.F{background:#fdebd3;color:#8a4a07}
+.en-a{display:flex;gap:8px;margin-top:8px}
+.en-b{flex:1;border:0;background:var(--ink);color:#fff;border-radius:99px;padding:10px 14px;font:600 14px var(--font);cursor:pointer}
+.en-b:hover{background:#1d5be6}
+.en-k{width:42px;height:42px;flex:none;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer;font-size:17px;color:var(--muted)}
+.en-c.sent .en-k{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.en-dlg{border:0;border-radius:26px;padding:0;width:min(680px,calc(100vw - 24px));max-height:92vh;box-shadow:0 30px 80px rgba(10,20,48,.35)}
+.en-dlg::backdrop{background:rgba(10,20,48,.55)}
+.en-df{position:relative;padding:26px 24px 22px;max-height:92vh;overflow:auto}
+.en-df h3{margin:0 40px 4px 0;font-size:26px;letter-spacing:-.03em}
+.en-dm{margin:0 0 12px;color:var(--muted);font-size:14px}
+.en-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:#eef2fb;font-size:22px;line-height:1;cursor:pointer}
+.en-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.en-links a,.en-links button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:600 13.5px var(--font);color:var(--ink);text-decoration:none;cursor:pointer}
+.en-links a:hover,.en-links button:hover{background:#0a1430;color:#fff}
+.en-lb{display:block;margin:6px 0 6px;font:600 13px var(--font)}
+#enMsg{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;padding:14px;font:15px/1.5 var(--font);resize:vertical;background:#fff}
+.en-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#enOk{min-height:20px;margin:8px 0 0}
+#enMap{width:100%;height:auto;display:block;max-height:560px;margin:0 auto}
+#enMap .rg{stroke:#fff;stroke-width:1.4;stroke-linejoin:round;cursor:pointer;transition:filter .2s,stroke .2s}
+#enMap .rg:hover,#enMap .rg.on{filter:brightness(.82);stroke:#0a1430;stroke-width:2}
+@media (max-width:560px){.en-grid{grid-template-columns:1fr}.en-dlg{border-radius:20px}.en-df{padding:22px 16px 18px}}
 </style>
 </head>
 <body>
@@ -1661,6 +1695,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <a href="#debouches">Débouchés</a>
       <a href="#ecoles">Écoles</a>
       <a href="#offres">Offres</a>
+      <a href="#entreprises">Entreprises</a>
       <a href="#financement">Financement</a>
       <a href="#temoignages">Témoignages</a>
       <a href="#ambassadeurs">Ambassadeurs</a>
@@ -2016,6 +2051,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div class="tools">
       <input type="search" id="ofQ" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre">
       <button type="button" class="of-prop" id="ofGo">+ Proposer une offre</button>
+      <a class="of-prop of-sp" href="#entreprises">Candidatures spontanées →</a>
     </div>
     <div class="tools fbar" id="ofF" role="group" aria-label="Filtrer les offres">
       <select data-k="c" aria-label="Filtrer par contrat"></select>
@@ -2053,6 +2089,68 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
   </div>
 </section>
+
+<section class="block view" data-route="entreprises">
+  <div class="wrap fnp">
+    <div class="fn-hero">
+      <div class="fn-hl">
+        <span class="fn-eb">Entreprises</span>
+        <h2>Candidatures <em>spontanées</em></h2>
+      </div>
+      <div class="fn-hr">
+        <p>Beaucoup de stages et d'alternances ne sont jamais publiés. Voici 371 entreprises de l'agroalimentaire en France, classées par région, pour leur écrire directement. Choisis une entreprise, copie le message modèle, envoie ta candidature et coche-la pour ne pas l'oublier.</p>
+      </div>
+    </div>
+    <div class="db-stats ec-stats" id="enStats" aria-label="Les entreprises en chiffres"></div>
+    <p class="fn-mini">Touche une région sur la carte pour voir ses entreprises. Liste établie d'après la carte « La carte des géants de l'agroalimentaire en France ».</p>
+    <div class="mapbox" id="enMapBox">
+      <div class="mapsvg">
+        <svg viewBox="0 0 640 600" role="img" aria-label="Carte de France par région avec le nombre d'entreprises" id="enMap"></svg>
+        <div class="of-leg"><span>Moins</span><i></i><span>Plus d'entreprises</span></div>
+      </div>
+      <aside class="mappanel" id="enPanel" aria-live="polite"></aside>
+    </div>
+    <div class="tools">
+      <input type="search" id="enQ" placeholder="Rechercher une entreprise" aria-label="Rechercher une entreprise">
+    </div>
+    <div class="tools fbar" id="enF" role="group" aria-label="Filtrer les entreprises">
+      <select data-k="r" aria-label="Filtrer par région"></select>
+      <select data-k="t" aria-label="Filtrer par type de groupe">
+        <option value="">Tous les groupes</option><option value="FR">Groupes français</option><option value="E">Groupes étrangers</option><option value="F">Filiales étrangères</option>
+      </select>
+      <select data-k="s" aria-label="Filtrer par statut">
+        <option value="">Toutes</option><option value="todo">À contacter</option><option value="sent">Candidature envoyée</option>
+      </select>
+      <button type="button" class="fx" id="enX" hidden>Réinitialiser</button>
+    </div>
+    <div id="enChip"></div>
+    <div class="ec-tool"><span class="ec-count" id="enCount" aria-live="polite"></span></div>
+    <div class="en-grid" id="enList"></div>
+    <div class="of-more" id="enMore" hidden><button type="button" class="of-mb" id="enPlus"><i>+</i><span>Voir plus</span></button><button type="button" class="of-mb of-mm" id="enMoins" hidden><i>−</i><span>Voir moins</span></button><span class="of-mc" id="enMc"></span></div>
+    <p class="zsp-note"><b>Bon à savoir.</b> Une candidature spontanée marche mieux quand elle est personnalisée : cite un produit, une marque ou un site de l'entreprise, et précise le stage ou l'alternance que tu cherches, avec les dates. Cherche aussi sur la page recrutement de l'entreprise : beaucoup ont un formulaire dédié.</p>
+  </div>
+</section>
+
+<dialog class="en-dlg" id="enDlg" aria-labelledby="enDt">
+  <form method="dialog" class="en-df">
+    <button type="submit" class="en-x" aria-label="Fermer">×</button>
+    <h3 id="enDt"></h3>
+    <p class="en-dm" id="enDm"></p>
+    <div class="en-links" id="enLk"></div>
+    <div class="of-grid">
+      <select id="enC" aria-label="Type de contrat recherché"><option>Stage</option><option>Alternance</option><option>Emploi</option></select>
+      <input type="text" id="enW" placeholder="À partir de (ex. septembre 2027)" aria-label="Date de début" maxlength="40">
+      <input type="text" id="enL" class="w2" placeholder="Durée (ex. 6 mois)" aria-label="Durée" maxlength="40">
+    </div>
+    <label class="en-lb" for="enMsg">Message à adapter (remplace tout ce qui est entre crochets)</label>
+    <textarea id="enMsg" rows="14"></textarea>
+    <div class="en-act">
+      <button type="button" class="of-all" id="enCopy" style="margin:0">Copier le message</button>
+      <button type="button" class="of-prop" id="enSent">Marquer comme envoyée</button>
+    </div>
+    <p id="enOk" role="status" aria-live="polite" class="fine"></p>
+  </form>
+</dialog>
 
 <section class="block view" data-route="temoignages">
   <div class="wrap fnp">
@@ -2236,7 +2334,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
   <button type="button" id="bnMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
-<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
+<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#entreprises" data-r="entreprises">Entreprises</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
 (function(){
   var nav=document.getElementById('bnav'),sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore'); if(!nav) return;
@@ -3467,8 +3565,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   }
 
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs'];
-  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','entreprises','financement','temoignages','questions','ambassadeurs'];
+  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', entreprises:'Candidatures spontanées', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
@@ -4133,6 +4231,128 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       }).catch(function(){ send.disabled=false; say('L\'ajout a échoué. Réessaie dans un instant.','err'); });
     });
   })();
+})();
+</script>
+<script>
+/* Candidatures spontanées : liste des entreprises par région, carte, filtres, modèle de message */
+(function(){
+  var box=document.getElementById('enList'); if(!box) return;
+  var D=[], F={r:'',t:'',s:''}, Q='', SHOWN=24, STEP=24, GEO=null, KEY='tsagro_cs_v1', ST={};
+  try{ ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ ST={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function nrm(x){ return String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+  var TL={E:'Groupe étranger',F:'Filiale étrangère','':'Groupe français'};
+  function regs(){ var c={}; D.forEach(function(d){ c[d.r]=(c[d.r]||0)+1; }); return c; }
+  function pass(d){ return (!F.r||d.r===F.r)&&(!F.t||(F.t==='FR'?!d.t:d.t===F.t))&&(!F.s||(F.s==='sent'?!!ST[d.n]:!ST[d.n]))&&(!Q||nrm(d.n).indexOf(nrm(Q))>=0); }
+  function stats(){
+    var c=regs(), sent=D.filter(function(d){return ST[d.n];}).length, fo=D.filter(function(d){return d.t;}).length;
+    document.getElementById('enStats').innerHTML=[[D.length,'entreprises dans la liste'],[Object.keys(c).length,'régions couvertes'],[fo,'groupes ou filiales d\'origine étrangère'],[sent,'candidatures marquées comme envoyées']].map(function(a){return '<div class="db-stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('');
+  }
+  function fillSel(){
+    var c=regs(), el=document.querySelector('#enF select[data-k="r"]');
+    el.innerHTML='<option value="">Toutes les régions</option>'+Object.keys(c).sort(function(a,b){return a.localeCompare(b,'fr');}).map(function(r){return '<option value="'+esc(r)+'">'+esc(r)+' ('+c[r]+')</option>';}).join('');
+    el.value=F.r;
+  }
+  function paint(){
+    var out=D.filter(pass), vis=out.slice(0,SHOWN);
+    document.getElementById('enCount').textContent=D.length?(out.length+' entreprise'+(out.length>1?'s':'')):'';
+    document.getElementById('enX').hidden=!(F.r||F.t||F.s||Q);
+    var ch=document.getElementById('enChip'); ch.innerHTML=F.r?'<span class="of-chip">Région : '+esc(F.r)+' <button type="button" id="enChipX" aria-label="Retirer le filtre région">×</button></span>':'';
+    var cx=document.getElementById('enChipX'); if(cx) cx.onclick=function(){ setRegion(''); };
+    box.innerHTML=out.length?vis.map(function(d){
+      var sent=!!ST[d.n];
+      return '<article class="en-c'+(sent?' sent':'')+'" data-n="'+esc(d.n)+'"><div class="en-h"><b>'+esc(d.n)+'</b><span class="en-t '+d.t+'">'+TL[d.t]+'</span></div><small>'+esc(d.r)+'</small>'
+        +'<div class="en-a"><button type="button" class="en-b" data-act="apply">Candidater</button><button type="button" class="en-k" data-act="sent" aria-pressed="'+sent+'" aria-label="'+(sent?'Candidature envoyée, décocher':'Marquer comme envoyée')+'" title="'+(sent?'Envoyée le '+esc(ST[d.n]):'Marquer comme envoyée')+'">'+(sent?'✓':'○')+'</button></div></article>';
+    }).join(''):'<p class="empty">'+(D.length?'Aucune entreprise avec ces filtres.':'Chargement de la liste…')+'</p>';
+    var mo=document.getElementById('enMore'); mo.hidden=out.length<=STEP;
+    document.getElementById('enPlus').hidden=SHOWN>=out.length; document.getElementById('enMoins').hidden=SHOWN<=STEP;
+    document.getElementById('enMc').textContent=out.length>STEP?(Math.min(SHOWN,out.length)+' sur '+out.length):'';
+    if(window.__enSync) window.__enSync();
+  }
+  function setRegion(r){ F.r=r; SHOWN=STEP; document.querySelector('#enF select[data-k="r"]').value=r; paint(); if(r){ var t=document.getElementById('enCount'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); } }
+  document.getElementById('enF').addEventListener('change',function(e){ var k=e.target.getAttribute('data-k'); if(k){ F[k]=e.target.value; SHOWN=STEP; paint(); } });
+  document.getElementById('enQ').addEventListener('input',function(e){ Q=e.target.value.trim(); SHOWN=STEP; paint(); });
+  document.getElementById('enX').addEventListener('click',function(){ F={r:'',t:'',s:''}; Q=''; SHOWN=STEP; document.getElementById('enQ').value=''; document.querySelectorAll('#enF select').forEach(function(s){ s.value=''; }); paint(); });
+  document.getElementById('enPlus').addEventListener('click',function(){ SHOWN+=STEP; paint(); });
+  document.getElementById('enMoins').addEventListener('click',function(){ SHOWN=STEP; paint(); var t=document.getElementById('enCount'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); });
+
+  /* --- fenêtre « Candidater » --- */
+  var dlg=document.getElementById('enDlg'), cur=null;
+  function modele(){
+    var n=cur.n, c=document.getElementById('enC').value, w=document.getElementById('enW').value.trim(), l=document.getElementById('enL').value.trim();
+    var what=c==='Stage'?'un stage':c==='Alternance'?'une alternance':'un poste';
+    var obj='Candidature spontanée – '+c+(l?' de '+l:'')+(w?' – '+w:'');
+    return 'Objet : '+obj+'\n\nMadame, Monsieur,\n\nActuellement [en formation : diplôme et école], issu(e) d\'un cursus de technicien supérieur en agriculture (TSA) à l\'INP-HB de Yamoussoukro, je souhaite rejoindre '+n+' pour '+what+(l?' de '+l:'')+(w?', à partir de '+w:'')+'.\n\n'
+      +'Votre entreprise m\'intéresse particulièrement pour [une raison précise : une marque, un produit, un site de production, un engagement]. Mon parcours m\'a permis d\'acquérir [deux compétences ou expériences utiles : qualité, production, supply chain, achats, R&D, marketing…].\n\n'
+      +'Je serais ravi(e) d\'échanger avec vous pour vous présenter mon projet et comprendre vos besoins. Mon CV est joint à ce message.\n\nDans l\'attente de votre retour, je vous prie d\'agréer, Madame, Monsieur, mes salutations distinguées.\n\n[Prénom Nom]\n[Téléphone] · [LinkedIn]';
+  }
+  function openDlg(d){
+    cur=d; var q=encodeURIComponent(d.n);
+    document.getElementById('enDt').textContent=d.n;
+    document.getElementById('enDm').textContent=d.r+' · '+TL[d.t];
+    document.getElementById('enLk').innerHTML='<a href="https://www.google.com/search?q='+q+'+recrutement+candidature+spontan%C3%A9e" target="_blank" rel="noopener">Trouver la page recrutement</a>'
+      +'<a href="https://www.linkedin.com/search/results/companies/?keywords='+q+'" target="_blank" rel="noopener">Voir sur LinkedIn</a>'
+      +'<button type="button" id="enOff">Voir ses offres</button>';
+    document.getElementById('enOk').textContent=''; document.getElementById('enMsg').value=modele();
+    var sb=document.getElementById('enSent'); sb.textContent=ST[d.n]?'Retirer « envoyée »':'Marquer comme envoyée';
+    document.getElementById('enOff').onclick=function(){ dlg.close&&dlg.close(); location.hash='#offres'; setTimeout(function(){ var i=document.getElementById('ofQ'); if(i){ i.value=d.n; i.dispatchEvent(new Event('input',{bubbles:true})); } },250); };
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  }
+  ['enC','enW','enL'].forEach(function(id){ document.getElementById(id).addEventListener('input',function(){ if(cur) document.getElementById('enMsg').value=modele(); }); });
+  document.getElementById('enCopy').addEventListener('click',function(){
+    var t=document.getElementById('enMsg'), ok=document.getElementById('enOk');
+    function done(){ ok.textContent='Message copié. Remplace les crochets avant d\'envoyer.'; }
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done,function(){ t.select(); document.execCommand('copy'); done(); });
+    else { t.select(); try{ document.execCommand('copy'); }catch(e){} done(); }
+  });
+  document.getElementById('enSent').addEventListener('click',function(){
+    if(!cur) return; if(ST[cur.n]) delete ST[cur.n]; else ST[cur.n]=new Date().toLocaleDateString('fr-FR');
+    save(); stats(); paint(); document.getElementById('enSent').textContent=ST[cur.n]?'Retirer « envoyée »':'Marquer comme envoyée';
+    document.getElementById('enOk').textContent=ST[cur.n]?'Enregistré : candidature envoyée.':'Retiré de la liste des envoyées.';
+  });
+  box.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-act]'):null; if(!b) return;
+    var n=b.closest('.en-c').getAttribute('data-n'), d=D.filter(function(x){return x.n===n;})[0]; if(!d) return;
+    if(b.getAttribute('data-act')==='apply') openDlg(d);
+    else { if(ST[n]) delete ST[n]; else ST[n]=new Date().toLocaleDateString('fr-FR'); save(); stats(); paint(); }
+  });
+
+  /* --- carte --- */
+  function drawMap(){
+    var svg=document.getElementById('enMap'), panel=document.getElementById('enPanel'); if(!svg||!GEO||!D.length) return;
+    var c=regs(), max=Math.max.apply(null,Object.keys(c).map(function(k){return c[k];})), pinned=null;
+    var b=[1e9,1e9,-1e9,-1e9]; GEO.features.forEach(function(f){ (function w(a){ if(typeof a[0]==='number'){ b[0]=Math.min(b[0],a[0]); b[1]=Math.min(b[1],a[1]); b[2]=Math.max(b[2],a[0]); b[3]=Math.max(b[3],a[1]); } else a.forEach(w); })(f.geometry.coordinates); });
+    var cs=Math.cos(46.5*Math.PI/180), K=Math.min(600/((b[2]-b[0])*cs),560/(b[3]-b[1])), W=(b[2]-b[0])*cs*K, H=(b[3]-b[1])*K, ox=(640-W)/2, oy=(600-H)/2;
+    function P(p){ return (ox+(p[0]-b[0])*cs*K).toFixed(1)+','+(oy+(b[3]-p[1])*K).toFixed(1); }
+    function mix(t){ var a=[214,228,255], z=[29,91,230]; return 'rgb('+a.map(function(v,i){ return Math.round(v+(z[i]-v)*t); }).join(',')+')'; }
+    var h='';
+    GEO.features.forEach(function(f){
+      var n=f.properties.nom, polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+      var d=polys.map(function(pl){ return pl.map(function(r){ return 'M'+r.map(P).join('L')+'Z'; }).join(''); }).join(''), k=c[n]||0;
+      h+='<path class="rg" data-r="'+esc(n)+'" style="fill:'+(k?mix(.08+.92*Math.sqrt(k/max)):'#eef3fb')+'" d="'+d+'" tabindex="0" role="button" aria-label="'+esc(n)+', '+k+' entreprise(s)"><title>'+esc(n)+' · '+k+' entreprise'+(k>1?'s':'')+'</title></path>';
+    });
+    svg.innerHTML=h;
+    function defPanel(){
+      var top=Object.keys(c).sort(function(a,b2){ return c[b2]-c[a]; });
+      panel.innerHTML='<h3>La France de l\'agroalimentaire</h3><p class="hint">Survole ou touche une région pour voir ses entreprises. Un clic filtre la liste en dessous.</p><div class="of-top">'+top.map(function(r){ return '<button type="button" data-r="'+esc(r)+'">'+esc(r)+' <b>'+c[r]+'</b></button>'; }).join('')+'</div>';
+    }
+    function regPanel(r){
+      var l=D.filter(function(d){return d.r===r;});
+      panel.innerHTML='<h3>'+esc(r)+'</h3><p class="meta">'+l.length+' entreprise'+(l.length>1?'s':'')+'</p>'+l.slice(0,8).map(function(d){ return '<div class="mp-s"><div><b>'+esc(d.n)+'</b><small>'+TL[d.t]+'</small></div></div>'; }).join('')+(l.length>8?'<p class="hint">et '+(l.length-8)+' autres…</p>':'')+'<button type="button" class="of-all" data-all="'+esc(r)+'">Voir les '+l.length+' entreprises dans la liste</button>';
+    }
+    function show(){ if(pinned) regPanel(pinned); else defPanel(); }
+    window.__enSync=function(){ pinned=F.r||null; svg.querySelectorAll('.rg').forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-r')===F.r); }); show(); };
+    svg.addEventListener('mouseover',function(e){ var t=e.target; if(F.r||!t.classList.contains('rg')) return; regPanel(t.getAttribute('data-r')); });
+    svg.addEventListener('mouseleave',function(){ show(); });
+    svg.addEventListener('click',function(e){ var t=e.target; if(t.classList.contains('rg')){ var r=t.getAttribute('data-r'); setRegion(F.r===r?'':r); } else if(F.r) setRegion(''); });
+    svg.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('rg')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
+    panel.addEventListener('click',function(e){ var t=e.target.closest?e.target.closest('button'):null; if(!t) return; var r=t.getAttribute('data-all')||t.getAttribute('data-r'); if(r) setRegion(r); });
+    defPanel();
+  }
+  Promise.all([fetch('entreprises.json').then(function(r){return r.json();}),fetch('fr-regions.json').then(function(r){return r.json();})]).then(function(a){
+    D=a[0]; GEO=a[1]; stats(); fillSel(); paint(); drawMap(); paint();
+  }).catch(function(){ box.innerHTML='<p class="empty">La liste ne s\'est pas chargée. Réessaie dans un instant.</p>'; });
 })();
 </script>
 </body></html>
