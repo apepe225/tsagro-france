@@ -368,6 +368,11 @@ async function lire(url) {
   try {
     const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TSAGRO-France/1.0; +https://tsagro-france.pages.dev)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'fr-FR,fr;q=0.9' } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (/pdf/i.test(r.headers.get('content-type') || '') || /\.pdf($|\?)/i.test(url)) {
+      const buf = new Uint8Array(await r.arrayBuffer()); if (buf.length > 4 * 1024 * 1024) throw new Error('PDF trop lourd');
+      let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+      return { pdf: btoa(bin) };
+    }
     html = (await r.text()).slice(0, 700000);
   } finally { clearTimeout(to); }
   const jp = jobPosting(html), out = { u: url, t: '', e: '', v: '', c: '', dt: '', s: '', du: '', d: '' }; let corps = '';
@@ -391,6 +396,23 @@ async function lire(url) {
   if (['Stage', 'Alternance', 'CDI', 'CDD', 'Intérim'].indexOf(out.c) < 0) out.c = 'Emploi';
   return enrichir(out, corps, titrePage);
 }
+// Offre lue dans un texte brut (PDF) : titre, entreprise, ville, contrat, durée, salaire, domaine
+function lireTexte(texte, u) {
+  const lignes = String(texte || '').split(/\n+/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const plat = lignes.join(' \n ').slice(0, 30000), out = { u: u || '', t: '', e: '', v: '', c: '', dt: '', s: '', du: '', d: '' };
+  const TIT = /stage|stagiaire|alternan|apprenti|ing[ée]nieur|charg[ée]|responsable|assistant|consultant|manager|analyste|chef de|technicien|acheteur|coordinat|d[ée]veloppeur|business|commercial|v\.?i\.?e\b|poste|offre/i;
+  const sans = l => !/^(page \d|www\.|http|offre d.emploi$|fiche de poste$|description du poste$|missions?$|profil)/i.test(l);
+  out.t = (lignes.slice(0, 15).find(l => l.length >= 8 && l.length <= 140 && TIT.test(l) && sans(l)) || lignes.find(l => l.length >= 8 && l.length <= 140 && sans(l)) || '').replace(/^(offre|poste)\s*:\s*/i, '');
+  let m = /(?:entreprise|soci[ée]t[ée]|employeur|groupe|recruteur)\s*:\s*([^\n]{2,60})/i.exec(plat) || /(?:rejoignez|rejoindre|chez|recrute)\s+(?:le groupe |la soci[ée]t[ée] |l[’']entreprise )?([A-ZÀ-Ý][\wÀ-ÿ&'’. -]{1,40}?)(?=[,.!\n]| et | pour | en | afin | dans )/.exec(plat) || /\b([A-ZÀ-Ý][\wÀ-ÿ&'’-]{2,30}) (?:recrute|est à la recherche|recherche)\b/.exec(plat);
+  if (m) out.e = m[1].trim().replace(/[.,;:]+$/, '');
+  if (!out.e && u) { try { out.e = entrepriseDe('', new URL(u).hostname); } catch (e) {} }
+  m = /(?:[Ll]ieu(?: de travail| du poste)?|[Ll]ocalisation|[Vv]ille|[Ss]ite|[Pp]oste bas[ée] [àa]|[Bb]as[ée]e? [àa]|[Ss]itu[ée]e? [àa])\s*:?\s*([A-ZÀ-Ý][\p{L}'-]+(?: (?:sur|en|-) [A-ZÀ-Ý][\p{L}'-]+)?)/u.exec(plat) || /\b\d{5}\s+([A-ZÀ-Ý][\p{L}'-]+)/u.exec(plat);
+  if (m) out.v = m[1].trim();
+  m = /publi[ée]e? le\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/i.exec(plat); if (m) out.dt = m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  out.c = contrat(out.t, /\bcdi\b/i.test(plat) ? 'CDI' : /\bcdd\b/i.test(plat) ? 'CDD' : '', plat.slice(0, 2500));
+  if (['Stage', 'Alternance', 'CDI', 'CDD', 'Intérim'].indexOf(out.c) < 0) out.c = 'Emploi';
+  return enrichir(out, plat, '');
+}
 function enrichir(o, corps, titrePage) {
   const txt = o.t + ' ' + corps;
   if (!o.du) o.du = duree(o.t + ' ' + corps.slice(0, 3000));
@@ -408,6 +430,10 @@ export async function onRequestPost({ request, env }) {
   const n = +(await env.TEMOIGNAGES.get(rk)) || 0;
   if (n >= 25) return J({ error: 'Trop de demandes aujourd\'hui. Réessaie demain.' }, 429);
   await env.TEMOIGNAGES.put(rk, String(n + 1), { expirationTtl: 86400 });
+  if (b.action === 'analyser') {
+    const texte = String(b.texte || '').slice(0, 60000); if (texte.trim().length < 30) return J({ error: 'Ce PDF ne contient pas de texte lisible (scan ou image). Remplis les champs à la main.' }, 400);
+    return J({ ok: true, offre: lireTexte(texte, urlOk(String(b.u || '').trim()) || '') });
+  }
   const u = urlOk(String(b.u || '').trim());
   if (!u) return J({ error: 'Ce lien n\'est pas valide.' }, 400);
 
@@ -415,7 +441,7 @@ export async function onRequestPost({ request, env }) {
     if (/(^|\.)(linkedin|indeed|glassdoor)\./i.test(new URL(u).hostname)) {
       return J({ ok: true, offre: { u, t: '', e: '', v: '', c: '', dt: '' }, note: 'LinkedIn, Indeed et Glassdoor bloquent la lecture automatique. Colle plutôt le lien de l\'offre sur le site de l\'entreprise, ou remplis les champs à la main.' });
     }
-    try { return J({ ok: true, offre: await lire(u) }); }
+    try { const r = await lire(u); return r.pdf ? J({ ok: true, pdf: r.pdf, offre: { u } }) : J({ ok: true, offre: r }); }
     catch (e) { return J({ ok: true, offre: { u, t: '', e: '', v: '', c: '', dt: '' }, note: 'Le site n\'a pas permis la lecture automatique : remplis les champs à la main.' }); }
   }
 

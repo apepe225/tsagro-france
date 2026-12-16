@@ -1642,6 +1642,10 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   #ofList .ec-empty td{display:block}
   #ofF select{flex:1 1 calc(50% - 6px)}
 }
+
+.of-or{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.of-file{display:inline-block;cursor:pointer;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.of-or small{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -2029,6 +2033,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <p>Colle le lien de l'annonce : on lit la page et on pré-remplit la fiche. Entreprise, ville, contrat, durée, salaire et domaine sont lus automatiquement. Vérifie, corrige si besoin, puis ajoute l'offre pour aider les autres.</p>
       <p><b>Astuce :</b> les liens LinkedIn et Indeed ne peuvent pas être lus automatiquement. Va plutôt chercher l'offre sur le site de l'entreprise elle-même et colle ce lien-là.</p>
       <div class="of-row"><input type="url" id="ofU" placeholder="https://… lien de l'offre" aria-label="Lien de l'offre" autocomplete="off"><button type="button" class="of-all" id="ofRead" style="margin:0">Lire le lien</button></div>
+      <p class="of-or">ou <label class="of-file"><input type="file" id="ofPdf" accept="application/pdf,.pdf" hidden><span>importer un PDF</span></label> <small>(fiche de poste, offre reçue par mail)</small></p>
       <div id="ofForm" hidden>
         <div class="of-grid">
           <input type="text" id="ofT" class="w2" placeholder="Intitulé du poste" aria-label="Intitulé du poste" maxlength="140">
@@ -4075,20 +4080,50 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     function say(t,k){ msg.textContent=t||''; msg.className=k||''; }
     function post(b){ return fetch('/api/offres',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {error:'Réponse inattendue.'};}); }); }
     document.getElementById('ofGo').addEventListener('click',function(){ var a=document.getElementById('ofAdd'); a.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ u.focus(); },500); });
+    function remplir(d,v){
+      cur=d.offre||{}; cur.u=cur.u||v||'';
+      document.getElementById('ofT').value=cur.t||''; document.getElementById('ofE').value=cur.e||''; document.getElementById('ofV').value=cur.v||'';
+      document.getElementById('ofDu').value=cur.du||''; document.getElementById('ofS').value=cur.s||''; document.getElementById('ofD').value=cur.d||'';
+      document.getElementById('ofC').value=['Stage','Alternance','CDI','CDD','Emploi'].indexOf(cur.c)>-1?cur.c:'Stage';
+      fm.hidden=false; say(d.note||'Vérifie les informations, corrige-les si besoin, puis ajoute l\'offre.', d.note?'err':'');
+    }
+    /* lecture d'un PDF dans le navigateur (pdf.js chargé à la demande) */
+    var pdfjsP=null;
+    function pdfjs(){ if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib); if(pdfjsP) return pdfjsP;
+      pdfjsP=new Promise(function(ok,ko){ var sc=document.createElement('script'); sc.src='/vendor/pdf.min.js'; sc.onload=function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.js'; ok(window.pdfjsLib); }; sc.onerror=function(){ pdfjsP=null; ko(new Error('pdfjs')); }; document.head.appendChild(sc); }); return pdfjsP; }
+    function pdfTexte(data){
+      return pdfjs().then(function(L){ return L.getDocument({data:data}).promise; }).then(function(doc){
+        var n=Math.min(doc.numPages,6), ps=[]; for(var i=1;i<=n;i++) ps.push(doc.getPage(i).then(function(pg){ return pg.getTextContent(); }));
+        return Promise.all(ps);
+      }).then(function(pages){
+        return pages.map(function(tc){ var rows=[],last=null,cur2='';
+          tc.items.forEach(function(it){ var y=Math.round(it.transform[5]); if(last!==null&&Math.abs(y-last)>3){ rows.push(cur2); cur2=''; } cur2+=(cur2&&it.str?' ':'')+it.str; last=y; });
+          rows.push(cur2); return rows.join('\n'); }).join('\n');
+      });
+    }
+    function analyser(texte,v){
+      return post({action:'analyser',texte:texte,u:v||''}).then(function(d){ rd.disabled=false; if(d.error){ say(d.error,'err'); return; } remplir(d,v); if(!v) say('PDF lu. Vérifie les champs, puis colle aussi le lien où postuler (champ du haut) avant d\'ajouter.','err'); });
+    }
     rd.addEventListener('click',function(){
       var v=u.value.trim(); if(!v){ say('Colle d\'abord le lien de l\'offre.','err'); return; }
       rd.disabled=true; say('Lecture de la page…');
       post({action:'lire',u:v}).then(function(d){
-        rd.disabled=false;
-        if(d.error){ say(d.error,'err'); return; }
-        cur=d.offre||{}; cur.u=cur.u||v;
-        document.getElementById('ofT').value=cur.t||''; document.getElementById('ofE').value=cur.e||''; document.getElementById('ofV').value=cur.v||'';
-        document.getElementById('ofDu').value=cur.du||''; document.getElementById('ofS').value=cur.s||''; document.getElementById('ofD').value=cur.d||'';
-        document.getElementById('ofC').value=['Stage','Alternance','CDI','CDD','Emploi'].indexOf(cur.c)>-1?cur.c:'Stage';
-        fm.hidden=false; say(d.note||'Vérifie les informations, corrige-les si besoin, puis ajoute l\'offre.', d.note?'err':'');
+        if(d.error){ rd.disabled=false; say(d.error,'err'); return; }
+        if(d.pdf){ say('Lecture du PDF…'); var bin=atob(d.pdf), by=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) by[i]=bin.charCodeAt(i);
+          return pdfTexte(by).then(function(t){ return analyser(t,v); }); }
+        rd.disabled=false; remplir(d,v);
       }).catch(function(){ rd.disabled=false; say('Impossible de lire le lien pour le moment.','err'); });
     });
+    var pf=document.getElementById('ofPdf');
+    if(pf) pf.addEventListener('change',function(){
+      var f=pf.files&&pf.files[0]; if(!f) return;
+      if(f.size>8*1024*1024){ say('Ce PDF est trop lourd (8 Mo maximum).','err'); pf.value=''; return; }
+      rd.disabled=true; say('Lecture du PDF…');
+      f.arrayBuffer().then(function(b){ return pdfTexte(new Uint8Array(b)); }).then(function(t){ return analyser(t,u.value.trim()); })
+        .catch(function(){ rd.disabled=false; say('Impossible de lire ce PDF. Remplis les champs à la main.','err'); fm.hidden=false; }).then(function(){ pf.value=''; });
+    });
     send.addEventListener('click',function(){
+      if(!(cur.u||u.value.trim())){ say('Colle le lien où postuler dans le champ du haut avant d\'ajouter.','err'); return; }
       send.disabled=true; say('Ajout en cours…');
       post({action:'ajouter',u:cur.u||u.value.trim(),offre:{du:document.getElementById('ofDu').value,s:document.getElementById('ofS').value,d:document.getElementById('ofD').value,t:document.getElementById('ofT').value,e:document.getElementById('ofE').value,v:document.getElementById('ofV').value,c:document.getElementById('ofC').value,dt:cur.dt||''}}).then(function(d){
         send.disabled=false;
