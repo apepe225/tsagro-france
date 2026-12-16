@@ -4237,7 +4237,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 /* Candidatures spontanées : liste des entreprises par région, carte, filtres, modèle de message */
 (function(){
   var box=document.getElementById('enList'); if(!box) return;
-  var D=[], F={r:'',t:'',s:''}, Q='', SHOWN=24, STEP=24, GEO=null, KEY='tsagro_cs_v1', ST={};
+  var LIENS={}, D=[], F={r:'',t:'',s:''}, Q='', SHOWN=24, STEP=24, GEO=null, KEY='tsagro_cs_v1', ST={};
   try{ ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ ST={}; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -4291,8 +4291,11 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     cur=d; var q=encodeURIComponent(d.n);
     document.getElementById('enDt').textContent=d.n;
     document.getElementById('enDm').textContent=d.r+' · '+TL[d.t];
-    document.getElementById('enLk').innerHTML='<a href="https://www.google.com/search?q='+q+'+recrutement+candidature+spontan%C3%A9e" target="_blank" rel="noopener">Trouver la page recrutement</a>'
-      +'<a href="https://www.linkedin.com/search/results/companies/?keywords='+q+'" target="_blank" rel="noopener">Voir sur LinkedIn</a>'
+    var L=LIENS[d.n]||{}, dk=function(t){ return 'https://duckduckgo.com/?q='+encodeURIComponent('!ducky '+t); };
+    function lk(u,t){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'; }
+    document.getElementById('enLk').innerHTML=lk(L.li||dk('site:linkedin.com/company '+d.n+' agroalimentaire'),'LinkedIn')
+      +lk(L.car||dk(d.n+' carrières recrutement stage alternance'),'Carrières')
+      +lk(L.ct||dk(d.n+' contact'),'Contact')
       +'<button type="button" id="enOff">Voir ses offres</button>';
     document.getElementById('enOk').textContent=''; document.getElementById('enMsg').value=modele();
     var sb=document.getElementById('enSent'); sb.textContent=ST[d.n]?'Retirer « envoyée »':'Marquer comme envoyée';
@@ -4350,7 +4353,8 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     panel.addEventListener('click',function(e){ var t=e.target.closest?e.target.closest('button'):null; if(!t) return; var r=t.getAttribute('data-all')||t.getAttribute('data-r'); if(r) setRegion(r); });
     defPanel();
   }
-  Promise.all([fetch('entreprises.json').then(function(r){return r.json();}),fetch('fr-regions.json').then(function(r){return r.json();})]).then(function(a){
+  Promise.all([fetch('entreprises.json').then(function(r){return r.json();}),fetch('fr-regions.json').then(function(r){return r.json();}),fetch('liens.json').then(function(r){return r.json();}).catch(function(){return {};})]).then(function(a){
+    LIENS=a[2]||{};
     D=a[0]; GEO=a[1]; stats(); fillSel(); paint(); drawMap(); paint();
   }).catch(function(){ box.innerHTML='<p class="empty">La liste ne s\'est pas chargée. Réessaie dans un instant.</p>'; });
 })();
