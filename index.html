@@ -1731,6 +1731,19 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .of-sp{text-decoration:none;display:inline-flex;align-items:center}
 .en-sub{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .en-tb td{vertical-align:top}.en-tb .en-nm{font-size:clamp(16px,1.5vw,19px);font-weight:500;letter-spacing:-.03em}.en-tb tr.sent .en-nm::after{content:" ✓";color:#5a7d00}.en-tb .en-go{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px;white-space:nowrap}.en-tb .en-k{all:unset;cursor:pointer;margin-left:12px;font-size:16px;color:var(--muted)}.en-tb .en-k[aria-pressed=true]{color:#5a7d00}.en-tb td small.en-sub{display:block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}@media (max-width:760px){.en-r{display:block!important;padding:16px 0!important;border-top:1px solid var(--line)}.en-r td{display:block;padding:2px 0!important;border:0!important;font-size:13.5px}.en-r td.en-nm{font-size:18px;margin-bottom:4px}.en-r td[data-l]::before{content:attr(data-l)": ";font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.en-r td:last-child{margin-top:8px}}
+.pf-top{flex:none;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);color:#fff;margin-right:8px}.pf-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}body[data-page="profil"] .pf-top{background:#fff;color:#1d4ed8}
+.pf [hidden]{display:none!important}.pf{max-width:560px;margin:0 auto;padding:8px 0 40px}.pf h2{margin:0 0 8px}.pf .pf-in{color:#3d5073;margin:0 0 22px}
+.pf-card{background:#fff;border:1px solid rgba(10,20,50,.1);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.pf-card label{font-size:13px;color:#3d5073;display:flex;flex-direction:column;gap:6px}
+.pf-card input{font:inherit;font-size:16px;padding:13px 16px;border:1px solid rgba(10,20,50,.18);border-radius:14px;background:#fff;color:#0b1530}
+.pf-card input[readonly]{background:#f3f5f9;color:#5a6785}
+.pf-b{font:inherit;font-weight:600;font-size:15px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;background:#0b1530;color:#fff}
+.pf-b.sec{background:#fff;color:#0b1530;border:1px solid rgba(10,20,50,.2)}.pf-b[disabled]{opacity:.5;cursor:default}
+.pf-g{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}.pf-g svg{width:18px;height:18px}
+.pf-sep{text-align:center;color:#5a6785;font-size:13px;margin:2px 0}
+.pf-msg{font-size:14px;min-height:20px;color:#3d5073}.pf-msg.er{color:#c0263d}.pf-msg.ok{color:#14803c}
+.pf-link{background:none;border:0;padding:0;font:inherit;font-size:14px;color:#1d4ed8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.pf-link.dg{color:#c0263d}.pf-priv{margin-top:22px;font-size:13.5px;color:#3d5073;line-height:1.55}.pf-priv h3{font-size:15px;margin:0 0 6px;color:#0b1530}
 .of-src{margin:40px 0 8px}.of-src h3{margin:0 0 8px}.of-srcl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}.of-srcl article{background:#fff;border:1px solid rgba(10,20,50,.1);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}.of-srcl h4{margin:0;font-size:17px}.of-srcl p{margin:0;font-size:14px;color:#3d5073;flex:1}.of-srcl a{font-weight:600;color:#1d4ed8;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .en-sentf{font-size:14px;color:var(--muted);margin-right:12px}
 .en-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -1784,6 +1797,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <a href="#ambassadeurs">Ambassadeurs</a>
       <a href="#questions">Réponses</a>
     </nav>
+    <a class="pf-top" href="#profil" aria-label="Mon profil" title="Mon profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
     <a class="btn lime" href="#procedure">Mon budget <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></i></a>
   </div>
 
@@ -2345,6 +2359,39 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   </div>
 </section>
 
+<section class="block view" data-route="profil" hidden>
+  <div class="wrap fnp"><div class="pf" id="pf">
+    <h2>Mon profil</h2>
+    <p class="pf-in" id="pfIn">Un compte pour retrouver ton nom et ton numéro d'une visite à l'autre. Pas de mot de passe : un code par e-mail, ou ton compte Google.</p>
+    <div class="pf-card" id="pfOut" hidden>
+      <a class="pf-b sec pf-g" id="pfG" href="/api/google" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.3-1.9-6.1-4.5H2.3v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.9 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.3a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.3 7.1l3.6 2.8C6.700 7.300 9.200 5.400 12 5.400z"/></svg>Continuer avec Google</a>
+      <div class="pf-sep" id="pfSep" hidden>ou</div>
+      <form id="pfF1" class="pf-card" style="border:0;padding:0" autocomplete="on">
+        <label>Ton adresse e-mail<input type="email" id="pfMail" autocomplete="email" required placeholder="prenom@exemple.com"></label>
+        <button class="pf-b" type="submit">Recevoir un code</button>
+      </form>
+      <form id="pfF2" class="pf-card" style="border:0;padding:0" hidden>
+        <label>Code reçu par e-mail (6 chiffres)<input id="pfCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"></label>
+        <button class="pf-b" type="submit">Me connecter</button>
+        <button class="pf-link" type="button" id="pfBack">Changer d'adresse</button>
+      </form>
+      <div class="pf-msg" id="pfM1" role="status"></div>
+    </div>
+    <div class="pf-card" id="pfIn2" hidden>
+      <form id="pfF3" class="pf-card" style="border:0;padding:0">
+        <label>Adresse e-mail<input id="pfE" readonly></label>
+        <label>Nom<input id="pfN" maxlength="80" autocomplete="name" placeholder="Ton nom"></label>
+        <label>Téléphone<input id="pfT" type="tel" maxlength="20" autocomplete="tel" placeholder="+33 6 12 34 56 78"></label>
+        <button class="pf-b" type="submit">Enregistrer</button>
+      </form>
+      <div class="pf-msg" id="pfM2" role="status"></div>
+      <button class="pf-link" type="button" id="pfOutB">Me déconnecter</button>
+      <button class="pf-link dg" type="button" id="pfDel">Supprimer mon compte</button>
+    </div>
+    <div class="pf-priv"><h3>Ce que nous gardons</h3>
+      <p>Ton adresse e-mail, ton nom et ton numéro si tu les ajoutes. Rien d'autre, rien n'est vendu ni partagé. Le numéro n'est pas affiché sur le site. Tu peux tout effacer à tout moment avec « Supprimer mon compte ». Le cookie de connexion sert uniquement à te reconnaître et dure 30 jours.</p></div>
+  </div></div>
+</section>
 <section class="block view" data-route="questions">
   <div class="wrap fnp">
     <div class="fn-hero">
@@ -2455,7 +2502,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
   <button type="button" id="bnMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
-<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
+<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><a href="#profil" data-r="profil">Mon profil</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
 (function(){
   var nav=document.getElementById('bnav'),sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore'); if(!nav) return;
@@ -3703,9 +3750,57 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     go(0);
   }
 
+  /* --- Profil : connexion e-mail / Google --- */
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    if(!$('pf')) return;
+    var mail='';
+    function msg(id,t,c){var e=$(id);e.textContent=t||'';e.className='pf-msg'+(c?' '+c:'')}
+    function api(body){return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,err:'erreur'}})})}
+    function show(u){
+      $('pfOut').hidden=!!u; $('pfIn2').hidden=!u;
+      $('pfIn').hidden=!!u;
+      if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||''; }
+    }
+    function load(){
+      fetch('/api/compte',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+        if(!d.config){ $('pfOut').hidden=false; $('pfIn2').hidden=true; $('pfF1').hidden=true; msg('pfM1','La connexion sera bientôt disponible.'); return; }
+        $('pfG').hidden=!d.google; $('pfSep').hidden=!d.google;
+        show(d.user);
+        if(/err=google/.test(location.hash)) msg('pfM1','La connexion avec Google n\u2019a pas abouti. Réessaie ou utilise ton e-mail.','er');
+      }).catch(function(){ msg('pfM1','Connexion indisponible pour le moment.','er'); });
+    }
+    $('pfF1').addEventListener('submit',function(e){
+      e.preventDefault(); mail=$('pfMail').value.trim(); msg('pfM1','Envoi du code…');
+      api({action:'envoyer',email:mail}).then(function(r){
+        if(r.ok){ $('pfF1').hidden=true; $('pfF2').hidden=false; $('pfCode').focus(); msg('pfM1','Code envoyé à '+mail+'. Pense à regarder les courriers indésirables.','ok'); }
+        else msg('pfM1',r.err||'Envoi impossible','er');
+      });
+    });
+    $('pfBack').addEventListener('click',function(){ $('pfF2').hidden=true; $('pfF1').hidden=false; msg('pfM1',''); });
+    $('pfF2').addEventListener('submit',function(e){
+      e.preventDefault(); msg('pfM1','Vérification…');
+      api({action:'verifier',email:mail,code:$('pfCode').value}).then(function(r){
+        if(r.ok){ msg('pfM1',''); $('pfCode').value=''; $('pfF2').hidden=true; $('pfF1').hidden=false; show(r.user); }
+        else msg('pfM1',r.err||'Code incorrect','er');
+      });
+    });
+    $('pfF3').addEventListener('submit',function(e){
+      e.preventDefault(); msg('pfM2','Enregistrement…');
+      api({action:'maj',nom:$('pfN').value,tel:$('pfT').value}).then(function(r){ if(r.ok){ msg('pfM2','Enregistré.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
+    });
+    $('pfOutB').addEventListener('click',function(){ api({action:'sortir'}).then(function(){ show(null); msg('pfM1',''); }); });
+    $('pfDel').addEventListener('click',function(){
+      if(!confirm('Supprimer ton compte et les informations associées ? Cette action est définitive.')) return;
+      api({action:'supprimer'}).then(function(r){ if(r.ok){ show(null); msg('pfM1','Compte supprimé.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
+    });
+    window.addEventListener('hashchange',function(){ if(/^#profil/.test(location.hash)) load(); });
+    if(/^#profil/.test(location.hash)) load();
+  })();
+
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs'];
-  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs','profil'];
+  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs', profil:'Mon profil'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');

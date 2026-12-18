@@ -1,0 +1,67 @@
+import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '../_session.js';
+
+const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
+const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [] });
+
+export async function onRequestGet({ request, env }) {
+  const cfg = !!env.SESSION_SECRET;
+  const u = cfg ? await currentUser(env, request) : null;
+  return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, user: u ? pub(u) : null });
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!env.SESSION_SECRET) return J({ ok: false, err: 'connexion pas encore activée' }, 503);
+  let b; try { b = await request.json(); } catch (e) { return J({ ok: false, err: 'requête invalide' }, 400); }
+  const a = b && b.action;
+
+  if (a === 'envoyer') {
+    const mail = String(b.email || '').trim().toLowerCase();
+    if (!MAIL_RE.test(mail) || mail.length > 120) return J({ ok: false, err: 'adresse invalide' }, 400);
+    if (!env.BREVO_KEY || !env.MAIL_FROM) return J({ ok: false, err: 'envoi impossible' }, 503);
+    const rk = 'lr:' + await hex(mail);
+    if (await env.TEMOIGNAGES.get(rk)) return J({ ok: false, err: 'patiente une minute' }, 429);
+    await env.TEMOIGNAGES.put(rk, '1', { expirationTtl: 60 });
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
+      sender: { name: 'TSAGRO France', email: env.MAIL_FROM }, to: [{ email: mail }], subject: 'Ton code de connexion : ' + code,
+      htmlContent: '<p>Bonjour,</p><p>Voici ton code pour te connecter à TSAGRO France :</p><p style="font-size:28px;letter-spacing:6px"><b>' + code + '</b></p><p>Il est valable 10 minutes. Si tu n\'as rien demandé, ignore ce message.</p>' }) });
+    if (!r.ok) return J({ ok: false, err: 'envoi impossible' }, 502);
+    await env.TEMOIGNAGES.put('lc:' + mail, JSON.stringify({ h: await hex(env.SESSION_SECRET + '|' + mail + '|' + code), n: 0 }), { expirationTtl: 600 });
+    return J({ ok: true });
+  }
+
+  if (a === 'verifier') {
+    const mail = String(b.email || '').trim().toLowerCase(), code = String(b.code || '').trim();
+    await new Promise(r => setTimeout(r, 400));
+    const rec = MAIL_RE.test(mail) ? await env.TEMOIGNAGES.get('lc:' + mail, 'json') : null;
+    if (!rec || !/^\d{6}$/.test(code)) return J({ ok: false, err: 'code incorrect' }, 403);
+    if (rec.n >= 5) { await env.TEMOIGNAGES.delete('lc:' + mail); return J({ ok: false, err: 'trop d’essais, redemande un code' }, 403); }
+    if (rec.h !== await hex(env.SESSION_SECRET + '|' + mail + '|' + code)) {
+      rec.n++; await env.TEMOIGNAGES.put('lc:' + mail, JSON.stringify(rec), { expirationTtl: 600 });
+      return J({ ok: false, err: 'code incorrect' }, 403);
+    }
+    await env.TEMOIGNAGES.delete('lc:' + mail);
+    const u = await getOrCreate(env, mail, '', 'email');
+    return J({ ok: true, user: pub(u) }, 200, { 'Set-Cookie': await startSession(env, mail) });
+  }
+
+  if (a === 'sortir') return J({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
+
+  const u = await currentUser(env, request);
+  if (!u) return J({ ok: false, err: 'non connecté' }, 401);
+
+  if (a === 'maj') {
+    u.nom = String(b.nom || '').trim().slice(0, 80);
+    const t = String(b.tel || '').trim();
+    if (t && !/^[+0-9 ().-]{6,20}$/.test(t)) return J({ ok: false, err: 'numéro invalide' }, 400);
+    u.tel = t;
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
+  if (a === 'supprimer') {
+    await env.TEMOIGNAGES.delete('u:' + u.email);
+    return J({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
+  }
+  return J({ ok: false, err: 'action inconnue' }, 400);
+}
