@@ -1,4 +1,51 @@
-<!doctype html><html><head><script>if(/iPad|iPhone|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.className+=" ios2d";</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>if(/iPad|iPhone|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.className+=" ios2d";</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Ressources officielles : mêmes bulles colorées que l'accueil */
+.reslist{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.res{border:0;border-radius:28px;padding:26px 26px 22px;gap:10px;min-height:190px}
+.res h4{font-size:clamp(21px,1.9vw,25px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
+.res p{font-size:14.5px;line-height:1.42}
+.res a{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.res-coral{background:linear-gradient(150deg,#f0445a,#f87a8a);color:#fff}.res-coral p{color:#ffe9ec}
+.res-lime{background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink)}.res-lime p{color:#3c4a0c}
+.res-mint{background:linear-gradient(150deg,#bff0d4,#e6faee);color:#0b3a26}.res-mint p{color:#2f5a46}
+.res-sky{background:linear-gradient(150deg,#bcdcff,#e1efff);color:var(--ink)}.res-sky p{color:#3d5073}
+.res-navy{background:linear-gradient(150deg,#0a1430,#1b3a8c);color:#fff}.res-navy p{color:#cdd9f7}
+.res:hover{transform:translateY(-3px);border-color:transparent}
+.res-coral:hover{background:linear-gradient(150deg,#f0445a,#f87a8a)}.res-lime:hover{background:linear-gradient(150deg,#c9f23b,#e4fa8f)}.res-mint:hover{background:linear-gradient(150deg,#bff0d4,#e6faee)}.res-sky:hover{background:linear-gradient(150deg,#bcdcff,#e1efff)}.res-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}
+
+/* Offres : tableau, liens, domaines à droite, ajout en deux bulles */
+.of-tb .ec-ce,.of-tb .ec-cs{white-space:nowrap}
+.of-tb td.ec-ce{font-weight:500}
+.of-tb .ec-c1 small{display:none}
+.of-na{color:var(--muted);font-size:13px}
+.of-lk{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;background:none;padding:0}
+.of-lk:hover{color:#0d3fb0}
+.ec-mq{width:100%;box-sizing:border-box;margin:0 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff}
+.of-dstat{text-align:left;min-width:230px;flex:1.3}
+.of-dh{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.of-dstat ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.of-dstat button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:14px;cursor:pointer;padding:3px 0;font-size:14px;color:var(--ink)}
+.of-dstat button:hover em{text-decoration:underline}
+.of-dstat em{font-style:normal}
+.of-dstat button b{font:700 15px var(--display);display:inline;font-size:15px}
+.of-bubs{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:14px 0 18px}
+.of-bub{position:relative;display:flex;flex-direction:column;gap:10px;border-radius:28px;padding:26px;min-height:200px;text-align:left}
+.of-bub h4{margin:0;font-family:var(--display);font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;line-height:1.1}
+.of-bub p{margin:0;font-size:15px;max-width:40ch}
+.of-bub small{font-size:13px;opacity:.8;margin-top:auto}
+.of-b-lime{background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink)}
+.of-b-coral{background:linear-gradient(150deg,#f0445a,#f87a8a);color:#fff;cursor:pointer;transition:transform .25s}
+.of-b-coral:hover{transform:translateY(-3px)}
+.of-b-coral p{color:#ffe9ec}
+.of-pick{align-self:flex-start;background:#fff;color:#c4162e;font-weight:700;border-radius:999px;padding:11px 20px}
+.of-bub .of-row{margin-top:4px}
+.of-bub .of-row input{background:#fff}
+@media (max-width:760px){.of-bubs{grid-template-columns:1fr}.of-tb .ec-ce,.of-tb .ec-cs{display:none}.of-tb .ec-c1 small{display:block}.of-bub{min-height:0}}
+
+#ofStats{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;align-items:stretch}
+#ofStats .of-dstat{padding:6px 0 6px 26px;border-left:1px solid var(--line);min-width:0}
+@media (max-width:760px){#ofStats{grid-template-columns:repeat(3,1fr)}#ofStats .of-dstat{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:10px}}
+</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -1003,6 +1050,12 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .ec-fh[aria-expanded=true] i{transform:rotate(-135deg) translateY(-2px)}
 .ec-fh:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .ec-fbar{display:none;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;justify-content:center}
+.of-fh{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:-.02em;text-transform:none;color:#8b94a3;transition:color .3s;white-space:nowrap}
+.of-fh:hover,.of-fh.act,.of-fh[aria-expanded=true]{color:var(--ink)}
+.of-fh i{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.of-fh[aria-expanded=true] i{transform:rotate(-135deg) translateY(-2px)}
+.of-fh:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.ec-fbar{display:none;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;justify-content:center}
 .ec-fbar .ec-fh{padding:6px 0;font-size:16px}
 @media (max-width:760px){.ec-fbar{display:flex}}
 .ec-menu{position:fixed;z-index:80;min-width:230px;max-width:min(92vw,340px);max-height:min(62vh,440px);overflow:auto;padding:10px 8px;border-radius:22px;border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 56px rgba(15,23,42,.18)}
@@ -1864,7 +1917,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <div class="mj-list fx-list" id="xpList"></div>
       <p class="fine" style="text-align:center;margin-top:22px">Montants bruts au SMIC du 1er juin 2026 (1 867,02 €) : le minimum légal dépend de l'âge et de l'année de contrat (apprentissage) ou de l'âge et du niveau de départ (contrat pro), et beaucoup d'employeurs paient davantage. Les règles changent selon l'école : confirme-les avec ton établissement avant de signer ou de partir.</p>
     </div>
-    <h3 class="part" style="margin-top:20px"><i>3</i>Mais aussi parce que la France bénéficie d'une réputation mondiale, de programmes de qualité…</h3>
+    <h3 class="part" style="margin-top:64px"><i>3</i>Mais aussi parce que la France bénéficie de…</h3>
     <div class="cf" id="cf">
       <div class="cf-stage" id="bubs" role="group" aria-roledescription="carrousel" aria-label="Autres atouts de la France" tabindex="0">
         <button class="bub" type="button" aria-expanded="false" style="background-image:url(why-01.webp)"><span class="cl"><i>01</i><b>Une réputation mondiale</b></span><span class="op"><i>01 / 9</i><h3>Une réputation mondiale</h3><p>Fromage, vin, blé, et premier exportateur mondial de vins et spiritueux : la France a de la réputation, et elle ne s'est pas faite en un jour ! Étudier ici, c'est apprendre auprès de ceux qui ont transformé le terroir en savoir-faire connu partout. Rassure-toi : un diplôme français parle à beaucoup de recruteurs dans le monde. Et oui, goûter les fromages, c'est « pour la science ».</p></span></button>
@@ -1879,7 +1932,6 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       </div>
       <div class="cf-ctl"><button class="cf-btn" type="button" id="cfPrev" aria-label="Raison précédente">←</button><div class="cf-dots" id="cfDots"><button type="button" aria-label="Raison 1"></button><button type="button" aria-label="Raison 2"></button><button type="button" aria-label="Raison 3"></button><button type="button" aria-label="Raison 4"></button><button type="button" aria-label="Raison 5"></button><button type="button" aria-label="Raison 6"></button><button type="button" aria-label="Raison 7"></button><button type="button" aria-label="Raison 8"></button><button type="button" aria-label="Raison 9"></button></div><button class="cf-btn" type="button" id="cfNext" aria-label="Raison suivante">→</button></div>
     </div>
-    <p class="fine">Stage, alternance, césure : service-public.gouv.fr (F2713, F32131 et grille de rémunération de l'apprentissage), décret n° 2018-372 du 18 mai 2018. Contrat pro : articles D. 6325-14 à D. 6325-18 du Code du travail. Fourchettes Erasmus+ stage (2026, pays d'envoi du groupe 1) : Guide du programme Erasmus+, Commission européenne. Rangs : FranceAgriMer (commerce extérieur 2025), Insee, Chambres d'agriculture France, Pleinchamp et Terre-net (nov. 2026). La France est par ailleurs 6e exportateur mondial de produits agricoles et agroalimentaires (4,3 % du marché, 2025). Salaires : enquête d'insertion des écoles d'ingénieurs du ministère de l'Agriculture (promo 2023). Rangs et chiffres évoluent chaque année : à confirmer auprès des sources officielles. Photos des bulles : bibliothèque Canva. Photos des villes : Unsplash, Chris Karidis, snap wander, Greg Willson, Daniel Tischer, Wojciech Rzepka, Mitchell Henderson, Martin Robac, Gérard Griffay, Oscar Brouchot, Ilona Bellotto.</p>
   </div>
 </section>
 
@@ -2078,26 +2130,39 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <aside class="mappanel" id="ofPanel" aria-live="polite"></aside>
     </div>
     <div class="tools">
-      <input type="search" id="ofQ" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre">
+      <input type="search" id="ofQ" list="ofEnts" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre" autocomplete="off">
+      <datalist id="ofEnts"></datalist>
       <button type="button" class="of-prop" id="ofGo">+ Proposer une offre</button>
     </div>
-    <div class="tools fbar" id="ofF" role="group" aria-label="Filtrer les offres">
-      <select data-k="c" aria-label="Filtrer par contrat"></select>
-      <select data-k="e" aria-label="Filtrer par entreprise"></select>
-      <select data-k="v" aria-label="Filtrer par ville"></select>
-      <select data-k="d" aria-label="Filtrer par domaine"></select>
-      <button type="button" class="fx" id="ofX" hidden>Réinitialiser</button>
-    </div>
     <div id="ofChip"></div>
-    <div class="ec-tool"><span class="ec-count" id="ofCount" aria-live="polite"></span></div>
-    <div class="ec-wrap"><table class="ec-tb"><thead><tr><th>Poste</th><th>Ville</th><th>Contrat</th><th>Domaine</th><th>Publiée</th><th></th></tr></thead><tbody id="ofList"></tbody></table></div>
+    <div class="ec-tool"><span class="ec-count" id="ofCount" aria-live="polite"></span><button type="button" class="mj-all" id="ofX" hidden>Réinitialiser</button></div>
+    <div class="ec-wrap"><table class="ec-tb of-tb"><thead><tr>
+      <th><button type="button" class="of-fh" data-o="t"><span>Poste</span><i></i></button></th>
+      <th class="ec-ce"><button type="button" class="of-fh" data-o="e"><span>Entreprise</span><i></i></button></th>
+      <th><button type="button" class="of-fh" data-o="v"><span>Ville</span><i></i></button></th>
+      <th><button type="button" class="of-fh" data-o="c"><span>Contrat</span><i></i></button></th>
+      <th><button type="button" class="of-fh" data-o="d"><span>Domaine</span><i></i></button></th>
+      <th class="ec-cs"><button type="button" class="of-fh" data-o="s"><span>Salaire</span><i></i></button></th>
+      <th><button type="button" class="of-fh" data-o="dt"><span>Publiée</span><i></i></button></th>
+      <th></th></tr></thead><tbody id="ofList"></tbody></table></div>
     <div class="of-more" id="ofMore" hidden><button type="button" class="of-mb" id="ofPlus"><i>+</i><span>Voir plus</span></button><button type="button" class="of-mb of-mm" id="ofMoins" hidden><i>−</i><span>Voir moins</span></button><span class="of-mc" id="ofMc"></span></div>
     <div class="of-add" id="ofAdd">
       <h3>Tu as trouvé une offre ?</h3>
-      <p>Colle le lien de l'annonce : on lit la page et on pré-remplit la fiche. Entreprise, ville, contrat, durée, salaire et domaine sont lus automatiquement. Vérifie, corrige si besoin, puis ajoute l'offre pour aider les autres.</p>
-      <p><b>Astuce :</b> les liens LinkedIn et Indeed ne peuvent pas être lus automatiquement. Va plutôt chercher l'offre sur le site de l'entreprise elle-même et colle ce lien-là.</p>
-      <div class="of-row"><input type="url" id="ofU" placeholder="https://… lien de l'offre" aria-label="Lien de l'offre" autocomplete="off"><button type="button" class="of-all" id="ofRead" style="margin:0">Lire le lien</button></div>
-      <p class="of-or">ou <label class="of-file"><input type="file" id="ofPdf" accept="application/pdf,.pdf" hidden><span>importer un PDF</span></label> <small>(fiche de poste, offre reçue par mail)</small></p>
+      <div class="of-bubs">
+        <div class="of-bub of-b-lime">
+          <h4>Ajouter un lien</h4>
+          <p>Colle l'adresse de l'annonce, on remplit la fiche.</p>
+          <div class="of-row"><input type="url" id="ofU" placeholder="https://… lien de l'offre" aria-label="Lien de l'offre" autocomplete="off"><button type="button" class="of-all" id="ofRead" style="margin:0">Lire le lien</button></div>
+          <small>LinkedIn et Indeed ne se lisent pas : colle plutôt le lien de l'entreprise.</small>
+        </div>
+        <label class="of-bub of-b-coral" for="ofPdf">
+          <h4>Importer un PDF</h4>
+          <p>Fiche de poste ou offre reçue par mail.</p>
+          <input type="file" id="ofPdf" accept="application/pdf,.pdf" hidden>
+          <span class="of-pick">Choisir un fichier</span>
+          <small>5 Mo maximum. Le PDF sera consultable par tous.</small>
+        </label>
+      </div>
       <div id="ofForm" hidden>
         <div class="of-grid">
           <input type="text" id="ofT" class="w2" placeholder="Intitulé du poste" aria-label="Intitulé du poste" maxlength="140">
@@ -2111,7 +2176,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
         <button type="button" class="of-all" id="ofSend" style="margin:0">Ajouter l'offre</button>
       </div>
       <p id="ofMsg" role="status" aria-live="polite"></p>
-      <p class="fine" style="margin:6px 0 0">Les offres sont retirées automatiquement 3 semaines après leur publication.</p>
+      <p class="fine" style="margin:10px 0 0;text-align:left">Les offres sont retirées automatiquement 3 semaines après leur publication.</p>
     </div>
     <p class="fine" id="ofSrc" hidden></p>
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
@@ -2269,6 +2334,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div class="faq">
       <details><summary>D'où viennent ces informations ?</summary><p>Elles viennent de l'expérience des anciens et anciennes TSA, étudiants en France aujourd'hui ou diplômés, complétée par des recherches documentaires. Ce sont donc des informations de terrain, pas des textes officiels. Chaque école ayant ses propres réalités, contacte les écoles, mais aussi les aînés et aînées qui sont passés par là.</p></details>
       <details><summary>Quelles écoles puis-je viser ?</summary><p>La page <a href="#ecoles">Écoles</a> en recense 45, soit 71 formations dans 31 villes, à filtrer par type, ville, statut, frais, formations et spécialités, avec une carte de France pour les situer.</p></details>
+      <details><summary>Est-ce possible de changer d'école une fois en France ?</summary><p>Oui, c'est possible, mais ce n'est pas un simple transfert : tu repasses par une nouvelle candidature, avec les mêmes règles que n'importe quel candidat (dossier, concours ou plateforme selon le niveau), et tu ne quittes ton école qu'une fois admis dans la nouvelle. Trois points à vérifier avant de bouger. <b>Ton titre de séjour</b> : il est lié à ton inscription dans un établissement, donc préviens la préfecture (la déclaration d'un changement de situation se fait en ligne sur l'ANEF) et garde ton nouveau certificat de scolarité. <b>Tes frais</b> : le tarif réduit de la zone de solidarité prioritaire dépend de l'école et de son ministère de tutelle, il ne te suit pas automatiquement. <b>Ton cursus</b> : demande à la nouvelle école ce qui est validé de ton année en cours, sinon tu risques de recommencer un niveau. Le plus sûr est d'écrire à la nouvelle école et à ta préfecture avant de démissionner de l'ancienne.</p></details>
       <details><summary>Qui peut candidater via Études en France ?</summary><p>Ce guide s'adresse aux étudiants et diplômés TSA de l'ESA / INP-HB qui veulent poursuivre en cycle ingénieur, en Master ou en Licence en sciences du vivant. Les conditions exactes dépendent de chaque école : vérifie-les sur la fiche de l'établissement et auprès de Campus France.</p></details>
       <details><summary>Combien ça coûte ?</summary><p>Le calculateur de la page <a href="#procedure">Procédure et coût</a> liste les postes en FCFA, avant et après le départ : frais de dossier Campus France, passeport, dépôt du visa à VFS, assurance habitation, réservation de logement, billet d'avion, etc. Tu coches ce qui te concerne et tu vois ton total. Les frais de scolarité sont à confirmer avec chaque école.</p></details>
       <details><summary>Existe-t-il des bourses ?</summary><p>Oui. En Côte d'Ivoire : la bourse de la DOB (enseignement supérieur), celle de l'enseignement technique et la bourse de l'INP-HB. En France : la bourse Eiffel pour le master, des aides propres à chaque école, et d'autres pistes à explorer (Ambassade de France, bourse de mobilité). Les conditions changent : la page <a href="#financement">Financement</a> détaille chaque aide, à vérifier avant de compter dessus.</p></details>
@@ -2282,16 +2348,16 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     </div>
     <p class="res-count" id="resCount" aria-live="polite"></p>
     <div class="reslist" id="resList">
-      <article class="res" data-c="Officiel"><h4>Campus France</h4><p>Information officielle pour les candidats internationaux : procédure, calendrier, fiches par pays.</p><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Officiel"><h4>Plateforme Études en France</h4><p>Le portail où tu crées ton compte et déposes tes candidatures via Campus France.</p><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Visa"><h4>France-Visas</h4><p>Le site officiel pour demander ton visa étudiant (VLS-TS).</p><a href="https://france-visas.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Aides et bourses"><h4>Étudiant.gouv.fr</h4><p>Aides, bourses, santé, vie étudiante : le portail officiel.</p><a href="https://www.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Logement"><h4>Mes services étudiants (Crous)</h4><p>Logement en résidence Crous et services aux étudiants.</p><a href="https://messervices.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Aides et bourses"><h4>CVEC</h4><p>Contribution de vie étudiante et de campus : obtenir ton attestation.</p><a href="https://cvec.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Formations"><h4>Onisep</h4><p>Fiches métiers et formations de l'enseignement supérieur.</p><a href="https://www.onisep.fr" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Formations"><h4>Mon Master</h4><p>La plateforme nationale pour candidater en première année de Master.</p><a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Formations"><h4>Ministère de l'Agriculture</h4><p>Informations sur l'enseignement agricole supérieur.</p><a href="https://agriculture.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
-      <article class="res" data-c="Formations"><h4>Chlorofil</h4><p>Portail de l'enseignement agricole : écoles, diplômes, statistiques d'insertion.</p><a href="https://chlorofil.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-coral" data-c="Officiel"><h4>Campus France</h4><p>Information officielle pour les candidats internationaux : procédure, calendrier, fiches par pays.</p><a href="https://www.campusfrance.org" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-lime" data-c="Officiel"><h4>Plateforme Études en France</h4><p>Le portail où tu crées ton compte et déposes tes candidatures via Campus France.</p><a href="https://pastel.diplomatie.gouv.fr/etudesenfrance" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-mint" data-c="Visa"><h4>France-Visas</h4><p>Le site officiel pour demander ton visa étudiant (VLS-TS).</p><a href="https://france-visas.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-sky" data-c="Aides et bourses"><h4>Étudiant.gouv.fr</h4><p>Aides, bourses, santé, vie étudiante : le portail officiel.</p><a href="https://www.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-navy" data-c="Logement"><h4>Mes services étudiants (Crous)</h4><p>Logement en résidence Crous et services aux étudiants.</p><a href="https://messervices.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-coral" data-c="Aides et bourses"><h4>CVEC</h4><p>Contribution de vie étudiante et de campus : obtenir ton attestation.</p><a href="https://cvec.etudiant.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-lime" data-c="Formations"><h4>Onisep</h4><p>Fiches métiers et formations de l'enseignement supérieur.</p><a href="https://www.onisep.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-mint" data-c="Formations"><h4>Mon Master</h4><p>La plateforme nationale pour candidater en première année de Master.</p><a href="https://monmaster.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-sky" data-c="Formations"><h4>Ministère de l'Agriculture</h4><p>Informations sur l'enseignement agricole supérieur.</p><a href="https://agriculture.gouv.fr" target="_blank" rel="noopener">Consulter le site</a></article>
+      <article class="res res-navy" data-c="Formations"><h4>Chlorofil</h4><p>Portail de l'enseignement agricole : écoles, diplômes, statistiques d'insertion.</p><a href="https://chlorofil.fr" target="_blank" rel="noopener">Consulter le site</a></article>
     </div>
     <p class="res-empty" id="resEmpty" hidden>Aucune ressource ne correspond. Essaie un autre mot.</p>
     <details class="src-all" id="srcAll">
@@ -2299,6 +2365,10 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <div class="src-b">
         <h4>Débouchés et salaires</h4>
         <p><a href="https://chlorofil.fr/fileadmin/user_upload/stats/statea/sup/insertion-pro-inge-2510.pdf" target="_blank" rel="noopener">Enquête d'insertion des ingénieurs 2023</a> · <a href="https://www.onisep.fr/ressources/univers-metier/metiers/agronome" target="_blank" rel="noopener">Onisep</a> · <a href="https://travail-industrie.com/simulateur-salaire/agriculture-agroalimentaire/ingenieur-agronome/junior" target="_blank" rel="noopener">travail-industrie.com</a> · <a href="https://www.cidj.com/metiers/ingenieur-ingenieure-ecologue" target="_blank" rel="noopener">CIDJ</a> · <a href="https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/ingenieur-agroalimentaire.html" target="_blank" rel="noopener">Apec</a> · <a href="https://candidat.francetravail.fr" target="_blank" rel="noopener">offres France Travail</a> · Talent.com. Quand un métier n'a pas de grille publiée, la valeur est estimée et la fiche le dit.</p>
+        <h4>Changer d'école</h4>
+        <p><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F17279" target="_blank" rel="noopener">Étudiant étranger en France : visa de long séjour ou titre de séjour (service-public.gouv.fr)</a>, page qui rappelle que le titre étudiant exige une inscription dans un établissement. Déclaration d'un changement de situation en ligne sur l'ANEF : FAQ de la préfecture de la Loire.</p>
+        <h4>Pourquoi la France</h4>
+        <p>Stage, alternance, césure : service-public.gouv.fr (F2713, F32131 et grille de rémunération de l'apprentissage), décret n° 2018-372 du 18 mai 2018. Contrat pro : articles D. 6325-14 à D. 6325-18 du Code du travail. Fourchettes Erasmus+ stage (2026, pays d'envoi du groupe 1) : Guide du programme Erasmus+, Commission européenne. Rangs : FranceAgriMer (commerce extérieur 2025), Insee, Chambres d'agriculture France, Pleinchamp et Terre-net (nov. 2026). La France est par ailleurs 6e exportateur mondial de produits agricoles et agroalimentaires (4,3 % du marché, 2025). Salaires : enquête d'insertion des écoles d'ingénieurs du ministère de l'Agriculture (promo 2023). Rangs et chiffres évoluent chaque année : à confirmer auprès des sources officielles. Photos des bulles : bibliothèque Canva. Photos des villes : Unsplash, Chris Karidis, snap wander, Greg Willson, Daniel Tischer, Wojciech Rzepka, Mitchell Henderson, Martin Robac, Gérard Griffay, Oscar Brouchot, Ilona Bellotto.</p>
         <h4>Images et vidéos</h4>
         <p>Photos des villes et des métiers : Unsplash et Pexels, crédits des photographes sur l'accueil. Vidéo du drapeau générée avec Google Flow. Vidéo de Montpellier : Mathieu Maxime Prod et « Vias Plage 2025 (Hérault) ».</p>
       </div>
@@ -4096,50 +4166,123 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   var OFFRES = [];
   var rows=document.getElementById('ofList'); if(!rows) return;
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var F={c:'',e:'',v:'',d:'',r:''}, Q='', SHOWN=10, STEP=10;
-  var LAB={c:['Tous les contrats','c'],e:['Toutes les entreprises','e'],v:['Toutes les villes','v'],d:['Tous les domaines','d']};
+  var F={c:[],e:[],v:[],d:[],r:''}, Q='', SHOWN=10, STEP=10, SORT={k:'dt',d:'desc'};
+  var NAMES={t:'Poste',e:'Entreprise',v:'Ville',c:'Contrat',d:'Domaine',s:'Salaire',dt:'Publiée'};
   function uniq(k){ var u={}; OFFRES.forEach(function(o){ if(o[k]) u[o[k]]=1; }); return Object.keys(u).sort(function(a,b){return a.localeCompare(b,'fr');}); }
-  function fillSel(){
-    ['c','e','v','d'].forEach(function(k){
-      var el=document.querySelector('#ofF select[data-k="'+k+'"]'); var l=uniq(k);
-      el.innerHTML='<option value="">'+LAB[k][0]+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');
-      el.value=F[k]; el.disabled=!l.length;
+  function fdate(d){ if(!d) return ''; var t=new Date(d); return isNaN(t)?'':t.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}); }
+  function sal(o){ var m=String(o.s||'').replace(/\u202f|\u00a0|\s/g,'').match(/\d+(?:[.,]\d+)?/); return m?parseFloat(m[0].replace(',','.')):-1; }
+  function stats(){
+    var box=document.getElementById('ofStats'), dc={}; OFFRES.forEach(function(o){ if(o.d) dc[o.d]=(dc[o.d]||0)+1; });
+    var dl=Object.keys(dc).sort(function(a,b){return dc[b]-dc[a]||a.localeCompare(b,'fr');}).slice(0,6);
+    box.innerHTML=[[OFFRES.length,'offres dans la liste'],[uniq('c').length,'types de contrat'],[uniq('v').length,'villes']].map(function(a){return '<div class="db-stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('')
+      +(dl.length?'<div class="db-stat of-dstat"><span class="of-dh">Offres par domaine</span><ul>'+dl.map(function(d){return '<li><button type="button" data-dom="'+esc(d)+'"><em>'+esc(d)+'</em><b>'+dc[d]+'</b></button></li>';}).join('')+'</ul></div>':'');
+  }
+  function pass(o,skip){
+    var q=Q.toLowerCase();
+    return (skip==='c'||!F.c.length||F.c.indexOf(o.c)>-1)&&(skip==='e'||!F.e.length||F.e.indexOf(o.e)>-1)&&(skip==='v'||!F.v.length||F.v.indexOf(o.v)>-1)&&(skip==='d'||!F.d.length||F.d.indexOf(o.d)>-1)&&(!F.r||o._r===F.r)&&(!q||[o.t,o.e,o.v,o.d].join(' ').toLowerCase().indexOf(q)>=0);
+  }
+  function drawHead(){
+    document.querySelectorAll('.of-fh').forEach(function(b){
+      var k=b.getAttribute('data-o'), sp=b.firstChild, on=false, t=NAMES[k];
+      if(F[k]&&F[k].length){ t=F[k].length>1?F[k][0]+' +'+(F[k].length-1):F[k][0]; on=true; }
+      if(SORT.k===k&&(k==='s'||k==='dt'||k==='t')&&!(k==='dt'&&SORT.d==='desc')){ t+=(SORT.d==='asc'?' ↑':' ↓'); on=true; }
+      sp.textContent=t; b.classList.toggle('act',on);
     });
   }
-  function fdate(d){ if(!d) return ''; var t=new Date(d); return isNaN(t)?'':t.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}); }
-  function stats(){
-    var box=document.getElementById('ofStats');
-    box.innerHTML=[[OFFRES.length,'offres dans la liste'],[uniq('c').length,'types de contrat (stage, alternance, emploi…)'],[uniq('v').length,'villes']].map(function(a){return '<div class="db-stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('');
-  }
   function paint(){
-    var q=Q.toLowerCase();
-    var out=OFFRES.filter(function(o){
-      return (!F.c||o.c===F.c)&&(!F.e||o.e===F.e)&&(!F.v||o.v===F.v)&&(!F.d||o.d===F.d)&&(!F.r||o._r===F.r)&&(!q||[o.t,o.e,o.v].join(' ').toLowerCase().indexOf(q)>=0);
-    }).sort(function(a,b){ return String(b.dt||'').localeCompare(String(a.dt||'')); });
+    var out=OFFRES.filter(function(o){ return pass(o); });
+    out.sort(function(a,b){
+      var d=0;
+      if(SORT.k==='s'){ var x=sal(a),y=sal(b); if((x<0)!==(y<0)) return x<0?1:-1; d=x-y; }
+      else if(SORT.k==='t') d=String(a.t).localeCompare(String(b.t),'fr',{sensitivity:'base'});
+      else d=String(a.dt||'').localeCompare(String(b.dt||''));
+      if(SORT.d==='desc') d=-d;
+      return d||String(a.t).localeCompare(String(b.t),'fr');
+    });
+    drawHead();
     document.getElementById('ofCount').textContent=OFFRES.length?(out.length+' offre'+(out.length>1?'s':'')):'';
-    document.getElementById('ofX').hidden=!(F.c||F.e||F.v||F.d||F.r||Q);
+    document.getElementById('ofX').hidden=!(F.c.length||F.e.length||F.v.length||F.d.length||F.r||Q||SORT.k!=='dt'||SORT.d!=='desc');
     var ch=document.getElementById('ofChip'); if(ch){ ch.innerHTML=F.r?'<span class="of-chip">Région : '+esc(F.r)+' <button type="button" id="ofChipX" aria-label="Retirer le filtre région">×</button></span>':''; var cx=document.getElementById('ofChipX'); if(cx) cx.onclick=function(){ setRegion(''); }; }
     if(window.__ofMapSync) window.__ofMapSync();
     var vis=out.slice(0,SHOWN);
     rows.innerHTML=out.length?vis.map(function(o){
       var tags=(o.du?'<span class="of-t">'+esc(o.du)+'</span>':'')+(o.s?'<span class="of-t of-s">'+esc(o.s)+'</span>':'');
+      var lk=(o.u?'<a class="of-lk" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+(o.pdf&&o.u===o.pdf?'Voir le PDF':'Voir l\'offre')+'</a>':'')+(o.pdf&&o.u!==o.pdf?' <a class="of-lk" href="'+esc(o.pdf)+'" target="_blank" rel="noopener">PDF</a>':'');
       return '<tr class="ec-r" tabindex="0">'
         +'<td class="ec-c1"><div class="ec-nm"><span><b>'+esc(o.t)+'</b><small>'+esc(o.e)+'</small>'+(tags?'<em class="of-tags">'+tags+'</em>':'')+'</span></div></td>'
+        +'<td class="ec-ce" data-l="Entreprise">'+esc(o.e)+'</td>'
         +'<td class="ec-c2" data-l="Ville">'+esc(o.v)+'</td>'
         +'<td class="ec-c3" data-l="Contrat"><span class="badge pub">'+esc(o.c)+'</span></td>'
         +'<td class="ec-c4" data-l="Domaine">'+(o.d?'<div class="ec-sp"><span>'+esc(o.d)+'</span></div>':'')+'</td>'
+        +'<td class="ec-cs" data-l="Salaire">'+(o.s?esc(o.s):'<span class="of-na">Non précisé</span>')+'</td>'
         +'<td class="ec-c5 ec-nf" data-l="Publiée">'+esc(fdate(o.dt))+'</td>'
-        +'<td class="ec-c6">'+(o.u?'<a class="ec-go" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+(o.pdf&&o.u===o.pdf?'Voir le PDF':'Voir l\'offre')+'</a>':'')+(o.pdf&&o.u!==o.pdf?' <a class="ec-go ec-pdf" href="'+esc(o.pdf)+'" target="_blank" rel="noopener">PDF</a>':'')+'</td></tr>';
-    }).join(''):'<tr class="ec-empty"><td colspan="6">'+(OFFRES.length?'Aucune offre avec ces filtres.':'Les premières offres arrivent bientôt. Cette page se remplit au fur et à mesure.')+'</td></tr>';
+        +'<td class="ec-c6">'+lk+'</td></tr>';
+    }).join(''):'<tr class="ec-empty"><td colspan="8">'+(OFFRES.length?'Aucune offre avec ces filtres.':'Les premières offres arrivent bientôt. Cette page se remplit au fur et à mesure.')+'</td></tr>';
     var mo=document.getElementById('ofMore'); mo.hidden=out.length<=STEP;
     document.getElementById('ofPlus').hidden=SHOWN>=out.length; document.getElementById('ofMoins').hidden=SHOWN<=STEP;
     document.getElementById('ofMc').textContent=out.length>STEP?(Math.min(SHOWN,out.length)+' sur '+out.length):'';
+    var dlx=document.getElementById('ofEnts'); if(dlx&&!dlx.children.length) fillEnts();
   }
+  var ENTS=null;
+  function fillEnts(){
+    var names={}; OFFRES.forEach(function(o){ if(o.e) names[o.e]=1; }); (ENTS||[]).forEach(function(n){ names[n]=1; });
+    var l=Object.keys(names).sort(function(a,b){return a.localeCompare(b,'fr');});
+    document.getElementById('ofEnts').innerHTML=l.map(function(n){return '<option value="'+esc(n)+'">';}).join('');
+  }
+  fetch('entreprises.json').then(function(r){return r.ok?r.json():[];}).then(function(a){ var u={}; a.forEach(function(e){ u[e.n]=1; }); ENTS=Object.keys(u); fillEnts(); }).catch(function(){});
+  /* menus des en-têtes, même présentation que le tableau des écoles */
+  var MENU=null, MBTN=null, MQ='';
+  function closeMenu(){ if(MENU){ MENU.remove(); MENU=null; } if(MBTN){ MBTN.setAttribute('aria-expanded','false'); MBTN=null; } }
+  function menuHtml(k){
+    var h='';
+    function mi(g,v,t,n,on){ return '<button type="button" role="menuitem" class="ec-mi'+(on?' on':'')+'" data-g="'+g+'" data-v="'+esc(v)+'"><span>'+esc(t)+'</span>'+(n!==''?'<em>'+n+'</em>':'')+'</button>'; }
+    if(k==='s'||k==='dt'||k==='t'){
+      h+='<p class="ec-mg">Trier</p>';
+      var A=k==='s'?['Croissant','Décroissant']:k==='dt'?['Plus anciennes d\'abord','Plus récentes d\'abord']:['A à Z','Z à A'];
+      h+=mi('sort:'+k,'asc',A[0],'',SORT.k===k&&SORT.d==='asc')+mi('sort:'+k,'desc',A[1],'',SORT.k===k&&SORT.d==='desc');
+      return h;
+    }
+    var cnt={}; OFFRES.forEach(function(o){ if(o[k]&&pass(o,k)) cnt[o[k]]=(cnt[o[k]]||0)+1; });
+    var l=uniq(k).filter(function(x){ return cnt[x]||F[k].indexOf(x)>-1; });
+    if(k==='e') h+='<input type="search" class="ec-mq" placeholder="Taper un nom d\'entreprise" aria-label="Chercher une entreprise" value="'+esc(MQ)+'" autocomplete="off">';
+    var qn=MQ.toLowerCase();
+    h+=mi(k,'','Tous',  '',!F[k].length);
+    l.filter(function(x){ return !qn||x.toLowerCase().indexOf(qn)>-1; }).forEach(function(x){ h+=mi(k,x,x,cnt[x]||0,F[k].indexOf(x)>-1); });
+    return h;
+  }
+  function openMenu(btn){
+    var same=MBTN===btn; closeMenu(); if(same) return;
+    var k=btn.getAttribute('data-o'); if(k!=='e') MQ='';
+    var m=document.createElement('div'); m.className='ec-menu'; m.setAttribute('role','menu'); m.innerHTML=menuHtml(k);
+    document.body.appendChild(m); MENU=m; MBTN=btn; btn.setAttribute('aria-expanded','true');
+    var r=btn.getBoundingClientRect(), w=m.offsetWidth, left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
+    m.style.left=left+'px'; m.style.top=(r.bottom+8)+'px';
+    var hh=m.offsetHeight; if(r.bottom+8+hh>window.innerHeight-8&&r.top-8-hh>8) m.style.top=(r.top-8-hh)+'px';
+    function onQ(ev){ MQ=ev.target.value; var pos=ev.target.selectionStart; m.innerHTML=menuHtml('e'); var n=m.querySelector('.ec-mq'); if(n){ n.focus(); n.setSelectionRange(pos,pos); n.addEventListener('input',onQ); } }
+    var qi=m.querySelector('.ec-mq'); if(qi){ qi.focus(); qi.addEventListener('input',onQ); }
+  }
+  document.addEventListener('click',function(e){
+    var fh=e.target.closest?e.target.closest('.of-fh'):null;
+    if(fh){ openMenu(fh); return; }
+    var mi=e.target.closest?e.target.closest('.ec-menu .ec-mi[data-g]'):null;
+    if(mi&&MENU&&MBTN&&MBTN.classList.contains('of-fh')){
+      var g=mi.getAttribute('data-g'), v=mi.getAttribute('data-v');
+      if(g.indexOf('sort:')===0){ SORT={k:g.slice(5),d:v}; closeMenu(); SHOWN=STEP; paint(); return; }
+      var arr=F[g]; if(!v) arr.length=0; else { var ix=arr.indexOf(v); if(ix>-1) arr.splice(ix,1); else arr.push(v); }
+      SHOWN=STEP; paint();
+      var sc=MENU.scrollTop, bt=MBTN, keep=MENU; MBTN=null; MENU=null; keep.remove(); bt.setAttribute('aria-expanded','false'); openMenu(bt); if(MENU) MENU.scrollTop=sc;
+      return;
+    }
+    var dm=e.target.closest?e.target.closest('.of-dstat [data-dom]'):null;
+    if(dm){ var dv=dm.getAttribute('data-dom'); F.d=F.d.length===1&&F.d[0]===dv?[]:[dv]; SHOWN=STEP; paint(); var t=document.getElementById('ofCount'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    if(MENU&&!(e.target.closest&&e.target.closest('.ec-menu'))) closeMenu();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&MENU){ var b=MBTN; closeMenu(); if(b) b.focus(); } });
+  window.addEventListener('resize',closeMenu);
   document.getElementById('ofPlus').addEventListener('click',function(){ SHOWN+=STEP; paint(); });
   document.getElementById('ofMoins').addEventListener('click',function(){ SHOWN=STEP; paint(); var t=document.getElementById('ofCount'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); });
-  document.getElementById('ofF').addEventListener('change',function(e){ var k=e.target.getAttribute('data-k'); if(k){ F[k]=e.target.value; SHOWN=STEP; paint(); } });
   document.getElementById('ofQ').addEventListener('input',function(e){ Q=e.target.value.trim(); SHOWN=STEP; paint(); });
-  document.getElementById('ofX').addEventListener('click',function(){ F={c:'',e:'',v:'',d:'',r:''}; Q=''; SHOWN=STEP; document.getElementById('ofQ').value=''; fillSel(); paint(); });
+  document.getElementById('ofX').addEventListener('click',function(){ F={c:[],e:[],v:[],d:[],r:''}; Q=''; SORT={k:'dt',d:'desc'}; SHOWN=STEP; document.getElementById('ofQ').value=''; paint(); });
 
   /* --- carte des offres : régions colorées selon le nombre d'offres, clic = filtre --- */
   var GEO=null, RPATH={}, RNAMES=[];
@@ -4200,11 +4343,11 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(GEO) return go();
     fetch('fr-regions.json').then(function(r){ return r.json(); }).then(function(g){ GEO=g; go(); }).catch(function(){});
   }
-  fillSel(); stats(); paint();
+  stats(); paint();
   function load(){ return fetch('/api/offres').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d) return;
     OFFRES = (d.items||[]).filter(function(o){ return o && o.t && o.u; });
-    fillSel(); stats(); paint(); drawMap();
+    stats(); paint(); drawMap();
     var n=document.getElementById('ofSrc'); if(!n) return;
     var src={}; OFFRES.forEach(function(o){ if(o.src) src[o.src]=1; });
     var l=Object.keys(src); var dt=d.maj?new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
