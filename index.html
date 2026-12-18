@@ -1058,13 +1058,13 @@ a.cardx.pg-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}a.cardx
 .ec-fh[aria-expanded=true] i{transform:rotate(-135deg) translateY(-2px)}
 .ec-fh:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .ec-fbar{display:none;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;justify-content:center}
-.of-fh{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:-.02em;text-transform:none;color:#8b94a3;transition:color .3s;white-space:nowrap}
-.of-fh:hover,.of-fh.act,.of-fh[aria-expanded=true]{color:var(--ink)}
-.of-fh i{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
-.of-fh[aria-expanded=true] i{transform:rotate(-135deg) translateY(-2px)}
-.of-fh:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.of-fh,.en-fh{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:-.02em;text-transform:none;color:#8b94a3;transition:color .3s;white-space:nowrap}
+.of-fh:hover,.of-fh.act,.of-fh[aria-expanded=true],.en-fh:hover,.en-fh.act,.en-fh[aria-expanded=true]{color:var(--ink)}
+.of-fh i,.en-fh i{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.of-fh[aria-expanded=true] i,.en-fh[aria-expanded=true] i{transform:rotate(-135deg) translateY(-2px)}
+.of-fh:focus-visible,.en-fh:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .ec-fbar{display:none;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;justify-content:center}
-.ec-fbar .ec-fh{padding:6px 0;font-size:16px}
+.ec-fbar .ec-fh,.ec-fbar .en-fh{padding:6px 0;font-size:16px}
 @media (max-width:760px){.ec-fbar{display:flex}}
 .ec-menu{position:fixed;z-index:80;min-width:230px;max-width:min(92vw,340px);max-height:min(62vh,440px);overflow:auto;padding:10px 8px;border-radius:22px;border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 56px rgba(15,23,42,.18)}
 .ec-mg{margin:0;padding:10px 14px 4px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -1730,6 +1730,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 /* Candidatures spontanées */
 .of-sp{text-decoration:none;display:inline-flex;align-items:center}
 .en-sub{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.en-tb td{vertical-align:top}.en-tb .en-nm{font-size:clamp(16px,1.5vw,19px);font-weight:500;letter-spacing:-.03em}.en-tb tr.sent .en-nm::after{content:" ✓";color:#5a7d00}.en-tb .en-go{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px;white-space:nowrap}.en-tb .en-k{all:unset;cursor:pointer;margin-left:12px;font-size:16px;color:var(--muted)}.en-tb .en-k[aria-pressed=true]{color:#5a7d00}.en-tb td small.en-sub{display:block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}@media (max-width:760px){.en-r{display:block!important;padding:16px 0!important;border-top:1px solid var(--line)}.en-r td{display:block;padding:2px 0!important;border:0!important;font-size:13.5px}.en-r td.en-nm{font-size:18px;margin-bottom:4px}.en-r td[data-l]::before{content:attr(data-l)": ";font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.en-r td:last-child{margin-top:8px}}
+.en-sentf{font-size:14px;color:var(--muted);margin-right:12px}
 .en-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .en-c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
 .en-c:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,20,48,.08)}
@@ -2210,19 +2212,17 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div class="tools">
       <input type="search" id="enQ" placeholder="Rechercher une entreprise" aria-label="Rechercher une entreprise">
     </div>
-    <div class="tools fbar" id="enF" role="group" aria-label="Filtrer les entreprises">
-      <select data-k="r" aria-label="Filtrer par région"></select>
-      <select data-k="t" aria-label="Filtrer par type de groupe">
-        <option value="">Tous les groupes</option><option value="FR">Groupes français</option><option value="E">Groupes étrangers</option><option value="F">Filiales étrangères</option>
-      </select>
-      <select data-k="s" aria-label="Filtrer par statut">
-        <option value="">Toutes</option><option value="todo">À contacter</option><option value="sent">Candidature envoyée</option>
-      </select>
-      <button type="button" class="fx" id="enX" hidden>Réinitialiser</button>
-    </div>
     <div id="enChip"></div>
-    <div class="ec-tool"><span class="ec-count" id="enCount" aria-live="polite"></span></div>
-    <div class="en-grid" id="enList"></div>
+    <div class="ec-tool"><span class="ec-count" id="enCount" aria-live="polite"></span><span><label class="en-sentf"><input type="checkbox" id="enSf"> Seulement celles à contacter</label><button type="button" class="mj-all" id="enX" hidden>Réinitialiser</button></span></div>
+    <div class="ec-fbar en-fbar"><button type="button" class="en-fh" data-o="n"><span>Entreprise</span><i></i></button><button type="button" class="en-fh" data-o="st"><span>Statut</span><i></i></button><button type="button" class="en-fh" data-o="dm"><span>Domaine</span><i></i></button><button type="button" class="en-fh" data-o="sc"><span>Secteurs d'activité</span><i></i></button><button type="button" class="en-fh" data-o="r"><span>Région</span><i></i></button><button type="button" class="en-fh" data-o="v"><span>Villes</span><i></i></button></div>
+    <div class="ec-wrap"><table class="ec-tb en-tb"><thead><tr>
+      <th><button type="button" class="en-fh" data-o="n"><span>Entreprise</span><i></i></button></th>
+      <th><button type="button" class="en-fh" data-o="st"><span>Statut</span><i></i></button></th>
+      <th><button type="button" class="en-fh" data-o="dm"><span>Domaine</span><i></i></button></th>
+      <th><button type="button" class="en-fh" data-o="sc"><span>Secteurs d'activité</span><i></i></button></th>
+      <th><button type="button" class="en-fh" data-o="r"><span>Région</span><i></i></button></th>
+      <th><button type="button" class="en-fh" data-o="v"><span>Villes</span><i></i></button></th>
+      <th></th></tr></thead><tbody id="enList"></tbody></table></div>
     <div class="of-more" id="enMore" hidden><button type="button" class="of-mb" id="enPlus"><i>+</i><span>Voir plus</span></button><button type="button" class="of-mb of-mm" id="enMoins" hidden><i>−</i><span>Voir moins</span></button><span class="of-mc" id="enMc"></span></div>
     <p class="zsp-note"><b>Bon à savoir.</b> Une candidature spontanée marche mieux quand elle est personnalisée : cite un produit, une marque ou un site de l'entreprise, et précise le stage ou l'alternance que tu cherches, avec les dates. Cherche aussi sur la page recrutement de l'entreprise : beaucoup ont un formulaire dédié.</p>
     </div>
@@ -4466,43 +4466,86 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 /* Candidatures spontanées : liste des entreprises par région, carte, filtres, modèle de message */
 (function(){
   var box=document.getElementById('enList'); if(!box) return;
-  var LIENS={}, D=[], F={r:'',t:'',s:''}, Q='', SHOWN=24, STEP=24, GEO=null, KEY='tsagro_cs_v1', ST={};
+  var LIENS={}, D=[], F={r:[],st:[],dm:[],sc:[],v:[],s:''}, Q='', MENU=null, MBTN=null, MQ='', NAMES={n:'Entreprise',st:'Statut',dm:'Domaine',sc:'Secteurs d\'activité',r:'Région',v:'Villes'}, SORT='asc', SHOWN=24, STEP=24, GEO=null, KEY='tsagro_cs_v1', ST={};
   try{ ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ ST={}; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function nrm(x){ return String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
-  var TL={E:'Groupe étranger',F:'Filiale étrangère','':'Groupe français'};
   function regs(){ var c={}; D.forEach(function(d){ c[d.r]=(c[d.r]||0)+1; }); return c; }
-  function pass(d){ return (!F.r||d.r===F.r)&&(!F.t||(F.t==='FR'?!d.t:d.t===F.t))&&(!F.s||(F.s==='sent'?!!ST[d.n]:!ST[d.n]))&&(!Q||nrm(d.n).indexOf(nrm(Q))>=0); }
+  function vals(d,k){ return k==='v'?(d.v||[]):[d[k]]; }
+  function pass(d,skip){ for(var k in {r:1,st:1,dm:1,sc:1,v:1}){ if(k===skip||!F[k].length) continue; if(!vals(d,k).some(function(x){ return F[k].indexOf(x)>-1; })) return false; } return (!F.s||(F.s==='sent'?!!ST[d.n]:!ST[d.n]))&&(!Q||nrm(d.n).indexOf(nrm(Q))>=0); }
   function stats(){
-    var c=regs(), sent=D.filter(function(d){return ST[d.n];}).length, fo=D.filter(function(d){return d.t;}).length;
-    document.getElementById('enStats').innerHTML=[[D.length,'entreprises dans la liste'],[Object.keys(c).length,'régions couvertes'],[fo,'groupes ou filiales d\'origine étrangère'],[sent,'candidatures marquées comme envoyées']].map(function(a){return '<div class="db-stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('');
+    var c=regs(), sent=D.filter(function(d){return ST[d.n];}).length, fo=Object.keys(D.reduce(function(o,d){o[d.dm]=1;return o;},{})).length;
+    document.getElementById('enStats').innerHTML=[[D.length,'entreprises dans la liste'],[Object.keys(c).length,'régions couvertes'],[fo,'domaines d\'activité'],[sent,'candidatures marquées comme envoyées']].map(function(a){return '<div class="db-stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('');
   }
-  function fillSel(){
-    var c=regs(), el=document.querySelector('#enF select[data-k="r"]');
-    el.innerHTML='<option value="">Toutes les régions</option>'+Object.keys(c).sort(function(a,b){return a.localeCompare(b,'fr');}).map(function(r){return '<option value="'+esc(r)+'">'+esc(r)+' ('+c[r]+')</option>';}).join('');
-    el.value=F.r;
+  function fillSel(){}
+  function drawHead(){
+    document.querySelectorAll('.en-fh').forEach(function(b){
+      var k=b.getAttribute('data-o'), t=NAMES[k], on=false;
+      if(k!=='n'&&F[k].length){ t=F[k].length>1?F[k][0]+' +'+(F[k].length-1):F[k][0]; on=true; }
+      if(k==='n'&&SORT==='desc'){ t+=' ↓'; on=true; }
+      b.firstChild.textContent=t; b.classList.toggle('act',on);
+    });
   }
   function paint(){
-    var out=D.filter(pass), vis=out.slice(0,SHOWN);
+    var out=D.filter(function(d){ return pass(d); }).sort(function(a,b){ var c=a.n.localeCompare(b.n,'fr',{sensitivity:'base'}); return SORT==='desc'?-c:c; }), vis=out.slice(0,SHOWN);
     document.getElementById('enCount').textContent=D.length?(out.length+' entreprise'+(out.length>1?'s':'')):'';
-    document.getElementById('enX').hidden=!(F.r||F.t||F.s||Q);
-    var ch=document.getElementById('enChip'); ch.innerHTML=F.r?'<span class="of-chip">Région : '+esc(F.r)+' <button type="button" id="enChipX" aria-label="Retirer le filtre région">×</button></span>':'';
-    var cx=document.getElementById('enChipX'); if(cx) cx.onclick=function(){ setRegion(''); };
+    document.getElementById('enX').hidden=!(F.r.length||F.st.length||F.dm.length||F.sc.length||F.v.length||F.s||Q||SORT==='desc');
+    drawHead();
+    var ch=document.getElementById('enChip'); ch.innerHTML='';
     box.innerHTML=out.length?vis.map(function(d){
-      var sent=!!ST[d.n];
-      return '<article class="en-c'+(sent?' sent':'')+'" data-n="'+esc(d.n)+'"><div class="en-h"><b>'+esc(d.n)+'</b><span class="en-t '+d.t+'">'+TL[d.t]+'</span></div><small>'+esc(d.r)+'</small>'
-        +'<div class="en-a"><button type="button" class="en-b" data-act="apply">Candidater</button><button type="button" class="en-k" data-act="sent" aria-pressed="'+sent+'" aria-label="'+(sent?'Candidature envoyée, décocher':'Marquer comme envoyée')+'" title="'+(sent?'Envoyée le '+esc(ST[d.n]):'Marquer comme envoyée')+'">'+(sent?'✓':'○')+'</button></div></article>';
-    }).join(''):'<p class="empty">'+(D.length?'Aucune entreprise avec ces filtres.':'Chargement de la liste…')+'</p>';
+      var sent=!!ST[d.n], vl=d.v||[];
+      return '<tr class="ec-r en-r'+(sent?' sent':'')+'" data-n="'+esc(d.n)+'" style="cursor:default"><td class="en-nm">'+esc(d.n)+'</td><td data-l="Statut">'+esc(d.st)+'</td><td data-l="Domaine">'+esc(d.dm)+'</td><td data-l="Secteur">'+esc(d.sc)+'</td><td data-l="Région">'+esc(d.r)+'</td><td data-l="Villes">'+esc(vl.slice(0,2).join(', '))+(vl.length>2?' <small class="en-sub">+'+(vl.length-2)+'</small>':'')+'</td>'
+        +'<td><button type="button" class="en-go" data-act="apply">Candidater</button><button type="button" class="en-k" data-act="sent" aria-pressed="'+sent+'" aria-label="'+(sent?'Candidature envoyée, décocher':'Marquer comme envoyée')+'" title="'+(sent?'Envoyée le '+esc(ST[d.n]):'Marquer comme envoyée')+'">'+(sent?'✓':'○')+'</button></td></tr>';
+    }).join(''):'<tr><td colspan="7"><p class="empty">'+(D.length?'Aucune entreprise avec ces filtres.':'Chargement de la liste…')+'</p></td></tr>';
     var mo=document.getElementById('enMore'); mo.hidden=out.length<=STEP;
     document.getElementById('enPlus').hidden=SHOWN>=out.length; document.getElementById('enMoins').hidden=SHOWN<=STEP;
     document.getElementById('enMc').textContent=out.length>STEP?(Math.min(SHOWN,out.length)+' sur '+out.length):'';
     if(window.__enSync) window.__enSync();
   }
-  function setRegion(r){ F.r=r; SHOWN=STEP; document.querySelector('#enF select[data-k="r"]').value=r; paint(); if(r){ var t=document.getElementById('enCount'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); } }
-  document.getElementById('enF').addEventListener('change',function(e){ var k=e.target.getAttribute('data-k'); if(k){ F[k]=e.target.value; SHOWN=STEP; paint(); } });
+  function closeMenu(){ if(MENU){ MENU.remove(); } if(MBTN) MBTN.setAttribute('aria-expanded','false'); MENU=null; MBTN=null; }
+  function menuHtml(k){
+    function mi(g,v,l,n,on){ return '<button type="button" class="ec-mi'+(on?' on':'')+'" data-eg="'+g+'" data-ev="'+esc(v)+'"><span>'+esc(l)+'</span>'+(n!==''?'<em>'+n+'</em>':'')+'</button>'; }
+    if(k==='n') return mi('sort','asc','A à Z','',SORT==='asc')+mi('sort','desc','Z à A','',SORT==='desc');
+    var cnt={}; D.forEach(function(d){ if(pass(d,k)) vals(d,k).forEach(function(x){ if(x) cnt[x]=(cnt[x]||0)+1; }); });
+    F[k].forEach(function(x){ if(!(x in cnt)) cnt[x]=0; });
+    var h='', qn=nrm(MQ), l=Object.keys(cnt).sort(function(a,b){ return a.localeCompare(b,'fr',{sensitivity:'base'}); });
+    if(k==='sc'||k==='v') h+='<input type="search" class="ec-mq" placeholder="Taper pour chercher" aria-label="Chercher" value="'+esc(MQ)+'" autocomplete="off">';
+    h+=mi(k,'','Tous','',!F[k].length);
+    l.filter(function(x){ return !qn||nrm(x).indexOf(qn)>-1; }).forEach(function(x){ h+=mi(k,x,x,cnt[x],F[k].indexOf(x)>-1); });
+    return h;
+  }
+  function openMenu(btn){
+    var same=MBTN===btn; closeMenu(); if(same) return;
+    var k=btn.getAttribute('data-o'); MQ='';
+    var m=document.createElement('div'); m.className='ec-menu'; m.setAttribute('role','menu'); m.innerHTML=menuHtml(k);
+    document.body.appendChild(m); MENU=m; MBTN=btn; btn.setAttribute('aria-expanded','true');
+    var r=btn.getBoundingClientRect(), w=m.offsetWidth, left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
+    m.style.left=left+'px'; m.style.top=(r.bottom+8)+'px';
+    var hh=m.offsetHeight; if(r.bottom+8+hh>window.innerHeight-8&&r.top-8-hh>8) m.style.top=(r.top-8-hh)+'px';
+    function onQ(ev){ MQ=ev.target.value; var pos=ev.target.selectionStart; m.innerHTML=menuHtml(k); var n=m.querySelector('.ec-mq'); if(n){ n.focus(); n.setSelectionRange(pos,pos); n.addEventListener('input',onQ); } }
+    var qi=m.querySelector('.ec-mq'); if(qi){ qi.focus(); qi.addEventListener('input',onQ); }
+  }
+  document.addEventListener('click',function(e){
+    var fh=e.target.closest?e.target.closest('.en-fh'):null;
+    if(fh){ openMenu(fh); return; }
+    var mi=e.target.closest?e.target.closest('.ec-menu .ec-mi[data-eg]'):null;
+    if(mi&&MENU&&MBTN){
+      var g=mi.getAttribute('data-eg'), v=mi.getAttribute('data-ev');
+      if(g==='sort'){ SORT=v; closeMenu(); SHOWN=STEP; paint(); return; }
+      var arr=F[g]; if(!v) arr.length=0; else { var ix=arr.indexOf(v); if(ix>-1) arr.splice(ix,1); else arr.push(v); }
+      SHOWN=STEP; paint();
+      var sc=MENU.scrollTop, bt=MBTN, keep=MENU; MBTN=null; MENU=null; keep.remove(); bt.setAttribute('aria-expanded','false'); openMenu(bt); if(MENU) MENU.scrollTop=sc;
+      return;
+    }
+    if(MENU&&!(e.target.closest&&e.target.closest('.ec-menu'))) closeMenu();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&MENU){ var b=MBTN; closeMenu(); if(b) b.focus(); } });
+  window.addEventListener('resize',closeMenu);
+  function setRegion(r){ F.r=r?[r]:[]; SHOWN=STEP; paint(); if(r){ var t=document.getElementById('enCount'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); } }
+  document.getElementById('enSf').addEventListener('change',function(e){ F.s=e.target.checked?'todo':''; SHOWN=STEP; paint(); });
   document.getElementById('enQ').addEventListener('input',function(e){ Q=e.target.value.trim(); SHOWN=STEP; paint(); });
-  document.getElementById('enX').addEventListener('click',function(){ F={r:'',t:'',s:''}; Q=''; SHOWN=STEP; document.getElementById('enQ').value=''; document.querySelectorAll('#enF select').forEach(function(s){ s.value=''; }); paint(); });
+  document.getElementById('enX').addEventListener('click',function(){ F={r:[],st:[],dm:[],sc:[],v:[],s:''}; Q=''; SORT='asc'; SHOWN=STEP; document.getElementById('enQ').value=''; document.getElementById('enSf').checked=false; paint(); });
   document.getElementById('enPlus').addEventListener('click',function(){ SHOWN+=STEP; paint(); });
   document.getElementById('enMoins').addEventListener('click',function(){ SHOWN=STEP; paint(); var t=document.getElementById('enCount'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); });
 
@@ -4519,7 +4562,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function openDlg(d){
     cur=d; var q=encodeURIComponent(d.n);
     document.getElementById('enDt').textContent=d.n;
-    document.getElementById('enDm').textContent=d.r+' · '+TL[d.t];
+    document.getElementById('enDm').textContent=d.r+' · '+d.st+' · '+d.sc;
     var L=LIENS[d.n]||{}, dk=function(t){ return 'https://duckduckgo.com/?q='+encodeURIComponent('!ducky '+t); };
     function lk(u,t){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'; }
     document.getElementById('enLk').innerHTML=lk(L.li||dk('site:linkedin.com/company '+d.n+' agroalimentaire'),'LinkedIn')
@@ -4547,7 +4590,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   });
   box.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button[data-act]'):null; if(!b) return;
-    var n=b.closest('.en-c').getAttribute('data-n'), d=D.filter(function(x){return x.n===n;})[0]; if(!d) return;
+    var n=b.closest('tr').getAttribute('data-n'), d=D.filter(function(x){return x.n===n;})[0]; if(!d) return;
     if(b.getAttribute('data-act')==='apply') openDlg(d);
     else { if(ST[n]) delete ST[n]; else ST[n]=new Date().toLocaleDateString('fr-FR'); save(); stats(); paint(); }
   });
@@ -4573,13 +4616,13 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     }
     function regPanel(r){
       var l=D.filter(function(d){return d.r===r;});
-      panel.innerHTML='<h3>'+esc(r)+'</h3><p class="meta">'+l.length+' entreprise'+(l.length>1?'s':'')+'</p>'+l.slice(0,8).map(function(d){ return '<div class="mp-s"><div><b>'+esc(d.n)+'</b><small>'+TL[d.t]+'</small></div></div>'; }).join('')+(l.length>8?'<p class="hint">et '+(l.length-8)+' autres…</p>':'')+'<button type="button" class="of-all" data-all="'+esc(r)+'">Voir les '+l.length+' entreprises dans la liste</button>';
+      panel.innerHTML='<h3>'+esc(r)+'</h3><p class="meta">'+l.length+' entreprise'+(l.length>1?'s':'')+'</p>'+l.slice(0,8).map(function(d){ return '<div class="mp-s"><div><b>'+esc(d.n)+'</b><small>'+esc(d.st)+'</small></div></div>'; }).join('')+(l.length>8?'<p class="hint">et '+(l.length-8)+' autres…</p>':'')+'<button type="button" class="of-all" data-all="'+esc(r)+'">Voir les '+l.length+' entreprises dans la liste</button>';
     }
     function show(){ if(pinned) regPanel(pinned); else defPanel(); }
-    window.__enSync=function(){ pinned=F.r||null; svg.querySelectorAll('.rg').forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-r')===F.r); }); show(); };
-    svg.addEventListener('mouseover',function(e){ var t=e.target; if(F.r||!t.classList.contains('rg')) return; regPanel(t.getAttribute('data-r')); });
+    window.__enSync=function(){ pinned=F.r.length===1?F.r[0]:null; svg.querySelectorAll('.rg').forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-r')===pinned); }); show(); };
+    svg.addEventListener('mouseover',function(e){ var t=e.target; if(F.r.length||!t.classList.contains('rg')) return; regPanel(t.getAttribute('data-r')); });
     svg.addEventListener('mouseleave',function(){ show(); });
-    svg.addEventListener('click',function(e){ var t=e.target; if(t.classList.contains('rg')){ var r=t.getAttribute('data-r'); setRegion(F.r===r?'':r); } else if(F.r) setRegion(''); });
+    svg.addEventListener('click',function(e){ var t=e.target; if(t.classList.contains('rg')){ var r=t.getAttribute('data-r'); setRegion(F.r.length===1&&F.r[0]===r?'':r); } else if(F.r.length) setRegion(''); });
     svg.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('rg')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
     panel.addEventListener('click',function(e){ var t=e.target.closest?e.target.closest('button'):null; if(!t) return; var r=t.getAttribute('data-all')||t.getAttribute('data-r'); if(r) setRegion(r); });
     defPanel();
