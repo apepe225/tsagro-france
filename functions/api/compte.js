@@ -3,7 +3,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, motto: u.motto || '', tid: u.tid || 0 });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', tid: u.tid || 0 });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -118,6 +118,20 @@ export async function onRequestPost({ request, env }) {
     if (!bin || bin.length > 700000 || bin[0] !== 0xFF || bin[1] !== 0xD8 || bin[2] !== 0xFF) return J({ ok: false, err: 'photo invalide' }, 400);
     await env.TEMOIGNAGES.put('up:' + u.email, bin);
     u.ph = Date.now();
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
+  if (a === 'favx') {
+    // favoris par rubrique : écoles (ec), formations (fo), offres (of) ; 300 au plus chacun
+    const t = String(b.t || '');
+    if (!['ec', 'fo', 'of'].includes(t)) return J({ ok: false, err: 'rubrique inconnue' }, 400);
+    const k = String(b.k || '').trim().slice(0, 160);
+    if (!k) return J({ ok: false, err: 'élément manquant' }, 400);
+    u.fx = u.fx && typeof u.fx === 'object' ? u.fx : {};
+    let l = Array.isArray(u.fx[t]) ? u.fx[t] : [];
+    l = l.filter(x => x !== k);
+    if (b.on === true) { if (l.length >= 300) return J({ ok: false, err: 'trop de favoris' }, 400); l.push(k); }
+    u.fx[t] = l;
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, user: pub(u) });
   }
