@@ -3514,8 +3514,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       ['mouseleave','focusout','touchend'].forEach(function(e){ w.addEventListener(e,function(){ hold=false; },{passive:true}); });
       run(); })();
     window.__tsaStaticT=T.length; window.__tsaStaticS=T.map(function(t){return t.s;}); drawT(); drawHome(); window.__tsaAddT=function(l){ T=T.concat(l); drawT(); drawHome(); };
-    window.__tsaOverride=function(ov){ var ch=false; T.forEach(function(t){ var o=t.id&&ov[t.id]; if(o){ ['q','dif','con'].forEach(function(f){ if(typeof o[f]==='string'){ t[f]=o[f]; ch=true; } }); } }); if(ch){ drawT(); drawHome(); if(window.__tsaRefilter) window.__tsaRefilter(); } };
-    window.__tsaStaticVals=function(id){ for(var i=0;i<T.length;i++) if(T[i].id===id) return {q:T[i].q||'',dif:T[i].dif||'',con:T[i].con||''}; return null; };
+    window.__tsaOverride=function(ov){ var ch=false; T.forEach(function(t){ var o=t.id&&ov[t.id]; if(o){ ['q','par','dif','con'].forEach(function(f){ if(typeof o[f]==='string'){ t[f]=o[f]; ch=true; } }); } }); if(ch){ drawT(); drawHome(); if(window.__tsaRefilter) window.__tsaRefilter(); } };
+    window.__tsaStaticVals=function(id){ for(var i=0;i<T.length;i++) if(T[i].id===id) return {q:T[i].q||'',par:T[i].par||'',dif:T[i].dif||'',con:T[i].con||''}; return null; };
     tsaFlipInit(box); tsaRail('tGrid'); (function(){ var h=document.getElementById('hTem'); if(h) tsaFlipInit(h); })();
   })();
 
@@ -4266,7 +4266,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function askCode(id,msg){
     if(window.__tsaUser && !msg){
       post({id:id,session:true}).then(function(j){
-        if(j.ok){ cur={id:id,session:true}; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } ov.hidden=false; form(f); }
+        if(j.ok){ cur={id:id,session:true}; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','par','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } ov.hidden=false; form(f); }
         else askCode2(id,msg);
       });
       return;
@@ -4282,10 +4282,10 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       post({id:id,action:'send'}).then(function(j){ if(j.ok){ m.textContent='Code envoyé à '+j.to+' (valable 10 minutes). Pense aux courriers indésirables.'; }
         else { b.disabled=false; m.textContent=j.err==='pas d’e-mail'?'Aucune adresse e-mail enregistrée pour cette fiche : écris à l’administrateur.':(j.err==='patiente une minute'?'Un code vient d’être envoyé : patiente une minute.':'Envoi impossible pour le moment.'); } }); };
     document.getElementById('edV').onclick=function(){ var c=document.getElementById('edC').value; this.disabled=true;
-      post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } form(f); }); };
+      post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','par','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } form(f); }); };
   }
   function form(f){
-    B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea>'+(typeof cur.id==='number'?'<label for="edp">Ma photo (facultatif)</label><input type="file" id="edp" accept="image/*"><div class="ed-pv" id="edPv"></div>':'')+'<div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
+    B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edr">Mon parcours</label><textarea id="edr" maxlength="600" placeholder="Ex. : TSA à l’INP-HB, puis Master en agronomie à Montpellier">'+e(f.par)+'</textarea><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea>'+(typeof cur.id==='number'?'<label for="edp">Ma photo (facultatif)</label><input type="file" id="edp" accept="image/*"><div class="ed-pv" id="edPv"></div>':'')+'<div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
     document.getElementById('edX').onclick=close;
     var newPhoto='', fp=document.getElementById('edp');
     if(fp) fp.onchange=function(){ var fl=fp.files&&fp.files[0], m=document.getElementById('edM'), pv=document.getElementById('edPv'); newPhoto=''; pv.innerHTML=''; if(!fl) return; m.textContent='';
@@ -4297,7 +4297,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       img.onerror=function(){ URL.revokeObjectURL(u); fp.value=''; m.textContent='Cette image ne peut pas être lue : essaie un fichier JPG ou PNG.'; };
       img.src=u; };
     document.getElementById('edS').onclick=function(){ var btn=this; btn.disabled=true;
-      var patch={q:document.getElementById('edq').value,dif:document.getElementById('edd').value,con:document.getElementById('edn').value}; if(newPhoto) patch.photo=newPhoto;
+      var patch={q:document.getElementById('edq').value,par:document.getElementById('edr').value,dif:document.getElementById('edd').value,con:document.getElementById('edn').value}; if(newPhoto) patch.photo=newPhoto;
       post({id:cur.id,code:cur.code,session:!!cur.session,patch:patch}).then(function(j){
         if(j.ok){ B.innerHTML='<p><b>C\'est enregistré.</b> Recharge la page pour voir ta fiche à jour.</p><div class="ed-row"><button class="ed-ok" type="button" id="edX">Fermer</button></div>'; document.getElementById('edX').onclick=function(){ close(); location.reload(); }; }
         else { btn.disabled=false; document.getElementById('edM').textContent='Enregistrement impossible : '+(j.err||'erreur'); } }); };

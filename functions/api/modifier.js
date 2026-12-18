@@ -1,7 +1,7 @@
 import { codeOk, mailCodeOk, sendMailCode } from '../_kobo.js';
 import { currentUser } from '../_session.js';
 
-const FIELDS = { q: 400, dif: 1200, con: 1200 };
+const FIELDS = { q: 400, par: 600, dif: 1200, con: 1200 };
 // valeurs de départ des fiches statiques : fournies par le site au moment de la vérification
 const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 
@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
   if (!viaSession && ((!stat && !rec) || !((await codeOk(env, rec, id, b.code)) || (await mailCodeOk(env, id, b.code))))) return J({ ok: false, err: 'code incorrect' }, 403);
   const cur = (await env.TEMOIGNAGES.get('o:' + id, 'json')) || {};
   const base = rec || {};
-  if (!b.patch) return J({ ok: true, f: { q: cur.q != null ? cur.q : base.q, dif: cur.dif != null ? cur.dif : base.dif, con: cur.con != null ? cur.con : base.con } });
+  if (!b.patch) return J({ ok: true, f: { q: cur.q != null ? cur.q : base.q, par: cur.par != null ? cur.par : base.par, dif: cur.dif != null ? cur.dif : base.dif, con: cur.con != null ? cur.con : base.con } });
   const next = { ...cur };
   // photo (fiches du questionnaire seulement) : JPEG réduit par le navigateur, 700 Ko maximum
   if (!stat && typeof b.patch.photo === 'string' && b.patch.photo) {

@@ -8,7 +8,7 @@ export async function onRequestGet({ env }) {
       const r = await env.TEMOIGNAGES.get(k.name, 'json');
       if (r) {
         const o = await env.TEMOIGNAGES.get('o:' + r.id, 'json');
-        if (o) for (const f of ['q', 'dif', 'con']) if (typeof o[f] === 'string') r[f] = o[f];
+        if (o) for (const f of ['q', 'par', 'dif', 'con']) if (typeof o[f] === 'string') r[f] = o[f];
         if (o && o.ph) r.photo = '/api/photo/' + r.id + '?v=' + o.ph;
         delete r._att; delete r._h; delete r._e; out.push(r);
       }
@@ -33,7 +33,7 @@ export async function onRequestGet({ env }) {
   let c2;
   do {
     const l = await env.TEMOIGNAGES.list({ prefix: 'o:st-', cursor: c2 });
-    for (const k of l.keys) { const o = await env.TEMOIGNAGES.get(k.name, 'json'); if (o) ov[k.name.slice(2)] = { q: o.q, dif: o.dif, con: o.con }; }
+    for (const k of l.keys) { const o = await env.TEMOIGNAGES.get(k.name, 'json'); if (o) ov[k.name.slice(2)] = { q: o.q, par: o.par, dif: o.dif, con: o.con }; }
     c2 = l.list_complete ? null : l.cursor;
   } while (c2);
   return new Response(JSON.stringify({ items: out, ov }), {
