@@ -2,7 +2,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0 });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, motto: u.motto || '', tid: u.tid || 0 });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -104,8 +104,9 @@ export async function onRequestPost({ request, env }) {
     const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
     u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 12).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120) })).filter(e => e.t || e.o);
     u.conseil = String(b.conseil || '').trim().slice(0, 1200);
+    u.motto = cut(b.motto, 160);
     const v = b.vis || {};
-    u.vis = { photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true };
+    u.vis = { photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, user: pub(u) });
   }
@@ -119,6 +120,46 @@ export async function onRequestPost({ request, env }) {
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, user: pub(u) });
   }
+  if (a === 'cover') {
+    if (b.supprimer) { await env.TEMOIGNAGES.delete('uc:' + u.email); u.cv = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); return J({ ok: true, user: pub(u) }); }
+    const m = /^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/.exec(String(b.photo || ''));
+    let bin = null; try { bin = m && Uint8Array.from(atob(m[1]), c => c.charCodeAt(0)); } catch (e) {}
+    if (!bin || bin.length > 900000 || bin[0] !== 0xFF || bin[1] !== 0xD8 || bin[2] !== 0xFF) return J({ ok: false, err: 'photo invalide' }, 400);
+    await env.TEMOIGNAGES.put('uc:' + u.email, bin);
+    u.cv = Date.now();
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
+  if (a === 'temoignage_get') {
+    const r = u.tid ? await env.TEMOIGNAGES.get('s:' + u.tid, 'json') : null;
+    const o = u.tid ? (await env.TEMOIGNAGES.get('o:' + u.tid, 'json')) || {} : {};
+    if (!r) return J({ ok: true, t: null });
+    const f = k => (o[k] != null ? o[k] : r[k]) || '';
+    return J({ ok: true, t: { n: r.n || '', r: r.r || '', s: r.s || '', v: r.v || '', q: f('q'), par: f('par'), dif: f('dif'), con: f('con'), photo: !!o.ph } });
+  }
+  if (a === 'temoignage_retirer') {
+    if (u.tid) { await env.TEMOIGNAGES.delete('s:' + u.tid); await env.TEMOIGNAGES.delete('o:' + u.tid); await env.TEMOIGNAGES.delete('p:' + u.tid); await env.TEMOIGNAGES.delete('c:' + u.tid); u.tid = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
+    return J({ ok: true, user: pub(u) });
+  }
+  if (a === 'temoignage') {
+    // témoignage publié depuis le compte (remplace le questionnaire) ; la personne accepte la publication
+    if (b.ok !== true) return J({ ok: false, err: 'il faut accepter la publication' }, 400);
+    const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, n);
+    const n = cut(b.n, 80), q = cut(b.q, 400), par = cut(b.par, 600), dif = cut(b.dif, 1200), con = cut(b.con, 1200);
+    if (!n) return J({ ok: false, err: 'indique ton nom' }, 400);
+    if (!q && !par && !dif && !con) return J({ ok: false, err: 'écris au moins une rubrique' }, 400);
+    let id = u.tid, old = id ? await env.TEMOIGNAGES.get('s:' + id, 'json') : null;
+    if (!old) { id = Date.now(); old = {}; }
+    const rec = { ...old, id, ts: old.ts || new Date().toISOString(), n, r: cut(b.r, 40), s: cut(b.s, 120), v: cut(b.v, 60), res: old.res || '', q, par, dif, con, photo: '', c: '', amb: false, spec: '', sit: '', doms: [], poste: '', etype: '', _e: u.email };
+    await env.TEMOIGNAGES.put('s:' + id, JSON.stringify(rec));
+    await env.TEMOIGNAGES.delete('o:' + id); await env.TEMOIGNAGES.delete('c:' + id);
+    if (b.photo === true) {
+      const ph = await env.TEMOIGNAGES.get('up:' + u.email, 'arrayBuffer');
+      if (ph) { await env.TEMOIGNAGES.put('p:' + id, ph); await env.TEMOIGNAGES.put('o:' + id, JSON.stringify({ ph: Date.now() })); }
+    } else await env.TEMOIGNAGES.delete('p:' + id);
+    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
   if (a === 'maj') {
     u.nom = String(b.nom || '').trim().slice(0, 80);
     const t = String(b.tel || '').trim();
@@ -130,6 +171,8 @@ export async function onRequestPost({ request, env }) {
   if (a === 'supprimer') {
     await env.TEMOIGNAGES.delete('u:' + u.email);
     await env.TEMOIGNAGES.delete('up:' + u.email);
+    await env.TEMOIGNAGES.delete('uc:' + u.email);
+    if (u.tid) { await env.TEMOIGNAGES.delete('s:' + u.tid); await env.TEMOIGNAGES.delete('o:' + u.tid); await env.TEMOIGNAGES.delete('p:' + u.tid); }
     return J({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
   }
   return J({ ok: false, err: 'action inconnue' }, 400);
