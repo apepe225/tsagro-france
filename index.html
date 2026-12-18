@@ -2064,7 +2064,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       </button>
       <button type="button" class="oc-card" data-open="B" aria-expanded="false" aria-controls="ofDlgB">
         <img src="of-spontanee.webp" alt="Un jeune homme en gilet et cravate tend un dossier de candidature à travers un bureau" loading="lazy" width="667" height="1000" style="object-position:50% 33%">
-        <span class="oc-tx"><small>371 entreprises</small><b>Candidature spontanée</b><i aria-hidden="true">Voir les entreprises</i></span>
+        <span class="oc-tx"><small>369 entreprises</small><b>Candidature spontanée</b><i aria-hidden="true">Voir les entreprises</i></span>
       </button>
     </div>
     <div class="oc-pane" id="ofDlgA" role="region" aria-label="Candidater à une offre" hidden>
@@ -2117,7 +2117,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
     </div>
     <div class="oc-pane" id="ofDlgB" role="region" aria-label="Candidature spontanée" hidden>
-      <p class="fn-mini">Beaucoup de stages et d'alternances ne sont jamais publiés. Voici 371 entreprises de l'agroalimentaire et de l'agriculture en France, classées par région, pour leur écrire directement. Choisis une entreprise, copie le message modèle, envoie ta candidature et coche-la pour ne pas l'oublier.</p>
+      <p class="fn-mini">Beaucoup de stages et d'alternances ne sont jamais publiés. Voici 369 entreprises de l'agroalimentaire et de l'agriculture en France, classées par région, pour leur écrire directement. Choisis une entreprise, copie le message modèle, envoie ta candidature et coche-la pour ne pas l'oublier.</p>
     <div class="db-stats ec-stats" id="enStats" aria-label="Les entreprises en chiffres"></div>
     <p class="fn-mini">Touche une région sur la carte pour voir ses entreprises. Liste établie d'après la carte « La carte des géants de l'agroalimentaire en France ».</p>
     <div class="mapbox" id="enMapBox">
@@ -4341,9 +4341,11 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var L=LIENS[d.n]||{}, dk=function(t){ return 'https://duckduckgo.com/?q='+encodeURIComponent('!ducky '+t); };
     function lk(u,t){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'; }
     document.getElementById('enLk').innerHTML=lk(L.li||dk('site:linkedin.com/company '+d.n+' agroalimentaire'),'LinkedIn')
-      +lk(L.car||dk(d.n+' carrières recrutement stage alternance'),'Carrières')
+      +lk(L.car||dk(d.n+' carrières recrutement stage alternance'),L.ty==='s'?'Site officiel':'Carrières')
       +lk(L.ct||dk(d.n+' contact'),'Contact')
       +'<button type="button" id="enOff">Voir ses offres</button>';
+    var nt=document.getElementById('enNote'); if(!nt){ nt=document.createElement('p'); nt.id='enNote'; nt.className='fine'; nt.style.cssText='text-align:left;margin:8px 0 0'; document.getElementById('enLk').insertAdjacentElement('afterend',nt); }
+    nt.textContent=L.no||''; nt.hidden=!L.no;
     document.getElementById('enOk').textContent=''; document.getElementById('enMsg').value=modele();
     var sb=document.getElementById('enSent'); sb.textContent=ST[d.n]?'Retirer « envoyée »':'Marquer comme envoyée';
     document.getElementById('enOff').onclick=function(){ dlg.close&&dlg.close(); location.hash='#offres'; setTimeout(function(){ var i=document.getElementById('ofQ'); if(i){ i.value=d.n; i.dispatchEvent(new Event('input',{bubbles:true})); } },250); };
