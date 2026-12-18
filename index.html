@@ -2370,6 +2370,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <div class="pf-sep" id="pfSep" hidden>ou</div>
       <form id="pfF1" class="pf-card" style="border:0;padding:0" autocomplete="on">
         <label>Ton adresse e-mail<input type="email" id="pfMail" autocomplete="email" required placeholder="prenom@exemple.com"></label>
+        <div id="pfCf"></div>
         <button class="pf-b" type="submit">Recevoir un code</button>
       </form>
       <form id="pfF2" class="pf-card" style="border:0;padding:0" hidden>
@@ -3776,15 +3777,19 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       fetch('/api/compte',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
         if(!d.config){ $('pfOut').hidden=false; $('pfIn2').hidden=true; $('pfF1').hidden=true; msg('pfM1','La connexion sera bientôt disponible.'); return; }
         $('pfG').hidden=!d.google; $('pfSep').hidden=!d.google;
+        if(d.turnstile && !window.__cfSite){ window.__cfSite=d.turnstile; var sc=document.createElement('script'); sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async=true;
+          sc.onload=function(){ window.__cfId=window.turnstile.render('#pfCf',{sitekey:d.turnstile,theme:'light'}); }; document.head.appendChild(sc); }
         show(d.user);
         if(/err=google/.test(location.hash)) msg('pfM1','La connexion avec Google n\u2019a pas abouti. Réessaie ou utilise ton e-mail.','er');
       }).catch(function(){ msg('pfM1','Connexion indisponible pour le moment.','er'); });
     }
     $('pfF1').addEventListener('submit',function(e){
       e.preventDefault(); mail=$('pfMail').value.trim(); msg('pfM1','Envoi du code…');
-      api({action:'envoyer',email:mail}).then(function(r){
+      var cf=''; try{ if(window.__cfSite&&window.turnstile) cf=window.turnstile.getResponse(window.__cfId)||''; }catch(x){}
+      if(window.__cfSite&&!cf){ msg('pfM1','Attends la fin de la vérification anti-robot, puis réessaie.','er'); return; }
+      api({action:'envoyer',email:mail,cf:cf}).then(function(r){
         if(r.ok){ $('pfF1').hidden=true; $('pfF2').hidden=false; $('pfCode').focus(); msg('pfM1','Code envoyé à '+mail+'. Pense à regarder les courriers indésirables.','ok'); }
-        else msg('pfM1',r.err||'Envoi impossible','er');
+        else { msg('pfM1',r.err||'Envoi impossible','er'); try{ if(window.__cfSite&&window.turnstile) window.turnstile.reset(window.__cfId); }catch(x){} }
       });
     });
     $('pfBack').addEventListener('click',function(){ $('pfF2').hidden=true; $('pfF1').hidden=false; msg('pfM1',''); });

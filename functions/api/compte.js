@@ -7,7 +7,7 @@ const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.v
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
   const u = cfg ? await currentUser(env, request) : null;
-  return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, user: u ? pub(u) : null });
+  return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, turnstile: (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET) ? env.TURNSTILE_SITE_KEY : '', user: u ? pub(u) : null });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -19,6 +19,17 @@ export async function onRequestPost({ request, env }) {
     const mail = String(b.email || '').trim().toLowerCase();
     if (!MAIL_RE.test(mail) || mail.length > 120) return J({ ok: false, err: 'adresse invalide' }, 400);
     if (!env.BREVO_KEY || !env.MAIL_FROM) return J({ ok: false, err: 'envoi impossible' }, 503);
+    // anti-robot (Cloudflare Turnstile) : actif seulement si les deux variables sont définies
+    if (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET) {
+      const tok = String(b.cf || '');
+      if (!tok) return J({ ok: false, err: 'vérification anti-robot manquante' }, 400);
+      let v = null;
+      try {
+        const r0 = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: tok, remoteip: request.headers.get('CF-Connecting-IP') || '' }) });
+        v = await r0.json();
+      } catch (e) {}
+      if (!v || !v.success) return J({ ok: false, err: 'vérification anti-robot échouée, réessaie' }, 403);
+    }
     const rk = 'lr:' + await hex(mail);
     if (await env.TEMOIGNAGES.get(rk)) return J({ ok: false, err: 'patiente une minute' }, 429);
     await env.TEMOIGNAGES.put(rk, '1', { expirationTtl: 60 });
