@@ -563,7 +563,7 @@ body{overflow-x:clip}
 .bd-row b{font-weight:500;text-align:right}
 .bd-bk q{quotes:none;font-size:16.5px;line-height:1.25;font-weight:500}
 .bd-bk h5{margin:0 0 2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;font-weight:600}
-.bd-bk p{margin:0;font-size:13px;line-height:1.45}
+.bd-bk p{margin:0;font-size:13px;line-height:1.45;white-space:pre-line}
 .bd-bk .todo{border:1.5px dashed rgba(255,255,255,.5);border-radius:10px;padding:6px 10px;opacity:.85}
 .bd-bk .ct{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:6px;padding:9px 16px;border-radius:999px;background:var(--lime);color:var(--lime-ink);text-decoration:none;font-weight:600;font-size:13px;word-break:break-all}
 .bd-back .bd-fi:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,rgba(29,80,88,0),#1d5058 70%);pointer-events:none}
@@ -1575,6 +1575,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) u
 .ed-pv img{display:block;width:96px;height:96px;object-fit:cover;border-radius:12px;margin-top:8px}
 .ed-row{display:flex;gap:8px;margin-top:14px}.ed-row button{flex:1;padding:12px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer}
 .ed-ok{background:#0a1430;color:#fff}.ed-no{background:#eef1f6;color:#0a1430}
+.ed-li{margin:8px 0 0;border:1px solid #cfd6e4;border-radius:12px;padding:0 12px;background:#f7f9fc}
+.ed-li summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;color:#0a1430}
+.ed-li ol{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.5;color:#46506a}.ed-li li{margin:0 0 4px}
+.ed-li small{display:block;margin:0 0 10px;font-size:12px;line-height:1.4;color:#46506a}
+.ed-li input[type=file]{padding:8px;font-size:13px;background:#fff}
 .ed-msg{margin-top:10px;font-size:13px;color:#c2410c;min-height:1em}
 .bd-bk .ct.ct-wa{background:#25D366;color:#fff}
 
@@ -4284,9 +4289,47 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     document.getElementById('edV').onclick=function(){ var c=document.getElementById('edC').value; this.disabled=true;
       post({id:id,code:c}).then(function(j){ if(!j.ok){ askCode(id,j.err==='code incorrect'?'Code incorrect.':'Impossible de vérifier pour le moment.'); return; } cur.code=c; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','par','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } form(f); }); };
   }
+
+  /* Import LinkedIn : lecture locale de l’archive (.zip) ou des fichiers Education.csv / Positions.csv */
+  function csv(t){ t=String(t).replace(/^\uFEFF/,''); var rows=[],r=[],c='',q=false,i=0,ch;
+    for(;i<t.length;i++){ ch=t[i];
+      if(q){ if(ch==='"'){ if(t[i+1]==='"'){ c+='"'; i++; } else q=false; } else c+=ch; }
+      else if(ch==='"') q=true; else if(ch===','){ r.push(c); c=''; } else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n') i++; r.push(c); c=''; rows.push(r); r=[]; } else c+=ch; }
+    if(c!==''||r.length){ r.push(c); rows.push(r); } return rows; }
+  function table(t,key){ var rows=csv(t), h=-1, i; for(i=0;i<rows.length;i++){ if(rows[i].some(function(x){ return x.trim().toLowerCase()===key; })){ h=i; break; } } if(h<0) return [];
+    var names=rows[h].map(function(x){ return x.trim().toLowerCase(); }); return rows.slice(h+1).filter(function(r){ return r.length>1; }).map(function(r){ var o={}; names.forEach(function(n,k){ o[n]=(r[k]||'').trim(); }); return o; }); }
+  function yr(x){ var m=/(19|20)\d{2}/.exec(x||''); return m?m[0]:''; }
+  function span(a,b,now){ var y1=yr(a),y2=yr(b); if(y1&&y2) return y1===y2?y1:y1+'–'+y2; if(y1) return now?y1+'–aujourd’hui':y1; return y2; }
+  function build(edu,pos){ var E=edu.map(function(o){ return {y:yr(o['start date']),t:[span(o['start date'],o['end date'],false),[o['degree name'],o['school name']].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}; }).filter(function(x){ return x.t; });
+    var P=pos.map(function(o){ return {y:yr(o['started on']),t:[span(o['started on'],o['finished on'],!o['finished on']),[o['title'],o['company name']].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}; }).filter(function(x){ return x.t; });
+    function srt(a){ return a.sort(function(x,y){ return String(x.y).localeCompare(String(y.y)); }).map(function(x){ return x.t; }); }
+    var out=[]; E=srt(E); P=srt(P);
+    if(E.length) out.push('Formation'), out=out.concat(E); if(P.length) out.push('Expériences'), out=out.concat(P);
+    var txt=out.join('\n');
+    while(txt.length>600&&P.length>1){ P.shift(); out=[]; if(E.length) out.push('Formation'), out=out.concat(E); out.push('Expériences'), out=out.concat(P); txt=out.join('\n'); }
+    return txt.slice(0,600); }
+  function inflate(u8){ return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); }
+  function unzip(buf){ var dv=new DataView(buf), u8=new Uint8Array(buf), p=u8.length-22, found={}, jobs=[];
+    while(p>=0&&dv.getUint32(p,true)!==0x06054b50) p--; if(p<0) return Promise.reject(new Error('zip'));
+    var n=dv.getUint16(p+10,true), q=dv.getUint32(p+16,true);
+    for(var k=0;k<n;k++){ if(dv.getUint32(q,true)!==0x02014b50) break;
+      var meth=dv.getUint16(q+10,true), cs=dv.getUint32(q+20,true), nl=dv.getUint16(q+28,true), el=dv.getUint16(q+30,true), cl=dv.getUint16(q+32,true), lh=dv.getUint32(q+42,true);
+      var name=new TextDecoder().decode(u8.subarray(q+46,q+46+nl)).split('/').pop().toLowerCase(); q+=46+nl+el+cl;
+      if(name!=='education.csv'&&name!=='positions.csv') continue;
+      var st=lh+30+dv.getUint16(lh+26,true)+dv.getUint16(lh+28,true), data=u8.subarray(st,st+cs);
+      (function(nm,m,d){ jobs.push((m===0?Promise.resolve(d):(window.DecompressionStream?inflate(d):Promise.reject(new Error('nostream')))).then(function(b){ found[nm]=new TextDecoder().decode(b); })); })(name,meth,data); }
+    return Promise.all(jobs).then(function(){ return found; }); }
+  function liRead(files){ var fl=[].slice.call(files||[]), got={};
+    return Promise.all(fl.map(function(f){ var nm=f.name.toLowerCase();
+      if(/\.zip$/.test(nm)) return f.arrayBuffer().then(unzip).then(function(m){ for(var k in m) got[k]=m[k]; });
+      if(nm==='education.csv'||nm==='positions.csv') return f.text().then(function(t){ got[nm]=t; });
+      return null; })).then(function(){ return build(table(got['education.csv']||'','school name'),table(got['positions.csv']||'','company name')); }); }
   function form(f){
-    B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edr">Mon parcours</label><textarea id="edr" maxlength="600" placeholder="Ex. : TSA à l’INP-HB, puis Master en agronomie à Montpellier">'+e(f.par)+'</textarea><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea>'+(typeof cur.id==='number'?'<label for="edp">Ma photo (facultatif)</label><input type="file" id="edp" accept="image/*"><div class="ed-pv" id="edPv"></div>':'')+'<div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
+    B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edr">Mon parcours</label><textarea id="edr" maxlength="600" placeholder="Ex. : TSA à l’INP-HB, puis Master en agronomie à Montpellier">'+e(f.par)+'</textarea><details class="ed-li"><summary>Remplir mon parcours depuis LinkedIn</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : ton parcours se remplit, tu le relis et tu le corriges.</li></ol><input type="file" id="edli" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : seul le texte du parcours est enregistré, et seulement quand tu cliques sur Enregistrer.</small><div class="ed-msg" id="edLm"></div></details><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea>'+(typeof cur.id==='number'?'<label for="edp">Ma photo (facultatif)</label><input type="file" id="edp" accept="image/*"><div class="ed-pv" id="edPv"></div>':'')+'<div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
     document.getElementById('edX').onclick=close;
+    var fli=document.getElementById('edli'); if(fli) fli.onchange=function(){ var m=document.getElementById('edLm'); m.style.color='#46506a'; m.textContent='Lecture…';
+      liRead(fli.files).then(function(t){ if(!t){ m.style.color='#c2410c'; m.textContent='Je n’ai trouvé ni formation ni poste dans ce fichier. Vérifie que c’est bien l’archive LinkedIn (ou ses fichiers Education.csv et Positions.csv).'; return; } document.getElementById('edr').value=t; m.textContent='Parcours rempli : relis-le, corrige-le, puis enregistre.'; })
+      .catch(function(){ m.style.color='#c2410c'; m.textContent='Lecture impossible. Ouvre le .zip sur ton ordinateur et dépose directement Education.csv et Positions.csv.'; }); };
     var newPhoto='', fp=document.getElementById('edp');
     if(fp) fp.onchange=function(){ var fl=fp.files&&fp.files[0], m=document.getElementById('edM'), pv=document.getElementById('edPv'); newPhoto=''; pv.innerHTML=''; if(!fl) return; m.textContent='';
       var img=new Image(), u=URL.createObjectURL(fl);
