@@ -2489,7 +2489,7 @@ section[data-route="debouches"] .fn-hr p,section[data-route="debouches"] .db-sta
         <div class="pc-col">
           <section class="pc-card"><h3>Ma citation</h3><p class="pc-h">Un mot d’encouragement ou une phrase qui te ressemble.</p><input id="pfMo" maxlength="160" placeholder="Ex. : Ose, la France t’attend."></section>
           <section class="pc-card"><h3>Parcours</h3><div id="pfSt"></div><button type="button" class="pf-b sec" id="pfStA">Ajouter une étape</button>
-            <details class="ed-li" open><summary>Importer mon CV ou mon profil LinkedIn (PDF)</summary><p>Le plus simple : dépose un CV en PDF, ou le PDF de ton profil LinkedIn. Sur LinkedIn, ouvre ton profil, clique sur « Ressources » (ou « Plus ») puis « Enregistrer au format PDF ». Les étapes s’ajoutent, tu les relis et tu les corriges.</p><input type="file" id="pfCvPdf" accept=".pdf,application/pdf" aria-label="CV ou profil LinkedIn en PDF"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfCvM"></div></details>
+            <details class="ed-li" open><summary>Importer mon CV (Word ou PDF) ou mon profil LinkedIn</summary><p>Dépose ton CV au format <b>Word (.docx)</b> ou <b>PDF</b> : le site reconnaît tout seul le format. Tu peux aussi déposer le PDF de ton profil LinkedIn (sur LinkedIn : « Ressources » ou « Plus », puis « Enregistrer au format PDF »). Les étapes s’ajoutent, tu les relis et tu les corriges.</p><input type="file" id="pfCvPdf" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" aria-label="CV en Word ou PDF, ou profil LinkedIn en PDF"><small>Formats : PDF, Word (.docx), texte (.txt). Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfCvM"></div></details>
             <details class="ed-li"><summary>Ou avec l’archive de données LinkedIn (.zip)</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
           </section>
           <section class="pc-card"><h3>Mes conseils pour la nouvelle génération</h3><p class="pc-h">Ce que tu aurais aimé savoir avant de partir.</p><textarea id="pfCo" maxlength="1200" rows="5"></textarea></section>
@@ -4092,14 +4092,42 @@ section[data-route="debouches"] .fn-hr p,section[data-route="debouches"] .db-sta
       });
       return out;
     }
-    $('pfCvPdf').addEventListener('change',function(){ var f=this.files&&this.files[0], inp=this; if(!f) return; msg('pfCvM','Lecture du PDF…');
-      pdfLines(f).then(function(lines){ var add=parseCv(lines);
+    function zipEntry(buf,want){
+      var dv=new DataView(buf), u8=new Uint8Array(buf), p=u8.length-22;
+      while(p>=0&&dv.getUint32(p,true)!==0x06054b50) p--; if(p<0) return Promise.reject(new Error('zip'));
+      var n=dv.getUint16(p+10,true), q=dv.getUint32(p+16,true);
+      for(var k=0;k<n;k++){ if(dv.getUint32(q,true)!==0x02014b50) break;
+        var meth=dv.getUint16(q+10,true), cs=dv.getUint32(q+20,true), nl=dv.getUint16(q+28,true), el=dv.getUint16(q+30,true), cl=dv.getUint16(q+32,true), lh=dv.getUint32(q+42,true);
+        var name=new TextDecoder().decode(u8.subarray(q+46,q+46+nl)); q+=46+nl+el+cl;
+        if(name!==want) continue;
+        var st=lh+30+dv.getUint16(lh+26,true)+dv.getUint16(lh+28,true), d=u8.subarray(st,st+cs);
+        if(meth===0) return Promise.resolve(new TextDecoder().decode(d));
+        if(!window.DecompressionStream) return Promise.reject(new Error('nostream'));
+        return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(b){ return new TextDecoder().decode(b); }); }
+      return Promise.reject(new Error('noentry')); }
+    function unxml(t){ return t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/&#(\d+);/g,function(_,c){ return String.fromCharCode(+c); }); }
+    function docxLines(file){
+      return file.arrayBuffer().then(function(b){ return zipEntry(b,'word/document.xml'); }).then(function(x){
+        x=x.replace(/<w:tab\/>/g,' ').replace(/<w:br[^>]*\/>/g,'</w:p>').replace(/<\/w:p>/g,'\n').replace(/<\/w:tc>/g,' ');
+        var t=''; x.replace(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>|\n/g,function(m,g){ t+= g===undefined?'\n':unxml(g); return ''; });
+        return t.split('\n').map(function(l){ return l.replace(/\s+/g,' ').trim(); }).filter(Boolean); }); }
+    function txtLines(file){ return file.text().then(function(t){ return t.split(/\r?\n/).map(function(l){ return l.replace(/\s+/g,' ').trim(); }).filter(Boolean); }); }
+    function cvLines(file){
+      var nm=(file.name||'').toLowerCase();
+      if(/\.doc$/.test(nm)) return Promise.reject(new Error('olddoc'));
+      return file.slice(0,4).arrayBuffer().then(function(h){ var u=new Uint8Array(h), sig=String.fromCharCode.apply(null,u);
+        if(sig==='%PDF') return pdfLines(file);
+        if(u[0]===0x50&&u[1]===0x4b) return docxLines(file);
+        if(u[0]===0xd0&&u[1]===0xcf) return Promise.reject(new Error('olddoc'));
+        return txtLines(file); }); }
+    $('pfCvPdf').addEventListener('change',function(){ var f=this.files&&this.files[0], inp=this; if(!f) return; msg('pfCvM','Lecture du fichier…');
+      cvLines(f).then(function(lines){ var add=parseCv(lines);
         add=add.filter(function(n){ return (n.t||n.o)&&!steps.some(function(e){ return e.t===n.t&&e.o===n.o; }); });
         inp.value='';
-        if(!add.length){ msg('pfCvM','Je n’ai trouvé aucune étape dans ce PDF. Vérifie que ce n’est pas une image scannée, ou ajoute tes étapes à la main.','er'); return; }
+        if(!add.length){ msg('pfCvM','Je n’ai trouvé aucune étape dans ce fichier. Vérifie que ce n’est pas un PDF scanné (image), ou ajoute tes étapes à la main.','er'); return; }
         steps=steps.concat(add).slice(0,12); steps.sort(function(x,y){ return String(x.a).localeCompare(String(y.a)); }); drawSteps();
         msg('pfCvM',add.length+' étape'+(add.length>1?'s':'')+' ajoutée'+(add.length>1?'s':'')+' : relis-les, corrige si besoin, puis enregistre.','ok'); })
-      .catch(function(){ inp.value=''; msg('pfCvM','Lecture impossible. Réessaie avec un autre PDF.','er'); }); });
+      .catch(function(e){ inp.value=''; msg('pfCvM',e&&e.message==='olddoc'?'Ce fichier est un ancien Word (.doc). Enregistre-le en .docx ou en PDF depuis Word, puis dépose-le.':'Lecture impossible. Réessaie avec un autre fichier (PDF ou .docx).','er'); }); });
     $('pfLi').addEventListener('change',function(){ var fl=this.files; msg('pfLm','Lecture…');
       if(!window.__tsaLiRows){ msg('pfLm','Import indisponible pour le moment.','er'); return; }
       window.__tsaLiRows(fl).then(function(t){ var add=[]; (t.edu||[]).forEach(function(o){ add.push({k:'f',a:yr(o['start date']),b:yr(o['end date']),t:o['degree name']||'',o:o['school name']||''}); }); (t.pos||[]).forEach(function(o){ add.push({k:'x',a:yr(o['started on']),b:o['finished on']?yr(o['finished on']):'auj.',t:o['title']||'',o:o['company name']||''}); });
