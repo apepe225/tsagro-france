@@ -3,7 +3,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', tid: u.tid || 0 });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0 });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -103,9 +103,22 @@ export async function onRequestPost({ request, env }) {
   if (a === 'profil') {
     // parcours en étapes, conseils, et ce qui est public (tout est privé par défaut)
     const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
-    u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 12).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120) })).filter(e => e.t || e.o);
+    u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 24).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120) })).filter(e => e.t || e.o);
     u.conseil = String(b.conseil || '').trim().slice(0, 1200);
     u.motto = cut(b.motto, 160);
+    u.titre = cut(b.titre, 120);
+    u.resume = String(b.resume || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, 1000);
+    // entreprises nouvelles : ajoutées à la liste commune (noms seulement), pour les suggérer aux suivants
+    try {
+      const noms = u.par.filter(e => e.k === 'x').map(e => e.o.split(',')[0].trim()).filter(n => n.length >= 2 && n.length <= 80 && !/[@<>\/]|https?:|www\./i.test(n));
+      if (noms.length) {
+        const liste = (await env.TEMOIGNAGES.get('coX', 'json')) || [];
+        const vus = new Set(liste.map(n => n.toLowerCase()));
+        let ch = false;
+        for (const n of noms) if (!vus.has(n.toLowerCase()) && liste.length < 1500) { liste.push(n); vus.add(n.toLowerCase()); ch = true; }
+        if (ch) await env.TEMOIGNAGES.put('coX', JSON.stringify(liste));
+      }
+    } catch (x) {}
     const v = b.vis || {};
     u.vis = { photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
