@@ -1765,6 +1765,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .en-a{display:flex;gap:8px;margin-top:8px}
 .en-b{flex:1;border:0;background:var(--ink);color:#fff;border-radius:99px;padding:10px 14px;font:600 14px var(--font);cursor:pointer}
 .en-b:hover{background:#1d5be6}
+.en-fv{all:unset;cursor:pointer;margin-left:12px;line-height:0;color:var(--muted);vertical-align:middle}.en-fv svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.en-fv[aria-pressed=true]{color:#c98a00}.en-fv[aria-pressed=true] svg{fill:currentColor}.en-fv:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.pf-fav{margin:6px 0 8px}.pf-fav h3{font-size:16px;margin:6px 0 8px}.pf-fav ul{list-style:none;margin:0;padding:0}.pf-fav li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.pf-fav li b{font-weight:500}.pf-fav li span{display:flex;gap:12px;flex:none}.pf-fav button{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:13.5px}.pf-fav .pf-fe{font-size:13.5px;color:var(--muted);margin:0}
 .en-k{width:42px;height:42px;flex:none;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer;font-size:17px;color:var(--muted)}
 .en-c.sent .en-k{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
 .en-dlg{border:0;border-radius:26px;padding:0;width:min(680px,calc(100vw - 24px));max-height:92vh;box-shadow:0 30px 80px rgba(10,20,48,.35)}
@@ -2278,6 +2280,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     <div class="en-act">
       <button type="button" class="of-all" id="enCopy" style="margin:0">Copier le message</button>
       <button type="button" class="of-prop" id="enSent">Marquer comme envoyée</button>
+      <button type="button" class="of-prop" id="enFav">Ajouter en favori</button>
     </div>
     <p id="enOk" role="status" aria-live="polite" class="fine"></p>
   </form>
@@ -2393,12 +2396,13 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
         <button class="pf-b" type="submit">Enregistrer</button>
       </form>
       <div class="pf-msg" id="pfM2" role="status"></div>
+      <div class="pf-fav" id="pfFav"><h3>Mes entreprises favorites</h3><p class="pf-fe" id="pfFavE">Aucune pour le moment. Ajoute-les avec l’étoile dans la liste des entreprises.</p><ul id="pfFavL"></ul><div class="pf-msg" id="pfFavM" role="status"></div></div>
       <div id="pfFi" hidden><h3 style="font-size:16px;margin:6px 0 8px">Mon témoignage</h3><div id="pfFiL"></div></div>
       <button class="pf-link" type="button" id="pfOutB">Me déconnecter</button>
       <button class="pf-link dg" type="button" id="pfDel">Supprimer mon compte</button>
     </div>
     <div class="pf-priv"><h3>Ce que nous gardons</h3>
-      <p>Ton adresse e-mail, ton nom et ton numéro si tu les ajoutes. Rien d'autre, rien n'est vendu ni partagé. Le numéro n'est pas affiché sur le site. Tu peux tout effacer à tout moment avec « Supprimer mon compte ». Le cookie de connexion sert uniquement à te reconnaître et dure 30 jours.</p></div>
+      <p>Ton adresse e-mail, ton nom et ton numéro si tu les ajoutes, et tes entreprises favorites. Rien d'autre, rien n'est vendu ni partagé. Le numéro n'est pas affiché sur le site. Tu peux tout effacer à tout moment avec « Supprimer mon compte ». Le cookie de connexion sert uniquement à te reconnaître et dure 30 jours.</p></div>
   </div></div>
 </section>
 <section class="block view" data-route="questions">
@@ -3769,7 +3773,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     function show(u){
       $('pfOut').hidden=!!u; $('pfIn2').hidden=!u;
       $('pfIn').hidden=!!u;
-      window.__tsaUser=!!u;
+      window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u);
       $('pfFi').hidden=true;
       if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||'';
         api({action:'fiches'}).then(function(r){
@@ -4640,7 +4644,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 /* Candidatures spontanées : liste des entreprises par région, carte, filtres, modèle de message */
 (function(){
   var box=document.getElementById('enList'); if(!box) return;
-  var LIENS={}, D=[], F={r:[],st:[],dm:[],sc:[],v:[],s:''}, Q='', MENU=null, MBTN=null, MQ='', NAMES={n:'Entreprise',st:'Statut',dm:'Domaine',sc:'Secteurs d\'activité',r:'Région',v:'Villes'}, SORT='asc', SHOWN=24, STEP=24, GEO=null, KEY='tsagro_cs_v1', ST={};
+  var LIENS={}, D=[], F={r:[],st:[],dm:[],sc:[],v:[],s:''}, Q='', MENU=null, MBTN=null, MQ='', NAMES={n:'Entreprise',st:'Statut',dm:'Domaine',sc:'Secteurs d\'activité',r:'Région',v:'Villes'}, SORT='asc', SHOWN=24, STEP=24, GEO=null, KEY='tsagro_cs_v1', ST={}, FAV={}, LOGGED=false, PEND='tsagro_fav_pending';
   try{ ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ ST={}; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -4670,7 +4674,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     box.innerHTML=out.length?vis.map(function(d){
       var sent=!!ST[d.n], vl=d.v||[];
       return '<tr class="ec-r en-r'+(sent?' sent':'')+'" data-n="'+esc(d.n)+'" style="cursor:default"><td class="en-nm">'+esc(d.n)+'</td><td data-l="Statut">'+esc(d.st)+'</td><td data-l="Domaine">'+esc(d.dm)+'</td><td data-l="Secteur">'+esc(d.sc)+'</td><td data-l="Région">'+esc(d.r)+'</td><td data-l="Villes">'+esc(vl.slice(0,2).join(', '))+(vl.length>2?' <small class="en-sub">+'+(vl.length-2)+'</small>':'')+'</td>'
-        +'<td><button type="button" class="en-go" data-act="apply">Candidater</button><button type="button" class="en-k" data-act="sent" aria-pressed="'+sent+'" aria-label="'+(sent?'Candidature envoyée, décocher':'Marquer comme envoyée')+'" title="'+(sent?'Envoyée le '+esc(ST[d.n]):'Marquer comme envoyée')+'">'+(sent?'✓':'○')+'</button></td></tr>';
+        +'<td><button type="button" class="en-go" data-act="apply">Candidater</button><button type="button" class="en-fv" data-act="fav" aria-pressed="'+!!FAV[d.n]+'" aria-label="'+(FAV[d.n]?'Retirer des favoris':'Ajouter en favori')+'" title="'+(FAV[d.n]?'Retirer des favoris':'Ajouter en favori')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button><button type="button" class="en-k" data-act="sent" aria-pressed="'+sent+'" aria-label="'+(sent?'Candidature envoyée, décocher':'Marquer comme envoyée')+'" title="'+(sent?'Envoyée le '+esc(ST[d.n]):'Marquer comme envoyée')+'">'+(sent?'✓':'○')+'</button></td></tr>';
     }).join(''):'<tr><td colspan="7"><p class="empty">'+(D.length?'Aucune entreprise avec ces filtres.':'Chargement de la liste…')+'</p></td></tr>';
     var mo=document.getElementById('enMore'); mo.hidden=out.length<=STEP;
     document.getElementById('enPlus').hidden=SHOWN>=out.length; document.getElementById('enMoins').hidden=SHOWN<=STEP;
@@ -4723,6 +4727,38 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   document.getElementById('enPlus').addEventListener('click',function(){ SHOWN+=STEP; paint(); });
   document.getElementById('enMoins').addEventListener('click',function(){ SHOWN=STEP; paint(); var t=document.getElementById('enCount'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); });
 
+
+  /* --- favoris : réservés aux comptes connectés --- */
+  function pfPaint(l){ var ul=document.getElementById('pfFavL'); if(!ul) return; document.getElementById('pfFavE').hidden=!!l.length;
+    ul.innerHTML=l.map(function(n){ return '<li><b>'+esc(n)+'</b><span><button type="button" data-fv="see" data-n="'+esc(n)+'">Voir</button><button type="button" data-fv="del" data-n="'+esc(n)+'">Retirer</button></span></li>'; }).join(''); }
+  function favApi(n,on){ return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'fav',n:n,on:on})}).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); }); }
+  function favSet(n,on,note){ return favApi(n,on).then(function(j){
+    var m=document.getElementById('pfFavM');
+    if(j.ok){ FAV={}; j.fav.forEach(function(x){ FAV[x]=1; }); pfPaint(j.fav); paint(); if(m&&note) m.textContent=on?'« '+n+' » est ajoutée à tes favoris.':''; }
+    else if(m) m.textContent='Impossible pour le moment : '+(j.err||'réessaie dans un instant')+'.';
+    return j; }); }
+  window.__tsaFavInit=function(u){
+    LOGGED=!!u; FAV={}; var l=(u&&u.fav)||[]; l.forEach(function(x){ FAV[x]=1; }); pfPaint(l); paint();
+    if(!u) return;
+    var pend=null; try{ pend=sessionStorage.getItem(PEND); sessionStorage.removeItem(PEND); }catch(e){}
+    if(pend&&!FAV[pend]) favSet(pend,true,true); };
+  function needAccount(n){
+    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="enAt"><h3 id="enAt">Crée ton compte pour les favoris</h3><p>Les entreprises favorites sont enregistrées sur ton compte. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail. Ton favori sera ajouté dès que tu seras connecté(e).</p><div class="ed-row"><button class="ed-no" type="button" id="enAn">Plus tard</button><button class="ed-ok" type="button" id="enAo">Créer mon compte</button></div></div>';
+    document.body.appendChild(ov);
+    function off(){ ov.remove(); document.removeEventListener('keydown',kd); }
+    function kd(e){ if(e.key==='Escape') off(); }
+    document.addEventListener('keydown',kd);
+    ov.addEventListener('click',function(e){ if(e.target===ov) off(); });
+    document.getElementById('enAn').onclick=off;
+    document.getElementById('enAo').onclick=function(){ try{ sessionStorage.setItem(PEND,n); }catch(e){} off(); location.hash='#profil'; };
+    document.getElementById('enAo').focus(); }
+  function toggleFav(n){ if(!LOGGED){ needAccount(n); return; } favSet(n,!FAV[n],false); }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#pfFavL button[data-fv]'):null; if(!b) return; var n=b.getAttribute('data-n');
+    if(b.getAttribute('data-fv')==='del'){ favSet(n,false,false); return; }
+    location.hash='#entreprises'; setTimeout(function(){ var i=document.getElementById('enQ'); if(i){ i.value=n; i.dispatchEvent(new Event('input',{bubbles:true})); } },250); });
+  fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.config) window.__tsaFavInit(d.user); }).catch(function(){});
+
   /* --- fenêtre « Candidater » --- */
   var dlg=document.getElementById('enDlg'), cur=null;
   function modele(){
@@ -4746,7 +4782,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var nt=document.getElementById('enNote'); if(!nt){ nt=document.createElement('p'); nt.id='enNote'; nt.className='fine'; nt.style.cssText='text-align:left;margin:8px 0 0'; document.getElementById('enLk').insertAdjacentElement('afterend',nt); }
     nt.textContent=L.no||''; nt.hidden=!L.no;
     document.getElementById('enOk').textContent=''; document.getElementById('enMsg').value=modele();
-    var sb=document.getElementById('enSent'); sb.textContent=ST[d.n]?'Retirer « envoyée »':'Marquer comme envoyée';
+    var sb=document.getElementById('enSent'); sb.textContent=ST[d.n]?'Retirer « envoyée »':'Marquer comme envoyée'; document.getElementById('enFav').textContent=FAV[d.n]?'Retirer des favoris':'Ajouter en favori';
     document.getElementById('enOff').onclick=function(){ dlg.close&&dlg.close(); location.hash='#offres'; setTimeout(function(){ var i=document.getElementById('ofQ'); if(i){ i.value=d.n; i.dispatchEvent(new Event('input',{bubbles:true})); } },250); };
     if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
   }
@@ -4757,6 +4793,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done,function(){ t.select(); document.execCommand('copy'); done(); });
     else { t.select(); try{ document.execCommand('copy'); }catch(e){} done(); }
   });
+  document.getElementById('enFav').addEventListener('click',function(){ if(!cur) return; if(!LOGGED){ dlg.close&&dlg.close(); needAccount(cur.n); return; } var n=cur.n; favSet(n,!FAV[n],false).then(function(){ document.getElementById('enFav').textContent=FAV[n]?'Retirer des favoris':'Ajouter en favori'; }); });
   document.getElementById('enSent').addEventListener('click',function(){
     if(!cur) return; if(ST[cur.n]) delete ST[cur.n]; else ST[cur.n]=new Date().toLocaleDateString('fr-FR');
     save(); stats(); paint(); document.getElementById('enSent').textContent=ST[cur.n]?'Retirer « envoyée »':'Marquer comme envoyée';
@@ -4766,6 +4803,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var b=e.target.closest?e.target.closest('button[data-act]'):null; if(!b) return;
     var n=b.closest('tr').getAttribute('data-n'), d=D.filter(function(x){return x.n===n;})[0]; if(!d) return;
     if(b.getAttribute('data-act')==='apply') openDlg(d);
+    else if(b.getAttribute('data-act')==='fav') toggleFav(n);
     else { if(ST[n]) delete ST[n]; else ST[n]=new Date().toLocaleDateString('fr-FR'); save(); stats(); paint(); }
   });
 

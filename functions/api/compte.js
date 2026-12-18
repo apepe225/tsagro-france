@@ -2,7 +2,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [] });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [] });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -75,6 +75,17 @@ export async function onRequestPost({ request, env }) {
     } while (cursor);
     try { const em = JSON.parse(env.EDIT_EMAILS || '{}'); for (const k of Object.keys(em)) if (String(em[k]).trim().toLowerCase() === u.email) out.push({ id: k, n: '' }); } catch (e) {}
     return J({ ok: true, fiches: out });
+  }
+  if (a === 'fav') {
+    // entreprises favorites : liste de noms rangée sur le compte (300 au plus)
+    const n = String(b.n || '').trim().slice(0, 120);
+    if (!n) return J({ ok: false, err: 'entreprise inconnue' }, 400);
+    let l = Array.isArray(u.fav) ? u.fav.filter(x => typeof x === 'string') : [];
+    l = l.filter(x => x !== n);
+    if (b.on) { if (l.length >= 300) return J({ ok: false, err: 'trop de favoris' }, 400); l.push(n); }
+    u.fav = l;
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, fav: l });
   }
   if (a === 'maj') {
     u.nom = String(b.nom || '').trim().slice(0, 80);
