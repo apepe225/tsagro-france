@@ -1841,8 +1841,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .ec-nm{display:flex;align-items:center}
 .tools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.tools .fx-only{margin:0}
 /* Polices (essai sur Débouchés) : Poppins 800 serré pour l'impact, Poppins 600 pour la structure, DM Sans pour la lecture */
-section[data-route="debouches"] .fn-hl h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.045em}
-section[data-route="debouches"] .fn-hl h2 em{font-weight:800}
+section[data-route="debouches"] .fn-hl h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em}
+section[data-route="debouches"] .fn-hl h2 em{font-weight:700;color:var(--blue)}
 section[data-route="debouches"] .db-stat b{font-family:var(--display);font-weight:800;letter-spacing:-.05em}
 section[data-route="debouches"] .dd-h,section[data-route="debouches"] .db-sect h3,section[data-route="debouches"] .db-card h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em}
 section[data-route="debouches"] .db-tabs button,section[data-route="debouches"] .eyebrow,section[data-route="debouches"] .db-card h4{font-family:var(--font);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -2489,7 +2489,8 @@ section[data-route="debouches"] .fn-hr p,section[data-route="debouches"] .db-sta
         <div class="pc-col">
           <section class="pc-card"><h3>Ma citation</h3><p class="pc-h">Un mot d’encouragement ou une phrase qui te ressemble.</p><input id="pfMo" maxlength="160" placeholder="Ex. : Ose, la France t’attend."></section>
           <section class="pc-card"><h3>Parcours</h3><div id="pfSt"></div><button type="button" class="pf-b sec" id="pfStA">Ajouter une étape</button>
-            <details class="ed-li"><summary>Remplir mon parcours depuis LinkedIn</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
+            <details class="ed-li" open><summary>Importer mon CV ou mon profil LinkedIn (PDF)</summary><p>Le plus simple : dépose un CV en PDF, ou le PDF de ton profil LinkedIn. Sur LinkedIn, ouvre ton profil, clique sur « Ressources » (ou « Plus ») puis « Enregistrer au format PDF ». Les étapes s’ajoutent, tu les relis et tu les corriges.</p><input type="file" id="pfCvPdf" accept=".pdf,application/pdf" aria-label="CV ou profil LinkedIn en PDF"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfCvM"></div></details>
+            <details class="ed-li"><summary>Ou avec l’archive de données LinkedIn (.zip)</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
           </section>
           <section class="pc-card"><h3>Mes conseils pour la nouvelle génération</h3><p class="pc-h">Ce que tu aurais aimé savoir avant de partir.</p><textarea id="pfCo" maxlength="1200" rows="5"></textarea></section>
         </div>
@@ -4042,6 +4043,63 @@ section[data-route="debouches"] .fn-hr p,section[data-route="debouches"] .db-sta
     $('pfSt').addEventListener('change',function(e){ var r=e.target.closest('.pf-st'), f=e.target.getAttribute('data-f'); if(r&&f) steps[+r.getAttribute('data-i')][f]=e.target.value; });
     $('pfSt').addEventListener('click',function(e){ var d=e.target.getAttribute('data-del'); if(d==null) return; steps.splice(+d,1); drawSteps(); });
     $('pfStA').addEventListener('click',function(){ if(steps.length>=12){ msg('pfM4','12 étapes au maximum.','er'); return; } steps.push({k:'f',a:'',b:'',t:'',o:''}); drawSteps(); var l=$('pfSt').querySelector('.pf-st:last-child .w'); if(l) l.focus(); });
+
+    /* import d'un CV ou du PDF du profil LinkedIn : lu dans le navigateur, étapes à relire */
+    var PDFJS=null;
+    function pdfjs(){ if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib); if(PDFJS) return PDFJS;
+      PDFJS=new Promise(function(ok,ko){ var sc=document.createElement('script'); sc.src='/vendor/pdf.min.js'; sc.onload=function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.js'; ok(window.pdfjsLib); }; sc.onerror=function(){ PDFJS=null; ko(); }; document.head.appendChild(sc); }); return PDFJS; }
+    function pdfLines(file){
+      return pdfjs().then(function(lib){ return file.arrayBuffer().then(function(b){ return lib.getDocument({data:b}).promise; }); }).then(function(doc){
+        var out=[], chain=Promise.resolve();
+        for(var n=1;n<=Math.min(doc.numPages,8);n++){ (function(n){ chain=chain.then(function(){ return doc.getPage(n).then(function(pg){ var W=pg.view[2]-pg.view[0]; return pg.getTextContent().then(function(tc){ out=out.concat(pageLines(tc.items,W)); }); }); }); })(n); }
+        return chain.then(function(){ return out; });
+      });
+    }
+    function rowsOf(items){
+      var rows={}; items.forEach(function(it){ if(!it.str||!it.str.trim()) return; var y=Math.round(it.transform[5]/3); (rows[y]=rows[y]||[]).push(it); });
+      return Object.keys(rows).map(Number).sort(function(a,b){ return b-a; }).map(function(y){ return rows[y].sort(function(a,b){ return a.transform[4]-b.transform[4]; }).map(function(i){ return i.str; }).join(' ').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    }
+    function pageLines(items,W){
+      var L=[],R=[],straddle=0,tot=0;
+      items.forEach(function(it){ if(!it.str||!it.str.trim()) return; tot++; var x=it.transform[4], e=x+(it.width||0); if(x<.34*W&&e>.37*W) straddle++; (x<.34*W?L:R).push(it); });
+      if(tot&&straddle/tot<.03&&L.length/tot>.12&&R.length/tot>.3) return rowsOf(L).concat(rowsOf(R));
+      return rowsOf(items);
+    }
+    var MON='janv|févr|fevr|mars|avr|mai|juin|juil|août|aout|sept|oct|nov|déc|dec|jan|feb|mar|apr|may|jun|jul|aug|sep',
+        DT='(?:(?:'+MON+')[a-zéû.]*\\s+)?((?:19|20)\\d{2})', NOW='(present|présent|aujourd.hui|auj\\.?|current|actuel|en cours|now)',
+        RANGE=new RegExp(DT+'\\s*[-–—à]\\s*(?:'+DT+'|'+NOW+')','i');
+    function parseCv(lines){
+      var sec='', out=[], H={
+        x:/^(exp[ée]riences?( professionnelles?)?|work experience|parcours professionnel|experience)$/i,
+        f:/^(formations?|education|[ée]tudes|parcours (acad[ée]mique|scolaire)|dipl[oô]mes?( et formations?)?)$/i,
+        n:/^(r[ée]sum[ée]|summary|comp[ée]tences|skills|top skills|principales comp[ée]tences|languages?|langues|certifications|licences et certifications|projets|coordonn[ée]es|contact|centres? d.int[ée]r[êe]ts?|publications|honors.*|distinctions.*|recommandations?|[àa] propos)$/i };
+      var clean=lines.filter(function(l){ return !/^page \d+( sur| of| \/) ?\d+$/i.test(l); });
+      function dur(l){ return /^\d+\s*(ans?|years?|yrs?|mois|mos?|months?)(\s+\d+\s*(mois|mos?|months?))?$/i.test(l); }
+      function prev(i,k){ var r=[],j=i-1; while(j>=0&&r.length<k){ var l=clean[j]; if(H.x.test(l)||H.f.test(l)||H.n.test(l)||RANGE.test(l)) break; if(!dur(l)) r.push(l); j--; } return r; }
+      clean.forEach(function(l,i){
+        if(H.x.test(l)){ sec='x'; return; } if(H.f.test(l)){ sec='f'; return; } if(H.n.test(l)){ sec=''; return; }
+        if(!sec) return; var m=RANGE.exec(l); if(!m) return;
+        var a=m[1], b=m[2]||(m[3]?'auj.':'');
+        var before=l.slice(0,m.index).replace(/[\s·•|,(–-]+$/,'').trim(), after=l.slice(m.index+m[0].length).replace(/^[\s·•|,)–:-]+/,'').replace(/\(\d+[^)]*\)\s*$/,'').trim();
+        var t='',o='';
+        if(before){ var p=prev(i,1); if(sec==='f'){ t=before; o=p[0]||''; } else { t=before; o=p[0]||''; } }
+        else if(after){ var pp=after.split(/\s*[,|·•–-]\s+/); t=pp[0]; o=pp.slice(1).join(', '); }
+        else { var p2=prev(i,2); t=p2[0]||''; o=p2[1]||''; if(sec==='f'&&p2.length===2){ t=p2[0]; o=p2[1]; } }
+        if(sec==='x'&&!before&&!after){ /* LinkedIn : société, durée, poste, dates */ }
+        if(t.length>90||/[.!?]$/.test(t)) return;
+        if(o.length>70) o='';
+        out.push({k:sec,a:a,b:b||'',t:t,o:o});
+      });
+      return out;
+    }
+    $('pfCvPdf').addEventListener('change',function(){ var f=this.files&&this.files[0], inp=this; if(!f) return; msg('pfCvM','Lecture du PDF…');
+      pdfLines(f).then(function(lines){ var add=parseCv(lines);
+        add=add.filter(function(n){ return (n.t||n.o)&&!steps.some(function(e){ return e.t===n.t&&e.o===n.o; }); });
+        inp.value='';
+        if(!add.length){ msg('pfCvM','Je n’ai trouvé aucune étape dans ce PDF. Vérifie que ce n’est pas une image scannée, ou ajoute tes étapes à la main.','er'); return; }
+        steps=steps.concat(add).slice(0,12); steps.sort(function(x,y){ return String(x.a).localeCompare(String(y.a)); }); drawSteps();
+        msg('pfCvM',add.length+' étape'+(add.length>1?'s':'')+' ajoutée'+(add.length>1?'s':'')+' : relis-les, corrige si besoin, puis enregistre.','ok'); })
+      .catch(function(){ inp.value=''; msg('pfCvM','Lecture impossible. Réessaie avec un autre PDF.','er'); }); });
     $('pfLi').addEventListener('change',function(){ var fl=this.files; msg('pfLm','Lecture…');
       if(!window.__tsaLiRows){ msg('pfLm','Import indisponible pour le moment.','er'); return; }
       window.__tsaLiRows(fl).then(function(t){ var add=[]; (t.edu||[]).forEach(function(o){ add.push({k:'f',a:yr(o['start date']),b:yr(o['end date']),t:o['degree name']||'',o:o['school name']||''}); }); (t.pos||[]).forEach(function(o){ add.push({k:'x',a:yr(o['started on']),b:o['finished on']?yr(o['finished on']):'auj.',t:o['title']||'',o:o['company name']||''}); });
