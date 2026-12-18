@@ -1,3 +1,4 @@
+import { toRecord } from '../_kobo.js';
 import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '../_session.js';
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
@@ -132,33 +133,49 @@ export async function onRequestPost({ request, env }) {
   }
   if (a === 'temoignage_get') {
     const r = u.tid ? await env.TEMOIGNAGES.get('s:' + u.tid, 'json') : null;
-    const o = u.tid ? (await env.TEMOIGNAGES.get('o:' + u.tid, 'json')) || {} : {};
     if (!r) return J({ ok: true, t: null });
-    const f = k => (o[k] != null ? o[k] : r[k]) || '';
-    return J({ ok: true, t: { n: r.n || '', r: r.r || '', s: r.s || '', v: r.v || '', q: f('q'), par: f('par'), dif: f('dif'), con: f('con'), photo: !!o.ph } });
+    const qa = await env.TEMOIGNAGES.get('qa:' + u.email, 'json');
+    return J({ ok: true, t: { n: r.n || '' }, a: qa || {} });
   }
   if (a === 'temoignage_retirer') {
-    if (u.tid) { await env.TEMOIGNAGES.delete('s:' + u.tid); await env.TEMOIGNAGES.delete('o:' + u.tid); await env.TEMOIGNAGES.delete('p:' + u.tid); await env.TEMOIGNAGES.delete('c:' + u.tid); u.tid = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
+    if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.delete('qa:' + u.email); await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
     return J({ ok: true, user: pub(u) });
   }
   if (a === 'temoignage') {
-    // témoignage publié depuis le compte (remplace le questionnaire) ; la personne accepte la publication
-    if (b.ok !== true) return J({ ok: false, err: 'il faut accepter la publication' }, 400);
-    const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, n);
-    const n = cut(b.n, 80), q = cut(b.q, 400), par = cut(b.par, 600), dif = cut(b.dif, 1200), con = cut(b.con, 1200);
-    if (!n) return J({ ok: false, err: 'indique ton nom' }, 400);
-    if (!q && !par && !dif && !con) return J({ ok: false, err: 'écris au moins une rubrique' }, 400);
-    let id = u.tid, old = id ? await env.TEMOIGNAGES.get('s:' + id, 'json') : null;
-    if (!old) { id = Date.now(); old = {}; }
-    const rec = { ...old, id, ts: old.ts || new Date().toISOString(), n, r: cut(b.r, 40), s: cut(b.s, 120), v: cut(b.v, 60), res: old.res || '', q, par, dif, con, photo: '', c: '', amb: false, spec: '', sit: '', doms: [], poste: '', etype: '', _e: u.email };
-    await env.TEMOIGNAGES.put('s:' + id, JSON.stringify(rec));
-    await env.TEMOIGNAGES.delete('o:' + id); await env.TEMOIGNAGES.delete('c:' + id);
-    if (b.photo === true) {
+    // mêmes questions que l'ancien questionnaire Kobo : les réponses passent par la même conversion en fiche
+    const src = b.a && typeof b.a === 'object' ? b.a : {};
+    const s0 = {};
+    let n = 0;
+    for (const k of Object.keys(src)) {
+      if (++n > 80) break;
+      if (!/^[A-Za-z0-9_]{1,60}$/.test(k) || ['code_secret', 'email_modif', 'photo'].includes(k)) continue;
+      const v = src[k];
+      if (typeof v === 'string' || typeof v === 'number') s0[k] = String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').slice(0, 2000);
+    }
+    if (!s0.nom) s0.nom = u.nom || '';
+    if (s0.consentement === 'o3') {
+      // ne souhaite pas être publié(e) : on retire toute fiche existante
+      if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
+      await env.TEMOIGNAGES.put('qa:' + u.email, JSON.stringify(s0));
+      return J({ ok: true, user: pub(u), publie: false });
+    }
+    const id = u.tid || Date.now();
+    s0._id = id; s0._submission_time = new Date().toISOString(); s0._attachments = []; s0.email_modif = u.email;
+    const rec = await toRecord(env, s0);
+    if (!rec) return J({ ok: false, err: 'Indique ton nom pour publier ton témoignage.' }, 400);
+    const old = u.tid ? await env.TEMOIGNAGES.get('s:' + id, 'json') : null;
+    if (old && old.ts) rec.ts = old.ts;
+    rec._e = u.email; rec._h = ''; rec._att = '';
+    if (s0.consentement === 'o1') {
       const ph = await env.TEMOIGNAGES.get('up:' + u.email, 'arrayBuffer');
-      if (ph) { await env.TEMOIGNAGES.put('p:' + id, ph); await env.TEMOIGNAGES.put('o:' + id, JSON.stringify({ ph: Date.now() })); }
-    } else await env.TEMOIGNAGES.delete('p:' + id);
+      if (ph) { await env.TEMOIGNAGES.put('p:' + id, ph); await env.TEMOIGNAGES.put('o:' + id, JSON.stringify({ ph: Date.now() })); rec.photo = '/api/photo/' + id; }
+      else rec.photo = '';
+    } else { await env.TEMOIGNAGES.delete('p:' + id); await env.TEMOIGNAGES.delete('o:' + id); rec.photo = ''; }
+    await env.TEMOIGNAGES.delete('c:' + id);
+    await env.TEMOIGNAGES.put('s:' + id, JSON.stringify(rec));
+    await env.TEMOIGNAGES.put('qa:' + u.email, JSON.stringify(s0));
     u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
-    return J({ ok: true, user: pub(u) });
+    return J({ ok: true, user: pub(u), publie: true });
   }
   if (a === 'maj') {
     u.nom = String(b.nom || '').trim().slice(0, 80);
@@ -171,7 +188,7 @@ export async function onRequestPost({ request, env }) {
   if (a === 'supprimer') {
     await env.TEMOIGNAGES.delete('u:' + u.email);
     await env.TEMOIGNAGES.delete('up:' + u.email);
-    await env.TEMOIGNAGES.delete('uc:' + u.email);
+    await env.TEMOIGNAGES.delete('uc:' + u.email); await env.TEMOIGNAGES.delete('qa:' + u.email);
     if (u.tid) { await env.TEMOIGNAGES.delete('s:' + u.tid); await env.TEMOIGNAGES.delete('o:' + u.tid); await env.TEMOIGNAGES.delete('p:' + u.tid); }
     return J({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
   }

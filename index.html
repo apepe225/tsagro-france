@@ -1802,19 +1802,38 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 #enMap .rg{stroke:#fff;stroke-width:1.4;stroke-linejoin:round;cursor:pointer;transition:filter .2s,stroke .2s}
 #enMap .rg:hover,#enMap .rg.on{filter:brightness(.82);stroke:#0a1430;stroke-width:2}
 @media (max-width:560px){.en-grid{grid-template-columns:1fr}.en-dlg{border-radius:20px}.en-df{padding:22px 16px 18px}}
-.pf{max-width:620px}
-.pf-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}.pf-tabs a{padding:8px 14px;border-radius:999px;border:1px solid rgba(10,20,50,.15);font-size:13.5px;font-weight:600;text-decoration:none;color:#0b1530;background:#fff}.pf-tabs a[aria-current=true]{background:#0b1530;color:#fff;border-color:#0b1530}
-.pf[data-sub="compte"] [data-pfp]:not([data-pfp="compte"]),.pf[data-sub="parcours"] [data-pfp]:not([data-pfp="parcours"]),.pf[data-sub="temoignage"] [data-pfp]:not([data-pfp="temoignage"]),.pf[data-sub="favoris"] [data-pfp]:not([data-pfp="favoris"]){display:none!important}
-[data-pfp]{display:flex;flex-direction:column;gap:14px}
-.pf-cv{position:relative;border-radius:20px;overflow:hidden;min-height:190px;background:linear-gradient(150deg,#1650d6,#6fb0ff);color:#fff;display:flex;align-items:flex-end}.pf-cvi{position:absolute;inset:0;background-size:cover;background-position:center}.pf-cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
-.pf-cva{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:14px;flex:none}.pf-cvt{position:relative;z-index:1;padding:14px 16px 14px 0;display:flex;flex-direction:column;gap:2px}.pf-cvt b{font-size:19px;font-weight:600}.pf-cvt q{quotes:none;font-size:14px;line-height:1.35;opacity:.95}
-.pf-dd{position:relative;flex:none;margin-right:8px}.pf-dd>.pf-top{margin-right:0;cursor:pointer;font:inherit}
 .pf-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#fff;color:#0b1530;border-radius:16px;box-shadow:0 18px 50px rgba(10,20,50,.28);padding:8px;z-index:60;display:none}
 .pf-menu a{display:block;padding:11px 14px;border-radius:10px;font-size:14.5px;font-weight:500;text-decoration:none;color:#0b1530;font-family:inherit;text-transform:none;letter-spacing:0;white-space:nowrap;opacity:1}.pf-menu a:hover,.pf-menu a:focus-visible{background:#eef3fb}
 .pf-dd.open .pf-menu{display:block}@media (hover:hover){.pf-dd:hover .pf-menu{display:block}}
 .pf-dd:before{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:12px}
-@media (min-width:901px){.hero{padding-left:36px;padding-right:36px}.top{max-width:1560px;flex-wrap:nowrap;gap:20px}.logo{flex:none;white-space:nowrap}.top .menu{flex:1 1 auto;min-width:0;justify-content:center}.menu a{padding:9px clamp(4px,.6vw,11px);font-size:clamp(10px,.78vw,12.5px);letter-spacing:.02em;white-space:nowrap}.top{gap:clamp(8px,1.2vw,20px)}.top>.btn,.pf-dd{flex:none}}
+@media (min-width:901px){.hero{padding-left:36px;padding-right:36px}.top{max-width:1560px;width:fit-content;min-width:min(100%,900px);flex-wrap:nowrap;gap:20px}.logo{flex:none;white-space:nowrap}.top .menu{flex:1 1 auto;min-width:0;justify-content:center}.menu a{padding:9px clamp(4px,.6vw,11px);font-size:clamp(10px,.78vw,12.5px);letter-spacing:.02em;white-space:nowrap}.top{gap:clamp(8px,1.2vw,20px)}.top>.btn,.pf-dd{flex:none}}
 @media (min-width:901px) and (max-width:1180px){.top{flex-wrap:wrap!important;row-gap:10px}.top .menu{order:5;flex:1 1 100%;justify-content:center}.logo{margin-right:auto}.top>.btn{padding-left:12px;padding-right:12px;font-size:11px}.top{gap:6px}.menu a{padding:9px 3px;font-size:10px;letter-spacing:0}.logo{font-size:clamp(15px,1.6vw,18px)}}
+.pf{max-width:620px}
+.mpg{width:100%;max-width:1060px;margin:0 auto}.mpg h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px}
+.pc-gate{background:#fff;border:1px solid rgba(10,20,50,.1);border-radius:24px;padding:32px;max-width:560px;margin:10px auto;display:flex;flex-direction:column;gap:12px;align-items:flex-start}.pc-gate p{margin:0;color:#4a5878}
+.pc-main{display:block}.pc-main[hidden]{display:none}
+.pc-cover{position:relative;display:block;height:clamp(150px,24vw,260px);border-radius:24px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#0b2a7a,#1d63e8 55%,#6fb0ff)}
+.pc-cvi{position:absolute;inset:0;background-size:cover;background-position:center}.pc-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0) 55%,rgba(0,0,0,.28))}
+.pc-cvb{position:absolute;right:14px;top:14px;z-index:2;display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0b1530;font-size:13px;font-weight:600;opacity:.0;transform:translateY(-4px);transition:.2s}.pc-cvb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.pc-cover:hover .pc-cvb,.pc-cover:focus-within .pc-cvb{opacity:1;transform:none}@media (hover:none){.pc-cvb{opacity:1;transform:none}}
+.pc-head{display:flex;gap:20px;align-items:flex-end;margin:-52px 0 22px 26px;position:relative;z-index:3;flex-wrap:wrap}
+.pc-av{position:relative;width:124px;height:124px;border-radius:50%;border:5px solid #fff;background:#dfe8fb;overflow:hidden;cursor:pointer;flex:none;box-shadow:0 8px 24px rgba(10,20,50,.18);display:grid;place-items:center}
+.pc-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pc-av img[hidden]{display:none}.pc-ini{font-size:46px;font-weight:600;color:#1650d6}
+.pc-av:after{content:"Changer";position:absolute;inset:auto 0 0 0;text-align:center;background:rgba(11,21,48,.6);color:#fff;font-size:12px;padding:5px 0;opacity:0;transition:.2s}.pc-av:hover:after{opacity:1}
+.pc-id{flex:1 1 280px;padding-bottom:6px;min-width:0}.pc-id h1{font-size:clamp(24px,2.6vw,32px);margin:0;color:#0b1530;line-height:1.15}.pc-q{margin:6px 0 0;color:#3b4a6b;font-size:16px}.pc-q.emp{color:#8a96b0;font-style:italic}
+.pc-act{display:flex;gap:14px;margin-top:6px}.pc-lk{background:none;border:0;padding:0;font:inherit;font-size:13px;color:#b3261e;text-decoration:underline;cursor:pointer}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}@media (max-width:860px){.pc-grid{grid-template-columns:1fr}.pc-head{margin-left:12px}.pc-av{width:104px;height:104px}}
+.pc-col{display:flex;flex-direction:column;gap:18px}.pc-side{position:sticky;top:16px}@media (max-width:860px){.pc-side{position:static}}
+.pc-card{background:#fff;border:1px solid rgba(10,20,50,.09);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 24px rgba(10,20,50,.05)}
+.pc-card h3{margin:0;font-size:18px;color:#0b1530}.pc-h{margin:-6px 0 0;font-size:13.5px;color:#5a6785}
+.pc-card input:not([type=checkbox]):not([type=file]),.pc-card textarea{width:100%;box-sizing:border-box;border:1px solid rgba(10,20,50,.16);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;background:#fff}
+.pc-card textarea{resize:vertical}
+.pq{max-width:760px}.pq-form{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+.pq-g{border:1px solid rgba(10,20,50,.09);border-radius:22px;padding:20px 22px;margin:0 0 6px;background:#fff;display:flex;flex-direction:column;gap:16px;min-inline-size:0}.pq-g legend{font-weight:600;font-size:17px;padding:0 8px;color:#0b1530}
+.pq-q{display:flex;flex-direction:column;gap:8px}.pq-q[hidden],.pq-g[hidden],.pq-n[hidden]{display:none}.pq-l{font-weight:600;font-size:15px;color:#0b1530}.pq-r{color:#b3261e}.pq-q small{color:#5a6785;font-size:13px;margin-top:-4px}
+.pq-q input:not([type=checkbox]):not([type=radio]),.pq-q textarea,.pq-q select{width:100%;box-sizing:border-box;border:1px solid rgba(10,20,50,.16);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;background:#fff}
+.pq-o{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.pq-n{margin:0;color:#4a5878;font-size:14px}
+.pf-dd{position:relative;flex:none;margin-right:8px}.pf-dd>.pf-top{margin-right:0;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -1835,7 +1854,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <a href="#ambassadeurs">Ambassadeurs</a>
       <a href="#questions">Réponses</a>
     </nav>
-    <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace" title="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a role="menuitem" href="#profil">Mon compte</a><a role="menuitem" href="#profil/parcours">Mon parcours</a><a role="menuitem" href="#profil/temoignage">Mon témoignage</a><a role="menuitem" href="#profil/favoris">Mes favoris</a></div></div>
+    <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace" title="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a role="menuitem" href="#profil">Mon compte</a><a role="menuitem" href="#mon-parcours">Mon parcours</a><a role="menuitem" href="#mon-temoignage">Mon témoignage</a></div></div>
     <a class="btn lime" href="#procedure">Mon budget <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></i></a>
   </div>
 
@@ -2425,8 +2444,6 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <div class="pf-msg" id="pfM1" role="status"></div>
     </div>
     <div class="pf-card" id="pfIn2" hidden>
-      <nav class="pf-tabs" id="pfTabs" aria-label="Mon espace"><a href="#profil" data-s="compte">Mon compte</a><a href="#profil/parcours" data-s="parcours">Mon parcours</a><a href="#profil/temoignage" data-s="temoignage">Mon témoignage</a><a href="#profil/favoris" data-s="favoris">Mes favoris</a></nav>
-      <div data-pfp="compte">
       <form id="pfF3" class="pf-card" style="border:0;padding:0">
         <label>Adresse e-mail<input id="pfE" readonly></label>
         <label>Nom<input id="pfN" maxlength="80" autocomplete="name" placeholder="Ton nom"></label>
@@ -2436,59 +2453,61 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <div class="pf-msg" id="pfM2" role="status"></div>
       <button class="pf-link" type="button" id="pfOutB">Me déconnecter</button>
       <button class="pf-link dg" type="button" id="pfDel">Supprimer mon compte</button>
-      </div>
-      <div data-pfp="parcours">
-      <div class="pf-cv" id="pfCv"><div class="pf-cvi" id="pfCvI"></div><img class="pf-cva" id="pfCvA" alt="" hidden><div class="pf-cvt"><b id="pfCvN"></b><q id="pfCvQ"></q></div></div>
-      <form id="pfF4" class="pf-card pf-prof" style="border:0;padding:0">
-        
-        <div class="pf-ph"><img id="pfPhI" alt="" hidden><div><label>Ma photo<input type="file" id="pfPh" accept="image/*"></label><button type="button" class="pf-link dg" id="pfPhD" hidden>Retirer ma photo</button></div></div>
-        <label class="pf-ck"><input type="checkbox" id="pfVp"> Photo publique</label>
-        <h4>Ma couverture</h4>
-        <label>Photo de couverture<input type="file" id="pfCvF" accept="image/*"></label><button type="button" class="pf-link dg" id="pfCvD" hidden>Retirer la couverture</button>
-        <label>Ma citation ou un mot d’encouragement<input id="pfMo" maxlength="160" placeholder="Ex. : Ose, la France t’attend."></label>
-        <label class="pf-ck"><input type="checkbox" id="pfVm"> Couverture et citation publiques</label>
-        <h4>Mon parcours</h4>
-        <div id="pfSt"></div>
-        <button type="button" class="pf-b sec" id="pfStA">Ajouter une étape</button>
-        <details class="ed-li"><summary>Remplir mon parcours depuis LinkedIn</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
-        <label class="pf-ck"><input type="checkbox" id="pfVc"> Parcours public</label>
-        <h4>Mes conseils pour la nouvelle génération</h4>
-        <label>Ce que tu aurais aimé savoir avant de partir<textarea id="pfCo" maxlength="1200" rows="5"></textarea></label>
-        <label class="pf-ck"><input type="checkbox" id="pfVn"> Conseils publics</label>
-        <p class="pf-note">Tout est privé tant que tu ne coches pas « public ». L’affichage public des profils ouvrira bientôt : rien n’est montré aux autres avant.</p>
-        <button class="pf-b" type="submit">Enregistrer mon profil</button>
-        <div class="pf-msg" id="pfM4" role="status"></div>
-      </form>
-      </div>
-      <div data-pfp="temoignage">
-      <div id="pfFi" hidden><h3 style="font-size:16px;margin:6px 0 8px">Mon témoignage</h3><div id="pfFiL"></div></div>
-      <div id="pfTm">
-        <h3 style="font-size:16px;margin:6px 0 4px">Mon témoignage</h3>
-        <p class="pf-note" id="pfTmN">Ton témoignage est publié sur le site pour aider la nouvelle génération. Il remplace l’ancien questionnaire.</p>
-        <div id="pfTmOld"></div>
-        <form id="pfF5" class="pf-card pf-prof" style="border:0;padding:0">
-          <label>Nom affiché<input id="pfTn" maxlength="80" placeholder="Prénom NOM"></label>
-          <label>Promotion TSA<input id="pfTr" maxlength="40" placeholder="Ex. : TSA 2023"></label>
-          <label>École ou formation actuelle<input id="pfTs" maxlength="120" placeholder="Ex. : Institut Agro Montpellier"></label>
-          <label>Ville<input id="pfTv" maxlength="60" placeholder="Ex. : Montpellier"></label>
-          <label>Ma phrase<textarea id="pfTq" maxlength="400" rows="2"></textarea></label>
-          <label>Mon parcours<textarea id="pfTp" maxlength="600" rows="4"></textarea></label><button type="button" class="pf-link" id="pfTpF">Reprendre mon parcours du profil</button>
-          <label>Difficulté rencontrée<textarea id="pfTd" maxlength="1200" rows="4"></textarea></label>
-          <label>Mon conseil aux futurs candidats<textarea id="pfTc" maxlength="1200" rows="4"></textarea></label>
-          <label class="pf-ck" id="pfTphW"><input type="checkbox" id="pfTph"> Afficher ma photo de profil</label>
-          <label class="pf-ck"><input type="checkbox" id="pfTok"> J’accepte que ce témoignage soit publié sur le site</label>
-          <button class="pf-b" type="submit" id="pfTsub">Publier mon témoignage</button>
-          <button class="pf-link dg" type="button" id="pfTdel" hidden>Retirer mon témoignage du site</button>
-          <div class="pf-msg" id="pfM5" role="status"></div>
-        </form>
-      </div>
-      </div>
-      <div data-pfp="favoris">
-      <div class="pf-fav" id="pfFav"><h3>Mes entreprises favorites</h3><p class="pf-fe" id="pfFavE">Aucune pour le moment. Ajoute-les avec l’étoile dans la liste des entreprises.</p><ul id="pfFavL"></ul><div class="pf-msg" id="pfFavM" role="status"></div></div>
-      </div>
+      <div hidden><div class="pf-fav" id="pfFav"><h3>Mes entreprises favorites</h3><p class="pf-fe" id="pfFavE">Aucune pour le moment. Ajoute-les avec l’étoile dans la liste des entreprises.</p><ul id="pfFavL"></ul><div class="pf-msg" id="pfFavM" role="status"></div></div>
     </div>
     <div class="pf-priv"><h3>Ce que nous gardons</h3>
       <p>Ton adresse e-mail, ton nom et ton numéro si tu les ajoutes, tes favoris, et, si tu les remplis, ta photo, ton parcours et tes conseils. Tout reste privé tant que tu ne coches pas « public ». Rien d'autre, rien n'est vendu ni partagé. Le numéro n'est pas affiché sur le site. Tu peux tout effacer à tout moment avec « Supprimer mon compte ». Le cookie de connexion sert uniquement à te reconnaître et dure 30 jours.</p></div>
+  </div></div>
+</section>
+
+<section class="block view" data-route="mon-parcours" hidden>
+  <div class="wrap fnp"><div class="mpg" id="pc">
+    <div class="pc-gate" data-gate hidden><h2>Mon parcours</h2><p>Connecte-toi pour construire ta page : photo de couverture, parcours, citation et conseils.</p><a class="pf-b" href="#profil">Me connecter</a></div>
+    <div class="pc-main" data-main hidden>
+      <label class="pc-cover" for="pfCvF" id="pfCv" title="Changer la photo de couverture"><div class="pc-cvi" id="pfCvI"></div><span class="pc-cvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Changer la couverture</span></label>
+      <input type="file" id="pfCvF" accept="image/*" hidden>
+      <div class="pc-head">
+        <label class="pc-av" for="pfPh" title="Changer ma photo"><span class="pc-ini" id="pcIni"></span><img id="pfPhI" alt="" hidden></label>
+        <input type="file" id="pfPh" accept="image/*" hidden>
+        <div class="pc-id"><h1 id="pfCvN"></h1><p class="pc-q" id="pfCvQ"></p><div class="pc-act"><button type="button" class="pc-lk" id="pfCvD" hidden>Retirer la couverture</button><button type="button" class="pc-lk" id="pfPhD" hidden>Retirer ma photo</button></div></div>
+      </div>
+      <form id="pfF4" class="pc-grid" autocomplete="off">
+        <div class="pc-col">
+          <section class="pc-card"><h3>Ma citation</h3><p class="pc-h">Un mot d’encouragement ou une phrase qui te ressemble.</p><input id="pfMo" maxlength="160" placeholder="Ex. : Ose, la France t’attend."></section>
+          <section class="pc-card"><h3>Parcours</h3><div id="pfSt"></div><button type="button" class="pf-b sec" id="pfStA">Ajouter une étape</button>
+            <details class="ed-li"><summary>Remplir mon parcours depuis LinkedIn</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
+          </section>
+          <section class="pc-card"><h3>Mes conseils pour la nouvelle génération</h3><p class="pc-h">Ce que tu aurais aimé savoir avant de partir.</p><textarea id="pfCo" maxlength="1200" rows="5"></textarea></section>
+        </div>
+        <aside class="pc-col pc-side">
+          <section class="pc-card"><h3>Visibilité</h3><p class="pc-h">Tout est privé tant que tu ne coches pas. L’affichage public des profils ouvrira bientôt.</p>
+            <label class="pf-ck"><input type="checkbox" id="pfVp"> Photo publique</label>
+            <label class="pf-ck"><input type="checkbox" id="pfVm"> Couverture et citation publiques</label>
+            <label class="pf-ck"><input type="checkbox" id="pfVc"> Parcours public</label>
+            <label class="pf-ck"><input type="checkbox" id="pfVn"> Conseils publics</label>
+          </section>
+          <button class="pf-b" type="submit">Enregistrer</button>
+          <div class="pf-msg" id="pfM4" role="status"></div>
+        </aside>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<section class="block view" data-route="mon-temoignage" hidden>
+  <div class="wrap fnp"><div class="mpg pq" id="pq">
+    <div class="pc-gate" data-gate hidden><h2>Mon témoignage</h2><p>Connecte-toi pour partager ton témoignage : ce sont les mêmes questions que l’ancien questionnaire.</p><a class="pf-b" href="#profil">Me connecter</a></div>
+    <div class="pc-main" data-main hidden>
+      <h2>Mon témoignage</h2>
+      <p class="pf-note" id="pfTmN">Réponds aux mêmes questions que l’ancien questionnaire : ton témoignage est publié sur le site pour aider la nouvelle génération.</p>
+      <div id="pfFi" hidden><h3 style="font-size:16px;margin:6px 0 8px">Mes anciennes fiches</h3><div id="pfFiL"></div></div>
+      <form id="pfF5" class="pq-form" novalidate>
+        <div id="tqF"><p class="pf-note">Chargement des questions…</p></div>
+        <button class="pf-b" type="submit" id="pfTsub" hidden>Publier mon témoignage</button>
+        <button class="pf-link dg" type="button" id="pfTdel" hidden>Retirer mon témoignage du site</button>
+        <div class="pf-msg" id="pfM5" role="status"></div>
+      </form>
+    </div>
   </div></div>
 </section>
 <section class="block view" data-route="questions">
@@ -3861,6 +3880,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       $('pfIn').hidden=!!u;
       window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u); if(window.__tsaFavpInit) window.__tsaFavpInit(u);
       $('pfFi').hidden=true;
+      [].forEach.call(document.querySelectorAll('[data-gate]'),function(g){ g.hidden=!!u; }); [].forEach.call(document.querySelectorAll('.pc-main'),function(g){ g.hidden=!u; });
       if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||''; if(window.__tsaFillProfil) window.__tsaFillProfil(u);
         api({action:'fiches'}).then(function(r){
           if(!r.ok||!r.fiches||!r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid)); }).length) return;
@@ -3879,26 +3899,86 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       phOk=!!u.ph; $('pfPhI').hidden=!phOk; $('pfPhD').hidden=!phOk; if(phOk) $('pfPhI').src='/api/moi-photo?v='+u.ph; msg('pfM4','');
       cvOk=!!u.cv; cvV=u.cv||0; $('pfCvD').hidden=!cvOk; $('pfMo').value=u.motto||''; $('pfVm').checked=!!v.cover; me=u; drawCv(); fillTm(u); }
     var cvOk=false, cvV=0, me=null;
-    function drawCv(){ var u=me||{}; $('pfCvI').style.backgroundImage=cvOk?'url(/api/moi-photo?k=cover&v='+cvV+')':''; $('pfCvA').hidden=!phOk; if(phOk) $('pfCvA').src='/api/moi-photo?v='+(u.ph||1); $('pfCvN').textContent=$('pfN').value||u.nom||''; var q=$('pfMo').value||u.motto||''; $('pfCvQ').textContent=q?'« '+q+' »':''; }
+    function drawCv(){ var u=me||{}; $('pfCvI').style.backgroundImage=cvOk?'url(/api/moi-photo?k=cover&v='+cvV+')':''; $('pfCv').classList.toggle('has',cvOk); var nm=$('pfN').value||u.nom||''; $('pfCvN').textContent=nm; $('pcIni').textContent=(nm.trim().charAt(0)||'').toUpperCase(); var q=$('pfMo').value||u.motto||''; $('pfCvQ').textContent=q?'« '+q+' »':'Ajoute une citation ou un mot d’encouragement'; $('pfCvQ').classList.toggle('emp',!q); }
     $('pfMo').addEventListener('input',drawCv); $('pfN').addEventListener('input',drawCv);
     function shrink(file,max,cb,err){ var img=new Image(), url=URL.createObjectURL(file); img.onload=function(){ var k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); var d=c.toDataURL('image/jpeg',0.85); if(d.length>1100000) d=c.toDataURL('image/jpeg',0.7); cb(d); }; img.onerror=function(){ URL.revokeObjectURL(url); err(); }; img.src=url; }
     $('pfCvF').addEventListener('change',function(){ var f=this.files&&this.files[0], inp=this; if(!f) return;
       shrink(f,1600,function(d){ inp.value=''; api({action:'cover',photo:d}).then(function(r){ if(r.ok){ cvOk=true; cvV=r.user.cv; me=r.user; $('pfCvD').hidden=false; drawCv(); msg('pfM4','Couverture enregistrée.','ok'); } else msg('pfM4',r.err||'Photo refusée','er'); }); },function(){ inp.value=''; msg('pfM4','Cette image ne peut pas être lue : essaie un fichier JPG ou PNG.','er'); }); });
     $('pfCvD').addEventListener('click',function(){ api({action:'cover',supprimer:true}).then(function(r){ if(r.ok){ cvOk=false; $('pfCvD').hidden=true; $('pfVm').checked=false; drawCv(); msg('pfM4','Couverture retirée.','ok'); } }); });
-    /* témoignage publié depuis le compte */
-    function stepsText(){ var E=steps.filter(function(e){ return e.k==='f'&&(e.t||e.o); }), P=steps.filter(function(e){ return e.k==='x'&&(e.t||e.o); });
-      function ln(e){ var y=e.a&&e.b&&e.a!==e.b?e.a+'–'+e.b:(e.a||e.b||''); return [y,[e.t,e.o].filter(Boolean).join(', ')].filter(Boolean).join(' · '); }
-      var o=[]; if(E.length){ o.push('Formation'); E.forEach(function(e){ o.push(ln(e)); }); } if(P.length){ o.push('Expériences'); P.forEach(function(e){ o.push(ln(e)); }); }
-      var t=o.join('\n'); while(t.length>600&&P.length>1){ P.shift(); o=[]; if(E.length){ o.push('Formation'); E.forEach(function(e){ o.push(ln(e)); }); } o.push('Expériences'); P.forEach(function(e){ o.push(ln(e)); }); t=o.join('\n'); } return t.slice(0,600); }
-    function fillTm(u){ $('pfTphW').hidden=!u.ph; $('pfTdel').hidden=!u.tid; $('pfTsub').textContent=u.tid?'Mettre à jour mon témoignage':'Publier mon témoignage';
-      if(!$('pfTn').value) $('pfTn').value=u.nom||'';
-      if(u.tid) api({action:'temoignage_get'}).then(function(r){ var t=r.ok&&r.t; if(!t) return; $('pfTn').value=t.n; $('pfTr').value=t.r; $('pfTs').value=t.s; $('pfTv').value=t.v; $('pfTq').value=t.q; $('pfTp').value=t.par; $('pfTd').value=t.dif; $('pfTc').value=t.con; $('pfTph').checked=!!t.photo; $('pfTok').checked=true; });
-      $('pfTmN').textContent=u.tid?'Ton témoignage est publié sur le site. Tu peux le modifier ou le retirer à tout moment.':'Ton témoignage sera publié sur le site pour aider la nouvelle génération. Il remplace l’ancien questionnaire.'; }
-    $('pfTpF').addEventListener('click',function(){ var t=stepsText(); if(!t){ msg('pfM5','Ajoute d’abord des étapes dans « Mon parcours ».','er'); return; } $('pfTp').value=t; msg('pfM5',''); });
-    $('pfF5').addEventListener('submit',function(e){ e.preventDefault();
-      if(!$('pfTok').checked){ msg('pfM5','Coche la case pour accepter la publication.','er'); return; } msg('pfM5','Publication…');
-      api({action:'temoignage',ok:true,n:$('pfTn').value,r:$('pfTr').value,s:$('pfTs').value,v:$('pfTv').value,q:$('pfTq').value,par:$('pfTp').value,dif:$('pfTd').value,con:$('pfTc').value,photo:$('pfTph').checked}).then(function(r){ if(r.ok){ me=r.user; fillTm(r.user); msg('pfM5','C’est publié. Il apparaît sur la page Témoignages dans quelques secondes.','ok'); } else msg('pfM5',r.err||'Erreur','er'); }); });
-    $('pfTdel').addEventListener('click',function(){ if(!confirm('Retirer ton témoignage du site ?')) return; api({action:'temoignage_retirer'}).then(function(r){ if(r.ok){ me=r.user; ['pfTq','pfTp','pfTd','pfTc'].forEach(function(i){ $(i).value=''; }); $('pfTok').checked=false; fillTm(r.user); msg('pfM5','Témoignage retiré.','ok'); } }); });
+    /* témoignage : mêmes questions que le questionnaire Kobo, lues depuis le formulaire */
+    var QD=null, QA={}, QI=null;
+    function qEval(expr,get){
+      expr=String(expr||'').trim(); if(!expr) return true;
+      try{
+        var e=expr.replace(/\$\{([^}]+)\}/g,function(m,n){ return 'g('+JSON.stringify(n)+')'; })
+          .replace(/selected\(/g,'sel(').replace(/string-length\(/g,'sl(').replace(/count-selected\(/g,'cs(')
+          .replace(/\bnot\(/g,'no(').replace(/\band\b/g,'&&').replace(/\bor\b/g,'||').replace(/([^!<>=])=(?!=)/g,'$1==');
+        if(!/^[\w\s"'(),&|!=<>.+\-]*$/.test(e)) return true;
+        return !!(new Function('g','sel','sl','cs','no','return ('+e+')'))(get,function(a,b){ return (' '+(a||'')+' ').indexOf(' '+b+' ')>-1; },function(a){ return String(a||'').length; },function(a){ return String(a||'').split(/\s+/).filter(Boolean).length; },function(a){ return !a; });
+      }catch(x){ return true; }
+    }
+    var SKIP={start:1,end:1,today:1,deviceid:1,calculate:1,hidden:1,image:1,photo:1,audio:1,video:1,file:1,geopoint:1,geotrace:1,geoshape:1,barcode:1,username:1,subscriberid:1,simserial:1,phonenumber:1,end_group:1,end_repeat:1,begin_repeat:1,'begin repeat':1,'end group':1};
+    var HIDE_Q={code_secret:1,email_modif:1};
+    function qBuild(){
+      var f=$('tqF'), H='', stack=[];
+      QD.survey.forEach(function(r){
+        var t=r.t;
+        if(t==='begin_group'||t==='begin group'){ H+='<fieldset class="pq-g" data-rel="'+esc2(r.rel)+'">'+(r.l?'<legend>'+esc2(r.l)+'</legend>':''); stack.push(1); return; }
+        if(t==='end_group'||t==='end group'){ if(stack.pop()) H+='</fieldset>'; return; }
+        if(SKIP[t]||HIDE_Q[r.n]||!r.n&&t!=='note') return;
+        var req=r.r?' <b class="pq-r">*</b>':'', hint=r.h?'<small>'+esc2(r.h)+'</small>':'', n=esc2(r.n), c='';
+        if(t==='note'){ H+='<p class="pq-n" data-rel="'+esc2(r.rel)+'">'+esc2(r.l)+'</p>'; return; }
+        var ch=(QD.lists[r.list]||[]);
+        if(t==='select_one'){
+          if(ch.length<=5) c=ch.map(function(o){ return '<label class="pf-ck pq-o"><input type="radio" name="'+n+'" value="'+esc2(o.n)+'"> '+esc2(o.l)+'</label>'; }).join('');
+          else c='<select name="'+n+'"><option value="">Choisir…</option>'+ch.map(function(o){ return '<option value="'+esc2(o.n)+'">'+esc2(o.l)+'</option>'; }).join('')+'</select>';
+        } else if(t==='select_multiple'){
+          c=ch.map(function(o){ return '<label class="pf-ck pq-o"><input type="checkbox" name="'+n+'" value="'+esc2(o.n)+'"> '+esc2(o.l)+'</label>'; }).join('');
+        } else if(t==='integer'||t==='decimal'){ c='<input type="number" name="'+n+'" inputmode="decimal">'; }
+        else if(t==='date'){ c='<input type="date" name="'+n+'">'; }
+        else if(/multiline/.test(r.ap)||/^(phrase|difficulte|saurais)$/.test(r.n)){ c='<textarea name="'+n+'" rows="4" maxlength="1500"></textarea>'; }
+        else { c='<input name="'+n+'" maxlength="300"'+(/email/.test(r.n)?' type="email"':/tel/.test(r.n)?' type="tel"':'')+'>'; }
+        H+='<div class="pq-q" data-n="'+n+'" data-req="'+(r.r?1:0)+'" data-rel="'+esc2(r.rel)+'"><label class="pq-l">'+esc2(r.l)+req+'</label>'+hint+c+'</div>';
+      });
+      while(stack.pop()) H+='</fieldset>';
+      f.innerHTML=H;
+    }
+    function qGet(n){
+      var els=$('tqF').querySelectorAll('[name="'+n+'"]'); if(!els.length) return '';
+      var el=els[0];
+      if(el.type==='radio'){ var c=$('tqF').querySelector('[name="'+n+'"]:checked'); return c?c.value:''; }
+      if(el.type==='checkbox'){ return [].filter.call(els,function(x){ return x.checked; }).map(function(x){ return x.value; }).join(' '); }
+      return el.value;
+    }
+    function qVis(el){ for(var x=el;x&&x.id!=='tqF';x=x.parentElement){ if(x.getAttribute&&x.hasAttribute('data-rel')&&!qEval(x.getAttribute('data-rel'),qGet)) return false; } return true; }
+    function qRefresh(){ [].forEach.call($('tqF').querySelectorAll('[data-rel]'),function(el){ el.hidden=!qVis(el); }); }
+    function qFill(a){
+      Object.keys(a||{}).forEach(function(k){ var els=$('tqF').querySelectorAll('[name="'+k+'"]'); if(!els.length) return; var v=String(a[k]);
+        [].forEach.call(els,function(el){ if(el.type==='radio') el.checked=(el.value===v); else if(el.type==='checkbox') el.checked=(' '+v+' ').indexOf(' '+el.value+' ')>-1; else el.value=v; }); });
+      qRefresh();
+    }
+    function qLoad(){
+      if(QI) return QI;
+      QI=fetch('/api/questionnaire').then(function(r){ return r.json(); }).then(function(d){
+        if(!d||!d.survey) throw 0; QD=d; qBuild(); $('pfTsub').hidden=false;
+        $('tqF').addEventListener('input',qRefresh); $('tqF').addEventListener('change',qRefresh);
+        return true; }).catch(function(){ QI=null; $('tqF').innerHTML='<p class="pf-note">Le questionnaire est indisponible pour le moment. Réessaie dans quelques minutes.</p>'; return false; });
+      return QI;
+    }
+    function fillTm(u){
+      $('pfTdel').hidden=!u.tid;
+      $('pfTsub').textContent=u.tid?'Mettre à jour mon témoignage':'Publier mon témoignage';
+      $('pfTmN').textContent=u.tid?'Ton témoignage est publié sur le site. Tu peux le modifier ou le retirer à tout moment.':'Réponds aux mêmes questions que l’ancien questionnaire : ton témoignage est publié sur le site pour aider la nouvelle génération.';
+      qLoad().then(function(ok){ if(!ok) return;
+        api({action:'temoignage_get'}).then(function(r){ var a=(r&&r.a)||{}; if(!a.nom) a.nom=u.nom||''; if(!a.email&&!a.email_modif) a.email=u.email; qFill(a); }); });
+    }
+    $('pfF5').addEventListener('submit',function(e){ e.preventDefault(); if(!QD) return;
+      var a={}, bad=null;
+      [].forEach.call($('tqF').querySelectorAll('.pq-q'),function(q){ if(!qVis(q)) return; var n=q.getAttribute('data-n'), v=qGet(n); if(v!=='') a[n]=v; else if(q.getAttribute('data-req')==='1'&&!bad) bad=q; });
+      if(bad){ msg('pfM5','Il manque une réponse obligatoire.','er'); bad.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+      msg('pfM5','Envoi…');
+      api({action:'temoignage',a:a}).then(function(r){ if(r.ok){ me=r.user; fillTm(r.user); msg('pfM5',r.publie?'C’est publié. Il apparaît sur la page Témoignages dans quelques secondes.':'Tes réponses sont enregistrées. Rien n’est publié, comme tu l’as choisi.','ok'); } else msg('pfM5',r.err||'Erreur','er'); }); });
+    $('pfTdel').addEventListener('click',function(){ if(!confirm('Retirer ton témoignage du site ?')) return; api({action:'temoignage_retirer'}).then(function(r){ if(r.ok){ me=r.user; fillTm(r.user); msg('pfM5','Témoignage retiré.','ok'); } }); });
     $('pfSt').addEventListener('input',function(e){ var r=e.target.closest('.pf-st'), f=e.target.getAttribute('data-f'); if(r&&f) steps[+r.getAttribute('data-i')][f]=e.target.value; });
     $('pfSt').addEventListener('change',function(e){ var r=e.target.closest('.pf-st'), f=e.target.getAttribute('data-f'); if(r&&f) steps[+r.getAttribute('data-i')][f]=e.target.value; });
     $('pfSt').addEventListener('click',function(e){ var d=e.target.getAttribute('data-del'); if(d==null) return; steps.splice(+d,1); drawSteps(); });
@@ -3957,8 +4037,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       api({action:'supprimer'}).then(function(r){ if(r.ok){ show(null); msg('pfM1','Compte supprimé.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
     });
     var loaded=false; window.__tsaPfLoaded=function(){ loaded=true; };
-    window.addEventListener('hashchange',function(){ if(/^#profil/.test(location.hash)&&!loaded) load(); });
-    if(/^#profil/.test(location.hash)) load();
+    window.addEventListener('hashchange',function(){ if(/^#(profil|mon-parcours|mon-temoignage)/.test(location.hash)&&!loaded) load(); });
+    if(/^#(profil|mon-parcours|mon-temoignage)/.test(location.hash)) load();
   })();
 
   /* --- menu du bouton profil --- */
@@ -3970,8 +4050,8 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dd.classList.contains('open')){ set(false); b.focus(); } }); })();
 
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs','profil'];
-  var TITLES = {accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs', profil:'Mon profil'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs','profil','mon-parcours','mon-temoignage'];
+  var TITLES = {'mon-parcours':'Mon parcours','mon-temoignage':'Mon témoignage',accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs', profil:'Mon profil'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
@@ -3987,8 +4067,6 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   function showPage(){
     var h = (location.hash || '#accueil').slice(1), sub = '';
     var want = '';
-    if(h.indexOf('profil/') === 0){ sub = h.slice(7); h = 'profil'; }
-    if(h === 'profil'){ var pfe = document.getElementById('pf'); if(['compte','parcours','temoignage','favoris'].indexOf(sub) < 0) sub = 'compte'; if(pfe){ pfe.setAttribute('data-sub', sub); [].forEach.call(document.querySelectorAll('#pfTabs a'), function(a){ if(a.getAttribute('data-s') === sub) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); } }
     if(h === 'entreprises' || h === 'offres/entreprises'){ h = 'offres'; want = 'B'; }
     else if(h === 'offres/candidater'){ h = 'offres'; want = 'A'; }
     if(ROUTES.indexOf(h) < 0) h = 'accueil';
@@ -4932,7 +5010,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function favApi(n,on){ return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'fav',n:n,on:on})}).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); }); }
   function favSet(n,on,note){ return favApi(n,on).then(function(j){
     var m=document.getElementById('pfFavM');
-    if(j.ok){ FAV={}; j.fav.forEach(function(x){ FAV[x]=1; }); pfPaint(j.fav); paint(); if(note&&on) location.hash='#profil/favoris'; if(m&&note) m.textContent=on?'« '+n+' » est ajoutée à tes favoris.':''; }
+    if(j.ok){ FAV={}; j.fav.forEach(function(x){ FAV[x]=1; }); pfPaint(j.fav); paint(); if(note&&on) location.hash='#profil'; if(m&&note) m.textContent=on?'« '+n+' » est ajoutée à tes favoris.':''; }
     else if(m) m.textContent='Impossible pour le moment : '+(j.err||'réessaie dans un instant')+'.';
     return j; }); }
   window.__tsaFavInit=function(u){
