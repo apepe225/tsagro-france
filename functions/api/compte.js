@@ -51,6 +51,20 @@ export async function onRequestPost({ request, env }) {
   const u = await currentUser(env, request);
   if (!u) return J({ ok: false, err: 'non connecté' }, 401);
 
+  if (a === 'fiches') {
+    // les témoignages enregistrés avec l'adresse du compte (lecture à la demande, peu de fiches)
+    const out = []; let cursor;
+    do {
+      const l = await env.TEMOIGNAGES.list({ prefix: 's:', cursor });
+      for (const k of l.keys) {
+        const r = await env.TEMOIGNAGES.get(k.name, 'json');
+        if (r && r._e === u.email) out.push({ id: r.id, n: r.n });
+      }
+      cursor = l.list_complete ? null : l.cursor;
+    } while (cursor);
+    try { const em = JSON.parse(env.EDIT_EMAILS || '{}'); for (const k of Object.keys(em)) if (String(em[k]).trim().toLowerCase() === u.email) out.push({ id: k, n: '' }); } catch (e) {}
+    return J({ ok: true, fiches: out });
+  }
   if (a === 'maj') {
     u.nom = String(b.nom || '').trim().slice(0, 80);
     const t = String(b.tel || '').trim();

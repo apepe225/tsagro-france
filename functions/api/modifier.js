@@ -1,4 +1,5 @@
 import { codeOk, mailCodeOk, sendMailCode } from '../_kobo.js';
+import { currentUser } from '../_session.js';
 
 const FIELDS = { q: 400, dif: 1200, con: 1200 };
 // valeurs de départ des fiches statiques : fournies par le site au moment de la vérification
@@ -25,7 +26,15 @@ export async function onRequestPost({ request, env }) {
     const [u, d] = mail.split('@');
     return J({ ok: true, to: u.slice(0, 2) + '***@' + d });
   }
-  if ((!stat && !rec) || !((await codeOk(env, rec, id, b.code)) || (await mailCodeOk(env, id, b.code)))) return J({ ok: false, err: 'code incorrect' }, 403);
+  // connecté avec l'adresse de la fiche : pas besoin de code
+  let viaSession = false;
+  if (b.session) {
+    const u = await currentUser(env, request);
+    let m = rec && rec._e;
+    if (stat) { try { m = String(JSON.parse(env.EDIT_EMAILS || '{}')[raw] || '').trim().toLowerCase(); } catch (e) { m = ''; } }
+    viaSession = !!(u && m && String(m).toLowerCase() === u.email);
+  }
+  if (!viaSession && ((!stat && !rec) || !((await codeOk(env, rec, id, b.code)) || (await mailCodeOk(env, id, b.code))))) return J({ ok: false, err: 'code incorrect' }, 403);
   const cur = (await env.TEMOIGNAGES.get('o:' + id, 'json')) || {};
   const base = rec || {};
   if (!b.patch) return J({ ok: true, f: { q: cur.q != null ? cur.q : base.q, dif: cur.dif != null ? cur.dif : base.dif, con: cur.con != null ? cur.con : base.con } });

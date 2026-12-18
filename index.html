@@ -1733,6 +1733,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .en-sub{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .en-tb td{vertical-align:top}.en-tb .en-nm{font-size:clamp(16px,1.5vw,19px);font-weight:500;letter-spacing:-.03em}.en-tb tr.sent .en-nm::after{content:" ✓";color:#5a7d00}.en-tb .en-go{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px;white-space:nowrap}.en-tb .en-k{all:unset;cursor:pointer;margin-left:12px;font-size:16px;color:var(--muted)}.en-tb .en-k[aria-pressed=true]{color:#5a7d00}.en-tb td small.en-sub{display:block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}@media (max-width:760px){.en-r{display:block!important;padding:16px 0!important;border-top:1px solid var(--line)}.en-r td{display:block;padding:2px 0!important;border:0!important;font-size:13.5px}.en-r td.en-nm{font-size:18px;margin-bottom:4px}.en-r td[data-l]::before{content:attr(data-l)": ";font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.en-r td:last-child{margin-top:8px}}
 .pf-top{flex:none;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);color:#fff;margin-right:8px}.pf-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}body[data-page="profil"] .pf-top{background:#fff;color:#1d4ed8}
+#pfFiL .bd-edit.pf-b{display:block;width:100%;margin:0 0 8px;padding:13px 20px;font-size:15px;opacity:1;border:1px solid rgba(10,20,50,.2);background:#fff;color:#0b1530}
 .pf [hidden]{display:none!important}.pf{max-width:560px;margin:0 auto;padding:8px 0 40px}.pf h2{margin:0 0 8px}.pf .pf-in{color:#3d5073;margin:0 0 22px}
 .pf-card{background:#fff;border:1px solid rgba(10,20,50,.1);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .pf-card label{font-size:13px;color:#3d5073;display:flex;flex-direction:column;gap:6px}
@@ -2386,6 +2387,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
         <button class="pf-b" type="submit">Enregistrer</button>
       </form>
       <div class="pf-msg" id="pfM2" role="status"></div>
+      <div id="pfFi" hidden><h3 style="font-size:16px;margin:6px 0 8px">Mon témoignage</h3><div id="pfFiL"></div></div>
       <button class="pf-link" type="button" id="pfOutB">Me déconnecter</button>
       <button class="pf-link dg" type="button" id="pfDel">Supprimer mon compte</button>
     </div>
@@ -3761,7 +3763,14 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     function show(u){
       $('pfOut').hidden=!!u; $('pfIn2').hidden=!u;
       $('pfIn').hidden=!!u;
-      if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||''; }
+      window.__tsaUser=!!u;
+      $('pfFi').hidden=true;
+      if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||'';
+        api({action:'fiches'}).then(function(r){
+          if(!r.ok||!r.fiches||!r.fiches.length) return;
+          $('pfFiL').innerHTML=r.fiches.map(function(f){ return '<button type="button" class="pf-b sec bd-edit" data-id="'+String(f.id).replace(/[^\w-]/g,'')+'">Modifier ma fiche'+(f.n?' · '+String(f.n).replace(/[<>&"]/g,''):'')+'</button>'; }).join('');
+          $('pfFi').hidden=false; });
+      }
     }
     function load(){
       fetch('/api/compte',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
@@ -4250,6 +4259,16 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   function close(){ ov.hidden=true; B.innerHTML=''; cur=null; }
   function post(b){ return fetch('/api/modifier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {ok:false,err:'erreur'};}); }); }
   function askCode(id,msg){
+    if(window.__tsaUser && !msg){
+      post({id:id,session:true}).then(function(j){
+        if(j.ok){ cur={id:id,session:true}; var f=j.f||{}; if(typeof id==='string'&&window.__tsaStaticVals){ var sv=window.__tsaStaticVals(id)||{}; ['q','dif','con'].forEach(function(k){ if(f[k]==null) f[k]=sv[k]||''; }); } ov.hidden=false; form(f); }
+        else askCode2(id,msg);
+      });
+      return;
+    }
+    askCode2(id,msg);
+  }
+  function askCode2(id,msg){
     cur={id:id};
     B.innerHTML='<p>Reçois un code à 6 chiffres par e-mail, puis saisis-le ci-dessous. Si tu avais choisi un code secret dans l’ancien questionnaire, il fonctionne toujours.</p><button type="button" class="ed-ml" id="edE">Recevoir un code par e-mail</button><label for="edC">Code</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
     ov.hidden=false; document.getElementById('edC').focus();
@@ -4274,7 +4293,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       img.src=u; };
     document.getElementById('edS').onclick=function(){ var btn=this; btn.disabled=true;
       var patch={q:document.getElementById('edq').value,dif:document.getElementById('edd').value,con:document.getElementById('edn').value}; if(newPhoto) patch.photo=newPhoto;
-      post({id:cur.id,code:cur.code,patch:patch}).then(function(j){
+      post({id:cur.id,code:cur.code,session:!!cur.session,patch:patch}).then(function(j){
         if(j.ok){ B.innerHTML='<p><b>C\'est enregistré.</b> Recharge la page pour voir ta fiche à jour.</p><div class="ed-row"><button class="ed-ok" type="button" id="edX">Fermer</button></div>'; document.getElementById('edX').onclick=function(){ close(); location.reload(); }; }
         else { btn.disabled=false; document.getElementById('edM').textContent='Enregistrement impossible : '+(j.err||'erreur'); } }); };
   }
