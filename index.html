@@ -933,6 +933,15 @@ a.cardx:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(8,30,
 body[data-page]:not([data-page="accueil"]) .hero{padding-bottom:18px}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px}
 
+body:not([data-page="accueil"]) #hFavBox{display:none!important}
+.pgfav-row{display:flex;justify-content:flex-end;margin:0 0 10px}
+.pgfav{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600}
+.pgfav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;color:var(--muted)}
+.pgfav[aria-pressed=true]{border-color:#c98a00;background:#fff8e6}.pgfav[aria-pressed=true] svg{fill:#c98a00;stroke:#c98a00;color:#c98a00}
+.pgfav:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.hall-t{all:unset;cursor:pointer;margin-left:14px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:600;white-space:nowrap}
+#hAll.fold .grid{display:none}
+@media (max-width:760px){#hFavG>a.cardx.pg{grid-column:1/-1}}
 /* cartes d'accueil façon iconly */
 .grid:has(.pg){grid-template-columns:repeat(2,1fr);gap:18px}
 a.cardx.pg{position:relative;overflow:hidden;min-height:260px;padding:30px;border:0;border-radius:30px;isolation:isolate;justify-content:flex-start}
@@ -1846,13 +1855,20 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
   </div>
 </section>
 
+<section class="block" id="hFavBox" hidden>
+  <div class="wrap">
+    <div class="head"><h2>Mes favoris</h2></div>
+    <div class="grid" id="hFavG"></div>
+  </div>
+</section>
+
 <section class="block view" data-route="accueil" id="hStatsBox" hidden>
   <div class="wrap">
     <div class="hstats"><h2>Le réseau TSA en France, en chiffres</h2><div class="hrow" id="hRow"></div><div class="hdom" id="hDom"></div></div>
   </div>
 </section>
 
-<section class="block view" data-route="accueil">
+<section class="block view" data-route="accueil" id="hAll">
   <div class="wrap">
     <div class="head">
       <h2>Neuf pages pour préparer ton départ</h2>
@@ -3773,7 +3789,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
     function show(u){
       $('pfOut').hidden=!!u; $('pfIn2').hidden=!u;
       $('pfIn').hidden=!!u;
-      window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u);
+      window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u); if(window.__tsaFavpInit) window.__tsaFavpInit(u);
       $('pfFi').hidden=true;
       if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||'';
         api({action:'fiches'}).then(function(r){
@@ -4641,6 +4657,53 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 })();
 </script>
 <script>
+/* --- Pages favorites : étoile sur chaque page, rangées à l'accueil (compte obligatoire) --- */
+(function(){
+  var PAGES=['pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs'];
+  var NAME={pourquoi:'Pourquoi la France',projet:'Ton projet',debouches:'Débouchés et salaires',procedure:'Procédure et coût',ecoles:'Les écoles',offres:'Offres et entreprises',financement:'Le financement',temoignages:'Les témoignages',ambassadeurs:'Nos ambassadeurs',questions:'Réponses aux questions'};
+  var FP=[], LOGGED=false, PEND='tsagro_favp_pending';
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
+  function api(b){ return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); }); }
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  /* étoile en haut de chaque page */
+  PAGES.forEach(function(r){
+    var sec=document.querySelector('section.view[data-route="'+r+'"]'), w=sec&&sec.querySelector('.wrap'); if(!w) return;
+    var d=document.createElement('div'); d.className='pgfav-row'; d.innerHTML='<button type="button" class="pgfav" data-r="'+r+'" aria-pressed="false">'+STAR+'<span></span></button>';
+    w.insertBefore(d,w.firstChild);
+  });
+  function paintStars(){ [].forEach.call(document.querySelectorAll('.pgfav'),function(b){ var on=FP.indexOf(b.getAttribute('data-r'))>-1; b.setAttribute('aria-pressed',on); b.lastChild.textContent=on?'Dans mes favoris':'Ajouter aux favoris'; }); }
+  /* tuiles de l'accueil */
+  function tile(r){
+    var a=document.querySelector('#hAll a.cardx.pg[href="#'+r+'"]');
+    if(a){ var c=a.cloneNode(true); return c; }
+    var o=document.createElement('a'); o.className='cardx pg pg-navy'; o.href='#'+r;
+    o.innerHTML='<h3>Offres<span>et entreprises</span></h3><p>Stages, alternances, emplois et candidatures spontanées.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span>'; return o; }
+  function paintHome(){
+    var box=document.getElementById('hFavBox'), g=document.getElementById('hFavG'), all=document.getElementById('hAll'); if(!box||!g) return;
+    g.innerHTML=''; FP.forEach(function(r){ g.appendChild(tile(r)); });
+    box.hidden=!FP.length;
+    var h=all&&all.querySelector('.head'), t=document.getElementById('hAllT');
+    if(FP.length&&h){ if(!t){ t=document.createElement('button'); t.type='button'; t.id='hAllT'; t.className='hall-t'; h.appendChild(t); t.addEventListener('click',function(){ all.classList.toggle('fold'); t.textContent=all.classList.contains('fold')?'Voir toutes les pages':'Replier'; t.setAttribute('aria-expanded',!all.classList.contains('fold')); }); all.classList.add('fold'); t.textContent='Voir toutes les pages'; t.setAttribute('aria-expanded','false'); } }
+    else { if(t) t.remove(); if(all) all.classList.remove('fold'); } }
+  function paint(){ paintStars(); paintHome(); }
+  function set(r,on){ return api({action:'favp',r:r,on:on}).then(function(j){ if(j.ok){ FP=j.favp; paint(); } return j; }); }
+  window.__tsaFavpInit=function(u){
+    LOGGED=!!u; FP=((u&&u.favp)||[]).filter(function(x){ return PAGES.indexOf(x)>-1; }); paint();
+    if(!u) return; var pend=null; try{ pend=sessionStorage.getItem(PEND); sessionStorage.removeItem(PEND); }catch(e){}
+    if(pend&&PAGES.indexOf(pend)>-1&&FP.indexOf(pend)<0) set(pend,true); };
+  function need(r){
+    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="fpT"><h3 id="fpT">Crée ton compte pour tes favoris</h3><p>Tes pages favorites sont rangées sur ton compte et s’affichent en haut de l’accueil. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail. « '+esc(NAME[r])+' » sera ajoutée dès que tu seras connecté(e).</p><div class="ed-row"><button class="ed-no" type="button" id="fpN">Plus tard</button><button class="ed-ok" type="button" id="fpO">Créer mon compte</button></div></div>';
+    document.body.appendChild(ov);
+    function off(){ ov.remove(); document.removeEventListener('keydown',kd); } function kd(e){ if(e.key==='Escape') off(); }
+    document.addEventListener('keydown',kd); ov.addEventListener('click',function(e){ if(e.target===ov) off(); });
+    document.getElementById('fpN').onclick=off;
+    document.getElementById('fpO').onclick=function(){ try{ sessionStorage.setItem(PEND,r); }catch(e){} off(); location.hash='#profil'; };
+    document.getElementById('fpO').focus(); }
+  document.addEventListener('click',function(e){ var b=e.target.closest?e.target.closest('.pgfav'):null; if(!b) return; var r=b.getAttribute('data-r');
+    if(!LOGGED){ need(r); return; } set(r,FP.indexOf(r)<0); });
+  paint();
+  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ if(d&&d.config) window.__tsaFavpInit(d.user); }).catch(function(){});
+})();
 /* Candidatures spontanées : liste des entreprises par région, carte, filtres, modèle de message */
 (function(){
   var box=document.getElementById('enList'); if(!box) return;
@@ -4757,7 +4820,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var b=e.target.closest?e.target.closest('#pfFavL button[data-fv]'):null; if(!b) return; var n=b.getAttribute('data-n');
     if(b.getAttribute('data-fv')==='del'){ favSet(n,false,false); return; }
     location.hash='#entreprises'; setTimeout(function(){ var i=document.getElementById('enQ'); if(i){ i.value=n; i.dispatchEvent(new Event('input',{bubbles:true})); } },250); });
-  fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.config) window.__tsaFavInit(d.user); }).catch(function(){});
+  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ if(d&&d.config) window.__tsaFavInit(d.user); }).catch(function(){});
 
   /* --- fenêtre « Candidater » --- */
   var dlg=document.getElementById('enDlg'), cur=null;

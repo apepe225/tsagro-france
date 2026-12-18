@@ -2,7 +2,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [] });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [] });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -86,6 +86,18 @@ export async function onRequestPost({ request, env }) {
     u.fav = l;
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, fav: l });
+  }
+  if (a === 'favp') {
+    // pages favorites (affichées à l'accueil) : liste blanche des pages du site
+    const PAGES = ['pourquoi', 'projet', 'debouches', 'procedure', 'ecoles', 'offres', 'financement', 'temoignages', 'questions', 'ambassadeurs'];
+    const r = String(b.r || '');
+    if (!PAGES.includes(r)) return J({ ok: false, err: 'page inconnue' }, 400);
+    let l = Array.isArray(u.favp) ? u.favp.filter(x => PAGES.includes(x)) : [];
+    l = l.filter(x => x !== r);
+    if (b.on) l.push(r);
+    u.favp = l;
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, favp: l });
   }
   if (a === 'maj') {
     u.nom = String(b.nom || '').trim().slice(0, 80);
