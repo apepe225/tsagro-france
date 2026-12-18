@@ -1752,6 +1752,13 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .pf-card{background:#fff;border:1px solid rgba(10,20,50,.1);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .pf-card label{font-size:13px;color:#3d5073;display:flex;flex-direction:column;gap:6px}
 .pf-card input{font:inherit;font-size:16px;padding:13px 16px;border:1px solid rgba(10,20,50,.18);border-radius:14px;background:#fff;color:#0b1530}
+.pf-card select,.pf-card textarea{font:inherit;font-size:16px;padding:13px 16px;border:1px solid rgba(10,20,50,.18);border-radius:14px;background:#fff;color:#0b1530}.pf-card textarea{resize:vertical}
+.pf-prof h3{font-size:16px;margin:6px 0 0}.pf-prof h4{font-size:14.5px;margin:10px 0 0;color:#0b1530}
+.pf-ph{display:flex;gap:14px;align-items:center}.pf-ph img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}.pf-ph>div{flex:1;display:flex;flex-direction:column;gap:6px}
+.pf-card label.pf-ck{flex-direction:row;align-items:center;gap:8px;font-size:13.5px;color:#0b1530}.pf-card .pf-ck input{padding:0;width:18px;height:18px}
+.pf-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1px solid rgba(10,20,50,.12);border-radius:16px;margin:0 0 10px}.pf-st select,.pf-st .w{grid-column:1/-1}.pf-st input,.pf-st select{padding:10px 12px;font-size:15px;min-width:0}.pf-st .pf-link{grid-column:1/-1}
+.pf-card input[type=file]{width:100%;box-sizing:border-box;padding:10px;font-size:14px}
+.pf-note{margin:0;font-size:12.5px;line-height:1.45;color:#5a6785}
 .pf-card input[readonly]{background:#f3f5f9;color:#5a6785}
 .pf-b{font:inherit;font-weight:600;font-size:15px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;background:#0b1530;color:#fff}
 .pf-b.sec{background:#fff;color:#0b1530;border:1px solid rgba(10,20,50,.2)}.pf-b[disabled]{opacity:.5;cursor:default}
@@ -2412,13 +2419,29 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
         <button class="pf-b" type="submit">Enregistrer</button>
       </form>
       <div class="pf-msg" id="pfM2" role="status"></div>
+            <form id="pfF4" class="pf-card pf-prof" style="border:0;padding:0">
+        <h3>Mon profil</h3>
+        <div class="pf-ph"><img id="pfPhI" alt="" hidden><div><label>Ma photo<input type="file" id="pfPh" accept="image/*"></label><button type="button" class="pf-link dg" id="pfPhD" hidden>Retirer ma photo</button></div></div>
+        <label class="pf-ck"><input type="checkbox" id="pfVp"> Photo publique</label>
+        <h4>Mon parcours</h4>
+        <div id="pfSt"></div>
+        <button type="button" class="pf-b sec" id="pfStA">Ajouter une étape</button>
+        <details class="ed-li"><summary>Remplir mon parcours depuis LinkedIn</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
+        <label class="pf-ck"><input type="checkbox" id="pfVc"> Parcours public</label>
+        <h4>Mes conseils pour la nouvelle génération</h4>
+        <label>Ce que tu aurais aimé savoir avant de partir<textarea id="pfCo" maxlength="1200" rows="5"></textarea></label>
+        <label class="pf-ck"><input type="checkbox" id="pfVn"> Conseils publics</label>
+        <p class="pf-note">Tout est privé tant que tu ne coches pas « public ». L’affichage public des profils ouvrira bientôt : rien n’est montré aux autres avant.</p>
+        <button class="pf-b" type="submit">Enregistrer mon profil</button>
+        <div class="pf-msg" id="pfM4" role="status"></div>
+      </form>
       <div class="pf-fav" id="pfFav"><h3>Mes entreprises favorites</h3><p class="pf-fe" id="pfFavE">Aucune pour le moment. Ajoute-les avec l’étoile dans la liste des entreprises.</p><ul id="pfFavL"></ul><div class="pf-msg" id="pfFavM" role="status"></div></div>
       <div id="pfFi" hidden><h3 style="font-size:16px;margin:6px 0 8px">Mon témoignage</h3><div id="pfFiL"></div></div>
       <button class="pf-link" type="button" id="pfOutB">Me déconnecter</button>
       <button class="pf-link dg" type="button" id="pfDel">Supprimer mon compte</button>
     </div>
     <div class="pf-priv"><h3>Ce que nous gardons</h3>
-      <p>Ton adresse e-mail, ton nom et ton numéro si tu les ajoutes, et tes entreprises favorites. Rien d'autre, rien n'est vendu ni partagé. Le numéro n'est pas affiché sur le site. Tu peux tout effacer à tout moment avec « Supprimer mon compte ». Le cookie de connexion sert uniquement à te reconnaître et dure 30 jours.</p></div>
+      <p>Ton adresse e-mail, ton nom et ton numéro si tu les ajoutes, tes favoris, et, si tu les remplis, ta photo, ton parcours et tes conseils. Tout reste privé tant que tu ne coches pas « public ». Rien d'autre, rien n'est vendu ni partagé. Le numéro n'est pas affiché sur le site. Tu peux tout effacer à tout moment avec « Supprimer mon compte ». Le cookie de connexion sert uniquement à te reconnaître et dure 30 jours.</p></div>
   </div></div>
 </section>
 <section class="block view" data-route="questions">
@@ -3791,13 +3814,43 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       $('pfIn').hidden=!!u;
       window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u); if(window.__tsaFavpInit) window.__tsaFavpInit(u);
       $('pfFi').hidden=true;
-      if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||'';
+      if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||''; if(window.__tsaFillProfil) window.__tsaFillProfil(u);
         api({action:'fiches'}).then(function(r){
           if(!r.ok||!r.fiches||!r.fiches.length) return;
           $('pfFiL').innerHTML=r.fiches.map(function(f){ return '<button type="button" class="pf-b sec bd-edit" data-id="'+String(f.id).replace(/[^\w-]/g,'')+'">Modifier ma fiche'+(f.n?' · '+String(f.n).replace(/[<>&"]/g,''):'')+'</button>'; }).join('');
           $('pfFi').hidden=false; });
       }
     }
+
+    /* profil : photo, parcours en étapes, conseils, public / privé */
+    var steps=[], phOk=false;
+    function yr(x){ var m=/(19|20)\d{2}/.exec(x||''); return m?m[0]:''; }
+    function esc2(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function drawSteps(){ $('pfSt').innerHTML=steps.map(function(e,i){ return '<div class="pf-st" data-i="'+i+'"><select data-f="k" aria-label="Type"><option value="f"'+(e.k==='f'?' selected':'')+'>Formation</option><option value="x"'+(e.k==='x'?' selected':'')+'>Expérience</option></select><input data-f="a" placeholder="Début (année)" maxlength="9" value="'+esc2(e.a)+'" aria-label="Début"><input data-f="b" placeholder="Fin (année)" maxlength="9" value="'+esc2(e.b)+'" aria-label="Fin"><input class="w" data-f="t" placeholder="Diplôme ou poste" maxlength="120" value="'+esc2(e.t)+'" aria-label="Diplôme ou poste"><input class="w" data-f="o" placeholder="École ou entreprise, ville" maxlength="120" value="'+esc2(e.o)+'" aria-label="École ou entreprise"><button type="button" class="pf-link dg" data-del="'+i+'">Retirer cette étape</button></div>'; }).join(''); }
+    function fillProfil(u){ steps=(u.par||[]).map(function(e){ return {k:e.k,a:e.a,b:e.b,t:e.t,o:e.o}; }); drawSteps();
+      $('pfCo').value=u.conseil||''; var v=u.vis||{}; $('pfVp').checked=!!v.photo; $('pfVc').checked=!!v.parcours; $('pfVn').checked=!!v.conseil;
+      phOk=!!u.ph; $('pfPhI').hidden=!phOk; $('pfPhD').hidden=!phOk; if(phOk) $('pfPhI').src='/api/moi-photo?v='+u.ph; msg('pfM4',''); }
+    $('pfSt').addEventListener('input',function(e){ var r=e.target.closest('.pf-st'), f=e.target.getAttribute('data-f'); if(r&&f) steps[+r.getAttribute('data-i')][f]=e.target.value; });
+    $('pfSt').addEventListener('change',function(e){ var r=e.target.closest('.pf-st'), f=e.target.getAttribute('data-f'); if(r&&f) steps[+r.getAttribute('data-i')][f]=e.target.value; });
+    $('pfSt').addEventListener('click',function(e){ var d=e.target.getAttribute('data-del'); if(d==null) return; steps.splice(+d,1); drawSteps(); });
+    $('pfStA').addEventListener('click',function(){ if(steps.length>=12){ msg('pfM4','12 étapes au maximum.','er'); return; } steps.push({k:'f',a:'',b:'',t:'',o:''}); drawSteps(); var l=$('pfSt').querySelector('.pf-st:last-child .w'); if(l) l.focus(); });
+    $('pfLi').addEventListener('change',function(){ var fl=this.files; msg('pfLm','Lecture…');
+      if(!window.__tsaLiRows){ msg('pfLm','Import indisponible pour le moment.','er'); return; }
+      window.__tsaLiRows(fl).then(function(t){ var add=[]; (t.edu||[]).forEach(function(o){ add.push({k:'f',a:yr(o['start date']),b:yr(o['end date']),t:o['degree name']||'',o:o['school name']||''}); }); (t.pos||[]).forEach(function(o){ add.push({k:'x',a:yr(o['started on']),b:o['finished on']?yr(o['finished on']):'auj.',t:o['title']||'',o:o['company name']||''}); });
+        add=add.filter(function(n){ return (n.t||n.o)&&!steps.some(function(e){ return e.t===n.t&&e.o===n.o; }); });
+        if(!add.length){ msg('pfLm','Je n’ai trouvé aucune étape nouvelle dans ce fichier. Vérifie que c’est bien l’archive LinkedIn (ou ses fichiers Education.csv et Positions.csv).','er'); return; }
+        steps=steps.concat(add).slice(0,12); steps.sort(function(x,y){ return String(x.a).localeCompare(String(y.a)); }); drawSteps(); msg('pfLm',add.length+' étape'+(add.length>1?'s':'')+' ajoutée'+(add.length>1?'s':'')+' : relis, corrige, puis enregistre.','ok'); })
+      .catch(function(){ msg('pfLm','Lecture impossible. Ouvre le .zip sur ton ordinateur et dépose directement Education.csv et Positions.csv.','er'); }); });
+    $('pfF4').addEventListener('submit',function(e){ e.preventDefault(); msg('pfM4','Enregistrement…');
+      api({action:'profil',par:steps,conseil:$('pfCo').value,vis:{photo:$('pfVp').checked,parcours:$('pfVc').checked,conseil:$('pfVn').checked}}).then(function(r){ if(r.ok){ fillProfil(r.user); msg('pfM4','Enregistré.','ok'); } else msg('pfM4',r.err||'Erreur','er'); }); });
+    $('pfPh').addEventListener('change',function(){ var fl=this.files&&this.files[0], inp=this; if(!fl) return; msg('pfM4','');
+      var img=new Image(), u=URL.createObjectURL(fl);
+      img.onload=function(){ var k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
+        var d=c.toDataURL('image/jpeg',0.85); if(d.length>900000) d=c.toDataURL('image/jpeg',0.7); inp.value='';
+        api({action:'photo',photo:d}).then(function(r){ if(r.ok){ phOk=true; $('pfPhI').src='/api/moi-photo?v='+r.user.ph; $('pfPhI').hidden=false; $('pfPhD').hidden=false; msg('pfM4','Photo enregistrée.','ok'); } else msg('pfM4',r.err||'Photo refusée','er'); }); };
+      img.onerror=function(){ URL.revokeObjectURL(u); inp.value=''; msg('pfM4','Cette image ne peut pas être lue : essaie un fichier JPG ou PNG.','er'); }; img.src=u; });
+    $('pfPhD').addEventListener('click',function(){ api({action:'photo',supprimer:true}).then(function(r){ if(r.ok){ phOk=false; $('pfPhI').hidden=true; $('pfPhD').hidden=true; $('pfVp').checked=false; msg('pfM4','Photo retirée.','ok'); } }); });
+    window.__tsaFillProfil=fillProfil;
     function load(){
       fetch('/api/compte',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
         if(!d.config){ $('pfOut').hidden=false; $('pfIn2').hidden=true; $('pfF1').hidden=true; msg('pfM1','La connexion sera bientôt disponible.'); return; }
@@ -4339,11 +4392,13 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
       var st=lh+30+dv.getUint16(lh+26,true)+dv.getUint16(lh+28,true), data=u8.subarray(st,st+cs);
       (function(nm,m,d){ jobs.push((m===0?Promise.resolve(d):(window.DecompressionStream?inflate(d):Promise.reject(new Error('nostream')))).then(function(b){ found[nm]=new TextDecoder().decode(b); })); })(name,meth,data); }
     return Promise.all(jobs).then(function(){ return found; }); }
-  function liRead(files){ var fl=[].slice.call(files||[]), got={};
+  function liTables(files){ var fl=[].slice.call(files||[]), got={};
     return Promise.all(fl.map(function(f){ var nm=f.name.toLowerCase();
       if(/\.zip$/.test(nm)) return f.arrayBuffer().then(unzip).then(function(m){ for(var k in m) got[k]=m[k]; });
       if(nm==='education.csv'||nm==='positions.csv') return f.text().then(function(t){ got[nm]=t; });
-      return null; })).then(function(){ return build(table(got['education.csv']||'','school name'),table(got['positions.csv']||'','company name')); }); }
+      return null; })).then(function(){ return {edu:table(got['education.csv']||'','school name'),pos:table(got['positions.csv']||'','company name')}; }); }
+  function liRead(files){ return liTables(files).then(function(t){ return build(t.edu,t.pos); }); }
+  window.__tsaLiRows=liTables;
   function form(f){
     B.innerHTML='<p>Corrige ce que tu veux, puis enregistre. Le changement apparaît sur le site en quelques secondes.</p><label for="edq">Ma phrase</label><textarea id="edq" maxlength="400">'+e(f.q)+'</textarea><label for="edr">Mon parcours</label><textarea id="edr" maxlength="600" placeholder="Ex. : TSA à l’INP-HB, puis Master en agronomie à Montpellier">'+e(f.par)+'</textarea><details class="ed-li"><summary>Remplir mon parcours depuis LinkedIn</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : ton parcours se remplit, tu le relis et tu le corriges.</li></ol><input type="file" id="edli" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : seul le texte du parcours est enregistré, et seulement quand tu cliques sur Enregistrer.</small><div class="ed-msg" id="edLm"></div></details><label for="edd">Difficulté rencontrée</label><textarea id="edd" maxlength="1200">'+e(f.dif)+'</textarea><label for="edn">Mon conseil</label><textarea id="edn" maxlength="1200">'+e(f.con)+'</textarea>'+(typeof cur.id==='number'?'<label for="edp">Ma photo (facultatif)</label><input type="file" id="edp" accept="image/*"><div class="ed-pv" id="edPv"></div>':'')+'<div class="ed-msg" id="edM"></div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edS">Enregistrer</button></div>';
     document.getElementById('edX').onclick=close;

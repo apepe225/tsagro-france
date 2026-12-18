@@ -2,7 +2,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [] });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0 });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -99,6 +99,26 @@ export async function onRequestPost({ request, env }) {
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, favp: l });
   }
+  if (a === 'profil') {
+    // parcours en étapes, conseils, et ce qui est public (tout est privé par défaut)
+    const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+    u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 12).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120) })).filter(e => e.t || e.o);
+    u.conseil = String(b.conseil || '').trim().slice(0, 1200);
+    const v = b.vis || {};
+    u.vis = { photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true };
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
+  if (a === 'photo') {
+    if (b.supprimer) { await env.TEMOIGNAGES.delete('up:' + u.email); u.ph = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); return J({ ok: true, user: pub(u) }); }
+    const m = /^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/.exec(String(b.photo || ''));
+    let bin = null; try { bin = m && Uint8Array.from(atob(m[1]), c => c.charCodeAt(0)); } catch (e) {}
+    if (!bin || bin.length > 700000 || bin[0] !== 0xFF || bin[1] !== 0xD8 || bin[2] !== 0xFF) return J({ ok: false, err: 'photo invalide' }, 400);
+    await env.TEMOIGNAGES.put('up:' + u.email, bin);
+    u.ph = Date.now();
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
   if (a === 'maj') {
     u.nom = String(b.nom || '').trim().slice(0, 80);
     const t = String(b.tel || '').trim();
@@ -109,6 +129,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (a === 'supprimer') {
     await env.TEMOIGNAGES.delete('u:' + u.email);
+    await env.TEMOIGNAGES.delete('up:' + u.email);
     return J({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
   }
   return J({ ok: false, err: 'action inconnue' }, 400);
