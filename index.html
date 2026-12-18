@@ -1802,7 +1802,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 #enMap .rg{stroke:#fff;stroke-width:1.4;stroke-linejoin:round;cursor:pointer;transition:filter .2s,stroke .2s}
 #enMap .rg:hover,#enMap .rg.on{filter:brightness(.82);stroke:#0a1430;stroke-width:2}
 @media (max-width:560px){.en-grid{grid-template-columns:1fr}.en-dlg{border-radius:20px}.en-df{padding:22px 16px 18px}}
-.pf-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#fff;color:#0b1530;border-radius:16px;box-shadow:0 18px 50px rgba(10,20,50,.28);padding:8px;z-index:60;display:none}
+.pf-menu{position:fixed;right:12px;top:76px;min-width:200px;background:#fff;color:#0b1530;border-radius:16px;box-shadow:0 18px 50px rgba(10,20,50,.28);padding:8px;z-index:60;display:none}
 .pf-menu a{display:block;padding:11px 14px;border-radius:10px;font-size:14.5px;font-weight:500;text-decoration:none;color:#0b1530;font-family:inherit;text-transform:none;letter-spacing:0;white-space:nowrap;opacity:1}.pf-menu a:hover,.pf-menu a:focus-visible{background:#eef3fb}
 .pf-dd.open .pf-menu{display:block}@media (hover:hover){.pf-dd:hover .pf-menu{display:block}}
 .pf-dd:before{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:12px}
@@ -1860,7 +1860,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
       <a href="#ambassadeurs">Ambassadeurs</a>
       <a href="#questions">Réponses</a>
     </nav>
-    <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace" title="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a role="menuitem" href="#profil">Mon compte</a><a role="menuitem" href="#mon-parcours">Mon parcours</a><a role="menuitem" href="#mon-temoignage">Mon témoignage</a></div></div>
+    <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a role="menuitem" href="#profil">Mon compte</a><a role="menuitem" href="#mon-parcours">Mon parcours</a><a role="menuitem" href="#mon-temoignage">Mon témoignage</a></div></div>
     <a class="btn lime" href="#procedure">Mon budget <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></i></a>
   </div>
 
@@ -4095,7 +4095,10 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 
   /* --- menu du bouton profil --- */
   (function(){ var dd=document.getElementById('pfDd'), b=document.getElementById('pfDdB'); if(!dd||!b) return;
-    function set(o){ dd.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }
+    var mn=dd.querySelector('.pf-menu');
+    function place(){ var r=b.getBoundingClientRect(); mn.style.top=(r.bottom+8)+'px'; mn.style.right=Math.max(8,window.innerWidth-r.right)+'px'; }
+    dd.addEventListener('mouseenter',place); dd.addEventListener('focusin',place); window.addEventListener('scroll',function(){ if(dd.classList.contains('open')) place(); },{passive:true});
+    function set(o){ if(o) place(); dd.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }
     b.addEventListener('click',function(e){ e.stopPropagation(); set(!dd.classList.contains('open')); });
     dd.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
     document.addEventListener('click',function(e){ if(!dd.contains(e.target)) set(false); });
