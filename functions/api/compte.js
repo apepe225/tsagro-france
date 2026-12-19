@@ -106,7 +106,7 @@ export async function onRequestPost({ request, env }) {
     u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 24).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120), v: cut(e && e.v, 60), p: cut(e && e.p, 60), c: cut(e && e.c, 30) })).filter(e => e.t || e.o);
     u.conseil = String(b.conseil || '').trim().slice(0, 1200);
     u.motto = cut(b.motto, 160);
-    { const r = b.arr && typeof b.arr === 'object' ? b.arr : {}; u.arr = { an: cut(r.an, 4).replace(/[^0-9]/g, ''), vi: cut(r.vi, 60), lg: cut(r.lg, 120), cf: cut(r.cf, 120), tp: cut(r.tp, 400) }; }
+    { const r = b.arr && typeof b.arr === 'object' ? b.arr : {}; u.arr = { an: cut(r.an, 4).replace(/[^0-9]/g, ''), vi: cut(r.vi, 60), lg: cut(r.lg, 120), cf: cut(r.cf, 120), tp: cut(r.tp, 400), rg: ['Île-de-France','Centre-Val de Loire','Bourgogne-Franche-Comté','Normandie','Hauts-de-France','Grand Est','Pays de la Loire','Bretagne','Nouvelle-Aquitaine','Occitanie','Auvergne-Rhône-Alpes',"Provence-Alpes-Côte d'Azur",'Corse'].includes(r.rg) ? r.rg : '' }; }
     u.titre = cut(b.titre, 120);
     u.resume = String(b.resume || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, 1000);
     // entreprises nouvelles : ajoutées à la liste commune (noms seulement), pour les suggérer aux suivants
