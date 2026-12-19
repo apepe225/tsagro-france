@@ -3,7 +3,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0 });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0 });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -106,6 +106,7 @@ export async function onRequestPost({ request, env }) {
     u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 24).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120), v: cut(e && e.v, 60), p: cut(e && e.p, 60) })).filter(e => e.t || e.o);
     u.conseil = String(b.conseil || '').trim().slice(0, 1200);
     u.motto = cut(b.motto, 160);
+    { const r = b.arr && typeof b.arr === 'object' ? b.arr : {}; u.arr = { an: cut(r.an, 4).replace(/[^0-9]/g, ''), vi: cut(r.vi, 60), lg: cut(r.lg, 120), cf: cut(r.cf, 120), tp: cut(r.tp, 400) }; }
     u.titre = cut(b.titre, 120);
     u.resume = String(b.resume || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, 1000);
     // entreprises nouvelles : ajoutées à la liste commune (noms seulement), pour les suggérer aux suivants
@@ -120,7 +121,7 @@ export async function onRequestPost({ request, env }) {
       }
     } catch (x) {}
     const v = b.vis || {};
-    u.vis = { photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true };
+    u.vis = { photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, user: pub(u) });
   }
