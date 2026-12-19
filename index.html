@@ -2094,6 +2094,14 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .an-st{padding:8px 0;border-top:1px solid rgba(10,20,50,.07)}.an-st:first-of-type{border-top:0}.an-st b{display:block;font-size:14.5px;color:#0b1530}.an-st span{display:block;font-size:13.5px;color:#46506a}.an-st small{margin:2px 0 0}
 .an-pa{margin-top:22px;display:flex;justify-content:flex-end}.an-w2{border:0;border-radius:12px;padding:13px 24px;background:linear-gradient(160deg,#d6f64f,#b9e82a);color:#25330a;font:600 14.5px var(--font);cursor:pointer}
 .an-ld{padding:30px 0;text-align:center;color:#5a6785}
+
+/* --- accueil : titre et bascule sur une ligne, fonds pastel --- */
+.hall-h{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}.hall-h h2{margin:0;font-size:clamp(28px,3.6vw,44px);flex:1 1 auto;min-width:0}.hall-h #hSw{order:2;flex:none}.head.hall-h{justify-content:space-between}.hall-h h2{font-size:clamp(26px,3vw,40px)!important}@media(min-width:700px){.head.hall-h{flex-wrap:nowrap}}
+#hSw.seg{background:#dcefe2!important;border-color:rgba(60,120,80,.12)!important}
+.tools:has(#ofQ){display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:5px;border-radius:16px;background:#dcefe2;border:1px solid rgba(60,120,80,.12)}
+.tools:has(#ofQ) #ofQ{flex:0 1 560px;min-width:0;width:560px;max-width:100%;border:0!important;border-radius:12px!important;height:46px;padding:0 18px}
+.tools:has(#ofQ) .of-prop{border:0!important;border-radius:12px!important;height:46px;padding:0 20px;white-space:nowrap}
+@media(max-width:700px){.tools:has(#ofQ){flex-wrap:wrap;width:100%}.tools:has(#ofQ) #ofQ{flex:1 1 100%;width:100%}.tools:has(#ofQ) .of-prop{flex:1 1 100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -2163,7 +2171,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 <section class="block view" data-route="accueil" id="hAll">
   <div class="wrap">
     <div class="head hall-h"><div class="fchips seg" id="hSw" hidden role="tablist" aria-label="Pages ou favoris"><button type="button" data-m="pages" class="on" role="tab">Les 9 pages</button><button type="button" data-m="fav" role="tab"><span class="hh">♥</span>Mes favoris</button></div>
-      <h2 id="hAllH">Neuf pages pour préparer ton départ</h2>
+      <h2 id="hAllH">9 pages pour préparer ton départ</h2>
     </div>
     <div class="grid" id="hFavG" hidden></div>
     <div class="grid" id="hPagesG">
@@ -5627,7 +5635,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     applyHM(); }
   function applyHM(){
     var g=document.getElementById('hFavG'), pg=document.getElementById('hPagesG'), sw=document.getElementById('hSw'), hh=document.getElementById('hAllH');
-    var f=HM==='fav'&&FP.length; g.hidden=!f; pg.hidden=!!f; hh.textContent=f?'Mes pages favorites':'Neuf pages pour préparer ton départ';
+    var f=HM==='fav'&&FP.length; g.hidden=!f; pg.hidden=!!f; hh.textContent=f?'Mes pages favorites':'9 pages pour préparer ton départ';
     [].forEach.call(sw.querySelectorAll('button'),function(b){ b.classList.toggle('on',(b.getAttribute('data-m')==='fav')===!!f); }); }
   document.addEventListener('click',function(e){ var b=e.target.closest?e.target.closest('#hSw button'):null; if(!b) return; HM=b.getAttribute('data-m'); HMSET=true; applyHM(); });
   window.__tsaHomeFav=function(){ if(FP.length){ HM='fav'; HMSET=true; applyHM(); } };
