@@ -1912,7 +1912,14 @@ input[type=file]::file-selector-button{margin-right:12px;padding:8px 16px;border
 /* --- gros titres : DM Sans, couleurs d'origine, sans petit texte au-dessus --- */
 h1,h2,.hero h1,.hv h1,.fn-hl h2,.head h2,section[data-route] .fn-hl h2{font-family:"DM Sans",system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.05em!important;text-transform:none!important}
 .hero h1{line-height:1}.fn-hl h2{line-height:1.06;font-size:clamp(40px,5.4vw,72px)!important}.head h2{font-size:clamp(34px,4.6vw,58px)!important}
-.fn-eb,.head>.label{display:none!important}
+.fn-eb,.label:not([style]),.eyebrow{display:none!important}
+.statement{font-family:"DM Sans",system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.045em!important}
+.hv h1{font-family:"DM Sans",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.04em!important;text-transform:none!important}
+/* mot d'accent : dégradé de la couleur actuelle vers une teinte plus sombre */
+h1 em,h2 em,.fn-hl h2 em,.head h2 em{font-weight:500!important}
+h1 em,h2 em,h3 em,.fn-hl h2 em,.head h2 em,.fn-sec h3 em,.fnd-h h3 em{font-style:normal!important;color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(95deg,var(--blue) 0%,#0a2a86 100%);-webkit-background-clip:text;background-clip:text;padding-right:.04em}
+h1 em.g,h2 em.g,.fn-hl h2 em.g{background:linear-gradient(95deg,#7da22b 0%,#3d5c0f 100%);-webkit-background-clip:text;background-clip:text}
+h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#9a9ea5 0%,#444a56 100%);-webkit-background-clip:text;background-clip:text}
 </style>
 </head>
 <body>
