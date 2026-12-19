@@ -15,6 +15,23 @@ export async function onRequestGet({ request, env }) {
     }
     return new Response('', { status: 404 });
   }
+  const pid = url.searchParams.get('id');
+  if (pid) {
+    for (const e of ix) if ((await hex(e)).slice(0, 20) === pid) {
+      const u = await env.TEMOIGNAGES.get('u:' + e, 'json');
+      if (!u || !(u.vis || {}).contact || !u.nom) break;
+      const v = u.vis || {}, t = u.tags || {}, par = u.par || [], f = par.find(p => p.k === 'f' && p.o), x = par.find(p => p.k === 'x' && (p.t || p.o)), ar = u.arr || {};
+      return J({ ok: true, p: {
+        id: pid, nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), resume: u.resume || '', motto: u.motto || '',
+        ville: ar.vi || '', rg: ar.rg || '', ecole: f ? f.o : '', ph: v.photo && u.ph ? u.ph : 0,
+        tags: { sk: t.sk || [], dm: t.dm || [], lg: t.lg || [] },
+        par: v.parcours ? par.map(({ k, a, b, t, o, v: vi, p: pa, c }) => ({ k, a, b, t, o, v: vi, p: pa, c })) : [],
+        conseil: v.conseil ? (u.conseil || '') : '',
+        arr: v.arrivee ? { an: ar.an || '', vi: ar.vi || '', cf: ar.cf || '', lg: ar.lg || '' } : null
+      } });
+    }
+    return J({ ok: false }, 404);
+  }
   const out = [];
   for (let i = 0; i < ix.length; i += 25) {
     const lot = await Promise.all(ix.slice(i, i + 25).map(async e => [e, await env.TEMOIGNAGES.get('u:' + e, 'json')]));
