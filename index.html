@@ -63,7 +63,7 @@
 <title>TSAGRO France</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=DM+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=DM+Sans:wght@400..700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: inset blue sky hero with a curved deck of 3D cards, then a bento about block, service-style cards, a pricing-style cost block with one lime card, and a portrait carousel. Single light theme by choice. */
 :root{
@@ -1908,6 +1908,12 @@ input[type=file]::file-selector-button{margin-right:12px;padding:8px 16px;border
 @media (min-width:761px){section[data-route="accueil"] .grid>a.cardx.pg:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:760px){.ec-r td.ec-c6:empty{display:none}}
 @media (max-width:860px){.dm{min-height:300px!important}#dmGrid .dm .tl span{font-size:13px;line-height:1.15;max-width:calc(100% - 42px)}}
+
+/* --- gros titres : DM Serif Display, mot d'accent en dégradé, sans petit texte au-dessus --- */
+h1,h2,.hero h1,.hv h1,.fn-hl h2,.head h2,section[data-route] .fn-hl h2{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;letter-spacing:-.02em!important;text-transform:none!important}
+.hero h1{line-height:1.02}.fn-hl h2{line-height:1.04;font-size:clamp(40px,5.6vw,76px)!important}.head h2{font-size:clamp(34px,4.6vw,62px)!important}
+h1 em,h2 em,.fn-hl h2 em,.fn-hl h2 em.g,.fn-hl h2 em.k,.head h2 em,section[data-route] .fn-hl h2 em{font-style:normal!important;font-weight:inherit!important;color:transparent!important;background:linear-gradient(95deg,#1650d6 0%,#2f8cff 55%,#58c7e8 100%);-webkit-background-clip:text;background-clip:text;padding-right:.06em}
+.fn-eb,.head>.label{display:none!important}
 </style>
 </head>
 <body>
