@@ -2074,6 +2074,22 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 #pfOut:not([hidden]){background:linear-gradient(180deg,#d6f3fb 0,#fff 150px);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:92px 24px 28px;box-shadow:0 30px 70px rgba(30,70,120,.18);position:relative;animation:pfPop .7s cubic-bezier(.2,.8,.2,1) both;text-align:left}
 #pfOut:not([hidden])::before{content:"";position:absolute;top:22px;left:50%;margin-left:-26px;width:52px;height:52px;border-radius:16px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1530' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3'/></svg>") center/24px no-repeat;box-shadow:0 8px 20px rgba(30,70,120,.15)}
 .pc-gate:not([hidden]){animation:pfPop .6s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 24px 60px rgba(30,70,120,.14);border-radius:28px;background:linear-gradient(180deg,#e3f6fc 0,#fff 120px);padding-top:40px}
+
+/* --- liquid glass partagé + retouches du 19/12 --- */
+.an-s,.an-sel,.of-prop,.tools input[type=search],.tools select,.an-fx{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(206,224,255,.32) 55%,rgba(226,247,150,.26))!important;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(47,86,232,.10),0 10px 28px -14px rgba(30,70,160,.30)!important}
+input[type=search]:not(.seg-q):not(.ec-mq):not(#anQ){background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(206,224,255,.32) 55%,rgba(226,247,150,.26))!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(47,86,232,.10),0 10px 28px -14px rgba(30,70,160,.30)!important}
+.an-sel{background-color:transparent!important}
+.an-fb{margin:0 0 26px}
+.an-fb .an-cnt{margin:0 6px 0 0;font:500 clamp(24px,2.6vw,32px) var(--font);white-space:nowrap}.an-fb .an-cnt b{color:#8cc10f}
+.an-fb .an-add{margin-left:auto;background:linear-gradient(160deg,#d6f64f,#b9e82a);color:#25330a;border:1px solid rgba(150,200,20,.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 8px 20px -10px rgba(110,160,10,.55);height:48px;display:inline-flex;align-items:center;padding:0 22px}.an-fb .an-add:hover{background:linear-gradient(160deg,#dcf85f,#c2ee3c)}
+.an-s{flex:1 1 180px;max-width:280px}.an-fb .an-sel{flex:0 1 175px;min-width:0;max-width:175px}.an-fb{flex-wrap:nowrap}@media(max-width:1100px){.an-fb{flex-wrap:wrap}.an-fb .an-sel{flex:1 1 150px;max-width:none}.an-fb .an-add{margin-left:0}}
+.an-c{background:#e3f1e7}.an-dot{border-color:#e3f1e7}
+.tools .of-prop{margin-left:0}.tools:has(#ofQ){display:flex;gap:10px;align-items:center;flex-wrap:nowrap}.tools:has(#ofQ) #ofQ{flex:0 1 460px;min-width:0}
+#ofList td.ec-c3 .badge{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:inherit!important;font:inherit!important;text-transform:none!important;letter-spacing:0!important}
+#ofList .ec-sp span{background:none!important;padding:0!important;border-radius:0!important;color:inherit!important;font-size:inherit!important;font-weight:inherit!important}
+.seg-bar,#hSw.seg,#pcTabs.seg,#anTabs.seg{background:linear-gradient(135deg,rgba(255,255,255,.50),rgba(186,212,255,.30) 55%,rgba(226,247,150,.22))!important;-webkit-backdrop-filter:blur(26px) saturate(2.1) brightness(1.04)!important;backdrop-filter:blur(26px) saturate(2.1) brightness(1.04)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.98),inset 0 -2px 4px rgba(47,86,232,.12),inset 0 0 18px rgba(255,255,255,.35),0 14px 34px -14px rgba(30,70,160,.38)!important}
+.seg .seg-th{background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(236,252,170,.55))!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 2px 0 #fff,inset 0 -2px 5px rgba(130,180,20,.20),0 8px 18px -8px rgba(90,140,10,.50)!important}
+.of-prop{border-radius:12px!important}
 </style>
 </head>
 <body>
@@ -2584,12 +2600,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <div class="fx" id="fnAnchor">
       <div class="fx-top">
         <div>
-          <span class="fx-chip"><i></i>Nos aides</span>
           <h3>Bourses, repas, logement :<br><em>onze aides à connaître</em></h3>
-        </div>
-        <div class="fx-r">
-          <p>Trois familles d'aides, du dossier à Abidjan jusqu'au repas à 1 € en France. Choisis une famille, puis ouvre l'aide qui t'intéresse.</p>
-          <button type="button" class="fx-btn" id="fnGo">Explorer les aides</button>
         </div>
       </div>
       <div class="fx-row" id="fxRow"></div>
@@ -2821,13 +2832,15 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <aside class="mappanel" id="anPanel" aria-live="polite"></aside>
     </div>
     <div class="an-fb" role="search">
+      <h3 class="an-cnt"><b id="anN2">0</b> <span id="anN3">personne</span></h3><span id="anC" hidden></span>
       <label class="an-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="anQ" placeholder="Rechercher…" aria-label="Rechercher dans l'annuaire" autocomplete="off"></label>
       <select class="an-sel" id="anFe" aria-label="École"><option value="">École</option></select>
       <select class="an-sel" id="anFd" aria-label="Domaine"><option value="">Domaine</option></select>
       <select class="an-sel" id="anFr" aria-label="Région"><option value="">Région</option></select>
       <button type="button" class="an-fx" id="anFx" hidden>Réinitialiser</button>
+      <a class="an-add" href="#mon-parcours">Compléter mon profil</a>
     </div>
-    <div class="an-top"><h3 class="an-cnt"><b id="anN2">0</b> <span id="anN3">personne</span></h3><span class="fc2" id="anC" aria-live="polite" hidden></span><a class="an-add" href="#mon-parcours">Compléter mon profil</a></div>
+    
     <div class="an-g" id="anG"></div>
   </div>
 </section>
@@ -5117,7 +5130,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     if(scroll) panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
   function pick(c,scroll){ closePanel(); setCat(c<0?0:c); if(scroll) car.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
-  document.getElementById('fnGo').addEventListener('click',function(){ row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
+
   row.addEventListener('click',function(e){
     var a=e.target.closest('[data-n]'); if(a){ show(+a.getAttribute('data-n'),true); return; }
     var k=e.target.closest('.fx-card'); if(k) setCat(+k.getAttribute('data-c'));
@@ -5336,7 +5349,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     if(window.__ofMapSync) window.__ofMapSync();
     var vis=out.slice(0,SHOWN);
     rows.innerHTML=out.length?vis.map(function(o){
-      var tags=(o.du?'<span class="of-t">'+esc(o.du)+'</span>':'')+(o.s?'<span class="of-t of-s">'+esc(o.s)+'</span>':'');
+      var tags=(o.du?'<span class="of-t">'+esc(o.du)+'</span>':'');
       var lk=(o.u?'<a class="of-lk" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+(o.pdf&&o.u===o.pdf?'Voir le PDF':'Voir l\'offre')+'</a>':'')+(o.pdf&&o.u!==o.pdf?' <a class="of-lk" href="'+esc(o.pdf)+'" target="_blank" rel="noopener">PDF</a>':'');
       var fk=okey(o), fon=window.__tsaFx&&window.__tsaFx.has('of',fk);
       return '<tr class="ec-r" tabindex="0">'
