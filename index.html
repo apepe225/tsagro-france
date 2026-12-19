@@ -1832,20 +1832,19 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .pc-card textarea{resize:vertical}
 .pq{max-width:760px}.pq-form{display:flex;flex-direction:column;gap:16px;margin-top:14px}
 .pq-g{border:1px solid rgba(10,20,50,.09);border-radius:22px;padding:20px 22px;margin:0 0 6px;background:#fff;display:flex;flex-direction:column;gap:16px;min-inline-size:0}.pq-g legend{font-weight:600;font-size:17px;padding:0 8px;color:#0b1530}
-.pq-q{display:flex;flex-direction:column;gap:8px}.pq-q[hidden],.pq-g[hidden],.pq-n[hidden]{display:none}.pq-l{font-weight:600;font-size:15px;color:#0b1530}.pq-r{color:#b3261e}.pq-q small{color:#5a6785;font-size:13px;margin-top:-4px}
+.pq-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.pq-2{grid-template-columns:1fr}}.pq-q{display:flex;flex-direction:column;gap:8px}.pq-q[hidden],.pq-g[hidden],.pq-n[hidden]{display:none}.pq-l{font-weight:600;font-size:15px;color:#0b1530}.pq-r{color:#b3261e}.pq-q small{color:#5a6785;font-size:13px;margin-top:-4px}
 .pq-q input:not([type=checkbox]):not([type=radio]),.pq-q textarea,.pq-q select{width:100%;box-sizing:border-box;border:1px solid rgba(10,20,50,.16);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;background:#fff}
 .pq-o{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.pq-n{margin:0;color:#4a5878;font-size:14px}
 .pf-dd{position:relative;flex:none;margin-right:8px}.pf-dd>.pf-top{margin-right:0;cursor:pointer;font:inherit}
 .fx-st{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(10,20,50,.18);background:#fff;cursor:pointer;display:inline-grid;place-items:center;margin-right:10px;padding:0;vertical-align:middle}
 .fx-st:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa6c0' stroke-width='2' stroke-linejoin='round'><path d='M12 21l-1.2-1.1C5.9 15.5 3 12.9 3 9.6 3 7 5 5 7.6 5c1.7 0 3.3.8 4.4 2.1C13.1 5.8 14.7 5 16.4 5 19 5 21 7 21 9.6c0 3.3-2.9 5.9-7.8 10.3L12 21z'/></svg>") center/contain no-repeat}
 .fx-st:hover:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffc2cf' stroke='%23d6204a' stroke-width='2' stroke-linejoin='round'><path d='M12 21l-1.2-1.1C5.9 15.5 3 12.9 3 9.6 3 7 5 5 7.6 5c1.7 0 3.3.8 4.4 2.1C13.1 5.8 14.7 5 16.4 5 19 5 21 7 21 9.6c0 3.3-2.9 5.9-7.8 10.3L12 21z'/></svg>")}.fx-st.on{background:#fff0f3;border-color:#ffb3c2}.fx-st.on:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff4d6d' stroke='%23d6204a' stroke-width='2' stroke-linejoin='round'><path d='M12 21l-1.2-1.1C5.9 15.5 3 12.9 3 9.6 3 7 5 5 7.6 5c1.7 0 3.3.8 4.4 2.1C13.1 5.8 14.7 5 16.4 5 19 5 21 7 21 9.6c0 3.3-2.9 5.9-7.8 10.3L12 21z'/></svg>")}
-.fx-st.pop:before{animation:fxPop .5s cubic-bezier(.2,1.6,.4,1)}.pgfav.pop svg{animation:fxPop .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes fxPop{0%{transform:scale(1)}35%{transform:scale(1.55)}100%{transform:scale(1)}}
-.fxw{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:99999}
-.fxw i{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:0;animation:fxB .85s cubic-bezier(.1,.7,.3,1) forwards;animation-delay:var(--d,0s)}
-.fxw i.s{width:3px;height:14px;border-radius:3px;transform-origin:50% 100%}
-@keyframes fxB{0%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
-@media(prefers-reduced-motion:reduce){.fxw{display:none}.fx-st.pop:before,.pgfav.pop svg{animation:none}}
+.fx-st.pop:before{animation:fxPop .62s cubic-bezier(.3,1.5,.5,1)}.pgfav.pop svg{animation:fxPop .62s cubic-bezier(.3,1.5,.5,1)}
+@keyframes fxPop{0%{transform:scale(.45)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
+.fxr{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:99999}
+.fxr i{position:absolute;border-radius:50%;margin:-2.5px 0 0 -2.5px;opacity:0;animation:fxRing .7s ease-out forwards}
+@keyframes fxRing{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.fxr{display:none}.fx-st.pop:before,.pgfav.pop svg{animation:none}}
 .ec-fn .fx-st{width:24px;height:24px;margin-right:8px}
 .ec-nm{display:flex;align-items:center}
 .tools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.tools .fx-only{margin:0}
@@ -1923,7 +1922,7 @@ h1,h2,.hero h1,.hv h1,.fn-hl h2,.head h2,section[data-route] .fn-hl h2{font-fami
 .hv h1{font-family:"DM Sans",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.04em!important;text-transform:none!important}
 /* mot d'accent : dégradé de la couleur actuelle vers une teinte plus sombre */
 h1 em,h2 em,.fn-hl h2 em,.head h2 em{font-weight:500!important}
-h1 em,h2 em,h3 em,.fn-hl h2 em,.head h2 em,.fn-sec h3 em,.fnd-h h3 em{font-style:normal!important;color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(95deg,#4a78ff 0%,#8aa9ff 100%);-webkit-background-clip:text;background-clip:text;padding-right:.04em}
+h1 em,h2 em,h3 em,.fn-hl h2 em,.head h2 em,.fn-sec h3 em,.fnd-h h3 em{font-style:normal!important;color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(95deg,#7ea3ff 0%,#2149c8 100%);-webkit-background-clip:text;background-clip:text;padding-right:.04em}
 h1 em.g,h2 em.g,.fn-hl h2 em.g{background:linear-gradient(95deg,#8cc21f 0%,#4d8a14 100%);-webkit-background-clip:text;background-clip:text}
 h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#b3b8c0 0%,#737b88 100%);-webkit-background-clip:text;background-clip:text}
 
@@ -1944,25 +1943,32 @@ h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#b3b8c0 0%,#737b
 .pq-miss .pq-l{color:#b3261e}.pq-miss input,.pq-miss select,.pq-miss textarea{border-color:#b3261e!important}
 
 
-/* --- barre segmentée : pastille qui glisse, recherche à la fin --- */
-.seg-bar{display:inline-flex;align-items:center;gap:2px;max-width:100%;background:#ecefe6;border:1px solid rgba(10,20,50,.07);border-radius:16px;padding:4px}
-.seg-bar .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+/* --- barre segmentée en liquid glass --- */
+.seg-bar,#hSw.seg{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:5px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(206,224,255,.38) 55%,rgba(226,247,150,.28));
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(47,86,232,.10),0 10px 28px -12px rgba(30,70,160,.28)}
+.seg-bar .seg{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0}
 .seg-bar .seg::-webkit-scrollbar{display:none}
 .seg{position:relative;gap:2px!important;display:inline-flex;flex-wrap:nowrap}
-#hSw.seg{background:#ecefe6;border:1px solid rgba(10,20,50,.07);border-radius:16px;padding:4px}
-.seg button{position:relative;z-index:1;background:none!important;border:0!important;border-radius:12px!important;padding:9px 16px!important;font-weight:500;font-size:14.5px;color:#4a5878!important;white-space:nowrap;transition:color .25s}
+.seg button{position:relative;z-index:1;background:none!important;border:0!important;border-radius:15px!important;padding:10px 17px!important;font-weight:500!important;font-size:14.5px;color:#3d5073!important;white-space:nowrap;transition:color .25s;line-height:1.2}
 .seg button:hover{color:#0b1530!important}
-.seg button.on{color:#0b1530!important;font-weight:600}
-.seg .seg-th{position:absolute;z-index:0;top:0;left:0;height:100%;width:0;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(10,20,50,.16),0 0 0 1px rgba(10,20,50,.05);transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .42s cubic-bezier(.3,1.25,.4,1);pointer-events:none}
-.seg-sw{display:flex;align-items:center;border-left:1px solid rgba(10,20,50,.1);margin-left:4px;padding-left:4px;flex:none}
-.seg-s{all:unset;cursor:pointer;width:38px;height:36px;display:grid;place-items:center;border-radius:12px;color:#0b1530;flex:none}
-.seg-s:hover{background:rgba(255,255,255,.7)}
+.seg button.on{color:#0b1530!important}
+.seg .seg-th{position:absolute;z-index:0;top:0;left:0;width:0;height:0;border-radius:15px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(236,252,170,.82));border:1px solid rgba(190,226,90,.75);
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 5px rgba(130,180,20,.18),0 6px 16px -6px rgba(90,140,10,.45);
+  transition:transform .46s cubic-bezier(.3,1.2,.4,1),width .46s cubic-bezier(.3,1.2,.4,1),height .3s}
+.seg-sw{display:flex;align-items:center;border-left:1px solid rgba(47,86,232,.16);margin-left:5px;padding-left:5px;flex:none}
+.seg-s{all:unset;cursor:pointer;width:40px;height:38px;display:grid;place-items:center;border-radius:15px;color:#0b1530;flex:none;transition:background .25s}
+.seg-s:hover{background:rgba(255,255,255,.65)}
 .seg-s svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
-.seg-bar input.seg-q[type=search]{width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;outline:none!important;font:inherit;font-size:15px;color:#0b1530;outline:none;opacity:0;transition:width .42s cubic-bezier(.3,1.1,.4,1),opacity .25s,padding .3s;min-width:0;-webkit-appearance:none;appearance:none}
-.seg-bar .seg-q::-webkit-search-cancel-button{display:none}
-.seg-bar.open input.seg-q[type=search]{width:min(260px,38vw)!important;padding:0 10px 0 4px!important;opacity:1}
-.seg-bar.open .seg-s{background:#fff;box-shadow:0 1px 3px rgba(10,20,50,.16)}
+.seg-bar input.seg-q[type=search]{width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;outline:none!important;box-shadow:none!important;font:inherit;font-size:15px;color:#0b1530;opacity:0;transition:width .46s cubic-bezier(.3,1.1,.4,1),opacity .25s,padding .3s;min-width:0;-webkit-appearance:none;appearance:none}
+.seg-bar input.seg-q[type=search]::-webkit-search-cancel-button{display:none}
+.seg-bar.open input.seg-q[type=search]{width:min(260px,38vw)!important;padding:0 12px 0 6px!important;opacity:1}
+.seg-bar.open .seg-s{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(236,252,170,.82));box-shadow:inset 0 1.5px 0 #fff,0 6px 16px -6px rgba(90,140,10,.45)}
 .faq-tools,.res-tools{align-items:flex-start}
+/* champs de recherche : verre aussi */
+input[type=search]:not(.seg-q):not(.ec-mq){background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(214,230,255,.4))!important;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1.5px 0 #fff,0 10px 26px -14px rgba(30,70,160,.3)!important}
 /* --- page Mon compte --- */
 #pf:has(#pfIn2:not([hidden])){max-width:780px}#pf:has(#pfIn2:not([hidden])) h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0 0 18px}
 .pa{display:flex;flex-direction:column;gap:18px;text-align:left}
@@ -2097,7 +2103,6 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <div class="head">
       <span class="label">La procédure</span>
       <h2>Ton vol vers la France, étape par étape</h2>
-      <p class="sub">Dix étapes jalonnent ton projet, du choix des écoles jusqu'à ton atterrissage en France. Clique sur une étape : l'avion vole jusqu'à elle et la fiche s'ouvre avec ce qu'il faut faire, les liens utiles et une case pour cocher ta progression.</p>
     </div>
     <div class="flight" id="flight">
       <div class="sky"></div>
@@ -2130,7 +2135,6 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <div class="head">
       <span class="label">Témoignages</span>
       <h2>Ils l'ont fait, ils racontent</h2>
-      <p class="sub">Quelques mots de TSA devenus étudiants en France.</p>
     </div>
     <div class="htem-w"><button class="htem-ar p" type="button" aria-label="Témoignages précédents">←</button><div class="htem brail" id="hTem" tabindex="0" aria-label="Témoignages, du plus récent au plus ancien"></div><button class="htem-ar n" type="button" aria-label="Témoignages suivants">→</button></div>
     <p class="htem-go"><a class="btn lime" href="#temoignages">Lire tous les témoignages</a></p>
@@ -2147,7 +2151,6 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     </div>
     <div class="fn-photo"><img src="hx-why.webp" alt="Le pied de la tour Eiffel au coucher du soleil, entouré d'arbres, à Paris" loading="lazy" style="object-position:50% 70%"></div>
     <h3 class="part"><i>1</i>Parce que la France est une puissance agricole</h3>
-    <p class="part-sub">Un pays qui forme à tous les maillons de la filière, « de la fourche à la fourchette », et qui a besoin de profils dans tout le secteur.</p>
     <div class="medals">
       <div class="mcol g"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#f7c948" stroke="#6b4600" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#fff3c4" stroke="#6b4600" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#6b4600" font-family="sans-serif">1</text></svg><div><b>1er rang</b><small>7 filières</small></div></header><ul><li><b>Blé tendre</b><span>1er producteur de l'UE</span></li><li><b>Maïs</b><span>1er producteur de l'UE</span></li><li><b>Oléagineux</b><span>1er producteur de l'UE</span></li><li><b>Betterave sucrière</b><span>1er producteur de l'UE</span></li><li><b>Vins et spiritueux</b><span>1er exportateur mondial</span></li><li><b>Semences et plants</b><span>1er exportateur mondial</span></li><li><b>Pomme de terre</b><span>1er exportateur mondial</span></li></ul></div>
       <div class="mcol s"><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l4 14h-8z" fill="#e8553d"/><path d="M33 3h-8l-4 14h8z" fill="#c2392b"/><circle cx="24" cy="31" r="14" fill="#d5dbe5" stroke="#4a5568" stroke-width="2.2"/><circle cx="24" cy="31" r="9.5" fill="#f4f6fa" stroke="#4a5568" stroke-width="1.2"/><text x="24" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#4a5568" font-family="sans-serif">2</text></svg><div><b>2e rang</b><small>3 filières</small></div></header><ul><li><b>Vin</b><span>2e producteur mondial, derrière l'Italie</span></li><li><b>Industries agroalimentaires</b><span>2e de l'UE, derrière l'Allemagne</span></li><li><b>Pêche et aquaculture</b><span>2e de l'UE, derrière l'Espagne</span></li></ul></div>
@@ -2203,8 +2206,6 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       </div>
     </div>
     <div class="fn-photo"><img src="hx-projet.webp" alt="Étudiant souriant lisant des papiers avec son ordinateur dans un parc" loading="lazy" style="object-position:50% 35%"></div>
-
-    <p class="fn-mini">Deux façons de construire ton projet : <b>pars du métier que tu vises</b> pour remonter vers la formation, ou <b>pars de ton cursus actuel</b> pour voir où il peut te mener. Choisis ton sens de lecture ci-dessous.</p>
     <div class="pjd" id="pjd" data-dir="pp">
       <div class="pjd-toggle" role="tablist" aria-label="Sens de lecture">
         <button type="button" role="tab" aria-selected="true" data-dir="pp">Je pars du métier visé</button>
@@ -2287,7 +2288,6 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <div class="head">
       <span class="label">Procédure et coût</span>
       <h2>Ton budget, en trois temps</h2>
-      <p class="sub">Ce n'est pas la même dépense au même moment : d'abord la préparation du dossier, ensuite ce que tu paies une fois accepté, puis tes premiers frais en France. Ouvre chaque étape et coche ce qui te concerne : tout est décoché au départ, tu construis ton budget. Montants minimums en FCFA, conversion approximative en euros (1 € = 655,957 FCFA).</p>
     </div>
     <div class="cur" role="group" aria-label="Devise d'affichage"><button type="button" data-c="F" aria-pressed="true">FCFA</button><button type="button" data-c="E" aria-pressed="false">Euro (€)</button></div>
     <div class="calc">
@@ -2324,10 +2324,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         <h2>Écoles d'ingénieurs, <em>licences et masters</em></h2>
       </div>
     </div>
-    <p class="fn-note">Les frais affichés sont indicatifs : confirme-les par mail auprès de chaque école. Un « ~ » devant un montant signale un tarif de l’année précédente, pas encore publié pour 2026-2027. Pour les universités et écoles publiques, les montants sont les tarifs nationaux, ceux que la plupart des étudiants payaient avant la réforme. Depuis la rentrée 2026, un décret limite les exonérations : un nouvel étudiant non européen peut devoir payer les droits différenciés (environ 2 900 € en licence et 3 950 € en master ou ingénieur), selon l’école et le nombre d’exonérations disponibles. Demande-le à l’école.</p>
     <div class="fn-photo"><img src="hx-ecoles.webp" alt="Remise d'un diplôme enroulé et noué d'un ruban rouge à un étudiant en toge" loading="lazy" style="object-position:50% 65%"></div>
     <div class="db-stats ec-stats" id="ecStats" aria-label="L'offre en chiffres"></div>
-    <p class="fn-mini">La carte situe les écoles de la liste. <b>Touche une région ou une ville</b> pour voir les formations proches du parcours TSA qu'elle accueille, avec leurs frais indicatifs.</p>
     <div class="mapbox" id="mapbox">
       <div class="mapsvg">
         <div id="gmap" hidden></div>
@@ -2431,9 +2429,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
     </div>
     <div class="oc-pane" id="ofDlgB" role="region" aria-label="Candidature spontanée" hidden>
-      <p class="fn-mini">Beaucoup de stages et d'alternances ne sont jamais publiés. Voici 369 entreprises de l'agroalimentaire et de l'agriculture en France, classées par région, pour leur écrire directement. Choisis une entreprise, copie le message modèle, envoie ta candidature et coche-la pour ne pas l'oublier.</p>
     <div class="db-stats ec-stats" id="enStats" aria-label="Les entreprises en chiffres"></div>
-    <p class="fn-mini">Touche une région sur la carte pour voir ses entreprises. Liste établie d'après la carte « La carte des géants de l'agroalimentaire en France ».</p>
     <div class="mapbox" id="enMapBox">
       <div class="mapsvg">
         <svg viewBox="0 0 640 600" role="img" aria-label="Carte de France par région avec le nombre d'entreprises" id="enMap"></svg>
@@ -2587,7 +2583,9 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         <h4>Tes informations</h4>
         <form id="pfF3" class="pa-form">
           <label>Adresse e-mail<input id="pfE" readonly></label>
-          <label>Nom<input id="pfN" maxlength="80" autocomplete="name" placeholder="Ton nom"></label>
+          <label>Prénom(s)<input id="pfPn" maxlength="60" autocomplete="given-name" placeholder="Ton ou tes prénoms"></label>
+          <label>Nom<input id="pfNm" maxlength="40" autocomplete="family-name" placeholder="Ton nom de famille"></label>
+          <input id="pfN" type="hidden">
           <label>Téléphone<input id="pfT" type="tel" maxlength="20" autocomplete="tel" placeholder="+33 6 12 34 56 78"></label>
           <div class="pa-act"><button class="pf-b pa-save" type="submit">Enregistrer</button></div>
         </form>
@@ -2715,6 +2713,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <article class="res res-navy" data-c="Formations"><h4>Chlorofil</h4><p>Portail de l'enseignement agricole : écoles, diplômes, statistiques d'insertion.</p><a href="https://chlorofil.fr" target="_blank" rel="noopener">Consulter le site</a></article>
     </div>
     <p class="res-empty" id="resEmpty" hidden>Aucune ressource ne correspond. Essaie un autre mot.</p>
+    <p class="res-note"><b>À savoir sur les chiffres du site.</b> Les frais affichés sont indicatifs : confirme-les par mail auprès de chaque école. Un « ~ » devant un montant signale un tarif de l’année précédente, pas encore publié pour 2026-2027. Pour les universités et écoles publiques, les montants sont les tarifs nationaux, ceux que la plupart des étudiants payaient avant la réforme. Depuis la rentrée 2026, un décret limite les exonérations : un nouvel étudiant non européen peut devoir payer les droits différenciés (environ 2 900 € en licence et 3 950 € en master ou ingénieur), selon l’école et le nombre d’exonérations disponibles. Demande-le à l’école. <b>Liste des entreprises.</b> Établie d'après la carte « La carte des géants de l'agroalimentaire en France ».</p>
     <details class="src-all" id="srcAll">
       <summary>Sources et crédits</summary>
       <div class="src-b">
@@ -4088,7 +4087,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u); if(window.__tsaFavpInit) window.__tsaFavpInit(u); if(window.__tsaFx) window.__tsaFx.init(u);
       $('pfFi').hidden=true;
       [].forEach.call(document.querySelectorAll('[data-gate]'),function(g){ g.hidden=!!u; }); [].forEach.call(document.querySelectorAll('.pc-main'),function(g){ g.hidden=!u; });
-      if(u){ var vv=u.vis||{}, von=Object.keys(vv).some(function(k){ return !!vv[k]; }); if($('paVisB')){ $('paVisB').textContent=von?'Profil visible':'Profil privé'; $('paVisB').classList.toggle('on',von); $('paVisT').textContent=von?'Les étudiants TSA peuvent consulter les parties que tu as rendues publiques.':'Ton profil est privé. Personne ne voit ton parcours tant que tu ne l’as pas décidé.'; } $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||''; if(window.__tsaFillProfil) window.__tsaFillProfil(u);
+      if(u){ var vv=u.vis||{}, von=Object.keys(vv).some(function(k){ return !!vv[k]; }); if($('paVisB')){ $('paVisB').textContent=von?'Profil visible':'Profil privé'; $('paVisB').classList.toggle('on',von); $('paVisT').textContent=von?'Les étudiants TSA peuvent consulter les parties que tu as rendues publiques.':'Ton profil est privé. Personne ne voit ton parcours tant que tu ne l’as pas décidé.'; } $('pfE').value=u.email; $('pfN').value=u.nom||''; var _sn=window.__nmSplit(u.nom||''); $('pfPn').value=_sn[0]; $('pfNm').value=_sn[1]; $('pfT').value=u.tel||''; if(window.__tsaFillProfil) window.__tsaFillProfil(u);
         api({action:'fiches'}).then(function(r){
           if(!r.ok||!r.fiches||!r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid)); }).length) return;
           $('pfFiL').innerHTML=r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid)); }).map(function(f){ return '<button type="button" class="pf-b sec bd-edit" data-id="'+String(f.id).replace(/[^\w-]/g,'')+'">Modifier ma fiche'+(f.n?' · '+String(f.n).replace(/[<>&"]/g,''):'')+'</button>'; }).join('');
@@ -4173,7 +4172,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     $('pcVisA').addEventListener('click',function(e){ e.preventDefault(); $('pcVisC').scrollIntoView({behavior:'smooth',block:'center'}); });
     $('pfF4').addEventListener('input',function(){ pcCheck(); }); $('pfF4').addEventListener('change',function(){ pcCheck(); }); $('pfF4').addEventListener('click',function(){ setTimeout(pcCheck,60); });
     function drawCv(){ var u=me||{}; $('pfCvI').style.backgroundImage=cvOk?'url(/api/moi-photo?k=cover&v='+cvV+')':''; $('pfCv').classList.toggle('has',cvOk); var nm=$('pfN').value||u.nom||''; $('pfCvN').textContent=nm; $('pcIni').textContent=(nm.trim().charAt(0)||'').toUpperCase(); var q=$('pfTi').value||u.titre||''; $('pfCvQ').textContent=q||'Ajoute ton titre (ce que tu es aujourd’hui)'; $('pfCvQ').classList.toggle('emp',!q); pcCheck(); }
-    $('pfTi').addEventListener('input',drawCv); $('pfN').addEventListener('input',drawCv);
+    $('pfTi').addEventListener('input',drawCv); $('pfN').addEventListener('input',drawCv); ['pfPn','pfNm'].forEach(function(i){ $(i).addEventListener('input',function(){ $('pfN').value=window.__nmJoin($('pfPn').value,$('pfNm').value); drawCv(); }); });
     function shrink(file,max,cb,err){ var img=new Image(), url=URL.createObjectURL(file); img.onload=function(){ var k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); var d=c.toDataURL('image/jpeg',0.85); if(d.length>1100000) d=c.toDataURL('image/jpeg',0.7); cb(d); }; img.onerror=function(){ URL.revokeObjectURL(url); err(); }; img.src=url; }
     var cvI=null, cvZ=1, cvX=0, cvY=0, CVW=1050, CVH=300;
     function cvBase(){ return Math.max(CVW/cvI.width, CVH/cvI.height); }
@@ -4232,11 +4231,13 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         } else if(t==='integer'||t==='decimal'){ c='<input type="number" name="'+n+'" inputmode="decimal">'; }
         else if(t==='date'){ c='<input type="date" name="'+n+'">'; }
         else if(/multiline/.test(r.ap)||/^(phrase|difficulte|saurais)$/.test(r.n)){ c='<textarea name="'+n+'" rows="4" maxlength="1500"></textarea>'; }
+        else if(/pr[ée]nom/i.test(r.l)&&/\bnom\b/i.test(r.l)){ c='<input type="hidden" name="'+n+'"><div class="pq-2"><input class="pq-pn" maxlength="120" placeholder="Prénom(s)" aria-label="Prénom(s)" autocomplete="given-name"><input class="pq-nm" maxlength="60" placeholder="NOM" aria-label="Nom" autocomplete="family-name"></div>'; }
         else { c='<input name="'+n+'" maxlength="300"'+(/email/.test(r.n)?' type="email"':/tel/.test(r.n)?' type="tel"':'')+'>'; }
         H+='<div class="pq-q" data-n="'+n+'" data-req="'+(r.r?1:0)+'" data-rel="'+esc2(r.rel)+'"><label class="pq-l">'+esc2(r.l)+req+'</label>'+hint+c+'</div>';
       });
       while(stack.pop()) H+='</fieldset>';
       f.innerHTML=H;
+      f.addEventListener('input',function(e){ var q=e.target.closest&&e.target.closest('.pq-2'); if(!q) return; var h=q.parentNode.querySelector('input[type=hidden]'); h.value=window.__nmJoin(q.querySelector('.pq-pn').value,q.querySelector('.pq-nm').value); });
     }
     function qGet(n){
       var els=$('tqF').querySelectorAll('[name="'+n+'"]'); if(!els.length) return '';
@@ -4250,6 +4251,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     function qFill(a){
       Object.keys(a||{}).forEach(function(k){ var els=$('tqF').querySelectorAll('[name="'+k+'"]'); if(!els.length) return; var v=String(a[k]);
         [].forEach.call(els,function(el){ if(el.type==='radio') el.checked=(el.value===v); else if(el.type==='checkbox') el.checked=(' '+v+' ').indexOf(' '+el.value+' ')>-1; else el.value=v; }); });
+      [].forEach.call($('tqF').querySelectorAll('.pq-2'),function(q){ var h=q.parentNode.querySelector('input[type=hidden]'), sp=window.__nmSplit(h.value||''); q.querySelector('.pq-pn').value=sp[0]; q.querySelector('.pq-nm').value=sp[1]; });
       qRefresh();
     }
     var qi=0;
@@ -4464,7 +4466,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     });
     $('pfF3').addEventListener('submit',function(e){
       e.preventDefault(); msg('pfM2','Enregistrement…');
-      api({action:'maj',nom:$('pfN').value,tel:$('pfT').value}).then(function(r){ if(r.ok){ msg('pfM2','Enregistré.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
+      $('pfN').value=window.__nmJoin($('pfPn').value,$('pfNm').value); api({action:'maj',nom:$('pfN').value,tel:$('pfT').value}).then(function(r){ if(r.ok){ msg('pfM2','Enregistré.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
     });
     $('pfOutB').addEventListener('click',function(){ api({action:'sortir'}).then(function(){ show(null); msg('pfM1',''); }); });
     $('pfDel').addEventListener('click',function(){
@@ -4771,16 +4773,17 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 <script>
-/* Feu d'artifice quand un favori est ajouté (compte connecté) */
+/* Favori ajouté : le coeur rétrécit puis gonfle, un anneau de points s'éteint autour (anneau large pour les barres) */
 (function(){
-  var COL=['#ff4d6d','#ff8fa6','#d6204a','#c9f23b','#ffd1dc','#ff6f91'];
   function burst(el){
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    var r=el.getBoundingClientRect(), w=document.createElement('div'); w.className='fxw'; w.style.left=(r.left+r.width/2)+'px'; w.style.top=(r.top+r.height/2)+'px';
-    var h='', n=26; for(var i=0;i<n;i++){ var a=(Math.PI*2*i/n)+Math.random()*.3, d=34+Math.random()*46, sp=i%3===0;
-      h+='<i class="'+(sp?'s':'')+'" style="--c:'+COL[i%COL.length]+';--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d)+'px;--d:'+(Math.random()*.08).toFixed(2)+'s'+(sp?';transform:rotate('+Math.round(a*180/Math.PI+90)+'deg)':'')+'"></i>'; }
-    w.innerHTML=h; document.body.appendChild(w); setTimeout(function(){ w.remove(); },1100);
-    el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); },600);
+    var r=el.getBoundingClientRect(), wide=r.width>r.height*1.6, cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var rx=r.width/2+(wide?16:Math.max(12,r.width*.42)), ry=r.height/2+(wide?16:Math.max(12,r.height*.42));
+    var n=wide?Math.max(18,Math.round(r.width/9)):8, h='';
+    for(var i=0;i<n;i++){ var a=Math.PI*2*i/n-Math.PI/2, big=i%2===0;
+      h+='<i style="left:'+Math.round(cx+Math.cos(a)*rx)+'px;top:'+Math.round(cy+Math.sin(a)*ry)+'px;--dx:'+(Math.cos(a)*5).toFixed(1)+'px;--dy:'+(Math.sin(a)*5).toFixed(1)+'px;width:'+(big?5:4)+'px;height:'+(big?5:4)+'px;background:'+(big?'#ff4d6d':'#ff9db0')+'"></i>'; }
+    var w=document.createElement('div'); w.className='fxr'; w.innerHTML=h; document.body.appendChild(w); setTimeout(function(){ w.remove(); },900);
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); },700);
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('.pgfav,.fx-st'):null; if(!b||!window.__tsaUser) return;
@@ -4794,8 +4797,8 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 (function(){
   function thumb(seg){
     var th=seg.querySelector('.seg-th'); if(!th){ th=document.createElement('i'); th.className='seg-th'; seg.insertBefore(th,seg.firstChild); }
-    function go(){ var on=seg.querySelector('button.on')||seg.querySelector('button:not([hidden])'); if(!on||!on.offsetWidth){ th.style.width='0'; return; }
-      th.style.width=on.offsetWidth+'px'; th.style.transform='translateX('+on.offsetLeft+'px)'; if(on.scrollIntoView&&seg.scrollWidth>seg.clientWidth) seg.scrollTo({left:Math.max(0,on.offsetLeft-20),behavior:'smooth'}); }
+    function go(){ var on=seg.querySelector('button.on')||seg.querySelector('button:not([hidden])'); if(!on||!on.offsetWidth){ th.style.width='0'; th.style.height='0'; return; }
+      var R=on.getBoundingClientRect(), S=seg.getBoundingClientRect(); th.style.width=R.width+'px'; th.style.height=R.height+'px'; th.style.transform='translate('+(R.left-S.left+seg.scrollLeft-seg.clientLeft)+'px,'+(R.top-S.top-seg.clientTop)+'px)'; if(on.scrollIntoView&&seg.scrollWidth>seg.clientWidth) seg.scrollTo({left:Math.max(0,on.offsetLeft-20),behavior:'smooth'}); }
     new MutationObserver(go).observe(seg,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
     window.addEventListener('resize',go); window.addEventListener('hashchange',function(){ setTimeout(go,60); }); [0,120,500,1500].forEach(function(t){ setTimeout(go,t); });
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go);
@@ -4811,6 +4814,13 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     q.addEventListener('keydown',function(e){ if(e.key==='Escape'){ q.value=''; q.dispatchEvent(new Event('input')); bar.classList.remove('open'); b.focus(); } });
   });
 })();
+</script>
+<script>
+/* Prénom(s) / NOM : on garde un seul champ côté serveur, « Prénom NOM » */
+window.__nmSplit=function(full){ var w=String(full||'').trim().split(/\s+/).filter(Boolean); if(!w.length) return ['','']; var up=w.filter(function(x){ return x.length>1&&x===x.toUpperCase()&&x!==x.toLowerCase(); });
+  if(up.length&&up.length<w.length){ return [w.filter(function(x){ return up.indexOf(x)<0; }).join(' '), up.join(' ')]; }
+  if(w.length===1) return [w[0],'']; return [w.slice(0,-1).join(' '), w[w.length-1]]; };
+window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); return (p+(p&&n?' ':'')+n.toUpperCase()).slice(0,80); };
 </script>
 </body>
 </html>
