@@ -5,13 +5,14 @@
 .res h4{font-size:clamp(21px,1.9vw,25px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
 .res p{font-size:14.5px;line-height:1.42}
 .res a{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px}
-.res-coral{background:linear-gradient(150deg,#f0445a,#f87a8a);color:#fff}.res-coral p{color:#ffe9ec}
-.res-lime{background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink)}.res-lime p{color:#3c4a0c}
-.res-mint{background:linear-gradient(150deg,#bff0d4,#e6faee);color:#0b3a26}.res-mint p{color:#2f5a46}
-.res-sky{background:linear-gradient(150deg,#bcdcff,#e1efff);color:var(--ink)}.res-sky p{color:#3d5073}
-.res-navy{background:linear-gradient(150deg,#0a1430,#1b3a8c);color:#fff}.res-navy p{color:#cdd9f7}
+.res.res-coral{background:linear-gradient(150deg,#f0445a,#f87a8a);color:#fff}.res.res-coral p{color:#ffe9ec}
+.res.res-lime{background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink)}.res.res-lime p{color:#3c4a0c}
+.res.res-mint{background:linear-gradient(150deg,#bff0d4,#e6faee);color:#0b3a26}.res.res-mint p{color:#2f5a46}
+.res.res-sky{background:linear-gradient(150deg,#bcdcff,#e1efff);color:var(--ink)}.res.res-sky p{color:#3d5073}
+.res.res-navy{background:linear-gradient(150deg,#0a1430,#1b3a8c);color:#fff}.res.res-navy p{color:#cdd9f7}
 .res:hover{transform:translateY(-3px);border-color:transparent}
-.res-coral:hover{background:linear-gradient(150deg,#f0445a,#f87a8a)}.res-lime:hover{background:linear-gradient(150deg,#c9f23b,#e4fa8f)}.res-mint:hover{background:linear-gradient(150deg,#bff0d4,#e6faee)}.res-sky:hover{background:linear-gradient(150deg,#bcdcff,#e1efff)}.res-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}
+.res.res-coral:hover{background:linear-gradient(150deg,#f0445a,#f87a8a)}.res.res-lime:hover{background:linear-gradient(150deg,#c9f23b,#e4fa8f)}.res.res-mint:hover{background:linear-gradient(150deg,#bff0d4,#e6faee)}.res.res-sky:hover{background:linear-gradient(150deg,#bcdcff,#e1efff)}.res.res-navy:hover{background:linear-gradient(150deg,#0a1430,#1b3a8c)}
+.res.res-coral a,.res.res-lime a,.res.res-mint a,.res.res-sky a,.res.res-navy a{color:inherit}
 
 /* Offres : tableau, liens, domaines à droite, ajout en deux bulles */
 .of-tb .ec-ce,.of-tb .ec-cs{white-space:nowrap}
@@ -439,7 +440,7 @@ section.block{padding:110px 0 0}
 .fh b{font-size:17px;letter-spacing:-.01em}
 .fb{display:none;padding:0 18px 16px}
 .fc.on .fb{display:block}
-.fb p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.fb p{margin:0 0 10px;font-size:15px;color:var(--muted)}.fc.on .fb{padding-right:34px}
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .fl a{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--blue)}
 .fdone{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);cursor:pointer}
@@ -1600,7 +1601,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .db-pill i,.ec-go i{display:none}
 .ec-r .ec-c6{padding:0}
 
-.fc .fx{display:none;position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;place-items:center;padding:0}
+.fc .fx{display:none;margin:0;position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;place-items:center;padding:0}
 .fc.on .fx{display:grid}
 .fc.on .fh{padding-right:48px}
 .flight.mob .fc.on{transform:translateY(-22px)!important;margin-top:0!important;width:auto}
@@ -1843,13 +1844,27 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 /* Polices (essai sur Débouchés) : Poppins 800 serré pour l'impact, Poppins 600 pour la structure, DM Sans pour la lecture */
 .fn-hl h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em}
 .fn-hl h2 em{font-weight:700}
-section[data-route="debouches"] .fn-hl h2 em{color:var(--blue)}
+section[data-route="debouches"] .fn-hl h2 em,section[data-route="financement"] .fn-hl h2 em{color:var(--blue)}
 section[data-route="debouches"] .db-stat b{font-family:var(--display);font-weight:800;letter-spacing:-.05em}
 section[data-route="debouches"] .dd-h,section[data-route="debouches"] .db-sect h3,section[data-route="debouches"] .db-card h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em}
 section[data-route="debouches"] .db-tabs button,section[data-route="debouches"] .eyebrow,section[data-route="debouches"] .db-card h4{font-family:var(--font);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 section[data-route="debouches"] .fn-hr p,section[data-route="debouches"] .db-stat span,section[data-route="debouches"] .db-how,section[data-route="debouches"] .dm-hint{font-family:var(--font);font-weight:400}
 .pf-mv{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.pf-mv .pf-link[disabled]{opacity:.35;pointer-events:none}.pc-card label{display:block;margin:10px 0 4px;font-weight:600;font-size:14px}.pc-card textarea,.pc-card #pfTi{width:100%;box-sizing:border-box}
 .pq-o{align-items:center!important}.pq-o input{margin:0;width:18px;height:18px;flex:none}.pq-form .pq-q{margin:0}
+
+/* --- passe qualité : captures du 19/12 --- */
+section.block[hidden]{display:none!important}
+#hStatsBox:has(#hRow:empty){display:none!important}
+.pf>h2{margin-bottom:18px}
+.pc-id{align-self:flex-start;padding-top:62px}
+@media (max-width:860px){.pc-id{padding-top:0;align-self:auto}}
+.ed-li p{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#46506a}
+input[type=file]{font:inherit;font-size:13px;color:#46506a}
+input[type=file]::file-selector-button{margin-right:12px;padding:8px 16px;border:0;border-radius:999px;background:#0a1430;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.ed-li input[type=file]{width:100%;box-sizing:border-box;border:1px dashed #b7c3dc;border-radius:12px;padding:10px}
+@media (min-width:761px){section[data-route="accueil"] .grid>a.cardx.pg:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:760px){.ec-r td.ec-c6:empty{display:none}}
+@media (max-width:860px){.dm{min-height:300px!important}#dmGrid .dm .tl span{font-size:13px;line-height:1.15;max-width:calc(100% - 42px)}}
 </style>
 </head>
 <body>
@@ -2542,7 +2557,7 @@ section[data-route="debouches"] .fn-hr p,section[data-route="debouches"] .db-sta
     </div>
     <div class="fn-photo"><img src="hx-faq.webp" alt="Deux étudiants en train de réviser dans une salle claire" loading="lazy" style="object-position:50% 40%"></div>
     <div class="faq-tools">
-      <input type="search" id="faqQ" placeholder="Rechercher une question (écoles, frais, bourses…)" aria-label="Rechercher une question">
+      <input type="search" id="faqQ" placeholder="Rechercher une question" aria-label="Rechercher une question">
       <div class="fchips" id="faqCats"><button type="button" data-c="Tout" class="on">Tout</button><button type="button" data-c="Écoles">Écoles</button><button type="button" data-c="Argent">Argent</button><button type="button" data-c="Le guide">Le guide</button></div>
     </div>
     <p class="faq-count" id="faqCount" aria-live="polite"></p>
@@ -2559,7 +2574,7 @@ section[data-route="debouches"] .fn-hr p,section[data-route="debouches"] .db-sta
     <p class="faq-empty" id="faqEmpty" hidden>Aucune question ne correspond. Essaie un autre mot.</p>
     <h3 class="sub-h" style="margin-top:56px" id="res">Ressources officielles</h3>
     <div class="res-tools">
-      <input type="search" id="resQ" placeholder="Rechercher une ressource (visa, bourse, Crous…)" aria-label="Rechercher une ressource">
+      <input type="search" id="resQ" placeholder="Rechercher une ressource" aria-label="Rechercher une ressource">
       <div class="fchips" id="resCats"><button type="button" data-c="Tout" class=on>Tout</button><button type="button" data-c="Aides et bourses">Aides et bourses</button><button type="button" data-c="Formations">Formations</button><button type="button" data-c="Logement">Logement</button><button type="button" data-c="Officiel">Officiel</button><button type="button" data-c="Visa">Visa</button></div>
     </div>
     <p class="res-count" id="resCount" aria-live="polite"></p>
