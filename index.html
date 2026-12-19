@@ -938,7 +938,7 @@ body:not([data-page="accueil"]) #hFavBox{display:none!important}
 .pgfav-row{display:flex;justify-content:flex-end;margin:0 0 10px}
 .pgfav{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600}
 .pgfav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;color:var(--muted)}
-.pgfav[aria-pressed=true]{border-color:#c98a00;background:#fff8e6}.pgfav[aria-pressed=true] svg{fill:#c98a00;stroke:#c98a00;color:#c98a00}
+.pgfav[aria-pressed=true]{border-color:#a9d35a;background:#f6fddd}.pgfav[aria-pressed=true] svg{fill:#c9f23b;stroke:#4f7300;color:#4f7300}
 .pgfav:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .hall-t{all:unset;cursor:pointer;margin-left:14px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:600;white-space:nowrap}
 #hAll.fold .grid{display:none}
@@ -1748,7 +1748,7 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 /* Candidatures spontanées */
 .of-sp{text-decoration:none;display:inline-flex;align-items:center}
 .en-sub{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
-.en-tb td{vertical-align:top}.en-tb .en-nm{font-size:clamp(16px,1.5vw,19px);font-weight:500;letter-spacing:-.03em}.en-tb tr.sent .en-nm::after{content:" ✓";color:#5a7d00}.en-tb .en-go{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px;white-space:nowrap}.en-tb .en-k{all:unset;cursor:pointer;margin-left:12px;font-size:16px;color:var(--muted)}.en-tb .en-k[aria-pressed=true]{color:#5a7d00}.en-tb td small.en-sub{display:block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}@media (max-width:760px){.en-r{display:block!important;padding:16px 0!important;border-top:1px solid var(--line)}.en-r td{display:block;padding:2px 0!important;border:0!important;font-size:13.5px}.en-r td.en-nm{font-size:18px;margin-bottom:4px}.en-r td[data-l]::before{content:attr(data-l)": ";font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.en-r td:last-child{margin-top:8px}}
+.en-tb td{vertical-align:top}.en-tb .en-nm{font-size:clamp(16px,1.5vw,19px);font-weight:500;letter-spacing:-.03em}.en-tb tr.sent .en-nm span::after{content:" ✓";color:#5a7d00}.en-tb .en-go{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:14px;white-space:nowrap}.en-tb .en-k{all:unset;cursor:pointer;margin-left:12px;font-size:16px;color:var(--muted)}.en-tb .en-k[aria-pressed=true]{color:#5a7d00}.en-tb td small.en-sub{display:block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}@media (max-width:760px){.en-r{display:block!important;padding:16px 0!important;border-top:1px solid var(--line)}.en-r td{display:block;padding:2px 0!important;border:0!important;font-size:13.5px}.en-r td.en-nm{font-size:18px;margin-bottom:4px}.en-r td[data-l]::before{content:attr(data-l)": ";font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.en-r td:last-child{margin-top:8px}}
 .pf-top{overflow:hidden;padding:0;flex:none;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);color:#fff;margin-right:8px}.pf-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}body[data-page="profil"] .pf-top{background:#fff;color:#1d4ed8}.pf-top.has-ph svg{display:none}.pf-top .pf-ph{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 #pfFiL .bd-edit.pf-b{display:block;width:100%;margin:0 0 8px;padding:13px 20px;font-size:15px;opacity:1;border:1px solid rgba(10,20,50,.2);background:#fff;color:#0b1530}
 .pf [hidden]{display:none!important}.pf{max-width:560px;margin:0 auto;padding:8px 0 40px}.pf h2{margin:0 0 8px}.pf .pf-in{color:#3d5073;margin:0 0 22px}
@@ -1838,8 +1838,15 @@ html.b3d .bdg:not(.flb) .bd-back{visibility:hidden!important}
 .pq-o{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.pq-n{margin:0;color:#4a5878;font-size:14px}
 .pf-dd{position:relative;flex:none;margin-right:8px}.pf-dd>.pf-top{margin-right:0;cursor:pointer;font:inherit}
 .fx-st{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(10,20,50,.18);background:#fff;cursor:pointer;display:inline-grid;place-items:center;margin-right:10px;padding:0;vertical-align:middle}
-.fx-st:before{content:"";width:14px;height:14px;background:#9aa6c0;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
-.fx-st:hover:before{background:#f2b705}.fx-st.on{background:#fff7d6;border-color:#f2b705}.fx-st.on:before{background:#f2b705}
+.fx-st:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa6c0' stroke-width='2' stroke-linejoin='round'><path d='M12 21l-1.2-1.1C5.9 15.5 3 12.9 3 9.6 3 7 5 5 7.6 5c1.7 0 3.3.8 4.4 2.1C13.1 5.8 14.7 5 16.4 5 19 5 21 7 21 9.6c0 3.3-2.9 5.9-7.8 10.3L12 21z'/></svg>") center/contain no-repeat}
+.fx-st:hover:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23eef9bf' stroke='%234f7300' stroke-width='2' stroke-linejoin='round'><path d='M12 21l-1.2-1.1C5.9 15.5 3 12.9 3 9.6 3 7 5 5 7.6 5c1.7 0 3.3.8 4.4 2.1C13.1 5.8 14.7 5 16.4 5 19 5 21 7 21 9.6c0 3.3-2.9 5.9-7.8 10.3L12 21z'/></svg>")}.fx-st.on{background:#f6fddd;border-color:#a9d35a}.fx-st.on:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c9f23b' stroke='%234f7300' stroke-width='2' stroke-linejoin='round'><path d='M12 21l-1.2-1.1C5.9 15.5 3 12.9 3 9.6 3 7 5 5 7.6 5c1.7 0 3.3.8 4.4 2.1C13.1 5.8 14.7 5 16.4 5 19 5 21 7 21 9.6c0 3.3-2.9 5.9-7.8 10.3L12 21z'/></svg>")}
+.fx-st.pop:before{animation:fxPop .5s cubic-bezier(.2,1.6,.4,1)}.pgfav.pop svg{animation:fxPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fxPop{0%{transform:scale(1)}35%{transform:scale(1.55)}100%{transform:scale(1)}}
+.fxw{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:99999}
+.fxw i{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:0;animation:fxB .85s cubic-bezier(.1,.7,.3,1) forwards;animation-delay:var(--d,0s)}
+.fxw i.s{width:3px;height:14px;border-radius:3px;transform-origin:50% 100%}
+@keyframes fxB{0%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@media(prefers-reduced-motion:reduce){.fxw{display:none}.fx-st.pop:before,.pgfav.pop svg{animation:none}}
 .ec-fn .fx-st{width:24px;height:24px;margin-right:8px}
 .ec-nm{display:flex;align-items:center}
 .tools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.tools .fx-only{margin:0}
@@ -1933,9 +1940,40 @@ h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#9a9ea5 0%,#444a
 .pq-nav{display:flex;justify-content:flex-end;align-items:center;gap:20px;margin-top:26px}
 .pq-bk{font:inherit;font-weight:600;font-size:15px;background:none;border:0;color:#0b1530;cursor:pointer;padding:12px 8px}
 .pq-nx,.pq-nav .pf-b{font:inherit;font-weight:600;font-size:16px;border:1px solid #a9d35a;border-radius:16px;padding:15px 34px;cursor:pointer;background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink,#2c3a05);box-shadow:0 1px 0 #fff inset}
-.pq-g.in-n{animation:pqN .5s cubic-bezier(.2,.8,.2,1)}.pq-g.in-p{animation:pqP .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes pqN{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes pqP{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.pq-g.in-n{animation:pqN .55s cubic-bezier(.2,.9,.25,1.05)}.pq-g.in-p{animation:pqP .55s cubic-bezier(.2,.9,.25,1.05)}
+@keyframes pqN{from{opacity:0;transform:translateX(90px) rotate(5deg) scale(.96)}to{opacity:1;transform:none}}@keyframes pqP{from{opacity:0;transform:translateX(-90px) rotate(-5deg) scale(.96)}to{opacity:1;transform:none}}
 .pq-miss .pq-l{color:#b3261e}.pq-miss input,.pq-miss select,.pq-miss textarea{border-color:#b3261e!important}
+
+/* --- page Mon compte --- */
+#pf:has(#pfIn2:not([hidden])){max-width:780px}#pf:has(#pfIn2:not([hidden])) h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0 0 18px}
+.pa{display:flex;flex-direction:column;gap:18px;text-align:left}
+.pa-card{background:#fff;border:1px solid rgba(10,20,50,.1);border-radius:28px;padding:30px 30px 28px;box-shadow:0 14px 40px rgba(30,70,120,.08)}
+.pa-card h3{font:500 clamp(24px,3vw,30px)/1.15 "DM Sans",sans-serif;letter-spacing:-.04em;margin:0 0 16px;color:#0b1530}
+.pa-card h4{font:500 21px/1.2 "DM Sans",sans-serif;letter-spacing:-.03em;margin:22px 0 14px;color:#0b1530}
+.pa-info{display:flex;gap:14px;align-items:center;background:#e4eefc;color:#1b2f66;border-radius:16px;padding:14px 18px;margin:0;font-size:14.5px;line-height:1.45}
+.pa-info svg{flex:none;width:22px;height:22px;fill:none;stroke:#2f56e8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pa-form{display:flex;flex-direction:column;gap:16px}
+.pa-form label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:14.5px;color:#0b1530}
+.pa-form input{font:inherit;font-weight:400;font-size:16px;padding:14px 16px;border:1.5px solid rgba(10,20,50,.14);border-radius:16px;background:#fff;color:#0b1530}
+.pa-form input[readonly]{background:#f3f5f9;color:#5a6785}
+.pa-act{display:flex;justify-content:flex-end;margin-top:6px}
+.pa-save{border:1px solid #a9d35a;background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:#2c3a05;border-radius:16px;padding:14px 30px}
+.pa-vis{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}.pa-vis p{margin:0;color:#3d5073;font-size:14.5px;flex:1 1 240px}
+.pa-lk{font-weight:600;font-size:14.5px;color:#0b1530;text-decoration:underline;text-underline-offset:4px}
+.pa-mg{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.pa-out{all:unset;cursor:pointer;font-weight:600;font-size:15px;color:#0b1530;text-decoration:underline;text-underline-offset:4px}
+.pa-del{all:unset;cursor:pointer;font-weight:600;font-size:15px;color:#fff;background:#d3382b;border-radius:14px;padding:13px 22px}.pa-del:hover{background:#b92d22}
+.pa .pf-msg{margin-top:10px}
+/* listes déroulantes : flèche à l'écart du bord */
+.pf-card select,.pc-card select,.pq select,#tqF select,.pf-st select{-webkit-appearance:none;appearance:none;padding-right:54px!important;background-color:#fff;background-repeat:no-repeat;background-position:right 22px center;background-size:14px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1530' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m5 9 7 7 7-7'/></svg>")}
+/* titre Mon témoignage */
+.pq .pc-main>h2{font-size:clamp(34px,4.6vw,58px)!important;line-height:1.04;margin:0 0 14px}
+.pq .pc-gate h2{font-size:clamp(30px,4vw,46px)!important;line-height:1.06}
+/* feuilles : sortie puis entrée */
+@keyframes pqOutN{to{opacity:0;transform:translateX(-90px) rotate(-5deg) scale(.96)}}@keyframes pqOutP{to{opacity:0;transform:translateX(90px) rotate(5deg) scale(.96)}}
+#tqF.pq-out-n .pq-cur{animation:pqOutN .26s cubic-bezier(.5,0,.9,.4) forwards}#tqF.pq-out-p .pq-cur{animation:pqOutP .26s cubic-bezier(.5,0,.9,.4) forwards}
+#tqF.pq-out-n::before,#tqF.pq-out-p::before{transform:rotate(.6deg) translate(-4px,2px);transition:transform .26s}
+@media(prefers-reduced-motion:reduce){#tqF.pq-out-n .pq-cur,#tqF.pq-out-p .pq-cur{animation:none}}
 /* --- connexion : carte qui apparaît --- */
 @keyframes pfPop{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:linear-gradient(180deg,#b9dcf7 0%,#e8f4fd 55%,#f6f3ea 100%);border-radius:40px;padding:56px 20px 70px}
@@ -2005,6 +2043,12 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   </div>
 </section>
 
+<section class="block view" data-route="accueil" id="hStatsBox" hidden>
+  <div class="wrap">
+    <div class="hstats"><h2>Le réseau TSA en France c'est :</h2><div class="hrow" id="hRow"></div><div class="hdom" id="hDom"></div></div>
+  </div>
+</section>
+
 <section class="block" id="hFavBox" hidden>
   <div class="wrap">
     <div class="head"><h2>Mes favoris</h2></div>
@@ -2012,11 +2056,6 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   </div>
 </section>
 
-<section class="block view" data-route="accueil" id="hStatsBox" hidden>
-  <div class="wrap">
-    <div class="hstats"><h2>Le réseau TSA en France, en chiffres</h2><div class="hrow" id="hRow"></div><div class="hdom" id="hDom"></div></div>
-  </div>
-</section>
 
 <section class="block view" data-route="accueil" id="hAll">
   <div class="wrap">
@@ -2508,7 +2547,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 <section class="block view" data-route="profil" hidden>
   <div class="wrap fnp"><div class="pf" id="pf">
-    <h2>Mon profil</h2>
+    <h2>Mon compte</h2>
     <p class="pf-in" id="pfIn">Un compte pour garder tes favoris, construire ton parcours et partager ton témoignage. Pas de mot de passe : un code par e-mail, ou ton compte Google.</p>
     <div class="pf-card" id="pfOut" hidden>
       <a class="pf-b sec pf-g" id="pfG" href="/api/google" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.3-1.9-6.1-4.5H2.3v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.9 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.3a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.3 7.1l3.6 2.8C6.700 7.300 9.200 5.400 12 5.400z"/></svg>Continuer avec Google</a>
@@ -2525,19 +2564,34 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       </form>
       <div class="pf-msg" id="pfM1" role="status"></div>
     </div>
-    <div class="pf-card" id="pfIn2" hidden>
-      <form id="pfF3" class="pf-card" style="border:0;padding:0">
-        <label>Adresse e-mail<input id="pfE" readonly></label>
-        <label>Nom<input id="pfN" maxlength="80" autocomplete="name" placeholder="Ton nom"></label>
-        <label>Téléphone<input id="pfT" type="tel" maxlength="20" autocomplete="tel" placeholder="+33 6 12 34 56 78"></label>
-        <button class="pf-b" type="submit">Enregistrer</button>
-      </form>
-      <div class="pf-msg" id="pfM2" role="status"></div>
-      <button class="pf-link" type="button" id="pfOutB">Me déconnecter</button>
-      <button class="pf-link dg" type="button" id="pfDel">Supprimer mon compte</button>
+    <div class="pa" id="pfIn2" hidden>
+      <section class="pa-card">
+        <h3>Paramètres de compte</h3>
+        <p class="pa-info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 17h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ces informations restent privées. Seuls ton parcours et ton témoignage, si tu choisis de les publier, sont visibles par les autres.</p>
+        <h4>Tes informations</h4>
+        <form id="pfF3" class="pa-form">
+          <label>Adresse e-mail<input id="pfE" readonly></label>
+          <label>Nom<input id="pfN" maxlength="80" autocomplete="name" placeholder="Ton nom"></label>
+          <label>Téléphone<input id="pfT" type="tel" maxlength="20" autocomplete="tel" placeholder="+33 6 12 34 56 78"></label>
+          <div class="pa-act"><button class="pf-b pa-save" type="submit">Enregistrer</button></div>
+        </form>
+        <div class="pf-msg" id="pfM2" role="status"></div>
+      </section>
+      <section class="pa-card">
+        <h3>Visibilité du profil</h3>
+        <div class="pa-vis"><span class="pc-badge" id="paVisB">Profil privé</span><p id="paVisT">Ton profil est privé.</p></div>
+        <a class="pa-lk" href="#mon-parcours">Choisir ce qui est public dans Mon parcours</a>
+      </section>
+      <section class="pa-card">
+        <h3>Gestion de compte</h3>
+        <div class="pa-mg">
+          <button class="pa-out" type="button" id="pfOutB">Me déconnecter</button>
+          <button class="pa-del" type="button" id="pfDel">Supprimer mon compte</button>
+        </div>
+      </section>
       <div hidden><div class="pf-fav" id="pfFav"><h3>Mes entreprises favorites</h3><p class="pf-fe" id="pfFavE">Aucune pour le moment. Ajoute-les avec l’étoile dans la liste des entreprises.</p><ul id="pfFavL"></ul><div class="pf-msg" id="pfFavM" role="status"></div></div>
     </div>
-    <div class="pf-priv"><h3>Ce que nous gardons</h3>
+        <div class="pf-priv"><h3>Ce que nous gardons</h3>
       <p>Ton adresse e-mail, ton nom et ton numéro si tu les ajoutes, tes favoris, et, si tu les remplis, ta photo, ton parcours et tes conseils. Tout reste privé tant que tu ne coches pas « public ». Rien d'autre, rien n'est vendu ni partagé. Le numéro n'est pas affiché sur le site. Tu peux tout effacer à tout moment avec « Supprimer mon compte ». Le cookie de connexion sert uniquement à te reconnaître et dure 30 jours.</p></div>
   </div></div>
 </section>
@@ -2589,9 +2643,9 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 <section class="block view" data-route="mon-temoignage" hidden>
   <div class="wrap fnp"><div class="mpg pq" id="pq">
-    <div class="pc-gate" data-gate hidden><h2>Mon témoignage</h2><p>Connecte-toi pour partager ton témoignage : ce sont les mêmes questions que l’ancien questionnaire.</p><a class="pf-b" href="#profil">Me connecter</a></div>
+    <div class="pc-gate" data-gate hidden><h2>Ton histoire va <em>guider</em> les prochains TSA</h2><p>Connecte-toi pour partager ton témoignage : ce sont les mêmes questions que l’ancien questionnaire.</p><a class="pf-b" href="#profil">Me connecter</a></div>
     <div class="pc-main" data-main hidden>
-      <h2>Mon témoignage</h2>
+      <h2>Ton histoire va <em>guider</em> les prochains TSA</h2>
       <p class="pf-note" id="pfTmN">Réponds aux mêmes questions que l’ancien questionnaire : ton témoignage est publié sur le site pour aider la nouvelle génération.</p>
       <div id="pfFi" hidden><h3 style="font-size:16px;margin:6px 0 8px">Mes anciennes fiches</h3><div id="pfFiL"></div></div>
       <form id="pfF5" class="pq-form" novalidate>
@@ -4020,7 +4074,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u); if(window.__tsaFavpInit) window.__tsaFavpInit(u); if(window.__tsaFx) window.__tsaFx.init(u);
       $('pfFi').hidden=true;
       [].forEach.call(document.querySelectorAll('[data-gate]'),function(g){ g.hidden=!!u; }); [].forEach.call(document.querySelectorAll('.pc-main'),function(g){ g.hidden=!u; });
-      if(u){ $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||''; if(window.__tsaFillProfil) window.__tsaFillProfil(u);
+      if(u){ var vv=u.vis||{}, von=Object.keys(vv).some(function(k){ return !!vv[k]; }); if($('paVisB')){ $('paVisB').textContent=von?'Profil visible':'Profil privé'; $('paVisB').classList.toggle('on',von); $('paVisT').textContent=von?'Les étudiants TSA peuvent consulter les parties que tu as rendues publiques.':'Ton profil est privé. Personne ne voit ton parcours tant que tu ne l’as pas décidé.'; } $('pfE').value=u.email; $('pfN').value=u.nom||''; $('pfT').value=u.tel||''; if(window.__tsaFillProfil) window.__tsaFillProfil(u);
         api({action:'fiches'}).then(function(r){
           if(!r.ok||!r.fiches||!r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid)); }).length) return;
           $('pfFiL').innerHTML=r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid)); }).map(function(f){ return '<button type="button" class="pf-b sec bd-edit" data-id="'+String(f.id).replace(/[^\w-]/g,'')+'">Modifier ma fiche'+(f.n?' · '+String(f.n).replace(/[<>&"]/g,''):'')+'</button>'; }).join('');
@@ -4186,7 +4240,11 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     }
     var qi=0;
     function qSteps(){ return [].filter.call($('tqF').querySelectorAll(':scope>.pq-g'),function(g){ return !g.hidden&&g.querySelector('.pq-q:not([hidden]),.pq-n:not([hidden])'); }); }
-    function qStepUpd(dir){ var f=$('tqF'); if(!f.classList.contains('pq-steps')) return; var S=qSteps(); if(!S.length) return; if(qi>=S.length) qi=S.length-1; if(qi<0) qi=0;
+    var qBusy=false;
+    function qStepUpd(dir){ var f=$('tqF'); if(!dir||!f.classList.contains('pq-steps')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){ qApply(dir); return; }
+      if(qBusy) return; qBusy=true; var cl=dir>0?'pq-out-n':'pq-out-p'; f.classList.add(cl);
+      setTimeout(function(){ f.classList.remove(cl); qApply(dir); qBusy=false; },250); }
+    function qApply(dir){ var f=$('tqF'); if(!f.classList.contains('pq-steps')) return; var S=qSteps(); if(!S.length) return; if(qi>=S.length) qi=S.length-1; if(qi<0) qi=0;
       [].forEach.call(f.querySelectorAll(':scope>.pq-g'),function(g){ g.classList.remove('pq-cur'); }); var c=S[qi]; c.classList.add('pq-cur');
       if(dir){ c.classList.remove('in-n','in-p'); void c.offsetWidth; c.classList.add(dir>0?'in-n':'in-p'); }
       f.querySelector('.pq-bar').innerHTML=S.map(function(x,i){ return '<i class="'+(i<=qi?'on':'')+'"></i>'; }).join('');
@@ -4196,11 +4254,11 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       var bar=document.createElement('div'); bar.className='pq-bar'; f.insertBefore(bar,f.firstChild);
       var nav=document.createElement('div'); nav.className='pq-nav'; nav.innerHTML='<button type="button" class="pq-bk">Retour</button><button type="button" class="pq-nx">Suivant</button>'; f.appendChild(nav); nav.appendChild($('pfTsub'));
       f.classList.add('pq-steps'); qi=0;
-      nav.querySelector('.pq-bk').addEventListener('click',function(){ if(qi>0){ qi--; qStepUpd(-1); f.scrollIntoView({block:'nearest',behavior:'smooth'}); } });
+      nav.querySelector('.pq-bk').addEventListener('click',function(){ if(qi>0&&!qBusy){ qi--; qStepUpd(-1); f.scrollIntoView({block:'nearest',behavior:'smooth'}); } });
       nav.querySelector('.pq-nx').addEventListener('click',function(){ var S=qSteps(), c=S[qi], miss=[];
         [].forEach.call(c.querySelectorAll('.pq-q[data-req="1"]:not([hidden])'),function(q){ q.classList.remove('pq-miss'); var ok=false; [].forEach.call(q.querySelectorAll('input,select,textarea'),function(el){ if(el.type==='radio'||el.type==='checkbox'){ if(el.checked) ok=true; } else if(String(el.value||'').trim()) ok=true; }); if(!ok){ q.classList.add('pq-miss'); miss.push(q); } });
         if(miss.length){ miss[0].scrollIntoView({block:'center',behavior:'smooth'}); return; }
-        if(qi<S.length-1){ qi++; qStepUpd(1); f.scrollIntoView({block:'nearest',behavior:'smooth'}); } });
+        if(qi<S.length-1&&!qBusy){ qi++; qStepUpd(1); f.scrollIntoView({block:'nearest',behavior:'smooth'}); } });
       f.addEventListener('input',function(e){ var q=e.target.closest&&e.target.closest('.pq-q'); if(q) q.classList.remove('pq-miss'); });
       qStepUpd(); }
     function qLoad(){
@@ -4693,6 +4751,25 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<script>
+/* Feu d'artifice quand un favori est ajouté (compte connecté) */
+(function(){
+  var COL=['#c9f23b','#7da22b','#2f56e8','#f2b705','#ff6f91','#ffffff'];
+  function burst(el){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var r=el.getBoundingClientRect(), w=document.createElement('div'); w.className='fxw'; w.style.left=(r.left+r.width/2)+'px'; w.style.top=(r.top+r.height/2)+'px';
+    var h='', n=26; for(var i=0;i<n;i++){ var a=(Math.PI*2*i/n)+Math.random()*.3, d=34+Math.random()*46, sp=i%3===0;
+      h+='<i class="'+(sp?'s':'')+'" style="--c:'+COL[i%COL.length]+';--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d)+'px;--d:'+(Math.random()*.08).toFixed(2)+'s'+(sp?';transform:rotate('+Math.round(a*180/Math.PI+90)+'deg)':'')+'"></i>'; }
+    w.innerHTML=h; document.body.appendChild(w); setTimeout(function(){ w.remove(); },1100);
+    el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); },600);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.pgfav,.fx-st'):null; if(!b||!window.__tsaUser) return;
+    if(b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')) return;
+    burst(b);
+  },true);
+})();
+</script>
 </body>
 </html>
 
@@ -5243,7 +5320,7 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
   var PAGES=['pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs'];
   var NAME={pourquoi:'Pourquoi la France',projet:'Ton projet',debouches:'Débouchés et salaires',procedure:'Procédure et coût',ecoles:'Les écoles',offres:'Offres et entreprises',financement:'Le financement',temoignages:'Les témoignages',ambassadeurs:'Nos ambassadeurs',questions:'Réponses aux questions'};
   var FP=[], LOGGED=false, PEND='tsagro_favp_pending';
-  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   function api(b){ return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); }); }
   function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   /* étoile en haut de chaque page */
@@ -5317,8 +5394,8 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
     var ch=document.getElementById('enChip'); ch.innerHTML='';
     box.innerHTML=out.length?vis.map(function(d){
       var sent=!!ST[d.n], vl=d.v||[];
-      return '<tr class="ec-r en-r'+(sent?' sent':'')+'" data-n="'+esc(d.n)+'" style="cursor:default"><td class="en-nm">'+esc(d.n)+'</td><td data-l="Statut">'+esc(d.st)+'</td><td data-l="Domaine">'+esc(d.dm)+'</td><td data-l="Secteur">'+esc(d.sc)+'</td><td data-l="Région">'+esc(d.r)+'</td><td data-l="Villes">'+esc(vl.slice(0,2).join(', '))+(vl.length>2?' <small class="en-sub">+'+(vl.length-2)+'</small>':'')+'</td>'
-        +'<td><button type="button" class="en-go" data-act="apply">Candidater</button><button type="button" class="en-fv" data-act="fav" aria-pressed="'+!!FAV[d.n]+'" aria-label="'+(FAV[d.n]?'Retirer des favoris':'Ajouter en favori')+'" title="'+(FAV[d.n]?'Retirer des favoris':'Ajouter en favori')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button></td></tr>';
+      return '<tr class="ec-r en-r'+(sent?' sent':'')+'" data-n="'+esc(d.n)+'" style="cursor:default"><td class="en-nm"><div class="ec-nm"><button type="button" class="fx-st'+(FAV[d.n]?' on':'')+'" data-act="fav" aria-pressed="'+!!FAV[d.n]+'" aria-label="'+(FAV[d.n]?'Retirer des favoris':'Ajouter en favori')+'" title="'+(FAV[d.n]?'Retirer des favoris':'Ajouter en favori')+'"></button><span>'+esc(d.n)+'</span></div></td><td data-l="Statut">'+esc(d.st)+'</td><td data-l="Domaine">'+esc(d.dm)+'</td><td data-l="Secteur">'+esc(d.sc)+'</td><td data-l="Région">'+esc(d.r)+'</td><td data-l="Villes">'+esc(vl.slice(0,2).join(', '))+(vl.length>2?' <small class="en-sub">+'+(vl.length-2)+'</small>':'')+'</td>'
+        +'<td><button type="button" class="en-go" data-act="apply">Candidater</button></td></tr>';
     }).join(''):'<tr><td colspan="7"><p class="empty">'+(D.length?'Aucune entreprise avec ces filtres.':'Chargement de la liste…')+'</p></td></tr>';
     var mo=document.getElementById('enMore'); mo.hidden=out.length<=STEP;
     document.getElementById('enPlus').hidden=SHOWN>=out.length; document.getElementById('enMoins').hidden=SHOWN<=STEP;
