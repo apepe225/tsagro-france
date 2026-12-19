@@ -1944,7 +1944,7 @@ h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#b3b8c0 0%,#737b
 
 
 /* --- barre segmentée en liquid glass --- */
-.seg-bar,#hSw.seg{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:5px;border-radius:20px;
+.seg-bar,#hSw.seg,#pcTabs.seg{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:5px;border-radius:20px;
   background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(206,224,255,.38) 55%,rgba(226,247,150,.28));
   -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.85);
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(47,86,232,.10),0 10px 28px -12px rgba(30,70,160,.28)}
@@ -1969,6 +1969,39 @@ h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#b3b8c0 0%,#737b
 .faq-tools,.res-tools{align-items:flex-start}
 /* champs de recherche : verre aussi */
 input[type=search]:not(.seg-q):not(.ec-mq){background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(214,230,255,.4))!important;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1.5px 0 #fff,0 10px 26px -14px rgba(30,70,160,.3)!important}
+/* --- profil : onglets, étiquettes en verre, aperçu à plat, contacts --- */
+.pc-tabs{margin:0 0 18px;display:flex}
+.pc-grid.ov>.pc-col:not(.pc-side):not(#pcOv){display:none}.pc-grid:not(.ov)>#pcOv{display:none}
+.pc-grid.ov #pcVisC,.pc-grid.ov .pc-sv{display:none}
+.tg-l{display:flex;flex-wrap:wrap;gap:8px}.tg-l:empty{display:none}
+.tg{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font:500 13.5px var(--font);line-height:1.2;color:#1b3a8a;
+  background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(190,214,255,.5));border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 5px 14px -8px rgba(30,70,160,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tg.g{color:#3d6a0c;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(222,247,140,.6));box-shadow:inset 0 1px 0 #fff,0 5px 14px -8px rgba(90,140,10,.45)}
+.tg.n{color:#3d4658;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(222,226,234,.65));box-shadow:inset 0 1px 0 #fff,0 5px 14px -8px rgba(40,50,70,.35)}
+.tg button{all:unset;cursor:pointer;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1;opacity:.55}.tg button:hover{opacity:1;background:rgba(255,255,255,.7)}
+.tg-sg{font:500 13px var(--font)!important;cursor:pointer;border:1px dashed rgba(77,138,20,.5)!important;background:rgba(255,255,255,.55)!important;color:#3d6a0c!important;box-shadow:none!important;padding:6px 12px!important}
+.tg-sg:hover{background:rgba(222,247,140,.6)!important}
+.tg-h{font:600 13.5px var(--font);color:#0b1530;margin:8px 0 -2px}
+.tg-lg{display:grid;grid-template-columns:1fr 150px auto;gap:8px}@media(max-width:560px){.tg-lg{grid-template-columns:1fr}}
+.tg-add{border:0;border-radius:14px;padding:0 16px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(236,252,170,.82));border:1px solid rgba(190,226,90,.75);font:600 14px var(--font);cursor:pointer;color:#0b1530;min-height:44px}
+.ov-c{gap:0;padding:24px 26px}.ov-c h3{margin:0 0 14px;font:700 17px var(--font);color:#0b1530}
+.ov-c .ov-t{font:600 16px var(--font);color:#0b1530;margin:0 0 6px}.ov-c .ov-r{margin:0;white-space:pre-line;color:#3b4350;line-height:1.55}
+.ov-c .pc-itr{padding:14px 0;border-top:1px solid rgba(10,20,50,.08)}.ov-c h3+.pc-itr{border-top:0;padding-top:0}
+.ov-c .pc-lg{width:48px;height:48px;border-radius:12px;font-size:20px}
+.ov-c .ov-pr{display:inline-block;margin:2px 0 0;padding:2px 9px;border-radius:7px;background:#eceef3;font:600 12px var(--font);color:#0b1530;width:max-content}
+.ov-lv{font:600 13px var(--font);color:#5a6785;margin:14px 0 8px}.ov-lv:first-of-type{margin-top:0}
+.ov-ar{display:grid;gap:10px}.ov-ar p{margin:0;color:#3b4350}.ov-ar b{display:block;font:600 13px var(--font);color:#5a6785}
+.ov-empty{text-align:center;padding:34px 20px;color:#5a6785}.ov-empty .pc-btn{margin-top:12px}
+.ct-i{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(10,20,50,.08)}.ct-i:first-of-type{border-top:0;padding-top:4px}
+.ct-av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:700 17px var(--font);background:linear-gradient(135deg,#4a78ff,#2149c8)}
+.ct-x{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ct-x b{font:600 15px var(--font);color:#0b1530}.ct-x span{font-size:13px;color:#5a6785;overflow-wrap:anywhere}
+.ct-x .tg-l{margin-top:4px;gap:5px}.ct-x .tg{padding:4px 10px;font-size:12px}
+.ct-w{align-self:flex-start;margin-top:6px;border:1px solid rgba(190,226,90,.75);border-radius:12px;padding:7px 14px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(236,252,170,.82));font:600 13px var(--font);cursor:pointer;color:#0b1530}
+.ct-em{font-size:13.5px;color:#5a6785;margin:0}
+#ctDlg{border:0;border-radius:24px;padding:26px;width:min(520px,94vw);box-shadow:0 30px 80px rgba(10,20,48,.4)}#ctDlg::backdrop{background:rgba(10,20,48,.55)}
+#ctDlg h3{margin:0 0 6px;font:700 20px var(--font)}#ctDlg p{margin:0 0 12px;font-size:13.5px;color:#5a6785}#ctDlg textarea{width:100%;box-sizing:border-box;min-height:140px;border-radius:14px;border:1px solid rgba(10,20,50,.14);padding:12px;font:inherit}
+#ctDlg .ct-b{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 /* --- page Mon compte --- */
 #pf:has(#pfIn2:not([hidden])){max-width:780px}#pf:has(#pfIn2:not([hidden])) h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0 0 18px}
 .pa{display:flex;flex-direction:column;gap:18px;text-align:left}
@@ -2617,6 +2650,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <div class="pc-vis" id="pcVis"><div><span class="pc-badge" id="pcVisB">Profil privé</span><p id="pcVisT"></p></div><span class="pc-bts"><button type="button" class="pc-btn lt" id="pcView">Voir comme les autres</button><a class="pc-btn" href="#pcVisC" id="pcVisA">Régler la visibilité</a></span></div>
       <label class="pc-cover" for="pfCvF" id="pfCv" title="Changer la photo de couverture"><div class="pc-cvi" id="pfCvI"></div><span class="pc-cvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Changer la couverture</span></label>
       <input type="file" id="pfCvF" accept="image/*" hidden>
+      <dialog id="ctDlg"><form method="dialog" id="ctF"><h3 id="ctH">Écrire</h3><p>Ton message est envoyé par e-mail. Pour qu’elle puisse te répondre, ton adresse lui sera communiquée ; la sienne reste cachée tant qu’elle ne répond pas.</p><textarea id="ctM" maxlength="1200" placeholder="Présente-toi en deux phrases et pose ta question."></textarea><div class="pf-msg" id="ctMs" role="status"></div><div class="ct-b"><button type="button" class="pc-btn lt" id="ctX">Annuler</button><button type="submit" class="pc-btn" id="ctS">Envoyer</button></div></form></dialog>
       <dialog class="pv-dlg" id="pvDlg"><div class="pv-bar"><span>Vue extérieure : voilà ce que les autres voient, selon tes cases « Visibilité ».</span><button type="button" id="pvX" aria-label="Fermer">×</button></div><div class="pv-body" id="pvBody"></div></dialog>
       <dialog class="cv-dlg" id="cvDlg"><form method="dialog" class="cv-f" id="cvF"><h3>Cadrer la couverture</h3><p>Glisse la photo pour choisir la partie à montrer, et utilise le curseur pour zoomer.</p><div class="cv-vp" id="cvVp"><canvas id="cvCan" width="1050" height="300"></canvas></div><div class="cv-zm"><span>Zoom</span><input type="range" id="cvZ" min="1" max="4" step="0.01" value="1" aria-label="Zoom"></div><div class="cv-bt"><button type="button" id="cvNo">Annuler</button><button type="button" class="ok" id="cvOk">Enregistrer</button></div></form></dialog>
       <div class="pc-head">
@@ -2624,9 +2658,17 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         <input type="file" id="pfPh" accept="image/*" hidden>
         <div class="pc-id"><h1 id="pfCvN"></h1><p class="pc-q" id="pfCvQ"></p><p class="pc-sub" id="pcSub"></p><div class="pc-act"><button type="button" class="pc-lk" id="pfCvD" hidden>Retirer la couverture</button><button type="button" class="pc-lk" id="pfPhD" hidden>Retirer ma photo</button></div></div>
       </div>
-      <form id="pfF4" class="pc-grid" autocomplete="off">
-        <div class="pc-col">
+      <div class="pc-tabs"><div class="seg" id="pcTabs" role="tablist"><button type="button" data-t="ov" class="on">Aperçu</button><button type="button" data-t="ed">Modifier</button></div></div>
+      <form id="pfF4" class="pc-grid ov" autocomplete="off">
+        <div class="pc-col" id="pcOv"></div>
+        <div class="pc-col" id="pcEd">
           <section class="pc-card"><h3>Présentation</h3><p class="pc-h">Ton titre (ce que tu es aujourd’hui) et un court résumé.</p><label for="pfTi">Titre</label><input id="pfTi" maxlength="120" placeholder="Ex. : Étudiant en Master Agrosciences, Université de Montpellier"><label for="pfRe">Résumé</label><textarea id="pfRe" maxlength="1000" rows="5" placeholder="Qui tu es, ce que tu étudies ou fais, ce que tu cherches."></textarea></section>
+          <section class="pc-card" id="pcTg"><h3>Compétences, langues et domaines</h3><p class="pc-h">Tape puis appuie sur Entrée pour ajouter. Ça aide les autres TSA à te trouver.</p>
+            <p class="tg-h">Compétences</p><div class="tg-l" id="tgSkL"></div><input id="tgSk" maxlength="40" placeholder="Ex. : Excel, analyse sensorielle, qualité…" autocomplete="off">
+            <p class="tg-h">Domaines et métiers qui m’intéressent</p><div class="tg-l" id="tgDmL"></div><input id="tgDm" maxlength="50" placeholder="Ex. : Qualité, Achats, R&amp;D…" autocomplete="off"><div class="tg-l" id="tgDmS"></div>
+            <p class="tg-h">Langues</p><div class="tg-l" id="tgLgL"></div>
+            <div class="tg-lg"><input id="tgLg" maxlength="30" placeholder="Ex. : Anglais" autocomplete="off"><select id="tgLv" aria-label="Niveau"><option value="nat">Langue maternelle</option><option value="cou">Courant</option><option value="int" selected>Intermédiaire</option><option value="deb">Débutant</option></select><button type="button" class="tg-add" id="tgLgB">Ajouter</button></div>
+          </section>
           <section class="pc-card" id="pcCv"><div class="pc-hd"><h3>CV et import</h3></div><details class="ed-li" open><summary>Importer mon CV (Word ou PDF) ou mon profil LinkedIn</summary><p>Dépose ton CV au format <b>Word (.docx)</b> ou <b>PDF</b> : le site reconnaît tout seul le format. Tu peux aussi déposer le PDF de ton profil LinkedIn : sur ton profil LinkedIn, clique sur les trois points (« … », à côté de « Disponible pour » / « Plus »), puis sur « Enregistrer au format PDF ». Les étapes s’ajoutent, tu les relis et tu les corriges.</p><input type="file" id="pfCvPdf" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" aria-label="CV en Word ou PDF, ou profil LinkedIn en PDF"><small>Formats : PDF, Word (.docx), texte (.txt). Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfCvM"></div></details>
             <details class="ed-li"><summary>Ou avec l’archive de données LinkedIn (.zip)</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
           </section>
@@ -2640,15 +2682,17 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         </div>
         <aside class="pc-col pc-side">
           <section class="pc-card pc-ck" id="pcCk"><h3>Aide les prochains</h3><p class="pc-h" id="pcCkN"></p><ul id="pcCkL"></ul></section>
+          <section class="pc-card" id="pcCt"><h3>Personnes à contacter</h3><p class="pc-h">Des TSA et alumni en France qui partagent tes domaines et acceptent d’être contactés.</p><div id="pcCtL"><p class="ct-em">Chargement…</p></div></section>
           <section class="pc-card" id="pcVisC"><h3>Visibilité</h3><p class="pc-h">Tout est privé tant que tu ne coches pas. L’affichage public des profils ouvrira bientôt.</p>
             <label class="pf-ck"><input type="checkbox" id="pfVp"> Photo publique</label>
             <label class="pf-ck"><input type="checkbox" id="pfVm"> Couverture, titre et résumé publics</label>
             <label class="pf-ck"><input type="checkbox" id="pfVc"> Parcours public</label>
             <label class="pf-ck"><input type="checkbox" id="pfVa"> Arrivée en France publique</label>
+            <label class="pf-ck"><input type="checkbox" id="pfVct"> Apparaître dans « Personnes à contacter » (nom, titre, ville, domaines)</label>
             <label class="pf-ck"><input type="checkbox" id="pfVn"> Conseils publics</label>
           </section>
-          <button class="pf-b" type="submit">Enregistrer</button>
-          <div class="pf-msg" id="pfM4" role="status"></div>
+          <button class="pf-b pc-sv" type="submit">Enregistrer</button>
+          <div class="pf-msg pc-sv" id="pfM4" role="status"></div>
         </aside>
       </form>
     </div>
@@ -4129,7 +4173,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       var ar=u.arr||{}; $('pfAn').value=ar.an||''; $('pfVi').value=ar.vi||''; $('pfCf').value=ar.cf||''; $('pfLg').value=ar.lg||''; $('pfVa').checked=!!(u.vis||{}).arrivee;
       $('pfCo').value=u.conseil||''; var v=u.vis||{}; $('pfVp').checked=!!v.photo; $('pfVc').checked=!!v.parcours; $('pfVn').checked=!!v.conseil;
       phOk=!!u.ph; if(window.__tsaHdrPh) window.__tsaHdrPh(u.ph||0); $('pfPhI').hidden=!phOk; $('pfPhD').hidden=!phOk; if(phOk) $('pfPhI').src='/api/moi-photo?v='+u.ph; msg('pfM4','');
-      cvOk=!!u.cv; cvV=u.cv||0; $('pfCvD').hidden=!cvOk; $('pfTi').value=u.titre||''; $('pfRe').value=u.resume||''; $('pfVm').checked=!!v.cover; me=u; drawCv(); fillTm(u); }
+      cvOk=!!u.cv; cvV=u.cv||0; $('pfCvD').hidden=!cvOk; $('pfTi').value=u.titre||''; $('pfRe').value=u.resume||''; $('pfVm').checked=!!v.cover; $('pfVct').checked=!!v.contact; me=u; tg=JSON.parse(JSON.stringify(u.tags||{})); tg.sk=tg.sk||[]; tg.dm=tg.dm||[]; tg.lg=tg.lg||[]; drawTags(); drawCv(); fillTm(u); drawOv(); if(!tabInit){ tabInit=true; setTab((u.par||[]).length||u.titre||u.resume||tg.sk.length?'ov':'ed'); } loadCt(); }
     var cvOk=false, cvV=0, me=null;
 
     /* refonte Mon parcours : progression, bandeau, checklist */
@@ -4427,8 +4471,49 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         if(!add.length){ msg('pfLm','Je n’ai trouvé aucune étape nouvelle dans ce fichier. Vérifie que c’est bien l’archive LinkedIn (ou ses fichiers Education.csv et Positions.csv).','er'); return; }
         steps=steps.concat(add).slice(0,24); sortSteps(); drawSteps(); msg('pfLm',add.length+' étape'+(add.length>1?'s':'')+' ajoutée'+(add.length>1?'s':'')+' : relis, corrige, puis enregistre.','ok'); })
       .catch(function(){ msg('pfLm','Lecture impossible. Ouvre le .zip sur ton ordinateur et dépose directement Education.csv et Positions.csv.','er'); }); });
+
+    /* étiquettes, aperçu, onglets, contacts */
+    var tg={sk:[],dm:[],lg:[]}, tabInit=false, LV={nat:'Langue maternelle',cou:'Courant',int:'Intermédiaire',deb:'Débutant'}, DOM=['Productions végétales','Agroalimentaire & Nutrition','Génétique & Biotech','Agro-Écologie & Environnement','Agro-Management','Agro-équipement & numérique','Élevage & productions animales'];
+    function chip(t,cl,k,i){ return '<span class="tg '+cl+'">'+esc2(t)+'<button type="button" data-k="'+k+'" data-i="'+i+'" aria-label="Retirer">×</button></span>'; }
+    function drawTags(){ $('tgSkL').innerHTML=tg.sk.map(function(t,i){ return chip(t,'','sk',i); }).join('');
+      $('tgDmL').innerHTML=tg.dm.map(function(t,i){ return chip(t,'g','dm',i); }).join('');
+      $('tgLgL').innerHTML=tg.lg.map(function(l,i){ return chip(l.n+' · '+LV[l.l],'n','lg',i); }).join('');
+      var have=tg.dm.map(function(x){ return x.toLowerCase(); });
+      $('tgDmS').innerHTML=DOM.filter(function(d){ return have.indexOf(d.toLowerCase())<0; }).map(function(d){ return '<button type="button" class="tg tg-sg" data-d="'+esc2(d)+'">+ '+esc2(d)+'</button>'; }).join(''); }
+    function addTag(k,v){ v=String(v||'').trim(); if(!v) return; if(tg[k].some(function(x){ return x.toLowerCase()===v.toLowerCase(); })) return; if(tg[k].length>=(k==='sk'?30:12)) return; tg[k].push(v); drawTags(); }
+    [['tgSk','sk'],['tgDm','dm']].forEach(function(a){ $(a[0]).addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===','){ e.preventDefault(); addTag(a[1],this.value.replace(/,/g,'')); this.value=''; } });
+      $(a[0]).addEventListener('blur',function(){ if(this.value.trim()){ addTag(a[1],this.value); this.value=''; } }); });
+    function addLg(){ var n=$('tgLg').value.trim(); if(!n||tg.lg.length>=10) return; if(!tg.lg.some(function(l){ return l.n.toLowerCase()===n.toLowerCase(); })) tg.lg.push({n:n,l:$('tgLv').value}); $('tgLg').value=''; drawTags(); }
+    $('tgLgB').addEventListener('click',addLg); $('tgLg').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addLg(); } });
+    $('pcTg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; if(b.dataset.d){ addTag('dm',b.dataset.d); return; } if(b.dataset.k){ tg[b.dataset.k].splice(+b.dataset.i,1); drawTags(); } });
+    function drawOv(){ var u=me||{}, h='', ti=$('pfTi').value.trim(), re=$('pfRe').value.trim();
+      if(ti||re) h+='<section class="pc-card ov-c"><h3>Présentation</h3>'+(ti?'<p class="ov-t">'+esc2(ti)+'</p>':'')+(re?'<p class="ov-r">'+esc2(re)+'</p>':'')+'</section>';
+      if(tg.sk.length||tg.dm.length||tg.lg.length){ h+='<section class="pc-card ov-c"><h3>Compétences, langues et domaines</h3>';
+        if(tg.dm.length) h+='<p class="ov-lv">Domaines et métiers qui m’intéressent</p><div class="tg-l">'+tg.dm.map(function(t){ return '<span class="tg g">'+esc2(t)+'</span>'; }).join('')+'</div>';
+        if(tg.sk.length) h+='<p class="ov-lv">Compétences</p><div class="tg-l">'+tg.sk.map(function(t){ return '<span class="tg">'+esc2(t)+'</span>'; }).join('')+'</div>';
+        ['nat','cou','int','deb'].forEach(function(k){ var l=tg.lg.filter(function(x){ return x.l===k; }); if(l.length) h+='<p class="ov-lv">Langues · '+LV[k]+'</p><div class="tg-l">'+l.map(function(x){ return '<span class="tg n">'+esc2(x.n)+'</span>'; }).join('')+'</div>'; });
+        h+='</section>'; }
+      ['f','x'].forEach(function(k){ var l=steps.filter(function(e){ return e.k===k&&(e.t||e.o); }); if(!l.length) return;
+        h+='<section class="pc-card ov-c"><h3>'+(k==='f'?'Formation':'Expériences professionnelles')+'</h3>'+l.map(function(e,i){ var n2=(e.o||e.t||'?').trim(), dt=(e.a?e.a+' – '+(cur(e.b)?'Aujourd’hui':e.b):'')+dur(e), lieu=[e.v,e.p].filter(Boolean).join(', ');
+          return '<div class="pc-itr"><span class="pc-lg" style="background:#1650d6">'+esc2(n2.charAt(0).toUpperCase())+logoH(e.o)+'</span><div class="pc-itx"><b>'+esc2(e.t||e.o)+'</b><span>'+esc2([e.t?e.o:'',e.c,lieu].filter(Boolean).join(' · '))+'</span>'+(dt?'<small>'+esc2(dt)+'</small>':'')+(k==='f'&&i===0?'<span class="ov-pr">Principal</span>':'')+'</div></div>'; }).join('')+'</section>'; });
+      var ar=[['Arrivée en France',[$('pfAn').value.trim(),$('pfVi').value.trim()].filter(Boolean).join(' · ')],['Procédure',$('pfCf').value.trim()],['Logement',$('pfLg').value.trim()]].filter(function(x){ return x[1]; });
+      if(ar.length) h+='<section class="pc-card ov-c"><h3>Mon arrivée en France</h3><div class="ov-ar">'+ar.map(function(x){ return '<p><b>'+x[0]+'</b>'+esc2(x[1])+'</p>'; }).join('')+'</div></section>';
+      if($('pfCo').value.trim()) h+='<section class="pc-card ov-c"><h3>Mes conseils pour la nouvelle génération</h3><p class="ov-r">'+esc2($('pfCo').value.trim())+'</p></section>';
+      $('pcOv').innerHTML=h||'<section class="pc-card ov-c"><div class="ov-empty"><p>Ton parcours est vide pour l’instant.</p><button type="button" class="pc-btn" data-go="ed">Commencer</button></div></section>'; }
+    function setTab(t){ $('pfF4').classList.toggle('ov',t==='ov'); [].forEach.call($('pcTabs').children,function(b){ if(b.classList)b.classList.toggle('on',b.dataset.t===t); }); if(t==='ov') drawOv(); }
+    $('pcTabs').addEventListener('click',function(e){ var b=e.target.closest('button[data-t]'); if(b) setTab(b.dataset.t); });
+    $('pcOv').addEventListener('click',function(e){ if(e.target.closest('[data-go]')) setTab('ed'); });
+    function loadCt(){ var L=$('pcCtL'); if(!L) return; api({action:'contacts'}).then(function(r){ if(!r.ok){ L.innerHTML=''; return; }
+      if(r.sans){ L.innerHTML='<p class="ct-em">Ajoute tes domaines et métiers dans « Modifier » : on te montrera qui peut te répondre.</p>'; return; }
+      if(!r.contacts.length){ L.innerHTML='<p class="ct-em">Personne ne correspond pour l’instant. Les alumni en France qui acceptent d’être contactés apparaîtront ici.</p>'; return; }
+      L.innerHTML=r.contacts.map(function(c){ return '<div class="ct-i"><span class="ct-av">'+esc2((c.nom.trim().charAt(0)||'?').toUpperCase())+'</span><div class="ct-x"><b>'+esc2(c.nom)+'</b>'+(c.titre?'<span>'+esc2(c.titre)+'</span>':'')+(c.ville?'<span>'+esc2(c.ville)+'</span>':'')+'<div class="tg-l">'+(c.com.length?c.com:c.dm).map(function(d){ return '<span class="tg g">'+esc2(d)+'</span>'; }).join('')+'</div><button type="button" class="ct-w" data-id="'+esc2(c.id)+'" data-n="'+esc2(c.nom)+'">Écrire</button></div></div>'; }).join(''); }); }
+    var ctId='';
+    $('pcCtL').addEventListener('click',function(e){ var b=e.target.closest('.ct-w'); if(!b) return; ctId=b.dataset.id; $('ctH').textContent='Écrire à '+b.dataset.n; $('ctM').value=''; msg('ctMs',''); var d=$('ctDlg'); d.showModal?d.showModal():d.setAttribute('open',''); });
+    $('ctX').addEventListener('click',function(){ $('ctDlg').close(); });
+    $('ctF').addEventListener('submit',function(e){ e.preventDefault(); msg('ctMs','Envoi…'); $('ctS').disabled=true;
+      api({action:'contacter',id:ctId,msg:$('ctM').value}).then(function(r){ $('ctS').disabled=false; if(r.ok){ msg('ctMs','Message envoyé.','ok'); setTimeout(function(){ $('ctDlg').close(); },1200); } else msg('ctMs',r.err||'Envoi impossible','er'); }); });
     $('pfF4').addEventListener('submit',function(e){ e.preventDefault(); msg('pfM4','Enregistrement…');
-      api({action:'profil',par:steps,arr:{an:$('pfAn').value,vi:$('pfVi').value,cf:$('pfCf').value,lg:$('pfLg').value},conseil:$('pfCo').value,titre:$('pfTi').value,resume:$('pfRe').value,vis:{photo:$('pfVp').checked,parcours:$('pfVc').checked,conseil:$('pfVn').checked,cover:$('pfVm').checked,arrivee:$('pfVa').checked}}).then(function(r){ if(r.ok){ fillProfil(r.user); msg('pfM4','Enregistré.','ok'); } else msg('pfM4',r.err||'Erreur','er'); }); });
+      api({action:'profil',par:steps,arr:{an:$('pfAn').value,vi:$('pfVi').value,cf:$('pfCf').value,lg:$('pfLg').value},conseil:$('pfCo').value,titre:$('pfTi').value,resume:$('pfRe').value,tags:tg,vis:{contact:$('pfVct').checked,photo:$('pfVp').checked,parcours:$('pfVc').checked,conseil:$('pfVn').checked,cover:$('pfVm').checked,arrivee:$('pfVa').checked}}).then(function(r){ if(r.ok){ fillProfil(r.user); msg('pfM4','Enregistré.','ok'); } else msg('pfM4',r.err||'Erreur','er'); }); });
     $('pfPh').addEventListener('change',function(){ var fl=this.files&&this.files[0], inp=this; if(!fl) return; msg('pfM4','');
       var img=new Image(), u=URL.createObjectURL(fl);
       img.onload=function(){ var k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);

@@ -3,7 +3,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0 });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0, tags: u.tags || { sk: [], lg: [], dm: [] } });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -120,10 +120,57 @@ export async function onRequestPost({ request, env }) {
         if (ch) await env.TEMOIGNAGES.put('coX', JSON.stringify(liste));
       }
     } catch (x) {}
+    { const t = b.tags && typeof b.tags === 'object' ? b.tags : {}, lst = (x, n, m) => (Array.isArray(x) ? x : []).map(y => cut(y, m)).filter(Boolean).filter((y, i, l) => l.findIndex(z => z.toLowerCase() === y.toLowerCase()) === i).slice(0, n);
+      u.tags = { sk: lst(t.sk, 30, 40), dm: lst(t.dm, 12, 50), lg: (Array.isArray(t.lg) ? t.lg : []).slice(0, 10).map(y => ({ n: cut(y && y.n, 30), l: ['nat', 'cou', 'int', 'deb'].includes(y && y.l) ? y.l : 'int' })).filter(y => y.n) }; }
     const v = b.vis || {};
-    u.vis = { photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
+    u.vis = { contact: v.contact === true, photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    // index des personnes qui acceptent d'être contactées
+    try {
+      const ix = (await env.TEMOIGNAGES.get('ctx', 'json')) || [], h = await hex(u.email), sans = ix.filter(x => x !== u.email);
+      const nv = u.vis.contact ? [...sans, u.email].slice(-400) : sans;
+      if (nv.length !== ix.length || nv.some((x, i) => x !== ix[i])) await env.TEMOIGNAGES.put('ctx', JSON.stringify(nv));
+    } catch (x) {}
     return J({ ok: true, user: pub(u) });
+  }
+  if (a === 'contacts') {
+    // personnes en France qui acceptent d'être contactées, classées selon les domaines communs avec les miens
+    const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const mes = ((u.tags || {}).dm || []).map(norm).filter(Boolean);
+    const ix = ((await env.TEMOIGNAGES.get('ctx', 'json')) || []).filter(e => e !== u.email).slice(-120);
+    const out = [];
+    for (const e of ix) {
+      const c = await env.TEMOIGNAGES.get('u:' + e, 'json');
+      if (!c || !(c.vis || {}).contact || !c.nom) continue;
+      const fr = (c.arr && c.arr.an) || (c.par || []).some(p => /france/i.test(p.p || '') || (!p.p && p.v));
+      if (!fr) continue;
+      const dm = ((c.tags || {}).dm || []), txt = norm([c.titre, ...(c.par || []).map(p => p.t + ' ' + p.o)].join(' '));
+      const com = dm.filter(d => mes.includes(norm(d)));
+      const sc = com.length * 3 + mes.filter(m => m.length > 3 && txt.includes(m)).length;
+      if (mes.length && !sc) continue;
+      const exp = (c.par || []).find(p => p.k === 'x' && (p.t || p.o));
+      out.push({ id: (await hex(e)).slice(0, 20), nom: c.nom, titre: c.titre || (exp ? [exp.t, exp.o].filter(Boolean).join(' · ') : ''), ville: (c.arr && c.arr.vi) || '', dm: dm.slice(0, 4), com, ph: (c.vis || {}).photo && c.ph ? c.ph : 0, sc });
+    }
+    out.sort((x, y) => y.sc - x.sc);
+    return J({ ok: true, contacts: out.slice(0, 12), sans: !mes.length });
+  }
+  if (a === 'contacter') {
+    // message relayé par e-mail : l'adresse de l'expéditeur sert de réponse, celle du destinataire reste cachée
+    if (!env.BREVO_KEY || !env.MAIL_FROM) return J({ ok: false, err: 'envoi impossible' }, 503);
+    const msg = String(b.msg || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, 1200);
+    if (msg.length < 20) return J({ ok: false, err: 'Écris au moins une ou deux phrases.' }, 400);
+    if (!u.nom) return J({ ok: false, err: 'Renseigne ton nom dans Mon compte avant d’écrire à quelqu’un.' }, 400);
+    const rk = 'rl:' + (await hex(u.email)).slice(0, 16), n = +(await env.TEMOIGNAGES.get(rk)) || 0;
+    if (n >= 5) return J({ ok: false, err: 'Tu as atteint la limite de 5 messages par jour. Réessaie demain.' }, 429);
+    const ix = (await env.TEMOIGNAGES.get('ctx', 'json')) || []; let dest = null;
+    for (const e of ix) if (e !== u.email && (await hex(e)).slice(0, 20) === String(b.id || '')) { dest = await env.TEMOIGNAGES.get('u:' + e, 'json'); break; }
+    if (!dest || !(dest.vis || {}).contact) return J({ ok: false, err: 'Cette personne n’accepte plus les messages.' }, 404);
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
+      sender: { name: 'TSAGRO France', email: env.MAIL_FROM }, to: [{ email: dest.email }], replyTo: { email: u.email, name: u.nom }, subject: u.nom + ' te contacte via TSAGRO France',
+      textContent: 'Bonjour ' + (dest.nom || '') + ',\n\n' + u.nom + ' (adresse pour répondre : ' + u.email + ') voudrait échanger avec toi depuis TSAGRO France :\n\n' + msg + '\n\n—\nTu reçois ce message parce que tu as accepté d’être contacté·e sur TSAGRO France. Tu peux le désactiver à tout moment dans Mon parcours, case « Personnes à contacter ». Ton adresse n’a pas été communiquée : elle ne sera visible que si tu réponds.' }) });
+    if (!r.ok) return J({ ok: false, err: 'Envoi impossible pour le moment.' }, 502);
+    await env.TEMOIGNAGES.put(rk, String(n + 1), { expirationTtl: 86400 });
+    return J({ ok: true });
   }
   if (a === 'photo') {
     if (b.supprimer) { await env.TEMOIGNAGES.delete('up:' + u.email); u.ph = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); return J({ ok: true, user: pub(u) }); }
