@@ -1944,7 +1944,7 @@ h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#b3b8c0 0%,#737b
 
 
 /* --- barre segmentée en liquid glass --- */
-.seg-bar,#hSw.seg,#pcTabs.seg{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:5px;border-radius:20px;
+.seg-bar,#hSw.seg,#pcTabs.seg,#anTabs.seg{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:5px;border-radius:20px;
   background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(206,224,255,.38) 55%,rgba(226,247,150,.28));
   -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.85);
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(47,86,232,.10),0 10px 28px -12px rgba(30,70,160,.28)}
@@ -1969,6 +1969,22 @@ h1 em.k,h2 em.k,.fn-hl h2 em.k{background:linear-gradient(95deg,#b3b8c0 0%,#737b
 .faq-tools,.res-tools{align-items:flex-start}
 /* champs de recherche : verre aussi */
 input[type=search]:not(.seg-q):not(.ec-mq){background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(214,230,255,.4))!important;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1.5px 0 #fff,0 10px 26px -14px rgba(30,70,160,.3)!important}
+@media (max-width:900px){.pf-menu{left:8px!important;right:auto!important;min-width:0!important;width:min(330px,calc(100vw - 16px));max-height:calc(100vh - 110px);overflow-y:auto}}
+/* --- annuaire --- */
+.an-tabs{margin:0 0 22px;display:flex}
+section[data-route="temoignages"] #anP{display:none}
+section[data-route="temoignages"].an-p #anP{display:block}
+section[data-route="temoignages"].an-p #tF,section[data-route="temoignages"].an-p #tGrid,section[data-route="temoignages"].an-p #tStats,section[data-route="temoignages"].an-p .fnone{display:none!important}
+.an-n{display:inline-block;min-width:20px;padding:1px 6px;margin-left:4px;border-radius:999px;background:rgba(47,86,232,.12);font-size:12px;text-align:center}.an-n:empty{display:none}
+.an-bar{display:flex;align-items:center;gap:14px;margin:0 0 20px;flex-wrap:wrap}.an-bar input[type=search]{flex:1 1 280px;max-width:460px;border-radius:999px;padding:13px 20px;font:inherit;font-size:15px;color:#0b1530;outline:none}
+.an-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.an-c{background:#fff;border:1px solid rgba(10,20,50,.08);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 28px -16px rgba(10,20,50,.22)}
+.an-h{display:flex;gap:14px;align-items:center}.an-av{width:56px;height:56px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;color:#fff;font:700 22px var(--font);background:linear-gradient(135deg,#4a78ff,#2149c8)}.an-av img{width:100%;height:100%;object-fit:cover}
+.an-h b{display:block;font:700 17px var(--font);color:#0b1530}.an-h div span{display:block;font-size:13.5px;color:#5a6785;margin-top:2px;overflow-wrap:anywhere}
+.an-m{font-size:13.5px;color:#46506a;display:flex;flex-direction:column;gap:3px}
+.an-c .tg-l{gap:6px}.an-c .tg{padding:5px 11px;font-size:12.5px}
+.an-w{align-self:flex-start;margin-top:auto;border:1px solid rgba(190,226,90,.75);border-radius:14px;padding:9px 18px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(236,252,170,.82));font:600 14px var(--font);cursor:pointer;color:#0b1530}
+.an-e{grid-column:1/-1;text-align:center;padding:40px 20px;background:#fff;border-radius:24px;color:#5a6785}.an-e a{display:inline-block;margin-top:12px}
 /* --- profil : onglets, étiquettes en verre, aperçu à plat, contacts --- */
 .pc-tabs{margin:0 0 18px;display:flex}
 .pc-grid.ov>.pc-col:not(.pc-side):not(#pcOv){display:none}.pc-grid:not(.ov)>#pcOv{display:none}
@@ -2061,8 +2077,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <a href="#ecoles">Écoles</a>
       <a href="#offres">Offres</a>
       <a href="#financement">Financement</a>
-      <a href="#temoignages">Témoignages</a>
-      <a href="#ambassadeurs">Ambassadeurs</a>
+      <a href="#temoignages">Annuaire</a>
       <a href="#questions">Réponses</a>
     </nav>
     <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a class="pm-me" role="menuitem" href="#mon-parcours"><span class="pm-av" id="pmAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="pm-tx"><b id="pmNm">Mon espace</b><small>Voir mon parcours</small></span><i aria-hidden="true">›</i></a><a class="pm-al" role="menuitem" href="#mon-parcours" id="pmAl" hidden><span class="pm-dot"></span><span id="pmAlT"></span></a><hr><a role="menuitem" href="#mon-temoignage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg> Mon témoignage</a><a role="menuitem" href="#accueil" id="pmFav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Mes favoris</a><a role="menuitem" href="#profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h2m14 0h2M12 3v2m0 14v2"/></svg> Mon compte</a><hr><button type="button" role="menuitem" id="pmOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg> Déconnexion</button></div></div>
@@ -2113,8 +2128,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 <section class="block view" data-route="accueil" id="hAll">
   <div class="wrap">
-    <div class="head hall-h"><div class="fchips seg" id="hSw" hidden role="tablist" aria-label="Pages ou favoris"><button type="button" data-m="pages" class="on" role="tab">Les 9 pages</button><button type="button" data-m="fav" role="tab"><span class="hh">♥</span>Mes favoris</button></div>
-      <h2 id="hAllH">Neuf pages pour préparer ton départ</h2>
+    <div class="head hall-h"><div class="fchips seg" id="hSw" hidden role="tablist" aria-label="Pages ou favoris"><button type="button" data-m="pages" class="on" role="tab">Les 8 pages</button><button type="button" data-m="fav" role="tab"><span class="hh">♥</span>Mes favoris</button></div>
+      <h2 id="hAllH">Huit pages pour préparer ton départ</h2>
     </div>
     <div class="grid" id="hFavG" hidden></div>
     <div class="grid" id="hPagesG">
@@ -2124,8 +2139,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <a class="cardx pg pg-sky" href="#procedure"><h3>Procédure<span>et coût</span></h3><p>Un calculateur de budget et les bourses à explorer.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-proc.webp" alt="" loading="lazy"></a>
       <a class="cardx pg pg-navy" href="#ecoles"><h3>Les<span>écoles</span></h3><p>45 établissements à filtrer par statut, frais et procédure.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-ecoles.webp" alt="" loading="lazy"></a>
       <a class="cardx pg pg-sky" href="#financement"><h3>Le<span>financement</span></h3><p>Bourses, Eiffel, repas Crous à 1 €, aide alimentaire, caution gratuite.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-fin.webp" alt="" loading="lazy"></a>
-      <a class="cardx pg pg-lime" href="#temoignages"><h3>Les<span>témoignages</span></h3><p>Ceux qui l'ont fait racontent leur tournant.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-tem.webp" alt="" loading="lazy"></a>
-      <a class="cardx pg pg-mint" href="#ambassadeurs"><h3>Nos<span>ambassadeurs</span></h3><p>Des anciens TSA, aujourd'hui en France, pour t'aider.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-amb.webp" alt="" loading="lazy"></a>
+      <a class="cardx pg pg-lime" href="#temoignages"><h3>L'<span>annuaire</span></h3><p>Témoignages et profils d'anciens TSA en France, pour t'aider.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-tem.webp" alt="" loading="lazy"></a>
+      
       <a class="cardx pg pg-coral" href="#questions"><h3>Réponses<span>aux questions</span></h3><p>Dossier, coût, bourses, calendrier.</p><span class="pg-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Lire la page</span><img class="pg-img" src="pg-faq.webp" alt="" loading="lazy"></a>
     </div>
   </div>
@@ -2518,11 +2533,13 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   <div class="wrap fnp">
     <div class="fn-hero">
       <div class="fn-hl">
-        <span class="fn-eb">Témoignages</span>
-        <h2>Ce que les binguistes <em class="g">disent</em></h2>
+        <span class="fn-eb">Annuaire</span>
+        <h2>Des anciens TSA <em class="g">pour te répondre</em></h2>
       </div>
     </div>
     <div class="fn-photo"><img src="hx-tem.webp" alt="Deux jeunes femmes échangent en terrasse d'un café, un téléphone et une carte bancaire à la main" loading="lazy" style="object-position:50% 14%"><a class="pcta" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener"><b>Partage ton témoignage</b><span>Tu as fait le TSA et tu es en France ? Réponds en 5 minutes.</span><em>Remplir le questionnaire</em></a></div>
+    <div class="an-tabs"><div class="seg" id="anTabs" role="tablist"><button type="button" data-t="t" class="on">Témoignages</button><button type="button" data-t="p">Profils <span class="an-n" id="anN"></span></button></div></div>
+    <div id="anP"><div class="an-bar"><input type="search" id="anQ" placeholder="Domaine, école, ville, métier…" aria-label="Rechercher un profil" autocomplete="off"><span class="fc2" id="anC" aria-live="polite"></span></div><div class="an-g" id="anG"></div></div>
     <div class="nstats" id="tStats" hidden></div>
     <div class="tools fbar fsb" id="tF" role="group" aria-label="Filtrer" data-sent="Je recherche le témoignage d'un(e) aîné(e) TSA issu(e) de la |p| qui a fait |e| et qui vit à |v|">
       <select data-k="p" aria-label="Filtrer par promotion"></select>
@@ -2650,8 +2667,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <div class="pc-vis" id="pcVis"><div><span class="pc-badge" id="pcVisB">Profil privé</span><p id="pcVisT"></p></div><span class="pc-bts"><button type="button" class="pc-btn lt" id="pcView">Voir comme les autres</button><a class="pc-btn" href="#pcVisC" id="pcVisA">Régler la visibilité</a></span></div>
       <label class="pc-cover" for="pfCvF" id="pfCv" title="Changer la photo de couverture"><div class="pc-cvi" id="pfCvI"></div><span class="pc-cvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Changer la couverture</span></label>
       <input type="file" id="pfCvF" accept="image/*" hidden>
-      <dialog id="ctDlg"><form method="dialog" id="ctF"><h3 id="ctH">Écrire</h3><p>Ton message est envoyé par e-mail. Pour qu’elle puisse te répondre, ton adresse lui sera communiquée ; la sienne reste cachée tant qu’elle ne répond pas.</p><textarea id="ctM" maxlength="1200" placeholder="Présente-toi en deux phrases et pose ta question."></textarea><div class="pf-msg" id="ctMs" role="status"></div><div class="ct-b"><button type="button" class="pc-btn lt" id="ctX">Annuler</button><button type="submit" class="pc-btn" id="ctS">Envoyer</button></div></form></dialog>
-      <dialog class="pv-dlg" id="pvDlg"><div class="pv-bar"><span>Vue extérieure : voilà ce que les autres voient, selon tes cases « Visibilité ».</span><button type="button" id="pvX" aria-label="Fermer">×</button></div><div class="pv-body" id="pvBody"></div></dialog>
+            <dialog class="pv-dlg" id="pvDlg"><div class="pv-bar"><span>Vue extérieure : voilà ce que les autres voient, selon tes cases « Visibilité ».</span><button type="button" id="pvX" aria-label="Fermer">×</button></div><div class="pv-body" id="pvBody"></div></dialog>
       <dialog class="cv-dlg" id="cvDlg"><form method="dialog" class="cv-f" id="cvF"><h3>Cadrer la couverture</h3><p>Glisse la photo pour choisir la partie à montrer, et utilise le curseur pour zoomer.</p><div class="cv-vp" id="cvVp"><canvas id="cvCan" width="1050" height="300"></canvas></div><div class="cv-zm"><span>Zoom</span><input type="range" id="cvZ" min="1" max="4" step="0.01" value="1" aria-label="Zoom"></div><div class="cv-bt"><button type="button" id="cvNo">Annuler</button><button type="button" class="ok" id="cvOk">Enregistrer</button></div></form></dialog>
       <div class="pc-head">
         <label class="pc-av" id="pcAv" for="pfPh" title="Changer ma photo"><span class="pc-ini" id="pcIni"></span><img id="pfPhI" alt="" hidden></label>
@@ -2688,7 +2704,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
             <label class="pf-ck"><input type="checkbox" id="pfVm"> Couverture, titre et résumé publics</label>
             <label class="pf-ck"><input type="checkbox" id="pfVc"> Parcours public</label>
             <label class="pf-ck"><input type="checkbox" id="pfVa"> Arrivée en France publique</label>
-            <label class="pf-ck"><input type="checkbox" id="pfVct"> Apparaître dans « Personnes à contacter » (nom, titre, ville, domaines)</label>
+            <label class="pf-ck"><input type="checkbox" id="pfVct"> Apparaître dans l’annuaire et « Personnes à contacter » (nom, titre, ville, école, domaines)</label>
             <label class="pf-ck"><input type="checkbox" id="pfVn"> Conseils publics</label>
           </section>
           <button class="pf-b pc-sv" type="submit">Enregistrer</button>
@@ -2736,7 +2752,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <details data-c="Argent"><summary>Combien ça coûte ?</summary><p>Le calculateur de la page <a href="#procedure">Procédure et coût</a> liste les postes en FCFA, avant et après le départ : frais de dossier Campus France, passeport, dépôt du visa à VFS, assurance habitation, réservation de logement, billet d'avion, etc. Tu coches ce qui te concerne et tu vois ton total. Les frais de scolarité sont à confirmer avec chaque école.</p></details>
       <details data-c="Argent"><summary>Existe-t-il des bourses ?</summary><p>Oui. En Côte d'Ivoire : la bourse de la DOB (enseignement supérieur), celle de l'enseignement technique et la bourse de l'INP-HB. En France : la bourse Eiffel pour le master, des aides propres à chaque école, et d'autres pistes à explorer (Ambassade de France, bourse de mobilité). Les conditions changent : la page <a href="#financement">Financement</a> détaille chaque aide, à vérifier avant de compter dessus.</p></details>
       <details data-c="Écoles"><summary>Quelles sont les dates limites ?</summary><p>Nous ne donnons pas de date ici, parce qu'elles changent chaque année. Consulte le calendrier Campus France de ton pays dès l'ouverture de la campagne.</p></details>
-      <details data-c="Le guide"><summary>Comment parler à quelqu'un qui est passé par là ?</summary><p>Va sur la page <a href="#ambassadeurs">Nos ambassadeurs</a> : filtre par promotion, école, ville ou domaine, puis contacte l'aîné(e) par le moyen qu'il ou elle a choisi. Tu peux aussi lire les <a href="#temoignages">témoignages</a>, ou écrire aux anciens TSA sur LinkedIn et dans les groupes WhatsApp de la filière.</p></details>
+      <details data-c="Le guide"><summary>Comment parler à quelqu'un qui est passé par là ?</summary><p>Va sur la page <a href="#temoignages">Annuaire</a> : lis les témoignages, ou ouvre l'onglet Profils pour trouver un(e) ancien(ne) par domaine, école ou ville et lui écrire depuis le site. Tu peux aussi écrire aux anciens TSA sur LinkedIn et dans les groupes WhatsApp de la filière.</p></details>
     </div>
     <p class="faq-empty" id="faqEmpty" hidden>Aucune question ne correspond. Essaie un autre mot.</p>
     <h3 class="sub-h" style="margin-top:56px" id="res">Ressources officielles</h3>
@@ -2774,32 +2790,6 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   </div>
 </section>
 
-<section class="block view" data-route="ambassadeurs">
-  <div class="wrap fnp">
-    <div class="fn-hero">
-      <div class="fn-hl">
-        <span class="fn-eb">Nos ambassadeurs</span>
-        <h2>Des anciens TSA <em>pour te répondre</em></h2>
-      </div>
-    </div>
-    <div class="fn-photo"><img src="hx-amb.webp" alt="Étudiant souriant assis dans un escalier, téléphone en main" loading="lazy" style="object-position:50% 40%"><a class="pcta" href="https://ee.kobotoolbox.org/IufsO6wm" target="_blank" rel="noopener"><b>Devenir ambassadeur</b><span>Tu es en France après le TSA ? Réponds aux futurs candidats.</span><em>Remplir le questionnaire</em></a></div>
-    <div class="tools fbar fsb" id="aF" role="group" aria-label="Filtrer" data-sent="Je cherche à contacter un(e) aîné(e) TSA issu(e) de la |p| qui a fait |e|, qui évolue dans le domaine |d| et qui a suivi (ou suit) |g|">
-      <select data-k="p" aria-label="Filtrer par promotion"></select>
-      <select data-k="e" aria-label="Filtrer par école"></select>
-      <select data-k="g" aria-label="Filtrer par parcours"></select>
-      <select data-k="s" aria-label="Filtrer par spécialité TSA" hidden></select>
-      <select data-k="d" aria-label="Filtrer par domaine" hidden></select>
-      <select data-k="t" aria-label="Filtrer par situation" hidden></select>
-      <button type="button" class="fx" hidden>Réinitialiser</button>
-      <span class="fc2" aria-live="polite"></span>
-    </div>
-    <p class="fine fnone" hidden>Aucun résultat avec ces filtres.</p>
-    <div class="brail" id="aGrid">
-      <div id="aCards" style="display:contents"></div>
-      <div class="tm tintro" id="aEmpty"><h3>La liste arrive.</h3><p>Chaque ambassadeur sera présenté ici : son école, sa ville, sa promotion TSA et la façon de le contacter.</p></div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -2818,7 +2808,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
   <button type="button" id="bnMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
-<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#ambassadeurs" data-r="ambassadeurs">Ambassadeurs</a><a href="#questions" data-r="questions">Réponses</a><a href="#profil" data-r="profil">Mon profil</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
+<dialog id="ctDlg"><form method="dialog" id="ctF"><h3 id="ctH">Écrire</h3><p>Ton message est envoyé par e-mail. Pour qu’elle puisse te répondre, ton adresse lui sera communiquée ; la sienne reste cachée tant qu’elle ne répond pas.</p><textarea id="ctM" maxlength="1200" placeholder="Présente-toi en deux phrases et pose ta question."></textarea><div class="pf-msg" id="ctMs" role="status"></div><div class="ct-b"><button type="button" class="pc-btn lt" id="ctX">Annuler</button><button type="submit" class="pc-btn" id="ctS">Envoyer</button></div></form></dialog>
+<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Annuaire</a><a href="#questions" data-r="questions">Réponses</a><a href="#profil" data-r="profil">Mon profil</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
 (function(){
   var nav=document.getElementById('bnav'),sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore'); if(!nav) return;
@@ -4508,7 +4499,9 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       if(!r.contacts.length){ L.innerHTML='<p class="ct-em">Personne ne correspond pour l’instant. Les alumni en France qui acceptent d’être contactés apparaîtront ici.</p>'; return; }
       L.innerHTML=r.contacts.map(function(c){ return '<div class="ct-i"><span class="ct-av">'+esc2((c.nom.trim().charAt(0)||'?').toUpperCase())+'</span><div class="ct-x"><b>'+esc2(c.nom)+'</b>'+(c.titre?'<span>'+esc2(c.titre)+'</span>':'')+(c.ville?'<span>'+esc2(c.ville)+'</span>':'')+'<div class="tg-l">'+(c.com.length?c.com:c.dm).map(function(d){ return '<span class="tg g">'+esc2(d)+'</span>'; }).join('')+'</div><button type="button" class="ct-w" data-id="'+esc2(c.id)+'" data-n="'+esc2(c.nom)+'">Écrire</button></div></div>'; }).join(''); }); }
     var ctId='';
-    $('pcCtL').addEventListener('click',function(e){ var b=e.target.closest('.ct-w'); if(!b) return; ctId=b.dataset.id; $('ctH').textContent='Écrire à '+b.dataset.n; $('ctM').value=''; msg('ctMs',''); var d=$('ctDlg'); d.showModal?d.showModal():d.setAttribute('open',''); });
+    function openCt(id,n){ ctId=id; $('ctH').textContent='Écrire à '+n; $('ctM').value=''; msg('ctMs',''); var d=$('ctDlg'); d.showModal?d.showModal():d.setAttribute('open',''); }
+    window.__tsaWrite=openCt;
+    $('pcCtL').addEventListener('click',function(e){ var b=e.target.closest('.ct-w'); if(b) openCt(b.dataset.id,b.dataset.n); });
     $('ctX').addEventListener('click',function(){ $('ctDlg').close(); });
     $('ctF').addEventListener('submit',function(e){ e.preventDefault(); msg('ctMs','Envoi…'); $('ctS').disabled=true;
       api({action:'contacter',id:ctId,msg:$('ctM').value}).then(function(r){ $('ctS').disabled=false; if(r.ok){ msg('ctMs','Message envoyé.','ok'); setTimeout(function(){ $('ctDlg').close(); },1200); } else msg('ctMs',r.err||'Envoi impossible','er'); }); });
@@ -4575,8 +4568,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dd.classList.contains('open')){ set(false); b.focus(); } }); })();
 
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs','profil','mon-parcours','mon-temoignage'];
-  var TITLES = {'mon-parcours':'Mon parcours','mon-temoignage':'Mon témoignage',accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', ambassadeurs:'Nos ambassadeurs', profil:'Mon profil'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','profil','mon-parcours','mon-temoignage'];
+  var TITLES = {'mon-parcours':'Mon parcours','mon-temoignage':'Mon témoignage',accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Annuaire', questions:'Réponses aux questions', profil:'Mon profil'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
@@ -4595,6 +4588,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     var want = '';
     if(h === 'entreprises' || h === 'offres/entreprises'){ h = 'offres'; want = 'B'; }
     else if(h === 'offres/candidater'){ h = 'offres'; want = 'A'; }
+    if(h === 'ambassadeurs'){ h = 'temoignages'; try{ history.replaceState(null,'','#temoignages'); }catch(e){} }
     if(ROUTES.indexOf(h) < 0) h = 'accueil';
     document.body.setAttribute('data-page', h);
     views.forEach(function(v){ v.hidden = v.getAttribute('data-route') !== h; });
@@ -4906,6 +4900,29 @@ window.__nmSplit=function(full){ var w=String(full||'').trim().split(/\s+/).filt
   if(up.length&&up.length<w.length){ return [w.filter(function(x){ return up.indexOf(x)<0; }).join(' '), up.join(' ')]; }
   if(w.length===1) return [w[0],'']; return [w.slice(0,-1).join(' '), w[w.length-1]]; };
 window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); return (p+(p&&n?' ':'')+n.toUpperCase()).slice(0,80); };
+</script>
+<script>
+/* Annuaire : onglet Témoignages / Profils */
+(function(){
+  var sec=document.querySelector('section[data-route="temoignages"]'), tabs=document.getElementById('anTabs'); if(!sec||!tabs) return;
+  var P=null, esc=function(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function norm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  function draw(){ var q=norm(document.getElementById('anQ').value).trim(), g=document.getElementById('anG'); if(!P){ g.innerHTML='<div class="an-e">Chargement…</div>'; return; }
+    var l=P.filter(function(c){ return !q||norm([c.nom,c.titre,c.ville,c.ecole,c.dm.join(' '),c.sk.join(' ')].join(' ')).indexOf(q)>=0; });
+    document.getElementById('anC').textContent=q?l.length+' résultat'+(l.length>1?'s':''):'';
+    if(!l.length){ g.innerHTML='<div class="an-e">'+(P.length?'Aucun profil ne correspond.':'Les profils arrivent : ils apparaissent ici dès que des anciens TSA remplissent leur parcours et acceptent d’être contactés.')+(P.length?'':'<br><a class="pc-btn" href="#mon-parcours">Compléter mon profil</a>')+'</div>'; return; }
+    g.innerHTML=l.map(function(c){ var av=c.ph?'<img src="/api/annuaire?photo='+esc(c.id)+'" alt="" loading="lazy">':esc((c.nom.trim().charAt(0)||'?').toUpperCase());
+      return '<div class="an-c"><div class="an-h"><span class="an-av">'+av+'</span><div><b>'+esc(c.nom)+'</b>'+(c.titre?'<span>'+esc(c.titre)+'</span>':'')+'</div></div>'
+        +((c.ecole||c.ville)?'<div class="an-m">'+(c.ecole?'<span>'+esc(c.ecole)+'</span>':'')+(c.ville?'<span>'+esc(c.ville)+'</span>':'')+'</div>':'')
+        +((c.dm.length||c.sk.length)?'<div class="tg-l">'+c.dm.map(function(t){ return '<span class="tg g">'+esc(t)+'</span>'; }).join('')+c.sk.slice(0,3).map(function(t){ return '<span class="tg">'+esc(t)+'</span>'; }).join('')+'</div>':'')
+        +'<button type="button" class="an-w" data-id="'+esc(c.id)+'" data-n="'+esc(c.nom)+'">Écrire</button></div>'; }).join(''); }
+  function load(){ if(P){ draw(); return; } draw(); fetch('/api/annuaire').then(function(r){ return r.json(); }).then(function(j){ P=(j&&j.profils)||[]; document.getElementById('anN').textContent=P.length||''; draw(); }).catch(function(){ P=[]; draw(); }); }
+  function set(t){ sec.classList.toggle('an-p',t==='p'); [].forEach.call(tabs.querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.t===t); }); if(t==='p') load(); }
+  tabs.addEventListener('click',function(e){ var b=e.target.closest('button[data-t]'); if(b) set(b.dataset.t); });
+  document.getElementById('anQ').addEventListener('input',draw);
+  document.getElementById('anG').addEventListener('click',function(e){ var b=e.target.closest('.an-w'); if(!b) return; var id=b.dataset.id, n=b.dataset.n; fetch('/api/compte',{credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(j){ if(!j||!j.user){ location.hash='#profil'; return; } if(window.__tsaWrite) window.__tsaWrite(id,n); }).catch(function(){ location.hash='#profil'; }); });
+  fetch('/api/annuaire').then(function(r){ return r.json(); }).then(function(j){ P=(j&&j.profils)||[]; document.getElementById('anN').textContent=P.length||''; }).catch(function(){});
+})();
 </script>
 </body>
 </html>
@@ -5454,8 +5471,8 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
 <script>
 /* --- Pages favorites : étoile sur chaque page, rangées à l'accueil (compte obligatoire) --- */
 (function(){
-  var PAGES=['pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','ambassadeurs'];
-  var NAME={pourquoi:'Pourquoi la France',projet:'Ton projet',debouches:'Débouchés et salaires',procedure:'Procédure et coût',ecoles:'Les écoles',offres:'Offres et entreprises',financement:'Le financement',temoignages:'Les témoignages',ambassadeurs:'Nos ambassadeurs',questions:'Réponses aux questions'};
+  var PAGES=['pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions'];
+  var NAME={pourquoi:'Pourquoi la France',projet:'Ton projet',debouches:'Débouchés et salaires',procedure:'Procédure et coût',ecoles:'Les écoles',offres:'Offres et entreprises',financement:'Le financement',temoignages:'L’annuaire',questions:'Réponses aux questions'};
   var FP=[], LOGGED=false, PEND='tsagro_favp_pending';
   var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   function api(b){ return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); }); }
@@ -5481,7 +5498,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     applyHM(); }
   function applyHM(){
     var g=document.getElementById('hFavG'), pg=document.getElementById('hPagesG'), sw=document.getElementById('hSw'), hh=document.getElementById('hAllH');
-    var f=HM==='fav'&&FP.length; g.hidden=!f; pg.hidden=!!f; hh.textContent=f?'Mes pages favorites':'Neuf pages pour préparer ton départ';
+    var f=HM==='fav'&&FP.length; g.hidden=!f; pg.hidden=!!f; hh.textContent=f?'Mes pages favorites':'Huit pages pour préparer ton départ';
     [].forEach.call(sw.querySelectorAll('button'),function(b){ b.classList.toggle('on',(b.getAttribute('data-m')==='fav')===!!f); }); }
   document.addEventListener('click',function(e){ var b=e.target.closest?e.target.closest('#hSw button'):null; if(!b) return; HM=b.getAttribute('data-m'); HMSET=true; applyHM(); });
   window.__tsaHomeFav=function(){ if(FP.length){ HM='fav'; HMSET=true; applyHM(); } };

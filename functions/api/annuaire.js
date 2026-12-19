@@ -1,0 +1,29 @@
+// Annuaire : profils des personnes qui ont coché « Apparaître dans l'annuaire » (nom, titre, ville, école, domaines, compétences).
+// L'adresse e-mail n'est jamais renvoyée ; les messages passent par /api/compte (action « contacter »).
+const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
+
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url), ix = ((await env.TEMOIGNAGES.get('ctx', 'json')) || []).slice(-400);
+  const ph = url.searchParams.get('photo');
+  if (ph) {
+    for (const e of ix) if ((await hex(e)).slice(0, 20) === ph) {
+      const u = await env.TEMOIGNAGES.get('u:' + e, 'json');
+      if (!u || !(u.vis || {}).contact || !(u.vis || {}).photo) break;
+      const b = await env.TEMOIGNAGES.get('up:' + e, 'arrayBuffer');
+      if (b) return new Response(b, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=3600' } });
+    }
+    return new Response('', { status: 404 });
+  }
+  const out = [];
+  for (let i = 0; i < ix.length; i += 25) {
+    const lot = await Promise.all(ix.slice(i, i + 25).map(async e => [e, await env.TEMOIGNAGES.get('u:' + e, 'json')]));
+    for (const [e, u] of lot) {
+      if (!u || !(u.vis || {}).contact || !u.nom) continue;
+      const par = u.par || [], f = par.find(p => p.k === 'f' && p.o), x = par.find(p => p.k === 'x' && (p.t || p.o)), t = u.tags || {};
+      out.push({ id: (await hex(e)).slice(0, 20), nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), ville: (u.arr && u.arr.vi) || '', ecole: f ? f.o : '', dm: (t.dm || []).slice(0, 6), sk: (t.sk || []).slice(0, 6), ph: (u.vis || {}).photo && u.ph ? u.ph : 0 });
+    }
+  }
+  out.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  return J({ ok: true, profils: out });
+}
