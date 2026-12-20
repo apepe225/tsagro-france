@@ -2102,6 +2102,17 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .tools:has(#ofQ) #ofQ{flex:0 1 560px;min-width:0;width:560px;max-width:100%;border:0!important;border-radius:12px!important;height:46px;padding:0 18px}
 .tools:has(#ofQ) .of-prop{border:0!important;border-radius:12px!important;height:46px;padding:0 20px;white-space:nowrap}
 @media(max-width:700px){.tools:has(#ofQ){flex-wrap:wrap;width:100%}.tools:has(#ofQ) #ofQ{flex:1 1 100%;width:100%}.tools:has(#ofQ) .of-prop{flex:1 1 100%;justify-content:center}}
+
+/* --- passe mobile --- */
+.seg-bar .seg{justify-content:flex-start!important}
+.of-prop:hover,.of-prop:active{background:#eef1f8!important;color:var(--ink)!important}
+@media(max-width:700px){
+  .an-fb{gap:8px}.an-fb .an-cnt{flex:1 1 100%;margin:0 0 2px}.an-s{flex:1 1 100%;max-width:none}
+  .an-fb .an-sel{flex:1 1 calc(50% - 4px);max-width:none}.an-fb #anFr{flex:1 1 100%}
+  .an-fb .an-add{flex:1 1 100%;justify-content:center;margin:2px 0 0}
+  #anStats.db-stats{display:grid;grid-template-columns:repeat(3,1fr)}#anStats .ec-st,#anStats>*{padding:14px 6px}#anStats b,#anStats strong{font-size:30px}
+  .an-pb{padding:22px 18px 20px}.an-ph{gap:14px}.an-av.big{width:68px;height:68px;font-size:26px}.an-ph h3{font-size:20px}.an-pb section{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -2468,7 +2479,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <aside class="mappanel" id="ofPanel" aria-live="polite"></aside>
     </div>
     <div class="tools">
-      <input type="search" id="ofQ" list="ofEnts" placeholder="Rechercher un poste, une entreprise ou une ville" aria-label="Rechercher une offre" autocomplete="off">
+      <input type="search" id="ofQ" list="ofEnts" placeholder="Poste, entreprise ou ville" aria-label="Rechercher une offre" autocomplete="off">
       <datalist id="ofEnts"></datalist>
       <button type="button" class="of-prop" id="ofGo">+ Proposer une offre</button>
     </div>
