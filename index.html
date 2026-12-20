@@ -2097,8 +2097,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 /* --- accueil : titre et bascule sur une ligne, fonds pastel --- */
 .hall-h{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}.hall-h h2{margin:0;font-size:clamp(28px,3.6vw,44px);flex:1 1 auto;min-width:0}.hall-h #hSw{order:2;flex:none}.head.hall-h{justify-content:space-between}.hall-h h2{font-size:clamp(26px,3vw,40px)!important}@media(min-width:700px){.head.hall-h{flex-wrap:nowrap}}
-#hSw.seg{background:#e4fa8f!important;border-color:rgba(60,120,80,.12)!important}
-.tools:has(#ofQ){display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:5px;border-radius:16px;background:#e4fa8f;border:1px solid rgba(60,120,80,.12)}
+#hSw.seg{background:#1d5058!important;border-color:rgba(60,120,80,.12)!important}
+.tools:has(#ofQ){display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:5px;border-radius:16px;background:#1d5058;border:1px solid rgba(60,120,80,.12)}
 .tools:has(#ofQ) #ofQ{flex:0 1 560px;min-width:0;width:560px;max-width:100%;border:0!important;border-radius:12px!important;height:46px;padding:0 18px}
 .tools:has(#ofQ) .of-prop{border:0!important;border-radius:12px!important;height:46px;padding:0 20px;white-space:nowrap}
 @media(max-width:700px){.tools:has(#ofQ){flex-wrap:wrap;width:100%}.tools:has(#ofQ) #ofQ{flex:1 1 100%;width:100%}.tools:has(#ofQ) .of-prop{flex:1 1 100%;justify-content:center}}
@@ -2115,7 +2115,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 }
 
 /* barres d'onglets : même vert pastel partout */
-.seg-bar,#hSw.seg,#pcTabs.seg,#anTabs.seg{background:#e4fa8f!important;border-color:rgba(10,60,30,.08)!important}
+.seg-bar,#hSw.seg,#pcTabs.seg,#anTabs.seg{background:#1d5058!important;border-color:rgba(10,60,30,.08)!important}
 
 /* --- cartes Débouchés : le texte ne colle plus au bord --- */
 @media(max-width:860px){
@@ -2147,12 +2147,12 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 /* --- barres de recherche : même design partout (rectangle vert pastel, champs blancs, sans bordure) --- */
 .seg-bar,#hSw.seg,#pcTabs.seg,#anTabs.seg{border:0!important}
 .tools:has(#ofQ),.tools:has(#q),.tools:has(#enQ){border:0!important}
-.tools:has(#q),.tools:has(#enQ){display:flex;align-items:center;gap:6px;flex-wrap:nowrap;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:5px;border-radius:16px;background:#e4fa8f}
+.tools:has(#q),.tools:has(#enQ){display:flex;align-items:center;gap:6px;flex-wrap:nowrap;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:5px;border-radius:16px;background:#1d5058}
 .tools:has(#q) #q,.tools:has(#enQ) #enQ{flex:0 1 560px;width:560px;max-width:100%;min-width:0;border:0!important;border-radius:12px!important;height:46px;padding:0 18px;background:#fff!important;box-shadow:none!important}
 .tools:has(#q) .en-sentf{padding:0 14px 0 8px;white-space:nowrap;margin:0}
 @media(max-width:700px){.tools:has(#q),.tools:has(#enQ){width:100%;flex-wrap:wrap}.tools:has(#q) #q,.tools:has(#enQ) #enQ{flex:1 1 100%;width:100%}.tools:has(#q) .en-sentf{flex:1 1 100%;padding:6px 10px}}
 .an-top{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;margin:0 0 26px}
-.an-top .an-fb{flex:1 1 auto;min-width:0;margin:0;padding:5px;border-radius:16px;background:#e4fa8f;border:0;gap:6px}
+.an-top .an-fb{flex:1 1 auto;min-width:0;margin:0;padding:5px;border-radius:16px;background:#1d5058;border:0;gap:6px}
 .an-top .an-cnt{margin:0}
 .an-top .an-s,.an-top .an-sel,.an-top .an-fx{border:0!important;box-shadow:none!important;border-radius:12px!important;background:#fff!important;height:46px}
 .an-top .an-add{height:46px;border:0!important;box-shadow:none!important;border-radius:12px!important}
@@ -2183,7 +2183,9 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 #pfSort:hover{background:#dcefe2}
 .pf-st .pf-y{display:block;min-width:0}.pf-st .pf-y select{width:100%}
 #hDom{display:none!important}
-.seg .seg-th{background:#1d5058!important;border-color:#1d5058!important;box-shadow:0 6px 14px -8px rgba(29,80,88,.7)!important}.seg button.on,.seg button.on *{color:#fff!important}
+.seg .seg-th{background:#e4fa8f!important;border-color:#e4fa8f!important;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)!important}.seg button{color:#d3e4e6!important}.seg button.on,.seg button.on *{color:#0b1530!important}
+.tools:has(#q),.tools:has(#enQ),.tools:has(#ofQ),.an-top .an-fb{color:#d3e4e6}.tools:has(#q) label,.tools:has(#enQ) label,.tools:has(#ofQ) label,.an-top .an-fb label,.an-top .an-fb span{color:#e8f1f2}
+.tools:has(#q) input::placeholder{color:#6b7a99}
 </style>
 </head>
 <body>
