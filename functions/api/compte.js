@@ -114,7 +114,13 @@ export async function onRequestPost({ request, env }) {
   if (a === 'statut_fr') {
     u.fr = b.fr === 'o' ? 'o' : 'n';
     if (u.fr === 'n') u.vis = { ...(u.vis || {}), contact: false, photo: false, coords: false };
+    else if ((u.vis || {}).contact === undefined) u.vis = { ...(u.vis || {}), contact: true }; // en France : dans l'annuaire par défaut (décochable dans Visibilité)
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    try {
+      const ix = (await env.TEMOIGNAGES.get('ctx', 'json')) || [], sans = ix.filter(x => x !== u.email);
+      const nv = u.vis.contact ? [...sans, u.email].slice(-400) : sans;
+      if (nv.length !== ix.length || nv.some((x, i) => x !== ix[i])) await env.TEMOIGNAGES.put('ctx', JSON.stringify(nv));
+    } catch (x) {}
     return J({ ok: true, user: pub(u) });
   }
   if (a === 'profil') {
@@ -143,10 +149,8 @@ export async function onRequestPost({ request, env }) {
       u.co = { mail: MAIL_RE.test(m) ? m : '', wa: /^[+0-9 ().-]{6,20}$/.test(w) ? w : '', li: /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/[^\s]{2,170}$/i.test(l) ? l : '' }; }
     u.g = b.g === 'f' || b.g === 'h' ? b.g : (u.g === 'f' || u.g === 'h' ? u.g : '');
     if (!u.g) return J({ ok: false, err: 'Choisis ton genre (obligatoire).' });
-    u.fr = b.fr === 'o' || b.fr === 'n' ? b.fr : (u.fr === 'o' || u.fr === 'n' ? u.fr : '');
-    if (!u.fr) return J({ ok: false, err: 'Dis-nous si tu es actuellement en France (obligatoire).' });
     const v = b.vis || {};
-    const fr = u.fr === 'o';
+    const fr = u.fr !== 'n';
     u.vis = { coords: fr && v.coords === true, contact: fr && v.contact === true, photo: fr && v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     // index des personnes qui acceptent d'être contactées

@@ -25,7 +25,7 @@ export async function onRequestGet({ request, env }) {
   if (p.aud !== env.GOOGLE_CLIENT_ID || !/^https:\/\/accounts\.google\.com$|^accounts\.google\.com$/.test(p.iss) || !p.email_verified || !p.email) return back(clear, '?err=google');
   const mail = String(p.email).trim().toLowerCase();
   await getOrCreate(env, mail, String(p.name || '').slice(0, 80), 'google');
-  const h = new Headers({ Location: '/#profil' });
+  const h = new Headers({ Location: '/?in=1#profil' });
   h.append('Set-Cookie', clear['Set-Cookie']); h.append('Set-Cookie', await startSession(env, mail));
   return new Response(null, { status: 302, headers: h });
 }
