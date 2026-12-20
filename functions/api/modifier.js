@@ -1,5 +1,5 @@
 import { codeOk, mailCodeOk, sendMailCode } from '../_kobo.js';
-import { currentUser } from '../_session.js';
+import { currentUser, sign } from '../_session.js';
 
 const FIELDS = { q: 400, par: 600, dif: 1200, con: 1200 };
 // valeurs de départ des fiches statiques : fournies par le site au moment de la vérification
@@ -35,6 +35,17 @@ export async function onRequestPost({ request, env }) {
     viaSession = !!(u && m && String(m).toLowerCase() === u.email);
   }
   if (!viaSession && ((!stat && !rec) || !((await codeOk(env, rec, id, b.code)) || (await mailCodeOk(env, id, b.code))))) return J({ ok: false, err: 'code incorrect' }, 403);
+  if (b.action === 'claim') {
+    // revendication : le code prouve que la fiche est la sienne, même sans compte ; on rattache tout de suite si connecté, sinon on remet un jeton valable 30 jours
+    if (stat) return J({ ok: false, err: 'fiche non rattachable' }, 400);
+    const u = await currentUser(env, request);
+    if (u) {
+      if (u.tid && String(u.tid) !== String(id)) return J({ ok: false, err: 'Tu as déjà un témoignage lié à ton compte.' }, 409);
+      u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+      return J({ ok: true, linked: true });
+    }
+    return J({ ok: true, token: await sign(env, { c: id, exp: Date.now() + 30 * 864e5 }) });
+  }
   const cur = (await env.TEMOIGNAGES.get('o:' + id, 'json')) || {};
   const base = rec || {};
   if (!b.patch) return J({ ok: true, f: { q: cur.q != null ? cur.q : base.q, par: cur.par != null ? cur.par : base.par, dif: cur.dif != null ? cur.dif : base.dif, con: cur.con != null ? cur.con : base.con } });

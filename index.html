@@ -2854,6 +2854,10 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .hj-st i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e4fa8f;color:#0b1530;font:600 15px var(--font);font-style:normal}
 .hj-st b{font:500 16px var(--font);color:#fff}
 @media(max-width:820px){.hj{grid-template-columns:1fr;padding:28px 22px}}
+
+.seg.nothumb button.on{background:#e4fa8f!important;color:#0b1530!important;border-radius:12px!important}
+.bd-claim{display:inline-block;margin:10px 0 0 6px;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:inherit;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.bd-claim:hover{background:rgba(255,255,255,.28)}
 </style>
 </head>
 <body>
@@ -4710,7 +4714,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function sec(h,t,who){return t?'<div><h5>'+h+'</h5><p>'+esc(t)+'</p></div>':'';}
     function backT(t,home){ var first=t.n.split(' ')[0];
-      return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(t.id?'<button type="button" class="bd-edit" data-id="'+t.id+'">✎ Modifier ma fiche</button>':'')+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
+      return '<span class="bd-eb">Mon témoignage</span><b class="bd-nm">'+esc(t.n)+'</b>'+(t.q?'<q>'+esc(t.q)+'</q>':'')+sec('Parcours',t.par,first)+sec('Difficulté rencontrée',t.dif,first)+sec(t.k?'Ce que j’aime le plus en France':'Conseil aux futurs candidats',t.con,first)+tsaMeta(t)+(t.id?'<button type="button" class="bd-edit" data-id="'+t.id+'">✎ Modifier ma fiche</button>':'')+(t.id&&/^\d+$/.test(String(t.id))?'<button type="button" class="bd-claim" data-id="'+t.id+'">C’est moi : revendiquer</button>':'')+(home?'<a class="ct" href="#temoignages">Tous les témoignages</a>':''); }
     function drawT(){ box.innerHTML=T.map(function(t,i){ return tsaBadge(t,i,'t',backT(t)); }).join(''); }
     function drawHome(){ var h=document.getElementById('hTem'), bx=document.getElementById('hTemBox'); if(!h||!bx) return;
       var L=T.slice().reverse().slice(0,12); if(!L.length){ bx.hidden=true; return; }
@@ -5367,6 +5371,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       $('pcOv').innerHTML=h||'<section class="pc-card ov-c"><div class="ov-empty"><p>Ton parcours est vide pour l’instant.</p><button type="button" class="pc-btn" data-go="ed">Commencer</button></div></section>'; }
     function setTab(t){ $('pfF4').classList.toggle('ov',t==='ov'); [].forEach.call($('pcTabs').children,function(b){ if(b.classList)b.classList.toggle('on',b.dataset.t===t); }); if(t==='ov') drawOv(); }
     $('pcTabs').addEventListener('click',function(e){ var b=e.target.closest('button[data-t]'); if(b) setTab(b.dataset.t); });
+    var lastH=location.hash; window.addEventListener('hashchange',function(){ var h=location.hash; if(/mon-parcours/.test(h)&&!/mon-parcours/.test(lastH)){ try{ setTab('ov'); }catch(x){} } lastH=h; });
     $('pcOv').addEventListener('click',function(e){ if(e.target.closest('[data-go]')) setTab('ed'); });
     function loadCt(){ var L=$('pcCtL'); if(!L) return; api({action:'contacts'}).then(function(r){ if(!r.ok){ L.innerHTML=''; return; }
       if(r.sans){ L.innerHTML='<p class="ct-em">Ajoute tes domaines et métiers dans « Modifier » : on te montrera qui peut te répondre.</p>'; return; }
@@ -5750,9 +5755,10 @@ carousel('bubs2','#cfDots2 button','cfPrev2','cfNext2');
 (function(){
   function thumb(seg){
     var th=seg.querySelector('.seg-th'); if(!th){ th=document.createElement('i'); th.className='seg-th'; seg.insertBefore(th,seg.firstChild); }
-    function go(){ var on=seg.querySelector('button.on')||seg.querySelector('button:not([hidden])'); if(!on||!on.offsetWidth){ th.style.width='0'; th.style.height='0'; return; }
+    function go(){ var on=seg.querySelector('button.on')||seg.querySelector('button:not([hidden])'); if(!on||!on.offsetWidth){ th.style.width='0'; th.style.height='0'; if(!seg.classList.contains('nothumb')) seg.classList.add('nothumb'); return; } if(seg.classList.contains('nothumb')) seg.classList.remove('nothumb');
       var R=on.getBoundingClientRect(), S=seg.getBoundingClientRect(); th.style.width=R.width+'px'; th.style.height=R.height+'px'; th.style.transform='translate('+(R.left-S.left+seg.scrollLeft-seg.clientLeft)+'px,'+(R.top-S.top-seg.clientTop)+'px)'; if(on.scrollIntoView&&seg.scrollWidth>seg.clientWidth) seg.scrollTo({left:Math.max(0,on.offsetLeft-20),behavior:'smooth'}); }
     new MutationObserver(go).observe(seg,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
+    if(window.ResizeObserver) new ResizeObserver(go).observe(seg);
     window.addEventListener('resize',go); window.addEventListener('hashchange',function(){ setTimeout(go,60); }); [0,120,500,1500].forEach(function(t){ setTimeout(go,t); });
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go);
     seg.addEventListener('click',function(){ setTimeout(go,0); });
@@ -6051,7 +6057,24 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
 (function(){
   var ov=document.getElementById('edOv'),B=document.getElementById('edB'),cur=null;
   function e(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function close(){ ov.hidden=true; B.innerHTML=''; cur=null; }
+  function setT(x){ var h=document.getElementById('edT'); if(h) h.textContent=x; }
+  function close(){ ov.hidden=true; B.innerHTML=''; cur=null; setT('Modifier ma fiche'); }
+  function claim(id,msg){
+    cur={id:id}; setT('Revendiquer ce témoignage');
+    B.innerHTML='<p>C’est ton témoignage ? Reçois un code à 6 chiffres sur l’adresse e-mail du questionnaire (ou utilise ton code secret). Pas besoin d’avoir déjà un compte : il sera rattaché à celui que tu crées ensuite, avec l’adresse que tu veux.</p><button type="button" class="ed-ml" id="edE">Recevoir un code par e-mail</button><label for="edC">Code</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
+    ov.hidden=false; document.getElementById('edC').focus();
+    document.getElementById('edX').onclick=close;
+    document.getElementById('edE').onclick=function(){ var b=this,m=document.getElementById('edM'); b.disabled=true; m.textContent='Envoi…';
+      post({id:id,action:'send'}).then(function(j){ if(j.ok){ m.textContent='Code envoyé à '+j.to+' (valable 10 minutes). Pense aux courriers indésirables.'; }
+        else { b.disabled=false; m.textContent=j.err==='pas d’e-mail'?'Aucune adresse e-mail enregistrée pour ce témoignage : utilise ton code secret.':(j.err==='patiente une minute'?'Un code vient d’être envoyé : patiente une minute.':'Envoi impossible pour le moment.'); } }); };
+    document.getElementById('edV').onclick=function(){ var c=document.getElementById('edC').value; this.disabled=true;
+      post({id:id,code:c,action:'claim'}).then(function(j){
+        if(!j.ok){ claim(id,j.err==='code incorrect'?'Code incorrect.':(j.err||'Impossible de vérifier pour le moment.')); return; }
+        if(j.linked){ B.innerHTML='<p><b>C’est fait.</b> Ce témoignage est maintenant rattaché à ton compte.</p><div class="ed-row"><button class="ed-ok" type="button" id="edX">Voir mon témoignage</button></div>'; document.getElementById('edX').onclick=function(){ location.hash='#mon-temoignage'; location.reload(); }; return; }
+        try{ localStorage.setItem('tsaClaim',JSON.stringify({id:id,token:j.token})); }catch(x){}
+        B.innerHTML='<p><b>Vérifié.</b> Ce témoignage est à toi. Crée maintenant ton compte (une minute, sans mot de passe) : il s’y rattachera tout seul.</p><div class="ed-row"><button class="ed-no" type="button" id="edX">Plus tard</button><a class="ed-ok" id="edG" href="#profil" style="text-decoration:none;text-align:center">Créer mon compte</a></div>';
+        document.getElementById('edX').onclick=close; document.getElementById('edG').onclick=close; }); };
+  }
   function post(b){ return fetch('/api/modifier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json().catch(function(){return {ok:false,err:'erreur'};}); }); }
   function askCode(id,msg){
     if(window.__tsaUser && !msg){
@@ -6064,7 +6087,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     askCode2(id,msg);
   }
   function askCode2(id,msg){
-    cur={id:id};
+    cur={id:id}; setT('Modifier ma fiche');
     B.innerHTML='<p>Reçois un code à 6 chiffres par e-mail, puis saisis-le ci-dessous. Si tu avais choisi un code secret dans l’ancien questionnaire, il fonctionne toujours.</p><button type="button" class="ed-ml" id="edE">Recevoir un code par e-mail</button><label for="edC">Code</label><input id="edC" type="password" autocomplete="off" inputmode="text"><div class="ed-msg" id="edM">'+e(msg||'')+'</div><div class="ed-row"><button class="ed-no" type="button" id="edX">Annuler</button><button class="ed-ok" type="button" id="edV">Valider</button></div>';
     ov.hidden=false; document.getElementById('edC').focus();
     document.getElementById('edX').onclick=close;
@@ -6132,7 +6155,8 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
         if(j.ok){ B.innerHTML='<p><b>C\'est enregistré.</b> Recharge la page pour voir ta fiche à jour.</p><div class="ed-row"><button class="ed-ok" type="button" id="edX">Fermer</button></div>'; document.getElementById('edX').onclick=function(){ close(); location.reload(); }; }
         else { btn.disabled=false; document.getElementById('edM').textContent='Enregistrement impossible : '+(j.err||'erreur'); } }); };
   }
-  document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.bd-edit'); if(b){ ev.preventDefault(); ev.stopPropagation(); var rid=b.getAttribute('data-id'); askCode(/^\d+$/.test(rid)?parseInt(rid,10):rid); } else if(ev.target===ov) close(); },true);
+  document.addEventListener('click',function(ev){ var cl=ev.target.closest&&ev.target.closest('.bd-claim'); if(cl){ ev.preventDefault(); ev.stopPropagation(); claim(parseInt(cl.getAttribute('data-id'),10)); return; }
+    var b=ev.target.closest&&ev.target.closest('.bd-edit'); if(b){ ev.preventDefault(); ev.stopPropagation(); var rid=b.getAttribute('data-id'); askCode(/^\d+$/.test(rid)?parseInt(rid,10):rid); } else if(ev.target===ov) close(); },true);
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!ov.hidden) close(); });
 })();
 </script>
@@ -6751,5 +6775,18 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
 <script>
 (function(){ var j=document.getElementById('hJoin'); if(!j) return;
   (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ j.hidden=!!(d&&d.user); }).catch(function(){ j.hidden=false; }); })();
+</script>
+<script>
+/* Revendication : si un jeton a été remis avant la création du compte, on rattache le témoignage dès la connexion */
+(function(){ var raw=null; try{ raw=JSON.parse(localStorage.getItem('tsaClaim')||'null'); }catch(e){} if(!raw||!raw.token) return;
+  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){
+    if(!d||!d.user) return; if(d.user.tid){ try{ localStorage.removeItem('tsaClaim'); }catch(e){} return; }
+    fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'lier',id:raw.id,claim:raw.token})}).then(function(r){ return r.json(); }).then(function(r){
+      if(r.ok||r.err){ try{ localStorage.removeItem('tsaClaim'); }catch(e){} }
+      if(!r.ok) return;
+      var t=document.createElement('div'); t.setAttribute('role','status'); t.textContent='Ton témoignage est maintenant rattaché à ton compte.';
+      t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#1d5058;color:#fff;padding:14px 20px;border-radius:16px;font:500 15px DM Sans,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)';
+      document.body.appendChild(t); setTimeout(function(){ t.remove(); },6000); });
+  }).catch(function(){}); })();
 </script>
 </body></html>

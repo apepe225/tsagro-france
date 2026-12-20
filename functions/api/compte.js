@@ -1,5 +1,5 @@
 import { toRecord } from '../_kobo.js';
-import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie } from '../_session.js';
+import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign } from '../_session.js';
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -81,7 +81,9 @@ export async function onRequestPost({ request, env }) {
     // rattache au compte un ancien témoignage (Kobo) enregistré avec la même adresse e-mail
     const id = parseInt(b.id, 10);
     const rec = id ? await env.TEMOIGNAGES.get('s:' + id, 'json') : null;
-    if (!rec || String(rec._e || '').toLowerCase() !== u.email) return J({ ok: false, err: 'Cette fiche n’est pas enregistrée avec ton adresse e-mail.' }, 403);
+    const oc = b.claim ? await unsign(env, String(b.claim)) : null;   // jeton remis après vérification du code de la fiche
+    const claimed = !!(oc && String(oc.c) === String(id));
+    if (!rec || (!claimed && String(rec._e || '').toLowerCase() !== u.email)) return J({ ok: false, err: 'Cette fiche n’est pas enregistrée avec ton adresse e-mail.' }, 403);
     if (u.tid && String(u.tid) !== String(id)) return J({ ok: false, err: 'Tu as déjà un témoignage lié à ton compte.' }, 409);
     u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, user: pub(u) });
