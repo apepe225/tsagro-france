@@ -1,4 +1,4 @@
-import { toRecord } from '../_kobo.js';
+import { toRecord, koboJson, UID } from '../_kobo.js';
 import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign } from '../_session.js';
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
@@ -220,8 +220,23 @@ export async function onRequestPost({ request, env }) {
   if (a === 'temoignage_get') {
     const r = u.tid ? await env.TEMOIGNAGES.get('s:' + u.tid, 'json') : null;
     if (!r) return J({ ok: true, t: null });
-    const qa = await env.TEMOIGNAGES.get('qa:' + u.email, 'json');
-    return J({ ok: true, t: { n: r.n || '' }, a: qa || {} });
+    let qa = await env.TEMOIGNAGES.get('qa:' + u.email, 'json');
+    if (!qa) {
+      // fiche venue de l'ancien questionnaire (revendiquée ou liée) : on relit les réponses d'origine, puis les corrections faites depuis
+      qa = {};
+      try {
+        const raw = await koboJson(env, '/api/v2/assets/' + UID + '/data/' + u.tid + '/?format=json');
+        for (const k of Object.keys(raw || {})) {
+          if (k.startsWith('_') || k.startsWith('meta/') || ['code_secret', 'email_modif', 'photo'].includes(k.split('/').pop())) continue;
+          const bare = k.indexOf('/') >= 0 ? k.split('/').pop() : k, v = raw[k];
+          if (typeof v === 'string' || typeof v === 'number') qa[bare] = String(v);
+        }
+      } catch (e) { qa = { nom: r.n || '', phrase: r.q || '', difficulte: r.dif || '', saurais: r.con || '' }; }
+      const o = (await env.TEMOIGNAGES.get('o:' + u.tid, 'json')) || {};
+      if (o.q != null) qa.phrase = o.q; if (o.dif != null) qa.difficulte = o.dif; if (o.con != null) qa.saurais = o.con;
+      if (!qa.nom) qa.nom = r.n || '';
+    }
+    return J({ ok: true, t: { n: r.n || '' }, a: qa });
   }
   if (a === 'temoignage_retirer') {
     if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.delete('qa:' + u.email); await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
@@ -255,7 +270,7 @@ export async function onRequestPost({ request, env }) {
     if (s0.consentement === 'o1') {
       const ph = await env.TEMOIGNAGES.get('up:' + u.email, 'arrayBuffer');
       if (ph) { await env.TEMOIGNAGES.put('p:' + id, ph); await env.TEMOIGNAGES.put('o:' + id, JSON.stringify({ ph: Date.now() })); rec.photo = '/api/photo/' + id; }
-      else rec.photo = '';
+      else rec.photo = (old && old.photo) || '';   // garde la photo de l'ancien questionnaire si aucune photo de profil
     } else { await env.TEMOIGNAGES.delete('p:' + id); await env.TEMOIGNAGES.delete('o:' + id); rec.photo = ''; }
     await env.TEMOIGNAGES.delete('c:' + id);
     await env.TEMOIGNAGES.put('s:' + id, JSON.stringify(rec));
