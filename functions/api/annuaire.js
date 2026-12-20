@@ -54,7 +54,7 @@ export async function onRequestGet({ request, env }) {
       if (!r || !hasC(o) || await env.TEMOIGNAGES.get('lk:' + id)) return J({ ok: false }, 404);
       const ov = (await env.TEMOIGNAGES.get('o:' + id, 'json')) || {};
       return J({ ok: true, p: { id: pid, nom: r.n, titre: r.poste || r.par || '', resume: '', motto: '', ville: r.res || r.v || '', rg: '', ecole: r.s || '', ph: r.photo ? 1 : 0,
-        tags: { sk: [], dm: r.doms || [], lg: [] }, par: [], tm: { q: String(ov.q != null ? ov.q : r.q || ''), par: String(ov.par != null ? ov.par : r.par || ''), dif: String(ov.dif != null ? ov.dif : r.dif || ''), con: String(ov.con != null ? ov.con : r.con || '') }, conseil: '', arr: null, ct: o } });
+        tags: { sk: [], dm: r.doms || [], lg: [] }, par: [], tm: { q: String(ov.q != null ? ov.q : r.q || ''), par: String(ov.par != null ? ov.par : r.par || ''), dif: String(ov.dif != null ? ov.dif : r.dif || ''), con: String(ov.con != null ? ov.con : r.con || '') }, conseil: '', arr: null, tid: id, ct: o } });
     }
     for (const e of ix) if ((await hex(e)).slice(0, 20) === pid) {
       const u = await env.TEMOIGNAGES.get('u:' + e, 'json');
@@ -67,7 +67,7 @@ export async function onRequestGet({ request, env }) {
         ville: ar.vi || '', rg: ar.rg || '', ecole: f ? f.o : '', ph: v.photo && u.ph ? u.ph : 0,
         tags: { sk: t.sk || [], dm: t.dm || [], lg: t.lg || [] },
         par: v.parcours ? par.map(({ k, a, b, t, o, v: vi, p: pa, c }) => ({ k, a, b, t, o, v: vi, p: pa, c })) : [],
-        tm, ct: await ctOf(env, u),
+        tm, tid: tm ? u.tid : 0, ct: await ctOf(env, u),
         conseil: v.conseil ? (u.conseil || '') : '',
         arr: v.arrivee ? { an: ar.an || '', vi: ar.vi || '', cf: ar.cf || '', lg: ar.lg || '' } : null
       } });
