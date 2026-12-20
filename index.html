@@ -2826,6 +2826,24 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 @media(max-width:820px){#pf:has(#pfOut:not([hidden])){grid-template-columns:1fr}.ob-side{padding:28px 22px}#pfOut:not([hidden]){padding:28px 22px!important}.ob-s{padding:10px}}
 .ob-t em{color:#e4fa8f!important;-webkit-text-fill-color:#e4fa8f!important;background:none!important}#pf:has(#pfOut:not([hidden])){padding:0!important;margin-top:0!important}
 @media(max-width:820px){#pf:has(#pfOut:not([hidden])) #pfOut{order:-1}.ob-side{order:2}.ob-t{font-size:24px!important}}
+
+/* portes de connexion et dialogues de compte : même style que l'onboarding */
+.pc-gate:not([hidden]){display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:0!important;overflow:hidden;border-radius:28px;background:#fff!important;box-shadow:0 30px 70px -30px rgba(20,60,40,.35);animation:none;max-width:900px;margin:0 auto;text-align:left}
+.gt-side{background:#1d5058;color:#fff;padding:36px 30px;display:flex;flex-direction:column;gap:16px}
+.gt-t{font:600 clamp(24px,2.6vw,30px)/1.12 var(--font);letter-spacing:-.02em}.gt-t em{font-style:normal;color:#e4fa8f!important;-webkit-text-fill-color:#e4fa8f!important;background:none!important}
+.gt-st{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.gt-st li{display:flex;align-items:center;gap:12px;font:500 15px var(--font);color:#e2eef0}
+.gt-st i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e4fa8f;color:#0b1530;font:600 14px var(--font);font-style:normal}
+.gt-main{padding:44px 38px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.gt-main h2{margin:0;font-size:clamp(26px,3vw,34px)}.gt-main p{margin:0 0 6px;color:#5a6785;font-size:16px;line-height:1.55}
+.gt-main .pf-b{text-decoration:none}.gt-l{font-size:14px;color:#1d5058;text-decoration:underline;margin-top:4px}
+@media(max-width:760px){.pc-gate:not([hidden]){grid-template-columns:1fr}.gt-main{order:-1;padding:28px 22px}.gt-side{padding:24px 22px}}
+.ed-box{border-radius:28px!important;padding:28px!important}
+.ed-box h3{font:600 24px var(--font)!important}
+.ob-mini{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.ob-mini span{display:inline-flex;align-items:center;gap:8px;background:#1d5058;color:#e2eef0;border-radius:12px;padding:8px 12px 8px 8px;font:500 13px var(--font)}
+.ob-mini i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e4fa8f;color:#0b1530;font:600 12px var(--font);font-style:normal}
+.ed-row button,.ed-act button,.ed-box .pf-b{border-radius:12px!important}
 </style>
 </head>
 <body>
@@ -3429,7 +3447,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 <section class="block view" data-route="mon-parcours" hidden>
   <div class="wrap fnp"><div class="mpg" id="pc">
-    <div class="pc-gate" data-gate hidden><h2>Mon parcours</h2><p>Connecte-toi pour construire ta page : photo, titre, résumé, expériences, formations et conseils.</p><a class="pf-b" href="#profil">Me connecter</a></div>
+    <div class="pc-gate" data-gate hidden><aside class="gt-side"><span class="ob-k">Gratuit · sans mot de passe</span><b class="gt-t">Ton compte en <em>moins d’une minute</em></b><ol class="gt-st"><li><i>1</i>Ton e-mail, ou Google</li><li><i>2</i>Un code reçu par e-mail</li><li><i>3</i>C’est tout</li></ol></aside><div class="gt-main"><h2>Mon parcours</h2><p>Crée ton compte pour construire ta page : photo, titre, résumé, expériences et formations. Pas de mot de passe, juste un code par e-mail.</p><a class="pf-b" href="#profil">Créer mon compte</a><a class="gt-l" href="#profil">J’ai déjà un compte : me connecter</a></div></div>
     <div class="pc-main" data-main hidden>
       <div class="pc-vis" id="pcVis"><div><span class="pc-badge" id="pcVisB">Profil privé</span><p id="pcVisT"></p></div><span class="pc-bts"><button type="button" class="pc-btn lt" id="pcView">Voir comme les autres</button><a class="pc-btn" href="#pcVisC" id="pcVisA">Régler la visibilité</a></span></div>
       <label class="pc-cover" for="pfCvF" id="pfCv" title="Changer la photo de couverture"><div class="pc-cvi" id="pfCvI"></div><span class="pc-cvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Changer la couverture</span></label>
@@ -3490,7 +3508,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 <section class="block view" data-route="mon-temoignage" hidden>
   <div class="wrap fnp"><div class="mpg pq" id="pq">
-    <div class="pc-gate" data-gate hidden><h2>Ton histoire va <em class="g">guider</em> les prochains TSA</h2><p>Connecte-toi pour partager ton témoignage : ce sont les mêmes questions que l’ancien questionnaire.</p><a class="pf-b" href="#profil">Me connecter</a></div>
+    <div class="pc-gate" data-gate hidden><aside class="gt-side"><span class="ob-k">Gratuit · sans mot de passe</span><b class="gt-t">Ton compte en <em>moins d’une minute</em></b><ol class="gt-st"><li><i>1</i>Ton e-mail, ou Google</li><li><i>2</i>Un code reçu par e-mail</li><li><i>3</i>C’est tout</li></ol></aside><div class="gt-main"><h2>Ton histoire va <em class="g">guider</em> les prochains TSA</h2><p>Crée ton compte pour partager ton témoignage : ce sont les mêmes questions que l’ancien questionnaire, et ça prend quelques minutes.</p><a class="pf-b" href="#profil">Créer mon compte</a><a class="gt-l" href="#profil">J’ai déjà un compte : me connecter</a></div></div>
     <div class="pc-main" data-main hidden>
       <h2>Ton histoire va <em class="g">guider</em> les prochains TSA</h2>
       <p class="pf-note" id="pfTmN">Réponds aux mêmes questions que l’ancien questionnaire : ton témoignage est publié sur le site pour aider la nouvelle génération.</p>
@@ -3668,7 +3686,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   function load(u){ FX={ec:{},fo:{},of:{}}; var f=(u&&u.fx)||{}; ['ec','fo','of'].forEach(function(t){ (f[t]||[]).forEach(function(k){ FX[t][k]=1; }); }); }
   function set(t,k,on){ return api({action:'favx',t:t,k:k,on:on}).then(function(j){ if(j&&j.ok){ load(j.user); note(); } return j; }); }
   function ask(t,k){
-    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="fxAt"><h3 id="fxAt">Crée ton compte pour les favoris</h3><p>Les favoris sont enregistrés sur ton compte. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail.'+(k?' Ton favori sera ajouté dès que tu seras connecté(e).':'')+'</p><div class="ed-act"><button type="button" class="pf-b sec" id="fxAn">Plus tard</button><button type="button" class="pf-b" id="fxAo">Créer mon compte</button></div></div>';
+    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="fxAt"><h3 id="fxAt">Crée ton compte pour les favoris</h3><p>Les favoris sont enregistrés sur ton compte. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail.'+(k?' Ton favori sera ajouté dès que tu seras connecté(e).':'')+'</p><div class="ob-mini"><span><i>1</i>E-mail ou Google</span><span><i>2</i>Code reçu</span><span><i>3</i>C’est fait</span></div><div class="ed-act"><button type="button" class="pf-b sec" id="fxAn">Plus tard</button><button type="button" class="pf-b" id="fxAo">Créer mon compte</button></div></div>';
     document.body.appendChild(ov);
     function off(){ ov.remove(); document.removeEventListener('keydown',kd); } function kd(e){ if(e.key==='Escape') off(); }
     document.addEventListener('keydown',kd); ov.addEventListener('click',function(e){ if(e.target===ov) off(); });
@@ -6438,7 +6456,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     if(!u) return; var pend=null; try{ pend=sessionStorage.getItem(PEND); sessionStorage.removeItem(PEND); }catch(e){}
     if(pend&&PAGES.indexOf(pend)>-1&&FP.indexOf(pend)<0) set(pend,true).then(function(j){ if(j&&j.ok) location.hash='#accueil'; }); };
   function need(r){
-    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="fpT"><h3 id="fpT">Crée ton compte pour tes favoris</h3><p>Tes pages favorites sont rangées sur ton compte et s’affichent en haut de l’accueil. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail. « '+esc(NAME[r])+' » sera ajoutée dès que tu seras connecté(e).</p><div class="ed-row"><button class="ed-no" type="button" id="fpN">Plus tard</button><button class="ed-ok" type="button" id="fpO">Créer mon compte</button></div></div>';
+    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="fpT"><h3 id="fpT">Crée ton compte pour tes favoris</h3><p>Tes pages favorites sont rangées sur ton compte et s’affichent en haut de l’accueil. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail. « '+esc(NAME[r])+' » sera ajoutée dès que tu seras connecté(e).</p><div class="ob-mini"><span><i>1</i>E-mail ou Google</span><span><i>2</i>Code reçu</span><span><i>3</i>C’est fait</span></div><div class="ed-row"><button class="ed-no" type="button" id="fpN">Plus tard</button><button class="ed-ok" type="button" id="fpO">Créer mon compte</button></div></div>';
     document.body.appendChild(ov);
     function off(){ ov.remove(); document.removeEventListener('keydown',kd); } function kd(e){ if(e.key==='Escape') off(); }
     document.addEventListener('keydown',kd); ov.addEventListener('click',function(e){ if(e.target===ov) off(); });
@@ -6555,7 +6573,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     var pend=null; try{ pend=sessionStorage.getItem(PEND); sessionStorage.removeItem(PEND); }catch(e){}
     if(pend&&!FAV[pend]) favSet(pend,true,true); };
   function needAccount(n){
-    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="enAt"><h3 id="enAt">Crée ton compte pour les favoris</h3><p>Les entreprises favorites sont enregistrées sur ton compte. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail. Ton favori sera ajouté dès que tu seras connecté(e).</p><div class="ed-row"><button class="ed-no" type="button" id="enAn">Plus tard</button><button class="ed-ok" type="button" id="enAo">Créer mon compte</button></div></div>';
+    var ov=document.createElement('div'); ov.className='ed-ov'; ov.innerHTML='<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="enAt"><h3 id="enAt">Crée ton compte pour les favoris</h3><p>Les entreprises favorites sont enregistrées sur ton compte. Il est gratuit et se crée en une minute, avec Google ou avec ton e-mail. Ton favori sera ajouté dès que tu seras connecté(e).</p><div class="ob-mini"><span><i>1</i>E-mail ou Google</span><span><i>2</i>Code reçu</span><span><i>3</i>C’est fait</span></div><div class="ed-row"><button class="ed-no" type="button" id="enAn">Plus tard</button><button class="ed-ok" type="button" id="enAo">Créer mon compte</button></div></div>';
     document.body.appendChild(ov);
     function off(){ ov.remove(); document.removeEventListener('keydown',kd); }
     function kd(e){ if(e.key==='Escape') off(); }
