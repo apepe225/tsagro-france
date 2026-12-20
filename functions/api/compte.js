@@ -3,7 +3,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign 
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0, g: u.g || '', co: u.co || {}, tags: u.tags || { sk: [], lg: [], dm: [] } });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0, g: u.g || '', fr: u.fr || '', co: u.co || {}, tags: u.tags || { sk: [], lg: [], dm: [] } });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -111,6 +111,12 @@ export async function onRequestPost({ request, env }) {
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     return J({ ok: true, favp: l });
   }
+  if (a === 'statut_fr') {
+    u.fr = b.fr === 'o' ? 'o' : 'n';
+    if (u.fr === 'n') u.vis = { ...(u.vis || {}), contact: false, photo: false, coords: false };
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
   if (a === 'profil') {
     // parcours en étapes, conseils, et ce qui est public (tout est privé par défaut)
     const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
@@ -137,8 +143,11 @@ export async function onRequestPost({ request, env }) {
       u.co = { mail: MAIL_RE.test(m) ? m : '', wa: /^[+0-9 ().-]{6,20}$/.test(w) ? w : '', li: /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/[^\s]{2,170}$/i.test(l) ? l : '' }; }
     u.g = b.g === 'f' || b.g === 'h' ? b.g : (u.g === 'f' || u.g === 'h' ? u.g : '');
     if (!u.g) return J({ ok: false, err: 'Choisis ton genre (obligatoire).' });
+    u.fr = b.fr === 'o' || b.fr === 'n' ? b.fr : (u.fr === 'o' || u.fr === 'n' ? u.fr : '');
+    if (!u.fr) return J({ ok: false, err: 'Dis-nous si tu es actuellement en France (obligatoire).' });
     const v = b.vis || {};
-    u.vis = { coords: v.coords === true, contact: v.contact === true, photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
+    const fr = u.fr === 'o';
+    u.vis = { coords: fr && v.coords === true, contact: fr && v.contact === true, photo: fr && v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     // index des personnes qui acceptent d'être contactées
     try {
