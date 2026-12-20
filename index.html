@@ -2844,6 +2844,16 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .ob-mini span{display:inline-flex;align-items:center;gap:8px;background:#1d5058;color:#e2eef0;border-radius:12px;padding:8px 12px 8px 8px;font:500 13px var(--font)}
 .ob-mini i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e4fa8f;color:#0b1530;font:600 12px var(--font);font-style:normal}
 .ed-row button,.ed-act button,.ed-box .pf-b{border-radius:12px!important}
+
+.hj{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background:#1d5058;color:#fff;border-radius:28px;padding:40px 44px}
+.hj h2{margin:14px 0 10px;font:600 clamp(26px,3vw,38px)/1.1 var(--font);color:#fff;letter-spacing:-.02em}.hj h2 em{font-style:normal;color:#e4fa8f!important;-webkit-text-fill-color:#e4fa8f!important;background:none!important}
+.hj p{margin:0 0 18px;color:#c4d8db;font-size:16px;line-height:1.55;max-width:520px}
+.hj-b{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.hj-b .pf-b{text-decoration:none}.hj-lk{color:#e4fa8f;font-size:14.5px;text-decoration:underline}
+.hj-st{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.hj-st li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.09);border-radius:16px;padding:14px 16px}
+.hj-st i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e4fa8f;color:#0b1530;font:600 15px var(--font);font-style:normal}
+.hj-st b{font:500 16px var(--font);color:#fff}
+@media(max-width:820px){.hj{grid-template-columns:1fr;padding:28px 22px}}
 </style>
 </head>
 <body>
@@ -2931,6 +2941,13 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   </div>
 </section>
 
+<section class="block view" data-route="accueil" id="hJoin" hidden>
+  <div class="wrap"><div class="hj">
+    <div class="hj-l"><span class="ob-k">Gratuit · sans mot de passe</span><h2>Crée ton compte en <em>moins d’une minute</em></h2><p>Garde tes favoris, construis ton parcours et partage ton témoignage. Un e-mail (ou Google), un code reçu, et c’est fait.</p>
+      <div class="hj-b"><a class="pf-b" href="#profil">Créer mon compte</a><a class="hj-lk" href="#profil">J’ai déjà un compte</a></div></div>
+    <ol class="hj-st"><li><i>1</i><b>Ton e-mail, ou Google</b></li><li><i>2</i><b>Un code reçu par e-mail</b></li><li><i>3</i><b>C’est tout</b></li></ol>
+  </div></div>
+</section>
 <section class="block view" data-route="accueil" id="vol">
   <div class="wrap">
     <div class="head">
@@ -6730,5 +6747,9 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   addEventListener('resize',close); addEventListener('scroll',function(e){ if(P&&!(e.target&&e.target.closest&&e.target.closest('.csel'))) close(); },true);
   document.addEventListener('click',function(e){ if(P&&!e.target.closest('.csel')&&!(SEL&&SEL.contains(e.target))) close(); });
 })();
+</script>
+<script>
+(function(){ var j=document.getElementById('hJoin'); if(!j) return;
+  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ j.hidden=!!(d&&d.user); }).catch(function(){ j.hidden=false; }); })();
 </script>
 </body></html>
