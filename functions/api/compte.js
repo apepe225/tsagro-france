@@ -77,6 +77,15 @@ export async function onRequestPost({ request, env }) {
     try { const em = JSON.parse(env.EDIT_EMAILS || '{}'); for (const k of Object.keys(em)) if (String(em[k]).trim().toLowerCase() === u.email) out.push({ id: k, n: '' }); } catch (e) {}
     return J({ ok: true, fiches: out });
   }
+  if (a === 'lier') {
+    // rattache au compte un ancien témoignage (Kobo) enregistré avec la même adresse e-mail
+    const id = parseInt(b.id, 10);
+    const rec = id ? await env.TEMOIGNAGES.get('s:' + id, 'json') : null;
+    if (!rec || String(rec._e || '').toLowerCase() !== u.email) return J({ ok: false, err: 'Cette fiche n’est pas enregistrée avec ton adresse e-mail.' }, 403);
+    if (u.tid && String(u.tid) !== String(id)) return J({ ok: false, err: 'Tu as déjà un témoignage lié à ton compte.' }, 409);
+    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    return J({ ok: true, user: pub(u) });
+  }
   if (a === 'fav') {
     // entreprises favorites : liste de noms rangée sur le compte (300 au plus)
     const n = String(b.n || '').trim().slice(0, 120);

@@ -2809,6 +2809,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
           <textarea id="pfCo" hidden></textarea>
         </div>
         <aside class="pc-col pc-side">
+          <section class="pc-card" id="pcLk" hidden><h3>On a retrouvé ton témoignage</h3><p class="pc-h">Il a été publié avec ton adresse e-mail. Lie-le à ton profil pour qu’il apparaisse dans l’annuaire.</p><div id="pcLkL"></div><div class="pf-msg" id="pcLkM" role="status"></div></section>
           <section class="pc-card pc-ck" id="pcCk"><h3>Aide les prochains</h3><p class="pc-h" id="pcCkN"></p><ul id="pcCkL"></ul></section>
           <section class="pc-card" id="pcCt" hidden style="display:none"><h3>Personnes à contacter</h3><p class="pc-h">Des TSA et alumni en France qui partagent tes domaines et acceptent d’être contactés.</p><div id="pcCtL"><p class="ct-em">Chargement…</p></div></section>
           <section class="pc-card" id="pcVisC"><h3>Visibilité</h3><p class="pc-h">Tout est privé tant que tu ne coches pas. L’affichage public des profils ouvrira bientôt.</p>
@@ -4269,7 +4270,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         api({action:'fiches'}).then(function(r){
           if(!r.ok||!r.fiches||!r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid)); }).length) return;
           $('pfFiL').innerHTML=r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid)); }).map(function(f){ return '<button type="button" class="pf-b sec bd-edit" data-id="'+String(f.id).replace(/[^\w-]/g,'')+'">Modifier ma fiche'+(f.n?' · '+String(f.n).replace(/[<>&"]/g,''):'')+'</button>'; }).join('');
-          $('pfFi').hidden=false; });
+          $('pfFi').hidden=false;
+          if($('pcLk')){ $('pcLkL').innerHTML=r.fiches.filter(function(f){ return !(u.tid&&String(f.id)===String(u.tid))&&/^\d+$/.test(String(f.id)); }).map(function(f){ return '<button type="button" class="pf-b pc-lkb" data-id="'+f.id+'">Lier à mon profil'+(f.n?' · '+String(f.n).replace(/[<>&"]/g,''):'')+'</button>'; }).join(''); $('pcLk').hidden=!$('pcLkL').children.length; } });
       }
     }
 
@@ -4327,6 +4329,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       $('pcVisT').textContent=on?'Les étudiants TSA peuvent consulter les parties que tu as rendues publiques.':'Ton profil est privé. Coche dans « Visibilité » ce que tu veux partager avec les futurs étudiants TSA.';
       var f=steps.filter(function(e){ return e.k==='f'&&(e.t||e.o); })[0], p=[]; if(f) p.push((f.t||'')+(f.o?(f.t?' · ':'')+f.o:'')); if($('pfAn').value.trim()&&$('pfVi').value.trim()) p.push('En France depuis '+$('pfAn').value.trim()+' · '+$('pfVi').value.trim()); $('pcSub').textContent=p.join('  ·  ');
       if(window.__tsaMenuProg) window.__tsaMenuProg(n,it.length); }
+    $('pcLkL').addEventListener('click',function(e){ var b=e.target.closest('.pc-lkb'); if(!b) return; b.disabled=true; api({action:'lier',id:b.dataset.id}).then(function(r){ if(r.ok){ msg('pcLkM','Témoignage lié à ton profil.','ok'); setTimeout(function(){ location.reload(); },900); } else { b.disabled=false; msg('pcLkM',r.err||'Impossible de lier la fiche.','er'); } }); });
     $('pcCkL').addEventListener('click',function(e){ var li=e.target.closest('li.no'); if(!li) return; var x=pcItems()[+li.dataset.i]; if(x.href){ location.hash=x.href; return; } var el=$(x.go); if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'}); if(!x.lab&&el.focus&&el.tagName!=='BUTTON') setTimeout(function(){ el.focus({preventScroll:true}); },400); });
 
     function pvView(){ var on=function(id){ return $(id).checked; }, u=me||{}, nm=$('pfN').value||u.nom||'';
@@ -5121,6 +5124,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     if(P2.motto) h+='<p class="an-q">« '+esc(P2.motto)+' »</p>';
     if(P2.resume) h+='<section><h4>Présentation</h4><p>'+esc(P2.resume)+'</p></section>';
     if(t.dm.length||t.lg.length){ h+='<section><h4>Domaines et langues</h4>'+(t.dm.length?'<small>Domaines</small>'+tl(t.dm,'g'):'')+(t.lg.length?'<small>Langues</small>'+tl(t.lg.map(function(l){ return l.n+' · '+(LVL[l.l]||''); }),'n'):'')+'</section>'; }
+    if(P2.tm&&(P2.tm.q||P2.tm.par||P2.tm.dif||P2.tm.con)) h+='<section><h4>Son témoignage</h4>'+[['En une phrase',P2.tm.q],['Son parcours',P2.tm.par],['Ce qui a été difficile',P2.tm.dif],['Ses conseils',P2.tm.con]].filter(function(x){ return x[1]; }).map(function(x){ return '<p><b>'+x[0]+'</b> '+esc(x[1])+'</p>'; }).join('')+'<p><a href="#temoignages" data-x>Voir tous les témoignages</a></p></section>';
     [['f','Formation'],['x','Expériences professionnelles']].forEach(function(k){ var l=(P2.par||[]).filter(function(e){ return e.k===k[0]&&(e.t||e.o); }); if(!l.length) return;
       h+='<section><h4>'+k[1]+'</h4>'+l.map(function(e){ var dt=e.a?e.a+' – '+(e.b||'Aujourd’hui'):'', lieu=[e.v,e.p].filter(Boolean).join(', ');
         return '<div class="an-st"><b>'+esc(e.t||e.o)+'</b><span>'+esc([e.t?e.o:'',e.c,lieu].filter(Boolean).join(' · '))+'</span>'+(dt?'<small>'+esc(dt)+'</small>':'')+'</div>'; }).join('')+'</section>'; });
