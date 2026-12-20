@@ -2882,6 +2882,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .pc-ini{position:absolute;inset:0;display:block}.pc-ini .av-d{width:100%;height:100%}
 .bd-ph .bd-av,.bd-ph .av-d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .g-ch{display:flex;gap:10px;margin:4px 0 6px}.g-ch label{display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border:1px solid rgba(10,20,50,.14);border-radius:12px;font-weight:500;cursor:pointer}
+.tm-g{background:#fff;border:1px solid rgba(10,20,50,.12);border-radius:16px;padding:20px;margin:8px 0 14px}.tm-g h3{margin:0 0 6px;font-size:18px}.tm-g p{margin:0 0 14px;color:#4a566e}.tm-g .g-ch{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -3560,6 +3561,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <h2>Ton histoire va <em class="g">guider</em> les prochains TSA</h2>
       <p class="pf-note" id="pfTmN">Réponds aux mêmes questions que l’ancien questionnaire : ton témoignage est publié sur le site pour aider la nouvelle génération.</p>
       <div id="pfFi" hidden><h3 style="font-size:16px;margin:6px 0 8px">Mes anciennes fiches</h3><div id="pfFiL"></div></div>
+      <div id="pfTmG" class="tm-g" hidden></div>
       <form id="pfF5" class="pq-form" novalidate>
         <div id="tqF" class="pq-form"><p class="pf-note">Chargement des questions…</p></div>
         <button class="pf-b" type="submit" id="pfTsub" hidden>Publier mon témoignage</button>
@@ -5228,7 +5230,24 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         return true; }).catch(function(){ QI=null; $('tqF').innerHTML='<p class="pf-note">Le questionnaire est indisponible pour le moment. Réessaie dans quelques minutes.</p>'; return false; });
       return QI;
     }
+    function tmGate(u){
+      var g=$('pfTmG'), f=$('pfF5'), n=$('pfTmN'), v=''; try{ v=localStorage.getItem('tsaFr')||''; }catch(e){}
+      if(u.tid) v='o';
+      function set(x){ try{ localStorage.setItem('tsaFr',x); }catch(e){} fillTm(u); }
+      if(v==='o'){ g.hidden=true; f.hidden=false; n.hidden=false; return true; }
+      f.hidden=true; n.hidden=true; g.hidden=false;
+      if(v==='n'){
+        g.innerHTML='<h3>Pas de témoignage pour le moment</h3><p>Le témoignage est réservé à ceux qui ont déjà étudié ou vécu l’expérience en France : il sert à guider ceux qui préparent leur départ. En attendant, tu peux utiliser le guide, les offres, les favoris et l’annuaire, et compléter ton profil. Tu pourras témoigner une fois sur place.</p><button type="button" class="pf-b sec" id="pfTmY">Finalement, je suis en France</button>';
+        g.querySelector('#pfTmY').onclick=function(){ set('o'); };
+      } else {
+        g.innerHTML='<h3>Es-tu déjà en France ?</h3><p>Le témoignage est destiné à ceux qui y étudient, y ont étudié ou y vivent. Si tu prépares encore ton départ, pas besoin de répondre : ton compte te sert déjà à suivre les offres, garder tes favoris et contacter les anciens.</p><div class="g-ch"><button type="button" class="pf-b" id="pfTmO">Oui, je suis en France ou j’y ai étudié</button><button type="button" class="pf-b sec" id="pfTmNo">Non, pas encore</button></div>';
+        g.querySelector('#pfTmO').onclick=function(){ set('o'); };
+        g.querySelector('#pfTmNo').onclick=function(){ set('n'); };
+      }
+      return false;
+    }
     function fillTm(u){
+      if(!tmGate(u)) return;
       $('pfTdel').hidden=!u.tid;
       $('pfTsub').textContent=u.tid?'Mettre à jour mon témoignage':'Publier mon témoignage';
       $('pfTmN').textContent=u.tid?'Ton témoignage est publié sur le site. Tu peux le modifier ou le retirer à tout moment.':'Réponds aux mêmes questions que l’ancien questionnaire : ton témoignage est publié sur le site pour aider la nouvelle génération.';
