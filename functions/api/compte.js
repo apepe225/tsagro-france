@@ -99,7 +99,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (a === 'favp') {
     // pages favorites (affichées à l'accueil) : liste blanche des pages du site
-    const PAGES = ['pourquoi', 'projet', 'debouches', 'procedure', 'ecoles', 'offres', 'financement', 'temoignages', 'questions', 'ambassadeurs'];
+    const PAGES = ['pourquoi', 'projet', 'debouches', 'procedure', 'ecoles', 'offres', 'financement', 'temoignages', 'questions', 'ambassadeurs', 'annuaire'];
     const r = String(b.r || '');
     if (!PAGES.includes(r)) return J({ ok: false, err: 'page inconnue' }, 400);
     let l = Array.isArray(u.favp) ? u.favp.filter(x => PAGES.includes(x)) : [];
