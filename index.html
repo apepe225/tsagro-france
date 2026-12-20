@@ -2891,6 +2891,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   .ec-r td.ec-c6{flex:1 1 100%;order:4}
   .ec-r td.ec-c4 .ec-fl{display:inline;margin-right:10px}.ec-r td.ec-c4 .ec-fl:last-child{margin-right:0}
 }
+.pa-mail{margin:14px 0 6px}.pa-mail summary{cursor:pointer;font-weight:600;color:#1d5058}.pa-mr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pa-mr input{flex:1 1 200px;min-width:0;padding:10px 12px;border:1px solid #cfd8d6;border-radius:10px;font:inherit}
 </style>
 </head>
 <body>
@@ -2911,7 +2912,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <a href="#annuaire">Annuaire</a>
       <a href="#questions">Réponses</a>
     </nav>
-    <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a class="pm-me" role="menuitem" href="#mon-parcours"><span class="pm-av" id="pmAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="pm-tx"><b id="pmNm">Mon espace</b><small>Voir mon parcours</small></span><i aria-hidden="true">›</i></a><a class="pm-al" role="menuitem" href="#mon-parcours" id="pmAl" hidden><span class="pm-dot"></span><span id="pmAlT"></span></a><hr><a role="menuitem" href="#mon-temoignage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg> Mon témoignage</a><a role="menuitem" href="#accueil" id="pmFav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Mes favoris</a><a role="menuitem" href="#profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h2m14 0h2M12 3v2m0 14v2"/></svg> Mon compte</a><hr><button type="button" role="menuitem" id="pmOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg> Déconnexion</button></div></div>
+    <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a class="pm-me" role="menuitem" href="#mon-parcours"><span class="pm-av" id="pmAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="pm-tx"><b id="pmNm">Mon espace</b><small>Voir mon parcours</small></span><i aria-hidden="true">›</i></a><a class="pm-al" role="menuitem" href="#mon-parcours" id="pmAl" hidden><span class="pm-dot"></span><span id="pmAlT"></span></a><hr><a role="menuitem" href="#mon-temoignage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg> Mon témoignage</a><a role="menuitem" href="#accueil" id="pmFav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Mes favoris</a><a role="menuitem" href="#profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h2m14 0h2M12 3v2m0 14v2"/></svg> Mon compte</a><hr><a role="menuitem" href="#profil" id="pmIn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg> Connexion</a><button type="button" role="menuitem" id="pmOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg> Déconnexion</button></div></div>
     <a class="btn lime" href="#procedure">Mon budget <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></i></a>
   </div>
 
@@ -3488,6 +3489,12 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <section class="pa-card">
         <h3>Gestion de compte</h3>
         <p class="pc-h" id="pfWho" hidden></p>
+        <details class="pa-mail" id="pfMailD"><summary>Changer mon adresse e-mail</summary>
+          <p class="pc-h">On envoie un code à la nouvelle adresse pour la confirmer. Ton parcours, ta photo et ton témoignage sont conservés.</p>
+          <div class="pa-mr" id="pfMc1"><input type="email" id="pfMn" autocomplete="email" placeholder="nouvelle@adresse.com" maxlength="120"><button class="pa-out" type="button" id="pfMs">Recevoir le code</button></div>
+          <div class="pa-mr" id="pfMc2" hidden><input id="pfMk" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres"><button class="pa-out" type="button" id="pfMv">Valider</button></div>
+          <div class="pf-msg" id="pfMm" role="status"></div>
+        </details>
         <div class="pa-mg">
           <button class="pa-out" type="button" id="pfOutB">Me déconnecter</button>
           <button class="pa-del" type="button" id="pfDel">Supprimer mon compte</button>
@@ -5014,6 +5021,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     function api(body){return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,err:'erreur'}})})}
     function show(u){
       $('pfOut').hidden=!!u; $('pfIn2').hidden=!u;
+      if(window.__tsaMenuAuth) window.__tsaMenuAuth(!!u);
       if($('pfWho')){ $('pfWho').hidden=!u; $('pfWho').textContent=u?('Connecté avec : '+(u.email||'')):''; }
       $('pfIn').hidden=!!u;
       window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u); if(window.__tsaFavpInit) window.__tsaFavpInit(u); if(window.__tsaFx) window.__tsaFx.init(u);
@@ -5487,6 +5495,17 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       e.preventDefault(); msg('pfM2','Enregistrement…');
       $('pfN').value=window.__nmJoin($('pfPn').value,$('pfNm').value); api({action:'maj',nom:$('pfN').value,tel:$('pfT').value}).then(function(r){ if(r.ok){ msg('pfM2','Enregistré.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
     });
+    var mcTo='';
+    $('pfMs').addEventListener('click',function(){ var v=$('pfMn').value.trim().toLowerCase(); if(!v){ msg('pfMm','Saisis la nouvelle adresse.','er'); return; }
+      $('pfMs').disabled=true; msg('pfMm','Envoi…');
+      api({action:'mail_envoyer',email:v}).then(function(r){ $('pfMs').disabled=false;
+        if(r.ok){ mcTo=v; $('pfMc2').hidden=false; msg('pfMm','Code envoyé à '+v+'. Regarde aussi les courriers indésirables.','ok'); $('pfMk').focus(); }
+        else msg('pfMm',r.err||'Envoi impossible','er'); }); });
+    $('pfMv').addEventListener('click',function(){ var k=$('pfMk').value.trim(); if(!/^\d{6}$/.test(k)){ msg('pfMm','Le code a 6 chiffres.','er'); return; }
+      $('pfMv').disabled=true;
+      api({action:'mail_confirmer',code:k}).then(function(r){ $('pfMv').disabled=false;
+        if(r.ok){ window.__tsaMe=Promise.resolve({ok:true,user:r.user}); $('pfMk').value=''; $('pfMn').value=''; $('pfMc2').hidden=true; $('pfMailD').open=false; msg('pfMm','',''); show(r.user); msg('pfM1','',''); alert('Adresse modifiée : '+r.user.email); }
+        else msg('pfMm',r.err||'Code incorrect','er'); }); });
     $('pfOutB').addEventListener('click',function(){ var b=$('pfOutB'); b.disabled=true; b.textContent='Déconnexion…';
       api({action:'sortir'}).then(function(r){
         if(r&&r.ok){ window.__tsaMe=null; try{ localStorage.removeItem('tsaClaim'); }catch(e){} location.replace(location.pathname+'#accueil'); location.reload(); }
@@ -6798,16 +6817,17 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   function nom(u){ return (u.nom||'').trim()||(u.email||'').split('@')[0]; }
   window.__tsaMenuProg=function(n,t){ var al=document.getElementById('pmAl'); if(!al) return; al.hidden=n>=t; document.getElementById('pmAlT').textContent='Complète ton parcours ('+n+' sur '+t+')'; };
   function prog(u){ var a=u.arr||{}, p=u.par||[], c=[!!u.ph,!!(u.titre&&u.resume),p.some(function(e){return e.k==='f';}),p.some(function(e){return e.k==='x';}),!!(a.an&&a.vi),!!(u.conseil||'').trim(),!!u.tid]; return [c.filter(Boolean).length,c.length]; }
+  window.__tsaMenuAuth=function(on){ var i=document.getElementById('pmIn'), o=document.getElementById('pmOut'); if(i) i.hidden=!!on; if(o) o.hidden=!on; var m=document.querySelector('.pf-menu .pm-me'); if(m) m.hidden=!on; var al=document.getElementById('pmAl'); if(al&&!on) al.hidden=true; };
   window.__tsaHdrPh=function(v){
     var im=b.querySelector('img.pf-ph');
     if(v){ if(!im){ im=document.createElement('img'); im.className='pf-ph'; im.alt=''; b.appendChild(im); } im.src='/api/moi-photo?v='+v; b.classList.add('has-ph'); }
     else { if(im) im.remove(); b.classList.remove('has-ph'); }
     var av=document.getElementById('pmAv'); if(av){ var m=av.querySelector('img'); if(v){ if(!m){ m=document.createElement('img'); m.alt=''; av.innerHTML=''; av.appendChild(m); } m.src='/api/moi-photo?v='+v; } else if(m){ m.remove(); av.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'; } }
   };
-  if(window.fetch&&location.protocol!=='file:') (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ var u=d&&d.user; if(!u) return; if(u.ph) window.__tsaHdrPh(u.ph); document.getElementById('pmNm').textContent=nom(u); var p=prog(u); window.__tsaMenuProg(p[0],p[1]); }).catch(function(){});
+  if(window.fetch&&location.protocol!=='file:') (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ var u=d&&d.user; window.__tsaMenuAuth(!!u); if(!u) return; if(u.ph) window.__tsaHdrPh(u.ph); document.getElementById('pmNm').textContent=nom(u); var p=prog(u); window.__tsaMenuProg(p[0],p[1]); }).catch(function(){});
   /* appli installée : l'onglet reste en mémoire des jours, donc on remet l'état du compte à jour au retour */
   (function(){ var hid=0, busy=false;
-    function ref(){ if(busy||!window.fetch) return; busy=true; fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ busy=false; window.__tsaMe=Promise.resolve(d); var u=d&&d.user; if(!u) return; if(u.ph) window.__tsaHdrPh(u.ph); var nm=document.getElementById('pmNm'); if(nm) nm.textContent=nom(u); var p=prog(u); window.__tsaMenuProg(p[0],p[1]); }).catch(function(){ busy=false; }); }
+    function ref(){ if(busy||!window.fetch) return; busy=true; fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ busy=false; window.__tsaMe=Promise.resolve(d); var u=d&&d.user; window.__tsaMenuAuth(!!u); if(!u) return; if(u.ph) window.__tsaHdrPh(u.ph); var nm=document.getElementById('pmNm'); if(nm) nm.textContent=nom(u); var p=prog(u); window.__tsaMenuProg(p[0],p[1]); }).catch(function(){ busy=false; }); }
     document.addEventListener('visibilitychange',function(){ if(document.hidden){ hid=Date.now(); return; }
       var a=document.activeElement; if(hid&&Date.now()-hid>10*60*1000&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){ location.reload(); return; }
       ref(); });

@@ -63,6 +63,50 @@ export async function onRequestPost({ request, env }) {
   const u = await currentUser(env, request);
   if (!u) return J({ ok: false, err: 'non connecté' }, 401);
 
+  if (a === 'mail_envoyer') {
+    const to = String(b.email || '').trim().toLowerCase();
+    if (!MAIL_RE.test(to) || to.length > 120) return J({ ok: false, err: 'Adresse invalide.' }, 400);
+    if (to === u.email) return J({ ok: false, err: 'C’est déjà ton adresse actuelle.' }, 400);
+    if (!env.BREVO_KEY || !env.MAIL_FROM) return J({ ok: false, err: 'Envoi impossible pour le moment.' }, 503);
+    if (await env.TEMOIGNAGES.get('u:' + to)) return J({ ok: false, err: 'Cette adresse a déjà un compte. Déconnecte-toi puis connecte-toi avec elle, ou supprime l’un des deux comptes.' }, 409);
+    const rk = 'lr:' + await hex(to);
+    if (await env.TEMOIGNAGES.get(rk)) return J({ ok: false, err: 'Patiente une minute avant de redemander un code.' }, 429);
+    await env.TEMOIGNAGES.put(rk, '1', { expirationTtl: 60 });
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
+      sender: { name: 'TSAGRO France', email: env.MAIL_FROM }, to: [{ email: to }], subject: 'Ton code pour changer d’adresse : ' + code,
+      htmlContent: '<p>Bonjour,</p><p>Voici ton code pour utiliser cette adresse sur TSAGRO France :</p><p style="font-size:28px;letter-spacing:6px"><b>' + code + '</b></p><p>Il est valable 10 minutes. Si tu n\'as rien demandé, ignore ce message.</p>' }) });
+    if (!r.ok) return J({ ok: false, err: 'Envoi impossible.' }, 502);
+    await env.TEMOIGNAGES.put('mc:' + await hex(u.email), JSON.stringify({ to, h: await hex(env.SESSION_SECRET + '|chg|' + u.email + '|' + to + '|' + code), n: 0 }), { expirationTtl: 600 });
+    return J({ ok: true });
+  }
+
+  if (a === 'mail_confirmer') {
+    const code = String(b.code || '').trim(), k = 'mc:' + await hex(u.email);
+    await new Promise(r => setTimeout(r, 400));
+    const rec = await env.TEMOIGNAGES.get(k, 'json');
+    if (!rec || !/^\d{6}$/.test(code)) return J({ ok: false, err: 'Code incorrect ou expiré.' }, 403);
+    if (rec.n >= 5) { await env.TEMOIGNAGES.delete(k); return J({ ok: false, err: 'Trop d’essais, redemande un code.' }, 403); }
+    if (rec.h !== await hex(env.SESSION_SECRET + '|chg|' + u.email + '|' + rec.to + '|' + code)) {
+      rec.n++; await env.TEMOIGNAGES.put(k, JSON.stringify(rec), { expirationTtl: 600 });
+      return J({ ok: false, err: 'Code incorrect.' }, 403);
+    }
+    const old = u.email, to = rec.to;
+    if (await env.TEMOIGNAGES.get('u:' + to)) { await env.TEMOIGNAGES.delete(k); return J({ ok: false, err: 'Cette adresse a déjà un compte.' }, 409); }
+    u.email = to;
+    await env.TEMOIGNAGES.put('u:' + to, JSON.stringify(u));
+    for (const p of ['up:', 'uc:', 'qa:']) {
+      const v = await env.TEMOIGNAGES.get(p + old, 'arrayBuffer');
+      if (v) { await env.TEMOIGNAGES.put(p + to, v); await env.TEMOIGNAGES.delete(p + old); }
+    }
+    try {
+      const ix = (await env.TEMOIGNAGES.get('ctx', 'json')) || [];
+      if (ix.includes(old)) await env.TEMOIGNAGES.put('ctx', JSON.stringify(ix.map(x => x === old ? to : x)));
+    } catch (x) {}
+    await env.TEMOIGNAGES.delete('u:' + old); await env.TEMOIGNAGES.delete(k);
+    return J({ ok: true, user: pub(u) }, 200, { 'Set-Cookie': await startSession(env, to) });
+  }
+
   if (a === 'fiches') {
     // les témoignages enregistrés avec l'adresse du compte (lecture à la demande, peu de fiches)
     const out = []; let cursor;
