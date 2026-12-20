@@ -2140,6 +2140,40 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .ed-box p{font-size:15px;line-height:1.5}
 .ed-box .ed-no{border-radius:16px;padding:15px 20px;background:#eef1f8;color:#0b1530;border:0;font:inherit;font-weight:600;cursor:pointer}
 .ed-box .ed-ok{border-radius:16px;padding:15px 24px;border:1px solid #a9d35a;background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink,#2c3a05);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 #fff inset}
+/* questionnaire : coordonnées à choix multiples + champ qui suit chaque case */
+.pq-co{gap:4px}.pq-co .pq-sub{margin:0 0 10px 30px}.pq-co .pq-sub .pq-q{gap:6px}.pq-co .pq-sub .pq-l{font-weight:500;font-size:14px;color:#46506a}
+.pq-nx,.pq-nav .pf-b,#pfOut form .pf-b:not(.sec),.ed-box .ed-ok{border:0!important;box-shadow:none!important}
+
+/* --- barres de recherche : même design partout (rectangle vert pastel, champs blancs, sans bordure) --- */
+.seg-bar,#hSw.seg,#pcTabs.seg,#anTabs.seg{border:0!important}
+.tools:has(#ofQ),.tools:has(#q),.tools:has(#enQ){border:0!important}
+.tools:has(#q),.tools:has(#enQ){display:flex;align-items:center;gap:6px;flex-wrap:nowrap;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:5px;border-radius:16px;background:#dcefe2}
+.tools:has(#q) #q,.tools:has(#enQ) #enQ{flex:0 1 560px;width:560px;max-width:100%;min-width:0;border:0!important;border-radius:12px!important;height:46px;padding:0 18px;background:#fff!important;box-shadow:none!important}
+.tools:has(#q) .en-sentf{padding:0 14px 0 8px;white-space:nowrap;margin:0}
+@media(max-width:700px){.tools:has(#q),.tools:has(#enQ){width:100%;flex-wrap:wrap}.tools:has(#q) #q,.tools:has(#enQ) #enQ{flex:1 1 100%;width:100%}.tools:has(#q) .en-sentf{flex:1 1 100%;padding:6px 10px}}
+.an-top{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;margin:0 0 26px}
+.an-top .an-fb{flex:1 1 auto;min-width:0;margin:0;padding:5px;border-radius:16px;background:#dcefe2;border:0;gap:6px}
+.an-top .an-cnt{margin:0}
+.an-top .an-s,.an-top .an-sel,.an-top .an-fx{border:0!important;box-shadow:none!important;border-radius:12px!important;background:#fff!important;height:46px}
+.an-top .an-add{height:46px;border:0!important;box-shadow:none!important;border-radius:12px!important}
+@media(max-width:1100px){.an-top{flex-wrap:wrap}.an-top .an-fb{flex:1 1 100%}}
+@media(max-width:700px){.an-top .an-cnt{flex:1 1 100%}.an-top .an-fb{gap:6px}}
+/* --- Découvrir la partie 2 : titre sur une ligne --- */
+.fx-one{white-space:normal}@media(min-width:700px){.fx-one{white-space:nowrap}}
+.fx-top:not(:has(.fx-r)){display:block}
+/* --- Ajouter aux favoris : le texte se déploie comme la loupe de la FAQ --- */
+.pgfav{transition:background .25s,border-color .25s,padding .35s cubic-bezier(.2,.8,.2,1),gap .35s}
+.pgfav span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:220px;opacity:1;transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .25s}
+@media(hover:hover){.pgfav:not(:hover):not(:focus-visible):not(.show) span{max-width:0;opacity:0}.pgfav:not(:hover):not(:focus-visible):not(.show){gap:0;padding:8px 11px}}
+.pgfav:hover,.pgfav:focus-visible,.pgfav.show{background:#fff;box-shadow:0 2px 8px -3px rgba(10,20,50,.18)}
+.pgfav[aria-pressed=true]:hover,.pgfav[aria-pressed=true].show{background:#fff0f3}
+/* --- Me connecter (portes Mon parcours / Témoignage) : bleu, vert lime au survol --- */
+.pc-gate .pf-b{background:#1650d6;color:#fff;text-decoration:none;border:0;transition:background .25s,color .25s}
+.pc-gate .pf-b:hover,.pc-gate .pf-b:focus-visible,.pc-gate .pf-b:active{background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink,#2c3a05)}
+.an-top .an-cnt{font:500 clamp(24px,2.6vw,32px) var(--font);white-space:nowrap;flex:none}.an-top .an-cnt b{color:#8cc10f}.an-top .an-cnt span{display:inline}
+.an-top .an-add{white-space:nowrap;flex:none;padding:0 20px}
+.an-top .an-s{max-width:none}
+@media(max-width:700px){.an-top .an-fb #anFr{flex:1 1 100%!important}.an-top .an-fb .an-add{flex:1 1 100%!important;justify-content:center;margin:2px 0 0}}
 </style>
 </head>
 <body>
@@ -2296,12 +2330,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <div class="fx" id="xpAnchor">
       <div class="fx-top">
         <div>
-          <div class="fx-tag"><i>2</i><span class="fx-chip"><i></i>Apprendre sur le terrain</span></div>
-          <h3>Parce que tu peux apprendre<br><em>en entreprise, et à l'étranger</em></h3>
-        </div>
-        <div class="fx-r">
-          <p>Quatre façons de sortir de la salle de cours pendant tes études en France : stage à l'étranger, alternance, césure et stage rémunéré. Choisis-en une, puis ouvre le point qui t'intéresse.</p>
-          <button type="button" class="fx-btn" id="xpGo">Explorer les pistes</button>
+          <div class="fx-tag"><i>2</i></div>
+          <h3 class="fx-one">Parce que tu peux apprendre <em>en entreprise, et à l'étranger</em></h3>
         </div>
       </div>
       <div class="fx-row" id="xpRow"></div>
@@ -2882,15 +2912,15 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       <aside class="mappanel" id="anPanel" aria-live="polite"></aside>
     </div>
     <dialog id="anPf" class="an-pf" aria-label="Profil"><div class="an-pb" id="anPb"></div></dialog>
+    <div class="an-top"><h3 class="an-cnt"><b id="anN2">0</b> <span id="anN3">personne</span></h3><span id="anC" hidden></span>
     <div class="an-fb" role="search">
-      <h3 class="an-cnt"><b id="anN2">0</b> <span id="anN3">personne</span></h3><span id="anC" hidden></span>
       <label class="an-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="anQ" placeholder="Rechercher…" aria-label="Rechercher dans l'annuaire" autocomplete="off"></label>
       <select class="an-sel" id="anFe" aria-label="École"><option value="">École</option></select>
       <select class="an-sel" id="anFd" aria-label="Domaine"><option value="">Domaine</option></select>
       <select class="an-sel" id="anFr" aria-label="Région"><option value="">Région</option></select>
       <button type="button" class="an-fx" id="anFx" hidden>Réinitialiser</button>
       <a class="an-add" href="#mon-parcours">Compléter mon profil</a>
-    </div>
+    </div></div>
     
     <div class="an-g" id="anG"></div>
   </div>
@@ -3930,6 +3960,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     var box=document.getElementById('aCards'); if(!box) return;
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function contact(c){
+      if(c&&String(c).indexOf('\n')>-1) return String(c).split('\n').map(contact).join('');
       if(!c) return '';
       var t=String(c).trim(), sv=function(d){return '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;fill:currentColor"><path d="'+d+'"/></svg>';};
       var LI=sv("M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z");
@@ -4354,7 +4385,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     var SKIP={start:1,end:1,today:1,deviceid:1,calculate:1,hidden:1,image:1,photo:1,audio:1,video:1,file:1,geopoint:1,geotrace:1,geoshape:1,barcode:1,username:1,subscriberid:1,simserial:1,phonenumber:1,end_group:1,end_repeat:1,begin_repeat:1,'begin repeat':1,'end group':1};
     var HIDE_Q={code_secret:1,email_modif:1};
     function qBuild(){
-      var f=$('tqF'), H='', stack=[];
+      var f=$('tqF'), H='', stack=[], SLOT={};
       QD.survey.forEach(function(r){
         var t=r.t;
         if(t==='begin_group'||t==='begin group'){ H+='<fieldset class="pq-g" data-rel="'+esc2(r.rel)+'">'+(r.l?'<h3 class="pq-gt">'+esc2(r.l)+'</h3>':''); stack.push(1); return; }
@@ -4362,7 +4393,12 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         if(SKIP[t]||HIDE_Q[r.n]||!r.n&&t!=='note') return;
         var req=r.r?' <b class="pq-r">*</b>':'', hint=r.h?'<small>'+esc2(r.h)+'</small>':'', n=esc2(r.n), c='';
         if(t==='note'){ H+='<p class="pq-n" data-rel="'+esc2(r.rel)+'">'+esc2(r.l)+'</p>'; return; }
-        var ch=(QD.lists[r.list]||[]);
+        var ch=(QD.lists[r.list]||[]).filter(function(o){ return !(r.n==='situation'&&/cherche un emploi/i.test(o.l)); }), rel=r.rel, slot='';
+        if(/\$\{coordonnees\}/.test(r.rel||'')){ var mm=/\bo([1-3])\b/.exec(r.rel); if(mm){ slot='o'+mm[1]; rel="selected(${coordonnees},'"+slot+"')"; } }
+        if(r.n==='coordonnees'){
+          c=ch.filter(function(o){ return /^o[1-3]$/.test(o.n); }).map(function(o){ return '<label class="pf-ck pq-o"><input type="checkbox" name="'+n+'" value="'+esc2(o.n)+'"> '+esc2(o.l)+'</label>%%S_'+o.n+'%%'; }).join('');
+          H+='<div class="pq-q pq-co" data-n="'+n+'" data-req="0" data-rel="'+esc2(r.rel)+'"><label class="pq-l">'+esc2(r.l)+'</label>'+c+'</div>'; return;
+        }
         if(t==='select_one'){
           if(ch.length<=5) c=ch.map(function(o){ return '<label class="pf-ck pq-o"><input type="radio" name="'+n+'" value="'+esc2(o.n)+'"> '+esc2(o.l)+'</label>'; }).join('');
           else c='<select name="'+n+'"><option value="">Choisir…</option>'+ch.map(function(o){ return '<option value="'+esc2(o.n)+'">'+esc2(o.l)+'</option>'; }).join('')+'</select>';
@@ -4373,9 +4409,12 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
         else if(/multiline/.test(r.ap)||/^(phrase|difficulte|saurais)$/.test(r.n)){ c='<textarea name="'+n+'" rows="4" maxlength="1500"></textarea>'; }
         else if(/pr[ée]nom/i.test(r.l)&&/\bnom\b/i.test(r.l)){ c='<input type="hidden" name="'+n+'"><div class="pq-2"><input class="pq-pn" maxlength="120" placeholder="Prénom(s)" aria-label="Prénom(s)" autocomplete="given-name"><input class="pq-nm" maxlength="60" placeholder="NOM" aria-label="Nom" autocomplete="family-name"></div>'; }
         else { c='<input name="'+n+'" maxlength="300"'+(/email/.test(r.n)?' type="email"':/tel/.test(r.n)?' type="tel"':'')+'>'; }
-        H+='<div class="pq-q" data-n="'+n+'" data-req="'+(r.r?1:0)+'" data-rel="'+esc2(r.rel)+'"><label class="pq-l">'+esc2(r.l)+req+'</label>'+hint+c+'</div>';
+        var item='<div class="pq-q" data-n="'+n+'" data-req="'+(r.r?1:0)+'" data-rel="'+esc2(rel)+'"><label class="pq-l">'+esc2(r.l)+req+'</label>'+hint+c+'</div>';
+        if(slot){ SLOT[slot]=item; return; }
+        H+=item;
       });
       while(stack.pop()) H+='</fieldset>';
+      H=H.replace(/%%S_(o\d)%%/g,function(m,k){ return SLOT[k]?'<div class="pq-sub">'+SLOT[k]+'</div>':''; });
       f.innerHTML=H;
       f.addEventListener('input',function(e){ var q=e.target.closest&&e.target.closest('.pq-2'); if(!q) return; var h=q.parentNode.querySelector('input[type=hidden]'); h.value=window.__nmJoin(q.querySelector('.pq-pn').value,q.querySelector('.pq-nm').value); });
     }
@@ -5254,7 +5293,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   function setCat(c){ renderList(c); [].forEach.call(row.querySelectorAll('.fx-card'),function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); placeList(c); }
   row.addEventListener('click',function(e){ var k=e.target.closest('.fx-card'); if(k) setCat(+k.getAttribute('data-c')); });
   row.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fx-card')){ e.preventDefault(); setCat(+e.target.getAttribute('data-c')); } });
-  document.getElementById('xpGo').addEventListener('click',function(){ row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
+  
   setCat(0);
 })();
 </script>
@@ -5658,6 +5697,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     var d=document.createElement('div'); d.className='pgfav-row'; d.innerHTML='<button type="button" class="pgfav" data-r="'+r+'" aria-pressed="false">'+STAR+'<span></span></button>';
     w.insertBefore(d,w.firstChild);
   });
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.pgfav'); if(!b) return; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(function(){ b.classList.remove('show'); },2200); });
   function paintStars(){ [].forEach.call(document.querySelectorAll('.pgfav'),function(b){ var on=FP.indexOf(b.getAttribute('data-r'))>-1; b.setAttribute('aria-pressed',on); b.lastChild.textContent=on?'Dans mes favoris':'Ajouter aux favoris'; }); }
   /* tuiles de l'accueil */
   function tile(r){

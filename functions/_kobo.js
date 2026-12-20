@@ -101,13 +101,12 @@ export async function toRecord(env, s0) {
   }
   const att = (s._attachments || []).filter(a => !a.is_deleted && /photo/.test(a.question_xpath || '') )[0];
   const photoOk = s.consentement === 'o1' && att;
-  const co = s.coordonnees, tout = /^o5$/.test(co) ? 1 : 0;
-  // coordonnées : o1 e-mail, o2 tél, o3 LinkedIn, o4 aucune, o5 tout
-  let c = '';
-  const li = (co === 'o3' || tout) ? cleanLinkedIn(s.linkedin) : '';
-  const tel = (co === 'o2' || tout) ? String(s.telephone || '').trim() : '';
-  const mail = (co === 'o1' || tout) ? String(s.email || '').trim() : '';
-  c = li || tel || mail;
+  const co = String(s.coordonnees || ''), has = x => (' ' + co + ' ').includes(' ' + x + ' '), tout = has('o5');
+  // coordonnées (choix multiple) : o1 e-mail, o2 tél, o3 LinkedIn ; anciennes valeurs : o4 aucune, o5 tout
+  const li = (has('o3') || tout) ? cleanLinkedIn(s.linkedin) : '';
+  const tel = (has('o2') || tout) ? String(s.telephone || '').trim() : '';
+  const mail = (has('o1') || tout) ? String(s.email || '').trim() : '';
+  const c = [li, tel, mail].filter(Boolean).join('\n');
   const amb = s.repondre === 'o1';
   // bloc facultatif « après les études » (seulement si la personne a accepté d'y répondre)
   const opt = s.apres_ok === 'o1';
