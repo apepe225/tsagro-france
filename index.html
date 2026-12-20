@@ -3487,6 +3487,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       </section>
       <section class="pa-card">
         <h3>Gestion de compte</h3>
+        <p class="pc-h" id="pfWho" hidden></p>
         <div class="pa-mg">
           <button class="pa-out" type="button" id="pfOutB">Me déconnecter</button>
           <button class="pa-del" type="button" id="pfDel">Supprimer mon compte</button>
@@ -5011,6 +5012,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     function api(body){return fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,err:'erreur'}})})}
     function show(u){
       $('pfOut').hidden=!!u; $('pfIn2').hidden=!u;
+      if($('pfWho')){ $('pfWho').hidden=!u; $('pfWho').textContent=u?('Connecté avec : '+(u.email||'')):''; }
       $('pfIn').hidden=!!u;
       window.__tsaUser=!!u; if(window.__tsaFavInit) window.__tsaFavInit(u); if(window.__tsaFavpInit) window.__tsaFavpInit(u); if(window.__tsaFx) window.__tsaFx.init(u);
       $('pfFi').hidden=true;
@@ -5484,7 +5486,10 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       e.preventDefault(); msg('pfM2','Enregistrement…');
       $('pfN').value=window.__nmJoin($('pfPn').value,$('pfNm').value); api({action:'maj',nom:$('pfN').value,tel:$('pfT').value}).then(function(r){ if(r.ok){ msg('pfM2','Enregistré.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
     });
-    $('pfOutB').addEventListener('click',function(){ api({action:'sortir'}).then(function(){ show(null); msg('pfM1',''); }); });
+    $('pfOutB').addEventListener('click',function(){ var b=$('pfOutB'); b.disabled=true; b.textContent='Déconnexion…';
+      api({action:'sortir'}).then(function(r){
+        if(r&&r.ok){ window.__tsaMe=null; try{ localStorage.removeItem('tsaClaim'); }catch(e){} location.replace(location.pathname+'#accueil'); location.reload(); }
+        else{ b.disabled=false; b.textContent='Me déconnecter'; alert('Déconnexion impossible pour le moment : vérifie ta connexion et réessaie.'); } }); });
     $('pfDel').addEventListener('click',function(){
       if(!confirm('Supprimer ton compte et les informations associées ? Cette action est définitive.')) return;
       api({action:'supprimer'}).then(function(r){ if(r.ok){ show(null); msg('pfM1','Compte supprimé.','ok'); } else msg('pfM2',r.err||'Erreur','er'); });
@@ -6799,6 +6804,13 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     var av=document.getElementById('pmAv'); if(av){ var m=av.querySelector('img'); if(v){ if(!m){ m=document.createElement('img'); m.alt=''; av.innerHTML=''; av.appendChild(m); } m.src='/api/moi-photo?v='+v; } else if(m){ m.remove(); av.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'; } }
   };
   if(window.fetch&&location.protocol!=='file:') (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ var u=d&&d.user; if(!u) return; if(u.ph) window.__tsaHdrPh(u.ph); document.getElementById('pmNm').textContent=nom(u); var p=prog(u); window.__tsaMenuProg(p[0],p[1]); }).catch(function(){});
+  /* appli installée : l'onglet reste en mémoire des jours, donc on remet l'état du compte à jour au retour */
+  (function(){ var hid=0, busy=false;
+    function ref(){ if(busy||!window.fetch) return; busy=true; fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ busy=false; window.__tsaMe=Promise.resolve(d); var u=d&&d.user; if(!u) return; if(u.ph) window.__tsaHdrPh(u.ph); var nm=document.getElementById('pmNm'); if(nm) nm.textContent=nom(u); var p=prog(u); window.__tsaMenuProg(p[0],p[1]); }).catch(function(){ busy=false; }); }
+    document.addEventListener('visibilitychange',function(){ if(document.hidden){ hid=Date.now(); return; }
+      var a=document.activeElement; if(hid&&Date.now()-hid>10*60*1000&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){ location.reload(); return; }
+      ref(); });
+    window.addEventListener('pageshow',function(e){ if(e.persisted) ref(); }); })();
   var out=document.getElementById('pmOut'); if(out) out.addEventListener('click',function(){ var o=document.getElementById('pfOutB'); if(o) o.click(); else location.hash='#profil'; });
   var fv=document.getElementById('pmFav'); if(fv) fv.addEventListener('click',function(){ setTimeout(function(){ if(window.__tsaHomeFav) window.__tsaHomeFav(); var x=document.getElementById('hAll'); if(x) x.scrollIntoView({behavior:'smooth',block:'start'}); },400); });
 })();
