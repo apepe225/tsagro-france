@@ -2727,6 +2727,27 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .bdz{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgba(10,30,34,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .bdz-in{transform:scale(var(--z,1));transform-origin:center}.bdz-c{margin:0!important}.bdz .bd-sw{animation:none!important}
 .bdz-x{all:unset;cursor:pointer;position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#e4fa8f;color:#0b1530;font-size:28px;line-height:44px;text-align:center;z-index:3}.bdz-x:hover{background:#fff}
+.an-mode{display:flex;justify-content:center;margin:0 0 14px}.an-mode .seg{background:#1d5058;padding:5px;border-radius:16px}#anWorld{width:100%;height:auto;display:block;max-height:560px}#anWorld .rg{stroke:#fff;stroke-width:.6;stroke-linejoin:round;cursor:pointer;transition:filter .2s}#anWorld .rg:hover,#anWorld .rg.on{filter:brightness(.8);stroke:#0b2a2e}[hidden].mapsvg svg,#anMap[hidden],#anWorld[hidden]{display:none!important}
+
+/* === 13:19 : formes plus carrées, boutons lime plats, listes déroulantes === */
+.tg,.of-pick,.hv-kicker,.rk,.fl a,.tm .pn .x,.bd-bk .ct,.bd-rt,.tag,.reu,.gz,.tmeta span,.hstats .hdom span,.nstats .ndom em,.ec-chip,.ec-sp span,.ec-dt span,.ec-tags span,.tcard .sch,.mon .lab,.db-card li,.db-pill,.dbh-st .s3,.dbh-st .s6,.dbh-st .s8,.pg-c .lab em,.fx-chip,.pcta em,.of-chip,.of-prop,.of-t,.of-mb,.en-t,.an-n,.oc-tx i,.yr,.pjx-line li .fr,.pjx-legend .lg,.pjo-ch .c,.en-links a,.en-links button,.of-all,.mj-all,.an-fx,.fx,.of-top button,.an-add,.pc-btn{border-radius:12px!important}
+.tg,.of-chip,.of-t,.of-mb,.en-t,.an-n,.yr,.ec-chip,.tag,.fx-chip,.reu,.gz{border-radius:10px!important}
+.tg-add,.ct-w button,.ct-w .tg-add{border:0!important;background:linear-gradient(150deg,#c9f23b,#e4fa8f)!important;color:#0b1530!important;box-shadow:none!important;border-radius:12px!important}
+.tg-add:hover,.ct-w button:hover{filter:brightness(.96)}
+.tg-lg{grid-template-columns:1fr 200px auto!important}
+.pf-card select,.pc-card select,.pq select,#tqF select,.pf-st select,#enC,.tg-lg select{font-size:14px!important;padding-right:40px!important;text-overflow:ellipsis;background-position:right 14px center!important}
+.mj-all,.an-fx,.fx[hidden],.fx,#anFx,#ofX,#enX,#ecAll{background:#1d5058!important;color:#e4fa8f!important;border:1px solid rgba(228,250,143,.5)!important;border-radius:12px!important;padding:9px 16px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.mj-all:hover,.an-fx:hover,.fx:hover,#anFx:hover,#ofX:hover,#enX:hover,#ecAll:hover{background:#e4fa8f!important;color:#0b1530!important}
+.of-prop,.en-act .of-all{border-radius:12px!important}
+.en-df select,.en-df input[type=text]{font:500 14px var(--font);border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.en-df select{appearance:none;-webkit-appearance:none;padding-right:40px}
+/* liste déroulante personnalisée */
+.csel{position:fixed;z-index:100000;background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(10,20,48,.22),0 2px 8px rgba(10,20,48,.08);padding:10px;max-height:320px;overflow:auto;min-width:180px;font-family:var(--font)}
+.csel button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;border:0;background:none;padding:11px 14px;border-radius:14px;font:600 16px var(--font);color:#9aa3b2;cursor:pointer}
+.csel button:hover,.csel button.hv{color:#4a5468;background:#f4f6fa}
+.csel button.on{color:#0b1530}
+.csel button.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#0b1530;flex:none}
+.csel button[disabled]{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -3347,7 +3368,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
           </section>
           <section class="pc-card" id="pcArr"><div class="pc-hd"><h3>Mon arrivée en France</h3></div><p class="pc-h">Ce que les futurs étudiants cherchent le plus. Quelques mots suffisent.</p>
             <div class="pc-two"><div><label for="pfAn">Année d’arrivée</label><input id="pfAn" inputmode="numeric" maxlength="4" placeholder="Ex. : 2024"></div><div><label for="pfVi">Ville</label><input id="pfVi" maxlength="60" placeholder="Ex. : Montpellier"></div></div>
-            <label for="pfRg">Région</label><select id="pfRg"><option value="">Choisir</option><option>Île-de-France</option><option>Auvergne-Rhône-Alpes</option><option>Bourgogne-Franche-Comté</option><option>Bretagne</option><option>Centre-Val de Loire</option><option>Corse</option><option>Grand Est</option><option>Hauts-de-France</option><option>Normandie</option><option>Nouvelle-Aquitaine</option><option>Occitanie</option><option>Pays de la Loire</option><option>Provence-Alpes-Côte d&#39;Azur</option></select>
+            <label for="pfPa">Pays où je vis</label><select id="pfPa"><option value="">France</option></select>
+            <label for="pfRg">Région (si tu vis en France)</label><select id="pfRg"><option value="">Choisir</option><option>Île-de-France</option><option>Auvergne-Rhône-Alpes</option><option>Bourgogne-Franche-Comté</option><option>Bretagne</option><option>Centre-Val de Loire</option><option>Corse</option><option>Grand Est</option><option>Hauts-de-France</option><option>Normandie</option><option>Nouvelle-Aquitaine</option><option>Occitanie</option><option>Pays de la Loire</option><option>Provence-Alpes-Côte d&#39;Azur</option></select>
             <label for="pfCf">Ma procédure (Campus France, visa)</label><input id="pfCf" maxlength="120" placeholder="Ex. : Études en France, visa obtenu en 5 semaines">
             <label for="pfLg">Mon logement</label><input id="pfLg" maxlength="120" placeholder="Ex. : résidence Crous, 380 € par mois"></section>
           <section class="pc-card"><div class="pc-hd"><h3>Formation</h3><button type="button" class="pc-plus" id="pfStAF" aria-label="Ajouter une formation" title="Ajouter une formation">+</button></div><p class="pc-h">Les plus récentes en premier. Les écoles du site sont proposées quand tu écris. Pays proposés ; ville à saisir.</p><div id="pfStF"></div><button type="button" class="pf-link" id="pfSort">Trier du plus récent au plus ancien</button><datalist id="dlEc"></datalist><datalist id="dlDip"></datalist><datalist id="dlEn"></datalist><datalist id="dlPays"></datalist></section>
@@ -3458,9 +3480,11 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       </div>
     </div>
     <div class="db-stats ec-stats" id="anStats" aria-label="L'annuaire en chiffres"></div>
+    <div class="an-mode"><div class="seg" id="anMode" role="tablist" aria-label="Carte"><button type="button" class="on" data-m="fr" role="tab">France</button><button type="button" data-m="world" role="tab">Monde</button></div></div>
     <div class="mapbox" id="anMapBox">
       <div class="mapsvg">
         <svg viewBox="0 0 640 600" role="img" aria-label="Carte de France par région avec le nombre de personnes inscrites" id="anMap"></svg>
+        <svg viewBox="0 0 1000 480" role="img" aria-label="Carte du monde avec le nombre de personnes inscrites par pays" id="anWorld" hidden style="display:none"></svg>
         <div class="of-leg"><span>Moins</span><i></i><span>Plus de personnes</span></div>
       </div>
       <aside class="mappanel" id="anPanel" aria-live="polite"></aside>
@@ -4873,10 +4897,11 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       $('dlPays').innerHTML=COUNTRIES.map(function(n){ return '<option value="'+esc2(n)+'">'; }).join(''); $('dlEc').innerHTML=Object.keys(ec).sort().map(function(n){ return '<option value="'+esc2(n)+'">'; }).join('');
       (ENT0||[]).forEach(function(n){ en[n]=1; }); $('dlEn').innerHTML=Object.keys(en).sort().map(function(n){ return '<option value="'+esc2(n)+'">'; }).join(''); }
     var ENT0=[];
+    fetch('world.json').then(function(r){ return r.json(); }).then(function(d){ var e=$('pfPa'); if(!e) return; var v=e.dataset.v||e.value||''; e.innerHTML='<option value="">France</option>'+d.l.filter(function(x){ return x[0]!=='FR'; }).map(function(x){ return '<option value="'+x[0]+'">'+esc2(x[1])+'</option>'; }).join(''); e.value=v; }).catch(function(){});
     if(!QD&&window.fetch) fetch('/api/questionnaire').then(function(r){ return r.json(); }).then(function(d){ if(d&&d.survey&&!QD){ QD=d; setSuggest(); } }).catch(function(){});
     Promise.all([fetch('/entreprises.json').then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}),fetch('/api/organisations').then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})]).then(function(v){ var u={}; (v[0]||[]).forEach(function(e){ if(e&&e.n) u[e.n]=1; }); ((v[1]&&v[1].e)||[]).forEach(function(n){ u[n]=1; }); ENT0=Object.keys(u); setSuggest(); });
     function fillProfil(u){ steps=(u.par||[]).map(function(e){ return {k:e.k,a:e.a,b:e.b,t:e.t,o:e.o,v:e.v||'',p:e.p||'',c:e.c||''}; }); drawSteps();
-      var ar=u.arr||{}; $('pfAn').value=ar.an||''; $('pfVi').value=ar.vi||''; $('pfRg').value=ar.rg||''; $('pfCf').value=ar.cf||''; $('pfLg').value=ar.lg||''; $('pfVa').checked=!!(u.vis||{}).arrivee;
+      var ar=u.arr||{}; $('pfAn').value=ar.an||''; $('pfVi').value=ar.vi||''; $('pfRg').value=ar.rg||''; if($('pfPa')){ $('pfPa').dataset.v=ar.pa||''; $('pfPa').value=ar.pa||''; } $('pfCf').value=ar.cf||''; $('pfLg').value=ar.lg||''; $('pfVa').checked=!!(u.vis||{}).arrivee;
       $('pfCo').value=u.conseil||''; var v=u.vis||{}; $('pfVp').checked=!!v.photo; $('pfVc').checked=!!v.parcours; $('pfVn').checked=!!v.conseil;
       phOk=!!u.ph; if(window.__tsaHdrPh) window.__tsaHdrPh(u.ph||0); $('pfPhI').hidden=!phOk; $('pfPhD').hidden=!phOk; if(phOk) $('pfPhI').src='/api/moi-photo?v='+u.ph; msg('pfM4','');
       cvOk=!!u.cv; cvV=u.cv||0; $('pfCvD').hidden=!cvOk; $('pfTi').value=u.titre||''; $('pfRe').value=u.resume||''; $('pfVm').checked=!!v.cover; $('pfVct').checked=!!v.contact; me=u; tg=JSON.parse(JSON.stringify(u.tags||{})); tg.sk=tg.sk||[]; tg.dm=tg.dm||[]; tg.lg=tg.lg||[]; drawTags(); drawCv(); fillTm(u); drawOv(); if(!tabInit){ tabInit=true; setTab((u.par||[]).length||u.titre||u.resume||tg.sk.length?'ov':'ed'); } loadCt(); }
@@ -5229,7 +5254,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     $('ctF').addEventListener('submit',function(e){ e.preventDefault(); msg('ctMs','Envoi…'); $('ctS').disabled=true;
       api({action:'contacter',id:ctId,msg:$('ctM').value}).then(function(r){ $('ctS').disabled=false; if(r.ok){ msg('ctMs','Message envoyé.','ok'); setTimeout(function(){ $('ctDlg').close(); },1200); } else msg('ctMs',r.err||'Envoi impossible','er'); }); });
     $('pfF4').addEventListener('submit',function(e){ e.preventDefault(); msg('pfM4','Enregistrement…');
-      api({action:'profil',par:steps,arr:{an:$('pfAn').value,vi:$('pfVi').value,rg:$('pfRg').value,cf:$('pfCf').value,lg:$('pfLg').value},conseil:$('pfCo').value,titre:$('pfTi').value,resume:$('pfRe').value,tags:tg,vis:{contact:$('pfVct').checked,photo:$('pfVp').checked,parcours:$('pfVc').checked,conseil:$('pfVn').checked,cover:$('pfVm').checked,arrivee:$('pfVa').checked}}).then(function(r){ if(r.ok){ fillProfil(r.user); msg('pfM4','Enregistré.','ok'); } else msg('pfM4',r.err||'Erreur','er'); }); });
+      api({action:'profil',par:steps,arr:{an:$('pfAn').value,vi:$('pfVi').value,rg:$('pfRg').value,pa:($('pfPa')||{}).value||'',cf:$('pfCf').value,lg:$('pfLg').value},conseil:$('pfCo').value,titre:$('pfTi').value,resume:$('pfRe').value,tags:tg,vis:{contact:$('pfVct').checked,photo:$('pfVp').checked,parcours:$('pfVc').checked,conseil:$('pfVn').checked,cover:$('pfVm').checked,arrivee:$('pfVa').checked}}).then(function(r){ if(r.ok){ fillProfil(r.user); msg('pfM4','Enregistré.','ok'); } else msg('pfM4',r.err||'Erreur','er'); }); });
     $('pfPh').addEventListener('change',function(){ var fl=this.files&&this.files[0], inp=this; if(!fl) return; msg('pfM4','');
       var img=new Image(), u=URL.createObjectURL(fl);
       img.onload=function(){ var k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
@@ -5648,24 +5673,28 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     for(var r2 in VR){ if(VR[r2].split(' ').some(function(t){ return t.length>3&&v.indexOf(t)===0; })) return r2; } return ''; }
   function mix(t){ var a=[243,251,214], z=[74,140,112]; return 'rgb('+a.map(function(v,i){ return Math.round(v+(z[i]-v)*t); }).join(',')+')'; }
   function counts(){ var c={}; P.forEach(function(p){ if(p._r) c[p._r]=(c[p._r]||0)+1; }); return c; }
+  var WD=null, MODE='fr', FC='';
+  function cty(p){ return p.pa||(p._r||p.ville||p.rg?'FR':''); }
+  function wcounts(){ var c={}; P.forEach(function(p){ var k=cty(p); if(k) c[k]=(c[k]||0)+1; }); return c; }
+  function cname(k){ if(!WD) return k==='FR'?'France':k; var r=WD.l.filter(function(x){ return x[0]===k; })[0]; return r?r[1]:k; }
   function stats(){ var b=document.getElementById('anStats'), c=counts(), nr=Object.keys(c).length, ec={};
     P.forEach(function(p){ if(p.ecole) ec[norm(p.ecole)]=1; });
     function k(v,l){ return '<div class="db-stat"><b>'+v+'</b><span>'+l+'</span></div>'; }
     b.innerHTML=P.length?k(P.length,'personne'+(P.length>1?'s':'')+' inscrite'+(P.length>1?'s':''))+k(nr,'région'+(nr>1?'s':'')+' représentée'+(nr>1?'s':''))+k(Object.keys(ec).length,'établissement'+(Object.keys(ec).length>1?'s':'')):''; }
   var FE='', FD='';
   function list(){ var q=norm(document.getElementById('anQ').value);
-    return P.filter(function(p){ if(F&&p._r!==F) return false; if(FE&&p.ecole!==FE) return false; if(FD&&p.dm.indexOf(FD)<0) return false; return !q||norm([p.nom,p.titre,p.ville,p.ecole,p._r,p.dm.join(' '),p.sk.join(' ')].join(' ')).indexOf(q)>=0; }); }
+    return P.filter(function(p){ if(FC&&cty(p)!==FC) return false; if(F&&p._r!==F) return false; if(FE&&p.ecole!==FE) return false; if(FD&&p.dm.indexOf(FD)<0) return false; return !q||norm([p.nom,p.titre,p.ville,p.ecole,p._r,p.dm.join(' '),p.sk.join(' ')].join(' ')).indexOf(q)>=0; }); }
   function fill(id,vals,lab,cur){ var e=document.getElementById(id); e.innerHTML='<option value="">'+lab+'</option>'+vals.map(function(v){ return '<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'; }).join(''); e.classList.toggle('on',!!cur); }
   function uniq(a){ var o={}; return a.filter(function(x){ return x&&!o[x]&&(o[x]=1); }).sort(function(x,y){ return x.localeCompare(y,'fr'); }); }
   function filters(){ fill('anFe',uniq(P.map(function(p){ return p.ecole; })),'École',FE); fill('anFd',uniq([].concat.apply([],P.map(function(p){ return p.dm; }))),'Domaine',FD); fill('anFr',uniq(P.map(function(p){ return p._r; })),'Région',F);
-    document.getElementById('anFx').hidden=!(FE||FD||F||document.getElementById('anQ').value); }
+    document.getElementById('anFx').hidden=!(FE||FD||F||FC||document.getElementById('anQ').value); }
   var IC={s:'<svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',p:'<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',m:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'};
   function cards(){ var l=list(), g=document.getElementById('anG'); filters();
     document.getElementById('anN2').textContent=l.length; document.getElementById('anN3').textContent='personne'+(l.length>1?'s':'')+(l.length!==P.length?' sur '+P.length:'');
     if(!l.length){ g.innerHTML='<div class="an-e">'+(P.length?'Personne ne correspond.':'Personne n’est encore inscrit dans l’annuaire. Remplis ton parcours et coche « Apparaître dans l’annuaire » pour être le premier.')+(P.length?'':'<br><a class="pc-btn" href="#mon-parcours">Compléter mon profil</a>')+'</div>'; return; }
     g.innerHTML=l.map(function(c){ var av=c.ph?'<img src="/api/annuaire?photo='+esc(c.id)+'" alt="" loading="lazy">':esc((c.nom.trim().charAt(0)||'?').toUpperCase());
       return '<div class="an-c" role="button" tabindex="0" data-pid="'+esc(c.id)+'" aria-label="Voir le profil de '+esc(c.nom)+'"><div class="an-h"><span class="an-avw"><span class="an-av">'+av+'</span><i class="an-dot" title="Accepte d’être contacté"></i></span><b>'+esc(c.nom)+'</b>'+(c.titre?'<span class="an-t">'+esc(c.titre)+'</span>':'')+'</div>'
-        +'<div class="an-in"><div class="an-2"><div><small>Domaine</small><b>'+esc(c.dm[0]||'—')+'</b></div><div><small>Région</small><b>'+esc(c._r||'—')+'</b></div></div>'
+        +'<div class="an-in"><div class="an-2"><div><small>Domaine</small><b>'+esc(c.dm[0]||'—')+'</b></div><div><small>'+(c.pa&&c.pa!=='FR'?'Pays':'Région')+'</small><b>'+esc(c.pa&&c.pa!=='FR'?cname(c.pa):(c._r||'—'))+'</b></div></div>'
         +(c.ecole?'<div class="an-l">'+IC.s+esc(c.ecole)+'</div>':'')+(c.ville?'<div class="an-l">'+IC.p+esc(c.ville)+'</div>':'')
         +'</div></div>'; }).join(''); }
   function drawMap(){ var svg=document.getElementById('anMap'), panel=document.getElementById('anPanel'); if(!svg||!GEO) return;
@@ -5684,11 +5713,26 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   document.getElementById('anMap').addEventListener('click',function(e){ var t=e.target; if(t.classList&&t.classList.contains('rg')) setR(t.getAttribute('data-r')); else if(F) setR(F); });
   document.getElementById('anMap').addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('rg')){ e.preventDefault(); setR(e.target.getAttribute('data-r')); } });
   document.getElementById('anPanel').addEventListener('click',function(e){ var t=e.target.closest('button'); if(!t) return; var r=t.getAttribute('data-r'); if(r===''){ if(F) setR(F); } else if(r) setR(r); });
+  function loadWorld(cb){ if(WD) return cb(); fetch('world.json').then(function(r){ return r.json(); }).then(function(d){ WD=d; cb(); }).catch(function(){}); }
+  function drawWorld(){ var svg=document.getElementById('anWorld'), panel=document.getElementById('anPanel'); if(!svg||!WD) return;
+    var c=wcounts(), mx=Math.max(1,Math.max.apply(null,Object.keys(c).map(function(k){ return c[k]; }).concat([0])));
+    svg.setAttribute('viewBox','0 0 '+WD.w+' '+WD.h);
+    svg.innerHTML=WD.c.map(function(x){ var k=c[x.i]||0; return '<path class="rg wd'+(FC===x.i?' on':'')+'" data-c="'+x.i+'" style="fill:'+(k?mix(.08+.92*Math.sqrt(k/mx)):'#e3eadb')+'" d="'+x.d+'" tabindex="'+(k?0:-1)+'" role="button" aria-label="'+esc(x.n)+', '+k+' personne(s)"><title>'+esc(x.n)+' · '+k+'</title></path>'; }).join('');
+    var top=Object.keys(c).sort(function(a,b){ return c[b]-c[a]; });
+    if(FC){ var l=P.filter(function(p){ return cty(p)===FC; }); panel.innerHTML='<h3>'+esc(cname(FC))+'</h3><p class="meta">'+l.length+' personne'+(l.length>1?'s':'')+'</p>'+l.slice(0,8).map(function(p){ return '<div class="mp-s"><div><b>'+esc(p.nom)+'</b><small>'+esc(p.titre||p.ecole||'')+'</small></div></div>'; }).join('')+'<button type="button" class="mj-all" data-c="">Tous les pays</button>'; return; }
+    panel.innerHTML='<h3>Où vivent les TSA</h3><p class="hint">Touche un pays pour voir les personnes inscrites. Un clic filtre la liste en dessous.</p>'+(top.length?'<div class="of-top">'+top.map(function(k){ return '<button type="button" data-c="'+k+'">'+esc(cname(k))+' <b>'+c[k]+'</b></button>'; }).join('')+'</div>':'<p class="hint">Aucun pays renseigné pour l’instant.</p>'); }
+  function setC(k){ FC=(FC===k)?'':k; drawWorld(); cards(); if(FC){ var t=document.getElementById('anC'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'center'}); } }
+  function setMode(m){ MODE=m; var w=m==='world'; var am=document.getElementById('anMap'), aw=document.getElementById('anWorld'); am.hidden=w; aw.hidden=!w; am.style.setProperty('display',w?'none':'block','important'); aw.style.setProperty('display',w?'block':'none','important'); document.getElementById('anMode').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.m===m); });
+    if(w){ F=''; loadWorld(function(){ drawWorld(); cards(); }); } else { FC=''; drawMap(); cards(); } }
+  document.getElementById('anMode').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b&&b.dataset.m!==MODE) setMode(b.dataset.m); });
+  document.getElementById('anWorld').addEventListener('click',function(e){ var t=e.target; if(t.classList&&t.classList.contains('rg')) setC(t.getAttribute('data-c')); else if(FC) setC(FC); });
+  document.getElementById('anWorld').addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('rg')){ e.preventDefault(); setC(e.target.getAttribute('data-c')); } });
+  document.getElementById('anPanel').addEventListener('click',function(e){ if(MODE!=='world') return; var t=e.target.closest('button'); if(!t||t.getAttribute('data-c')==null) return; e.stopImmediatePropagation(); var k=t.getAttribute('data-c'); if(k===''){ if(FC) setC(FC); } else setC(k); },true);
   document.getElementById('anQ').addEventListener('input',cards);
   document.getElementById('anFe').addEventListener('change',function(){ FE=this.value; cards(); });
   document.getElementById('anFd').addEventListener('change',function(){ FD=this.value; cards(); });
   document.getElementById('anFr').addEventListener('change',function(){ var v=this.value; if(v!==F) setR(v||F); });
-  document.getElementById('anFx').addEventListener('click',function(){ FE=''; FD=''; document.getElementById('anQ').value=''; if(F) setR(F); else cards(); });
+  document.getElementById('anFx').addEventListener('click',function(){ FE=''; FD=''; if(FC){ FC=''; drawWorld(); }  document.getElementById('anQ').value=''; if(F) setR(F); else cards(); });
 
   var DLG=document.getElementById('anPf'), LVL={nat:'Langue maternelle',cou:'Courant',int:'Intermédiaire',deb:'Débutant'};
   function tl(a,cl){ return a.length?'<div class="tg-l">'+a.map(function(t){ return '<span class="tg '+(cl||'')+'">'+esc(t)+'</span>'; }).join('')+'</div>':''; }
@@ -6429,7 +6473,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     var b=e.target.closest?e.target.closest('#pfFavL button[data-fv]'):null; if(!b) return; var n=b.getAttribute('data-n');
     if(b.getAttribute('data-fv')==='del'){ favSet(n,false,false); return; }
     location.hash='#entreprises'; setTimeout(function(){ var i=document.getElementById('enQ'); if(i){ i.value=n; i.dispatchEvent(new Event('input',{bubbles:true})); } },250); });
-  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ if(d&&d.config) window.__tsaFavInit(d.user); }).catch(function(){});
+  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ try{ var f=((d&&d.user&&d.user.par)||[]).filter(function(p){ return p.k==='f'&&p.o&&!/inp-?hb|houphou|yamoussoukro/i.test(p.o); }); f=f.filter(function(p){ return !p.e||/aujourd|en cours/i.test(String(p.e)); }).concat(f).slice(0,1)[0]; window.__tsaCur=f?((f.t?f.t+' à ':'')+f.o):''; }catch(e){} if(d&&d.config) window.__tsaFavInit(d.user); }).catch(function(){});
 
   /* --- fenêtre « Candidater » --- */
   var dlg=document.getElementById('enDlg'), cur=null;
@@ -6437,7 +6481,8 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     var n=cur.n, c=document.getElementById('enC').value, w=document.getElementById('enW').value.trim(), l=document.getElementById('enL').value.trim();
     var what=c==='Stage'?'un stage':c==='Alternance'?'une alternance':'un poste';
     var obj='Candidature spontanée – '+c+(l?' de '+l:'')+(w?' – '+w:'');
-    return 'Objet : '+obj+'\n\nMadame, Monsieur,\n\nActuellement [en formation : diplôme et école], issu(e) d\'un cursus de technicien supérieur en agriculture (TSA) à l\'INP-HB de Yamoussoukro, je souhaite rejoindre '+n+' pour '+what+(l?' de '+l:'')+(w?', à partir de '+w:'')+'.\n\n'
+    var cu=window.__tsaCur||''; var who=cu?'Actuellement '+cu:'Actuellement en [diplôme en cours] à [école actuelle]';
+    return 'Objet : '+obj+'\n\nMadame, Monsieur,\n\n'+who+', je souhaite rejoindre '+n+' pour '+what+(l?' de '+l:'')+(w?', à partir de '+w:'')+'.\n\n'
       +'Votre entreprise m\'intéresse particulièrement pour [une raison précise : une marque, un produit, un site de production, un engagement]. Mon parcours m\'a permis d\'acquérir [deux compétences ou expériences utiles : qualité, production, supply chain, achats, R&D, marketing…].\n\n'
       +'Je serais ravi(e) d\'échanger avec vous pour vous présenter mon projet et comprendre vos besoins. Mon CV est joint à ce message.\n\nDans l\'attente de votre retour, je vous prie d\'agréer, Madame, Monsieur, mes salutations distinguées.\n\n[Prénom Nom]\n[Téléphone] · [LinkedIn]';
   }
@@ -6448,9 +6493,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     var L=LIENS[d.n]||{}, dk=function(t){ return 'https://duckduckgo.com/?q='+encodeURIComponent('!ducky '+t); };
     function lk(u,t){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'; }
     document.getElementById('enLk').innerHTML=lk(L.li||dk('site:linkedin.com/company '+d.n+' agroalimentaire'),'LinkedIn')
-      +lk(L.car||dk(d.n+' carrières recrutement stage alternance'),L.ty==='s'?'Site officiel':'Carrières')
-      +lk(L.ct||dk(d.n+' contact'),'Contact')
-      ;
+      +lk(L.car||dk(d.n+' carrières recrutement stage alternance'),'Site carrière');
     var nt=document.getElementById('enNote'); if(!nt){ nt=document.createElement('p'); nt.id='enNote'; nt.className='fine'; nt.style.cssText='text-align:left;margin:8px 0 0'; document.getElementById('enLk').insertAdjacentElement('afterend',nt); }
     nt.textContent=L.no||''; nt.hidden=!L.no;
     document.getElementById('enOk').textContent=''; document.getElementById('enMsg').value=modele();
@@ -6553,6 +6596,25 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     sync(); setInterval(sync,300); window.addEventListener('resize',go); [100,500,1500].forEach(function(t){ setTimeout(go,t); });
   }
   mk('ecFv','.tools:has(#q)','Tout'); mk('enFv','.tools:has(#enQ)','Tout','enX'); mk('ofFv','.tools:has(#ofQ)','Tout','ofX');
+})();
+</script>
+<script>
+(function(){
+  var P=null, SEL=null;
+  function close(){ if(P){ P.remove(); P=null; } SEL=null; }
+  function open(sel){ close(); SEL=sel; var r=sel.getBoundingClientRect(), o=[].slice.call(sel.options);
+    P=document.createElement('div'); P.className='csel'; P.setAttribute('role','listbox');
+    o.forEach(function(op,i){ var b=document.createElement('button'); b.type='button'; b.textContent=op.textContent; b.disabled=op.disabled; if(op.value===sel.value&&i===sel.selectedIndex) b.className='on'; b.addEventListener('mousedown',function(e){ e.preventDefault(); });
+      b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); if(op.disabled) return; sel.selectedIndex=i; sel.dispatchEvent(new Event('input',{bubbles:true})); sel.dispatchEvent(new Event('change',{bubbles:true})); close(); sel.focus(); }); P.appendChild(b); });
+    document.body.appendChild(P);
+    var h=Math.min(P.scrollHeight,320), below=innerHeight-r.bottom-12, up=r.top-12, top=(below>=h||below>=up)?r.bottom+6:r.top-6-Math.min(h,up);
+    P.style.maxHeight=Math.min(320,Math.max(160,(below>=h||below>=up)?below:up))+'px'; P.style.minWidth=Math.max(180,r.width)+'px'; P.style.left=Math.max(8,Math.min(r.left,innerWidth-P.offsetWidth-8))+'px'; P.style.top=top+'px';
+    var on=P.querySelector('.on'); if(on) P.scrollTop=on.offsetTop-P.clientHeight/2+on.offsetHeight/2; }
+  document.addEventListener('mousedown',function(e){ var s=e.target.closest&&e.target.closest('select'); if(s&&!s.multiple&&!s.disabled&&s.size<=1){ e.preventDefault(); if(SEL===s){ close(); } else { s.focus(); open(s); } return; } if(P&&!e.target.closest('.csel')) close(); },true);
+  document.addEventListener('keydown',function(e){ var s=e.target; if(P){ if(e.key==='Escape'){ close(); return; } var bs=[].slice.call(P.querySelectorAll('button')), c=bs.indexOf(P.querySelector('.hv')); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); var n=Math.max(0,Math.min(bs.length-1,c<0?bs.indexOf(P.querySelector('.on')):c+(e.key==='ArrowDown'?1:-1))); bs.forEach(function(b){ b.classList.remove('hv'); }); bs[n].classList.add('hv'); bs[n].scrollIntoView({block:'nearest'}); return; } if(e.key==='Enter'){ var h=P.querySelector('.hv'); if(h){ e.preventDefault(); h.click(); } return; } }
+    if(s&&s.tagName==='SELECT'&&!s.multiple&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown')){ e.preventDefault(); open(s); } },true);
+  addEventListener('resize',close); addEventListener('scroll',function(e){ if(P&&!(e.target&&e.target.closest&&e.target.closest('.csel'))) close(); },true);
+  document.addEventListener('click',function(e){ if(P&&!e.target.closest('.csel')&&!(SEL&&SEL.contains(e.target))) close(); });
 })();
 </script>
 </body></html>
