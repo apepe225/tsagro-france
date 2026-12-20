@@ -2116,6 +2116,30 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 /* barres d'onglets : même vert pastel partout */
 .seg-bar,#hSw.seg,#pcTabs.seg,#anTabs.seg{background:#dcefe2!important;border-color:rgba(10,60,30,.08)!important}
+
+/* --- cartes Débouchés : le texte ne colle plus au bord --- */
+@media(max-width:860px){
+  .dm-grid.dd .dm:not(.c1){padding:22px!important;min-height:0!important}
+  .dm-grid.dd .dm.c1{padding:0!important}
+  .dm-grid.dd .dm .rows{margin-top:10px}
+}
+/* --- Écoles : plus de bulle autour du panneau carte --- */
+#mapPanel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+@media(max-width:860px){#mapPanel{padding:6px 2px 0!important}}
+/* --- Inscription / connexion : même design que le questionnaire --- */
+.pf>h2{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.045em;font-weight:500;margin:0 0 14px}
+#pfOut.pf-card{position:relative;background:#fff;border:0;border-radius:28px;padding:28px;box-shadow:0 24px 60px rgba(10,20,50,.12);gap:16px;margin-top:22px}
+#pfOut.pf-card::before{content:"";position:absolute;inset:8px -14px -10px 14px;background:#ffffff99;border-radius:28px;transform:rotate(2.2deg);z-index:-1;box-shadow:0 10px 30px rgba(10,20,50,.07)}
+#pfOut label{font-weight:600;font-size:15px;color:#0b1530;gap:8px}
+#pfOut input{border-radius:16px;padding:13px 14px;font-size:15px;border:1px solid rgba(10,20,50,.16)}
+#pfOut .pf-b{border-radius:16px;padding:15px 34px;font-size:16px}
+#pfOut form .pf-b:not(.sec){border:1px solid #a9d35a;background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink,#2c3a05);box-shadow:0 1px 0 #fff inset}
+#pfOut .pf-g{background:#fff;border:1px solid rgba(10,20,50,.16);border-radius:16px}
+.ed-box{border-radius:28px;padding:28px;box-shadow:0 24px 60px rgba(10,20,50,.25)}
+.ed-box h3{font:500 clamp(22px,3vw,28px)/1.2 "DM Sans",sans-serif;letter-spacing:-.035em;margin:0 0 10px}
+.ed-box p{font-size:15px;line-height:1.5}
+.ed-box .ed-no{border-radius:16px;padding:15px 20px;background:#eef1f8;color:#0b1530;border:0;font:inherit;font-weight:600;cursor:pointer}
+.ed-box .ed-ok{border-radius:16px;padding:15px 24px;border:1px solid #a9d35a;background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:var(--lime-ink,#2c3a05);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 #fff inset}
 </style>
 </head>
 <body>
