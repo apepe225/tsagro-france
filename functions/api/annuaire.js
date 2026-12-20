@@ -53,7 +53,7 @@ export async function onRequestGet({ request, env }) {
       const id = pid.slice(1), r = await env.TEMOIGNAGES.get('s:' + id, 'json'), o = r && r.amb && r.c ? parseC(r.c) : null;
       if (!r || !hasC(o) || await env.TEMOIGNAGES.get('lk:' + id)) return J({ ok: false }, 404);
       const ov = (await env.TEMOIGNAGES.get('o:' + id, 'json')) || {};
-      return J({ ok: true, p: { id: pid, nom: r.n, titre: r.poste || r.par || '', resume: '', motto: '', ville: r.res || r.v || '', rg: '', ecole: r.s || '', ph: r.photo ? 1 : 0,
+      return J({ ok: true, p: { id: pid, g: r.g || '', nom: r.n, titre: r.poste || r.par || '', resume: '', motto: '', ville: r.res || r.v || '', rg: '', ecole: r.s || '', ph: r.photo ? 1 : 0,
         tags: { sk: [], dm: r.doms || [], lg: [] }, par: [], tm: { q: String(ov.q != null ? ov.q : r.q || ''), par: String(ov.par != null ? ov.par : r.par || ''), dif: String(ov.dif != null ? ov.dif : r.dif || ''), con: String(ov.con != null ? ov.con : r.con || '') }, conseil: '', arr: null, tid: id, ct: o } });
     }
     for (const e of ix) if ((await hex(e)).slice(0, 20) === pid) {
@@ -84,7 +84,7 @@ export async function onRequestGet({ request, env }) {
       if (u.tid) tids.add(String(u.tid));
     }
   }
-  try { for (const { r, o } of await koboFiches(env, tids)) out.push({ id: 't' + r.id, nom: r.n, titre: r.poste || r.par || '', ville: r.res || r.v || '', rg: '', pa: '', ecole: r.s || '', dm: (r.doms || []).slice(0, 6), sk: [], ph: r.photo ? 1 : 0, cl: kinds(o) }); } catch (x) {}
+  try { for (const { r, o } of await koboFiches(env, tids)) out.push({ id: 't' + r.id, g: r.g || '', nom: r.n, titre: r.poste || r.par || '', ville: r.res || r.v || '', rg: '', pa: '', ecole: r.s || '', dm: (r.doms || []).slice(0, 6), sk: [], ph: r.photo ? 1 : 0, cl: kinds(o) }); } catch (x) {}
   out.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
   return J({ ok: true, profils: out });
 }

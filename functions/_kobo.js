@@ -126,6 +126,7 @@ export async function toRecord(env, s0) {
     n: nom, r: L('promo', s.promo), s: ecole, v, res: (s.ville_res || '').trim(),
     q: (s.phrase || '').trim(), par, dif: (s.difficulte || '').trim(), con: (s.saurais || '').trim(),
     photo: photoOk ? '/api/photo/' + s._id : '',
+    g: (function(x){ x = String(x == null ? '' : x).trim().toLowerCase(); const l = String(L('genre', x) || '').toLowerCase(); return /^(f|femme|fille|feminin|féminin)$/.test(x) || /^(femme|f[ée]minin)/.test(l) ? 'f' : (/^(h|homme|garcon|garçon|masculin|m)$/.test(x) || /^(homme|masculin)/.test(l) ? 'h' : ''); })(s.genre != null ? s.genre : (s.sexe != null ? s.sexe : s.gender)),
     c: amb ? c : '',
     _e: (function(m){ m=String(m||'').trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)&&m.length<=120?m:''; })(s.email_modif||s.email),
     _h: (s.code_secret && String(s.code_secret).trim().length >= 4) ? await hashCode(env, s._id, s.code_secret) : '',
