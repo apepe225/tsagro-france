@@ -2181,6 +2181,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .pc-card select{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid rgba(10,20,50,.16);border-radius:16px;background-color:#fff;color:#0b1530}
 #pfSort{align-self:flex-start;text-decoration:none;color:#0b1530;background:#eef1f8;border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;transition:background .25s}
 #pfSort:hover{background:#dcefe2}
+.pf-st .pf-y{display:block;min-width:0}.pf-st .pf-y select{width:100%}
+#hDom{display:none!important}
 </style>
 </head>
 <body>
@@ -2243,7 +2245,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 
 <section class="block view" data-route="accueil" id="hStatsBox" hidden>
   <div class="wrap">
-    <div class="hstats"><h2>Le réseau TSA en France c'est :</h2><div class="hrow" id="hRow"></div><div class="hdom" id="hDom"></div></div>
+    <div class="hstats"><h2>Le réseau TSA en France c'est :</h2><div class="hrow" id="hRow"></div><div class="hdom" id="hDom" hidden></div></div>
   </div>
 </section>
 
@@ -3186,8 +3188,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     {t:"Licence", n:"Licence Sciences de la vie, L3 Agrosciences · Avignon Université", u:"https://formations.univ-avignon.fr/wp-content/uploads/syllabus/LICENCE-SCIENCES-DE-LA-VIE-AGROSCIENCES.pdf", v:"Avignon", s:"Publique", e:"L2 ou BAC+2", f:178, an:"2026-27", p:"Études en France", sp:"Agrosciences"}
   ];
   window.__tsaDom=(function(){ var m={}, norm=function(x){ return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
-    S.forEach(function(x){ if(!x.u) return; var n=x.t?String(x.n).split(' · ').pop():x.n, h=''; try{ h=new URL(x.u).hostname.replace(/^www\./,''); }catch(e){} if(n&&h) m[norm(n)]=h; });
-    var K={'accenture':'accenture.com','mccormick':'mccormick.com','intersnack':'intersnack.com','emlyon':'em-lyon.com','em lyon':'em-lyon.com','danone':'danone.com','nestle':'nestle.com','unilever':'unilever.com','loreal':'loreal.com','mars':'mars.com','cargill':'cargill.com','pernod ricard':'pernod-ricard.com','ab inbev':'ab-inbev.com','carrefour':'carrefour.com','casino':'groupe-casino.fr','bonduelle':'bonduelle.com','lactalis':'lactalis.com','mondelez':'mondelezinternational.com'};
+    S.forEach(function(x){ if(!x.u) return; var n=x.t?String(x.n).split(' · ').pop():x.n, h=''; try{ h=new URL(x.u).hostname.replace(/^www\./,'').replace(/^(formations?|offre-de-formations|uniform|sha|fst|iuvv|agrosciences|sciencesvie|applisweb)\./,''); }catch(e){} if(n&&h) m[norm(n)]=h; });
+    var K={'artois':'univ-artois.fr','accenture':'accenture.com','mccormick':'mccormick.com','intersnack':'intersnack.com','emlyon':'em-lyon.com','em lyon':'em-lyon.com','danone':'danone.com','nestle':'nestle.com','unilever':'unilever.com','loreal':'loreal.com','mars':'mars.com','cargill':'cargill.com','pernod ricard':'pernod-ricard.com','ab inbev':'ab-inbev.com','carrefour':'carrefour.com','casino':'groupe-casino.fr','bonduelle':'bonduelle.com','lactalis':'lactalis.com','mondelez':'mondelezinternational.com'};
     for(var k in K) m[k]=K[k];
     return function(org){ var o=norm(org||'').replace(/[(),·]/g,' ').replace(/\s+/g,' ').trim(); if(!o) return ''; if(m[o]) return m[o]; var best='',bl=0; for(var k in m){ if(k.length>=4&&k.length>bl&&(' '+o+' ').indexOf(' '+k+' ')>-1){ best=m[k]; bl=k.length; } } return best; }; })();
   window.__tsaForm=(function(){ var m={}; S.forEach(function(x){ var n=x.t?String(x.n).split(' · ').pop():x.n; if(!n||!x.sp) return; var a=m[n]=m[n]||[]; var l=String(x.sp).replace(/\s+/g,' ').trim(); if(a.indexOf(l)<0) a.push(l); }); return function(o){ var k=String(o||'').split(',')[0].trim(), a=(m[k]||[]).slice(), base=['Licence','Master','Diplôme d’ingénieur','Mastère Spécialisé'], r=a.concat(base.filter(function(b){ return a.indexOf(b)<0; })); r.push('Échange universitaire (semestre ou année)'); if(m[k]) r.push('Échange à '+k); return r; }; })();
@@ -4280,7 +4282,12 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     function yr(x){ var m=/(19|20)\d{2}/.exec(x||''); return m?m[0]:''; }
     function esc2(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
     function rowH(e,i,k,pos,n){ var ph=k==='x'?['Poste','Entreprise (ville)','dlEn']:['Diplôme','École (ville)','dlEc'], TY=k==='x'?['Stage','Alternance','CDI','CDD','Intérim','Freelance','VIE / VIA','Job étudiant','Bénévolat','Autre']:['Cursus complet','Échange','Double diplôme','Année de césure'], tsel='<select data-f="c" aria-label="'+(k==='x'?'Type de contrat':'Type de formation')+'"><option value="">'+(k==='x'?'Type de contrat':'Type de formation')+'</option>'+TY.map(function(y){ return '<option'+(e.c===y?' selected':'')+'>'+y+'</option>'; }).join('')+'</select>';
-      return '<div class="pf-st" data-i="'+i+'"><input data-f="a" placeholder="Début (année)" maxlength="9" value="'+esc2(e.a)+'" aria-label="Début"><input data-f="b" placeholder="Fin (année, ou auj.)" maxlength="9" value="'+esc2(e.b)+'" aria-label="Fin"><input class="w" data-f="t" '+(k==='f'?'list="dlDip" ':'')+'placeholder="'+ph[0]+'" maxlength="120" value="'+esc2(e.t)+'" aria-label="'+ph[0]+'" autocomplete="off">'+tsel+'<input class="w" data-f="o" list="'+ph[2]+'" placeholder="'+ph[1]+'" maxlength="120" value="'+esc2(e.o)+'" aria-label="'+ph[1]+'" autocomplete="off"><input data-f="v" placeholder="Ville" maxlength="60" value="'+esc2(e.v)+'" aria-label="Ville"><input data-f="p" list="dlPays" placeholder="Pays" maxlength="60" value="'+esc2(e.p)+'" aria-label="Pays" autocomplete="off"><div class="pf-mv"><button type="button" class="pf-link" data-mv="-1"'+(pos===0?' disabled':'')+'>Monter</button><button type="button" class="pf-link" data-mv="1"'+(pos===n-1?' disabled':'')+'>Descendre</button><button type="button" class="pf-link dg" data-del="'+i+'">Retirer</button></div></div>'; }
+      function ysel(f,lab,v){ var o='<option value="">'+lab+'</option>', cy=String(v||''), seen=!cy; if(f==='b'){ o+='<option value="Aujourd’hui"'+(/auj|pr[ée]s|actuel|en cours|now|current/i.test(cy)?' selected':'')+'>Aujourd’hui</option>'; if(/auj|pr[ée]s|actuel|en cours|now|current/i.test(cy)) seen=true; }
+        for(var y=2035;y>=2010;y--){ var sel=cy===String(y); if(sel) seen=true; o+='<option'+(sel?' selected':'')+'>'+y+'</option>'; }
+        if(!seen) o+='<option selected>'+esc2(cy)+'</option>'; return '<select data-f="'+f+'" aria-label="'+lab+'">'+o+'</select>'; }
+      var oF='<input class="w" data-f="o" list="'+ph[2]+'" placeholder="'+ph[1]+'" maxlength="120" value="'+esc2(e.o)+'" aria-label="'+ph[1]+'" autocomplete="off">',
+          tF='<input class="w" data-f="t" '+(k==='f'?'list="dlDip" ':'')+'placeholder="'+ph[0]+'" maxlength="120" value="'+esc2(e.t)+'" aria-label="'+ph[0]+'" autocomplete="off">';
+      return '<div class="pf-st" data-i="'+i+'">'+oF+tF+tsel+'<span class="pf-y">'+ysel('a','Début (année)',e.a)+'</span><span class="pf-y">'+ysel('b','Fin (année)',e.b)+'</span><input data-f="v" placeholder="Ville" maxlength="60" value="'+esc2(e.v)+'" aria-label="Ville"><input data-f="p" list="dlPays" placeholder="Pays" maxlength="60" value="'+esc2(e.p)+'" aria-label="Pays" autocomplete="off"><div class="pf-mv"><button type="button" class="pf-link" data-mv="-1"'+(pos===0?' disabled':'')+'>Monter</button><button type="button" class="pf-link" data-mv="1"'+(pos===n-1?' disabled':'')+'>Descendre</button><button type="button" class="pf-link dg" data-del="'+i+'">Retirer</button></div></div>'; }
     var openI=-1, PAL=['#1650d6','#0f8f6b','#c2410c','#7c3aed','#be185d','#0e7490','#a16207'];
     function cur(b){ return !b||/auj|pr[ée]s|actuel|en cours|now|current/i.test(b); }
     function dur(e){ var a=+yr(e.a); if(!a) return ''; var b=cur(e.b)?new Date().getFullYear():+yr(e.b); if(!b||b<a) return ''; var n=b-a; return n>=1?' ('+n+(n>1?' ans':' an')+')':''; }
@@ -5161,7 +5168,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
       var c=[[j.items.length+(window.__tsaStaticT||0),'TSA recensés'],[am+(window.__tsaStaticA||0),'ambassadeurs'],[Object.keys(sc).length,'établissements fréquentés']].filter(function(z){return z[0]>0;});
       var r=document.getElementById('hRow'), d=document.getElementById('hDom'), bx=document.getElementById('hStatsBox');
       if(r&&bx){ r.innerHTML=c.map(function(z){return '<div class="hs"><b>'+z[0]+'</b><small>'+z[1]+'</small></div>';}).join('');
-        d.innerHTML=Object.keys(dm).sort(function(a,b){return dm[b]-dm[a];}).map(function(k){return '<span>'+k.replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];})+'<i>'+dm[k]+'</i></span>';}).join('');
+        if(d) d.hidden=true;
         bx.hidden=false; }
     }catch(e){}
     var T=[],A=[];
