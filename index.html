@@ -2786,6 +2786,22 @@ a.cardx.pg[href="#annuaire"] h3 span{display:inline}
 }
 @media(max-width:640px){#anStats{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}#anStats .db-stat{grid-column:auto!important;width:auto!important;min-width:0;padding:12px 6px!important}#anStats .db-stat span{font-size:12px}}
 #ecAll{display:none!important}
+
+/* profil : colonne gauche (photo, infos) + contenu à droite, sans couverture */
+.mpg{max-width:1180px}
+.pc-cover,#pfCvF,#cvDlg,#pfCvD{display:none!important}
+.pc-shell{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.pc-left{position:sticky;top:16px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.pc-left .pc-head{margin:0!important;display:flex;flex-direction:column;align-items:flex-start!important;text-align:left!important;gap:14px;background:#fff;border:1px solid rgba(10,20,50,.09);border-radius:22px;padding:26px 24px;box-shadow:0 6px 24px rgba(10,20,50,.05)}
+.pc-left .pc-av{width:96px;height:96px;border:3px solid #e4fa8f;box-shadow:none}
+.pc-left .pc-id{padding:0!important;align-self:stretch!important;flex:none;width:100%}
+.pc-left .pc-id h1{font-size:24px}.pc-left .pc-q{font-size:15px}.pc-left .pc-sub{margin:8px 0 0;font-size:13.5px;color:#5a6785;line-height:1.5}
+.pc-left .pc-act{justify-content:flex-start;margin-top:10px}
+.pc-right{min-width:0}
+.pc-grid{grid-template-columns:minmax(0,1fr)!important}.pc-side{position:static!important}
+.pv-cov{display:none}.pv-id{margin-top:26px}
+@media(max-width:860px){.pc-shell{grid-template-columns:1fr}.pc-left{position:static}}
+.pc-grid{gap:18px!important}.pc-grid.ov>.pc-side:not(:has(#pcLk:not([hidden]))){display:none}.pc-right .pc-tabs{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -3378,18 +3394,21 @@ a.cardx.pg[href="#annuaire"] h3 span{display:inline}
 
 <section class="block view" data-route="mon-parcours" hidden>
   <div class="wrap fnp"><div class="mpg" id="pc">
-    <div class="pc-gate" data-gate hidden><h2>Mon parcours</h2><p>Connecte-toi pour construire ta page : photo de couverture, titre, résumé, expériences, formations et conseils.</p><a class="pf-b" href="#profil">Me connecter</a></div>
+    <div class="pc-gate" data-gate hidden><h2>Mon parcours</h2><p>Connecte-toi pour construire ta page : photo, titre, résumé, expériences, formations et conseils.</p><a class="pf-b" href="#profil">Me connecter</a></div>
     <div class="pc-main" data-main hidden>
       <div class="pc-vis" id="pcVis"><div><span class="pc-badge" id="pcVisB">Profil privé</span><p id="pcVisT"></p></div><span class="pc-bts"><button type="button" class="pc-btn lt" id="pcView">Voir comme les autres</button><a class="pc-btn" href="#pcVisC" id="pcVisA">Régler la visibilité</a></span></div>
       <label class="pc-cover" for="pfCvF" id="pfCv" title="Changer la photo de couverture"><div class="pc-cvi" id="pfCvI"></div><span class="pc-cvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Changer la couverture</span></label>
       <input type="file" id="pfCvF" accept="image/*" hidden>
             <dialog class="pv-dlg" id="pvDlg"><div class="pv-bar"><span>Vue extérieure : voilà ce que les autres voient, selon tes cases « Visibilité ».</span><button type="button" id="pvX" aria-label="Fermer">×</button></div><div class="pv-body" id="pvBody"></div></dialog>
       <dialog class="cv-dlg" id="cvDlg"><form method="dialog" class="cv-f" id="cvF"><h3>Cadrer la couverture</h3><p>Glisse la photo pour choisir la partie à montrer, et utilise le curseur pour zoomer.</p><div class="cv-vp" id="cvVp"><canvas id="cvCan" width="1050" height="300"></canvas></div><div class="cv-zm"><span>Zoom</span><input type="range" id="cvZ" min="1" max="4" step="0.01" value="1" aria-label="Zoom"></div><div class="cv-bt"><button type="button" id="cvNo">Annuler</button><button type="button" class="ok" id="cvOk">Enregistrer</button></div></form></dialog>
+      <div class="pc-shell"><aside class="pc-left">
       <div class="pc-head">
         <label class="pc-av" id="pcAv" for="pfPh" title="Changer ma photo"><span class="pc-ini" id="pcIni"></span><img id="pfPhI" alt="" hidden></label>
         <input type="file" id="pfPh" accept="image/*" hidden>
         <div class="pc-id"><h1 id="pfCvN"></h1><p class="pc-q" id="pfCvQ"></p><p class="pc-sub" id="pcSub"></p><div class="pc-act"><button type="button" class="pc-lk" id="pfCvD" hidden>Retirer la couverture</button><button type="button" class="pc-lk" id="pfPhD" hidden>Retirer ma photo</button></div></div>
       </div>
+          <section class="pc-card pc-ck" id="pcCk"><h3>Aide les prochains</h3><p class="pc-h" id="pcCkN"></p><ul id="pcCkL"></ul></section>
+      </aside><div class="pc-right">
       <div class="pc-tabs"><div class="seg" id="pcTabs" role="tablist"><button type="button" data-t="ov" class="on">Aperçu</button><button type="button" data-t="ed">Modifier</button></div></div>
       <form id="pfF4" class="pc-grid ov" autocomplete="off">
         <div class="pc-col" id="pcOv"></div>
@@ -3416,11 +3435,10 @@ a.cardx.pg[href="#annuaire"] h3 span{display:inline}
         </div>
         <aside class="pc-col pc-side">
           <section class="pc-card" id="pcLk" hidden><h3>On a retrouvé ton témoignage</h3><p class="pc-h">Il a été publié avec ton adresse e-mail. Lie-le à ton profil pour qu’il apparaisse dans l’annuaire.</p><div id="pcLkL"></div><div class="pf-msg" id="pcLkM" role="status"></div></section>
-          <section class="pc-card pc-ck" id="pcCk"><h3>Aide les prochains</h3><p class="pc-h" id="pcCkN"></p><ul id="pcCkL"></ul></section>
           <section class="pc-card" id="pcCt" hidden style="display:none"><h3>Personnes à contacter</h3><p class="pc-h">Des TSA et alumni en France qui partagent tes domaines et acceptent d’être contactés.</p><div id="pcCtL"><p class="ct-em">Chargement…</p></div></section>
           <section class="pc-card" id="pcVisC"><h3>Visibilité</h3><p class="pc-h">Tout est privé tant que tu ne coches pas. L’affichage public des profils ouvrira bientôt.</p>
             <label class="pf-ck"><input type="checkbox" id="pfVp"> Photo publique</label>
-            <label class="pf-ck"><input type="checkbox" id="pfVm"> Couverture, titre et résumé publics</label>
+            <label class="pf-ck"><input type="checkbox" id="pfVm"> Titre et résumé publics</label>
             <label class="pf-ck"><input type="checkbox" id="pfVc"> Parcours public</label>
             <label class="pf-ck"><input type="checkbox" id="pfVa"> Arrivée en France publique</label>
             <label class="pf-ck"><input type="checkbox" id="pfVct"> Apparaître dans l’annuaire (nom, titre, ville, école, domaines)</label>
@@ -3430,6 +3448,7 @@ a.cardx.pg[href="#annuaire"] h3 span{display:inline}
           <div class="pf-msg pc-sv" id="pfM4" role="status"></div>
         </aside>
       </form>
+      </div></div>
     </div>
   </div></div>
 </section>
