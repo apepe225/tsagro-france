@@ -67,7 +67,7 @@ export async function onRequestGet({ request, env }) {
         ville: ar.vi || '', rg: ar.rg || '', ecole: f ? f.o : '', ph: v.photo && u.ph ? u.ph : 0,
         tags: { sk: t.sk || [], dm: t.dm || [], lg: t.lg || [] },
         par: v.parcours ? par.map(({ k, a, b, t, o, v: vi, p: pa, c }) => ({ k, a, b, t, o, v: vi, p: pa, c })) : [],
-        tm, tid: tm ? u.tid : 0, ct: await ctOf(env, u),
+        g: u.g || '', tm, tid: tm ? u.tid : 0, ct: await ctOf(env, u),
         conseil: v.conseil ? (u.conseil || '') : '',
         arr: v.arrivee ? { an: ar.an || '', vi: ar.vi || '', cf: ar.cf || '', lg: ar.lg || '' } : null
       } });
@@ -80,7 +80,7 @@ export async function onRequestGet({ request, env }) {
     for (const [e, u] of lot) {
       if (!u || !(u.vis || {}).contact || !u.nom) continue;
       const par = u.par || [], f = par.find(p => p.k === 'f' && p.o), x = par.find(p => p.k === 'x' && (p.t || p.o)), t = u.tags || {};
-      out.push({ id: (await hex(e)).slice(0, 20), nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), ville: (u.arr && u.arr.vi) || '', rg: (u.arr && u.arr.rg) || '', pa: (u.arr && u.arr.pa) || '', ecole: f ? f.o : '', dm: (t.dm || []).slice(0, 6), sk: (t.sk || []).slice(0, 6), ph: (u.vis || {}).photo && u.ph ? u.ph : 0, cl: kinds(await ctOf(env, u)) });
+      out.push({ id: (await hex(e)).slice(0, 20), nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), ville: (u.arr && u.arr.vi) || '', rg: (u.arr && u.arr.rg) || '', pa: (u.arr && u.arr.pa) || '', ecole: f ? f.o : '', dm: (t.dm || []).slice(0, 6), sk: (t.sk || []).slice(0, 6), ph: (u.vis || {}).photo && u.ph ? u.ph : 0, cl: kinds(await ctOf(env, u)), g: u.g || '' });
       if (u.tid) tids.add(String(u.tid));
     }
   }

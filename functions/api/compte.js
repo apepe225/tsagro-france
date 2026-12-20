@@ -3,7 +3,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign 
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0, co: u.co || {}, tags: u.tags || { sk: [], lg: [], dm: [] } });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0, g: u.g || '', co: u.co || {}, tags: u.tags || { sk: [], lg: [], dm: [] } });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -135,6 +135,7 @@ export async function onRequestPost({ request, env }) {
       u.tags = { sk: lst(t.sk, 30, 40), dm: lst(t.dm, 12, 50), lg: (Array.isArray(t.lg) ? t.lg : []).slice(0, 10).map(y => ({ n: cut(y && y.n, 30), l: ['nat', 'cou', 'int', 'deb'].includes(y && y.l) ? y.l : 'int' })).filter(y => y.n) }; }
     { const c = b.co && typeof b.co === 'object' ? b.co : {}, m = cut(c.mail, 120).toLowerCase(), w = cut(c.wa, 20), l0 = cut(c.li, 200), l = l0 ? (/^https?:\/\//i.test(l0) ? l0.replace(/^http:/i, 'https:') : 'https://' + l0.replace(/^\/\//, '')) : '';
       u.co = { mail: MAIL_RE.test(m) ? m : '', wa: /^[+0-9 ().-]{6,20}$/.test(w) ? w : '', li: /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/[^\s]{2,170}$/i.test(l) ? l : '' }; }
+    u.g = b.g === 'f' || b.g === 'h' ? b.g : '';
     const v = b.vis || {};
     u.vis = { coords: v.coords === true, contact: v.contact === true, photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
