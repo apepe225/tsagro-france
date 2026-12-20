@@ -3,7 +3,7 @@ import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign 
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
-const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0, tags: u.tags || { sk: [], lg: [], dm: [] } });
+const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.via || [], fav: u.fav || [], favp: u.favp || [], par: u.par || [], conseil: u.conseil || '', vis: u.vis || {}, ph: u.ph || 0, cv: u.cv || 0, fx: u.fx || {}, motto: u.motto || '', arr: u.arr || {}, titre: u.titre || '', resume: u.resume || '', tid: u.tid || 0, co: u.co || {}, tags: u.tags || { sk: [], lg: [], dm: [] } });
 
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
@@ -85,7 +85,7 @@ export async function onRequestPost({ request, env }) {
     const claimed = !!(oc && String(oc.c) === String(id));
     if (!rec || (!claimed && String(rec._e || '').toLowerCase() !== u.email)) return J({ ok: false, err: 'Cette fiche n’est pas enregistrée avec ton adresse e-mail.' }, 403);
     if (u.tid && String(u.tid) !== String(id)) return J({ ok: false, err: 'Tu as déjà un témoignage lié à ton compte.' }, 409);
-    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
     return J({ ok: true, user: pub(u) });
   }
   if (a === 'fav') {
@@ -133,8 +133,10 @@ export async function onRequestPost({ request, env }) {
     } catch (x) {}
     { const t = b.tags && typeof b.tags === 'object' ? b.tags : {}, lst = (x, n, m) => (Array.isArray(x) ? x : []).map(y => cut(y, m)).filter(Boolean).filter((y, i, l) => l.findIndex(z => z.toLowerCase() === y.toLowerCase()) === i).slice(0, n);
       u.tags = { sk: lst(t.sk, 30, 40), dm: lst(t.dm, 12, 50), lg: (Array.isArray(t.lg) ? t.lg : []).slice(0, 10).map(y => ({ n: cut(y && y.n, 30), l: ['nat', 'cou', 'int', 'deb'].includes(y && y.l) ? y.l : 'int' })).filter(y => y.n) }; }
+    { const c = b.co && typeof b.co === 'object' ? b.co : {}, m = cut(c.mail, 120).toLowerCase(), w = cut(c.wa, 20), l0 = cut(c.li, 200), l = l0 ? (/^https?:\/\//i.test(l0) ? l0.replace(/^http:/i, 'https:') : 'https://' + l0.replace(/^\/\//, '')) : '';
+      u.co = { mail: MAIL_RE.test(m) ? m : '', wa: /^[+0-9 ().-]{6,20}$/.test(w) ? w : '', li: /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/[^\s]{2,170}$/i.test(l) ? l : '' }; }
     const v = b.vis || {};
-    u.vis = { contact: v.contact === true, photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
+    u.vis = { coords: v.coords === true, contact: v.contact === true, photo: v.photo === true, parcours: v.parcours === true, conseil: v.conseil === true, cover: v.cover === true, arrivee: v.arrivee === true };
     await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
     // index des personnes qui acceptent d'être contactées
     try {
@@ -239,7 +241,7 @@ export async function onRequestPost({ request, env }) {
     return J({ ok: true, t: { n: r.n || '' }, a: qa });
   }
   if (a === 'temoignage_retirer') {
-    if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.delete('qa:' + u.email); await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
+    if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:', 'lk:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.delete('qa:' + u.email); await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
     return J({ ok: true, user: pub(u) });
   }
   if (a === 'temoignage') {
@@ -256,7 +258,7 @@ export async function onRequestPost({ request, env }) {
     if (!s0.nom) s0.nom = u.nom || '';
     if (s0.consentement === 'o3') {
       // ne souhaite pas être publié(e) : on retire toute fiche existante
-      if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
+      if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:', 'lk:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }
       await env.TEMOIGNAGES.put('qa:' + u.email, JSON.stringify(s0));
       return J({ ok: true, user: pub(u), publie: false });
     }
@@ -275,7 +277,7 @@ export async function onRequestPost({ request, env }) {
     await env.TEMOIGNAGES.delete('c:' + id);
     await env.TEMOIGNAGES.put('s:' + id, JSON.stringify(rec));
     await env.TEMOIGNAGES.put('qa:' + u.email, JSON.stringify(s0));
-    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
     return J({ ok: true, user: pub(u), publie: true });
   }
   if (a === 'maj') {

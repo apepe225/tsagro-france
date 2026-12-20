@@ -2858,6 +2858,10 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 .seg.nothumb button.on{background:#e4fa8f!important;color:#0b1530!important;border-radius:12px!important}
 .bd-claim{display:inline-block;margin:10px 0 0 6px;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:inherit;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
 .bd-claim:hover{background:rgba(255,255,255,.28)}
+
+.co-box{margin:6px 0 4px;display:grid;gap:6px}.co-box label{font-size:13px;font-weight:600;margin:6px 0 0}.co-box input{width:100%;padding:11px 14px;border:1px solid rgba(10,20,50,.14);border-radius:12px;font:inherit;font-size:15px;background:#fff}
+.an-ct{background:#eef6e2;border-radius:16px;padding:14px 16px}.an-ct h4{margin:0 0 8px}.an-cb{display:flex;flex-wrap:wrap;gap:8px}
+.an-cl{display:inline-block;padding:9px 14px;border-radius:12px;background:#1d5058;color:#fff!important;font-size:14px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}a.an-cl:hover{background:#163f46}
 </style>
 </head>
 <body>
@@ -3516,6 +3520,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
             <label class="pf-ck"><input type="checkbox" id="pfVc"> Parcours public</label>
             <label class="pf-ck"><input type="checkbox" id="pfVa"> Arrivée en France publique</label>
             <label class="pf-ck"><input type="checkbox" id="pfVct"> Apparaître dans l’annuaire (nom, titre, ville, école, domaines)</label>
+            <label class="pf-ck"><input type="checkbox" id="pfVco"> Afficher mes coordonnées dans l’annuaire, pour que les TSA puissent me contacter</label>
+            <div class="co-box" id="pfCoBox"><label for="pfCoM">E-mail</label><input id="pfCoM" type="email" maxlength="120" placeholder="prenom.nom@exemple.com" autocomplete="off"><label for="pfCoW">WhatsApp ou téléphone</label><input id="pfCoW" type="tel" maxlength="20" placeholder="+225 07 00 00 00 00" autocomplete="off"><label for="pfCoL">LinkedIn</label><input id="pfCoL" type="url" maxlength="200" placeholder="https://www.linkedin.com/in/…" autocomplete="off"><p class="pc-h">Seules les coordonnées que tu remplis sont affichées, et seulement si tu coches la case ci-dessus.</p></div>
             <input type="checkbox" id="pfVn" hidden>
           </section>
           <button class="pf-b pc-sv" type="submit">Enregistrer</button>
@@ -5034,7 +5040,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
       var ar=u.arr||{}; $('pfAn').value=ar.an||''; $('pfVi').value=ar.vi||''; $('pfRg').value=ar.rg||''; if($('pfPa')){ $('pfPa').dataset.v=ar.pa||''; $('pfPa').value=ar.pa||''; } $('pfCf').value=ar.cf||''; $('pfLg').value=ar.lg||''; $('pfVa').checked=!!(u.vis||{}).arrivee;
       $('pfCo').value=u.conseil||''; var v=u.vis||{}; $('pfVp').checked=!!v.photo; $('pfVc').checked=!!v.parcours; $('pfVn').checked=!!v.conseil;
       phOk=!!u.ph; if(window.__tsaHdrPh) window.__tsaHdrPh(u.ph||0); $('pfPhI').hidden=!phOk; $('pfPhD').hidden=!phOk; if(phOk) $('pfPhI').src='/api/moi-photo?v='+u.ph; msg('pfM4','');
-      cvOk=!!u.cv; cvV=u.cv||0; $('pfCvD').hidden=!cvOk; $('pfTi').value=u.titre||''; $('pfRe').value=u.resume||''; $('pfVm').checked=!!v.cover; $('pfVct').checked=!!v.contact; me=u; tg=JSON.parse(JSON.stringify(u.tags||{})); tg.sk=tg.sk||[]; tg.dm=tg.dm||[]; tg.lg=tg.lg||[]; drawTags(); drawCv(); fillTm(u); drawOv(); if(!tabInit){ tabInit=true; setTab((u.par||[]).length||u.titre||u.resume||tg.sk.length?'ov':'ed'); } loadCt(); }
+      cvOk=!!u.cv; cvV=u.cv||0; $('pfCvD').hidden=!cvOk; $('pfTi').value=u.titre||''; $('pfRe').value=u.resume||''; $('pfVm').checked=!!v.cover; $('pfVct').checked=!!v.contact; $('pfVco').checked=!!v.coords; (function(c){ c=c||{}; $('pfCoM').value=c.mail||''; $('pfCoW').value=c.wa||''; $('pfCoL').value=c.li||''; })(u.co); me=u; tg=JSON.parse(JSON.stringify(u.tags||{})); tg.sk=tg.sk||[]; tg.dm=tg.dm||[]; tg.lg=tg.lg||[]; drawTags(); drawCv(); fillTm(u); drawOv(); if(!tabInit){ tabInit=true; setTab((u.par||[]).length||u.titre||u.resume||tg.sk.length?'ov':'ed'); } loadCt(); }
     var cvOk=false, cvV=0, me=null;
 
     /* refonte Mon parcours : progression, bandeau, checklist */
@@ -5385,7 +5391,7 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     $('ctF').addEventListener('submit',function(e){ e.preventDefault(); msg('ctMs','Envoi…'); $('ctS').disabled=true;
       api({action:'contacter',id:ctId,msg:$('ctM').value}).then(function(r){ $('ctS').disabled=false; if(r.ok){ msg('ctMs','Message envoyé.','ok'); setTimeout(function(){ $('ctDlg').close(); },1200); } else msg('ctMs',r.err||'Envoi impossible','er'); }); });
     $('pfF4').addEventListener('submit',function(e){ e.preventDefault(); msg('pfM4','Enregistrement…');
-      api({action:'profil',par:steps,arr:{an:$('pfAn').value,vi:$('pfVi').value,rg:$('pfRg').value,pa:($('pfPa')||{}).value||'',cf:$('pfCf').value,lg:$('pfLg').value},conseil:$('pfCo').value,titre:$('pfTi').value,resume:$('pfRe').value,tags:tg,vis:{contact:$('pfVct').checked,photo:$('pfVp').checked,parcours:$('pfVc').checked,conseil:$('pfVn').checked,cover:$('pfVm').checked,arrivee:$('pfVa').checked}}).then(function(r){ if(r.ok){ fillProfil(r.user); msg('pfM4','Enregistré.','ok'); } else msg('pfM4',r.err||'Erreur','er'); }); });
+      api({action:'profil',par:steps,arr:{an:$('pfAn').value,vi:$('pfVi').value,rg:$('pfRg').value,pa:($('pfPa')||{}).value||'',cf:$('pfCf').value,lg:$('pfLg').value},conseil:$('pfCo').value,titre:$('pfTi').value,resume:$('pfRe').value,tags:tg,co:{mail:$('pfCoM').value,wa:$('pfCoW').value,li:$('pfCoL').value},vis:{coords:$('pfVco').checked,contact:$('pfVct').checked,photo:$('pfVp').checked,parcours:$('pfVc').checked,conseil:$('pfVn').checked,cover:$('pfVm').checked,arrivee:$('pfVa').checked}}).then(function(r){ if(r.ok){ fillProfil(r.user); msg('pfM4','Enregistré.','ok'); } else msg('pfM4',r.err||'Erreur','er'); }); });
     $('pfPh').addEventListener('change',function(){ var fl=this.files&&this.files[0], inp=this; if(!fl) return; msg('pfM4','');
       var img=new Image(), u=URL.createObjectURL(fl);
       img.onload=function(){ var k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
@@ -5827,7 +5833,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     g.innerHTML=l.map(function(c){ var av=c.ph?'<img src="/api/annuaire?photo='+esc(c.id)+'" alt="" loading="lazy">':esc((c.nom.trim().charAt(0)||'?').toUpperCase());
       return '<div class="an-c" role="button" tabindex="0" data-pid="'+esc(c.id)+'" aria-label="Voir le profil de '+esc(c.nom)+'"><div class="an-h"><span class="an-avw"><span class="an-av">'+av+'</span><i class="an-dot" title="Accepte d’être contacté"></i></span><b>'+esc(c.nom)+'</b>'+(c.titre?'<span class="an-t">'+esc(c.titre)+'</span>':'')+'</div>'
         +'<div class="an-in"><div class="an-2"><div><small>Domaine</small><b>'+esc(c.dm[0]||'—')+'</b></div><div><small>'+(c.pa&&c.pa!=='FR'?'Pays':'Région')+'</small><b>'+esc(c.pa&&c.pa!=='FR'?cname(c.pa):(c._r||'—'))+'</b></div></div>'
-        +(c.ecole?'<div class="an-l">'+IC.s+esc(c.ecole)+'</div>':'')+(c.ville?'<div class="an-l">'+IC.p+esc(c.ville)+'</div>':'')
+        +(c.ecole?'<div class="an-l">'+IC.s+esc(c.ecole)+'</div>':'')+(c.ville?'<div class="an-l">'+IC.p+esc(c.ville)+'</div>':'')+((c.cl&&c.cl.length)?'<div class="an-l an-cc">'+IC.m+esc(c.cl.map(function(k){ return {mail:'E-mail',wa:'WhatsApp',li:'LinkedIn'}[k]; }).join(', '))+'</div>':'')
         +'</div></div>'; }).join(''); }
   function drawMap(){ var svg=document.getElementById('anMap'), panel=document.getElementById('anPanel'); if(!svg||!GEO) return;
     var c=counts(), mx=Math.max(1,Math.max.apply(null,Object.keys(c).map(function(k){ return c[k]; }).concat([0])));
@@ -5870,12 +5876,15 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   function tl(a,cl){ return a.length?'<div class="tg-l">'+a.map(function(t){ return '<span class="tg '+(cl||'')+'">'+esc(t)+'</span>'; }).join('')+'</div>':''; }
   function profil(d){ var P2=d.p, av=P2.ph?'<img src="/api/annuaire?photo='+esc(P2.id)+'" alt="">':esc((P2.nom.trim().charAt(0)||'?').toUpperCase()), t=P2.tags||{sk:[],dm:[],lg:[]}, h='';
     h+='<button type="button" class="an-x" id="anPx" aria-label="Fermer">×</button><div class="an-ph"><span class="an-av big">'+av+'</span><div><h3>'+esc(P2.nom)+'</h3>'+(P2.titre?'<p class="an-t2">'+esc(P2.titre)+'</p>':'')+'<p class="an-t3">'+esc([P2.ville,P2.rg&&P2.rg!==P2.ville?P2.rg:''].filter(Boolean).join(' · '))+'</p></div></div>';
+    var ct=P2.ct; if(ct&&(ct.mail||ct.wa||ct.li)){ var wd=String(ct.wa||'').replace(/[^\d+]/g,''), wl=/^\+\d{8,15}$/.test(wd)?'https://wa.me/'+wd.slice(1):'';
+      h+='<section class="an-ct"><h4>Contacter</h4><div class="an-cb">'+(ct.mail?'<a class="an-cl" href="mailto:'+esc(ct.mail)+'">'+esc(ct.mail)+'</a>':'')+(ct.wa?(wl?'<a class="an-cl" target="_blank" rel="noopener" href="'+wl+'">WhatsApp : '+esc(ct.wa)+'</a>':'<span class="an-cl">WhatsApp : '+esc(ct.wa)+'</span>'):'')+(ct.li?'<a class="an-cl" target="_blank" rel="noopener" href="'+esc(ct.li)+'">LinkedIn</a>':'')+'</div></section>'; }
     if(P2.motto) h+='<p class="an-q">« '+esc(P2.motto)+' »</p>';
     if(P2.resume) h+='<section><h4>Présentation</h4><p>'+esc(P2.resume)+'</p></section>';
     if(t.dm.length||t.lg.length){ h+='<section><h4>Domaines et langues</h4>'+(t.dm.length?'<small>Domaines</small>'+tl(t.dm,'g'):'')+(t.lg.length?'<small>Langues</small>'+tl(t.lg.map(function(l){ return l.n+' · '+(LVL[l.l]||''); }),'n'):'')+'</section>'; }
     [['f','Formation'],['x','Expériences professionnelles']].forEach(function(k){ var l=(P2.par||[]).filter(function(e){ return e.k===k[0]&&(e.t||e.o); }); if(!l.length) return;
       h+='<section><h4>'+k[1]+'</h4>'+l.map(function(e){ var dt=e.a?e.a+' – '+(e.b||'Aujourd’hui'):'', lieu=[e.v,e.p].filter(Boolean).join(', ');
         return '<div class="an-st"><b>'+esc(e.t||e.o)+'</b><span>'+esc([e.t?e.o:'',e.c,lieu].filter(Boolean).join(' · '))+'</span>'+(dt?'<small>'+esc(dt)+'</small>':'')+'</div>'; }).join('')+'</section>'; });
+    if(P2.tm&&(P2.tm.par||P2.tm.dif||P2.tm.con)) h+='<section><h4>Témoignage</h4>'+(P2.tm.par?'<p><b>Parcours</b> '+esc(P2.tm.par)+'</p>':'')+(P2.tm.dif?'<p><b>Difficulté rencontrée</b> '+esc(P2.tm.dif)+'</p>':'')+(P2.tm.con?'<p><b>Conseil</b> '+esc(P2.tm.con)+'</p>':'')+'</section>';
     if(P2.arr){ var ar=[['Arrivée en France',[P2.arr.an,P2.arr.vi].filter(Boolean).join(' · ')],['Procédure',P2.arr.cf],['Logement',P2.arr.lg]].filter(function(x){ return x[1]; });
       if(ar.length) h+='<section><h4>Arrivée en France</h4>'+ar.map(function(x){ return '<p><b>'+x[0]+'</b> '+esc(x[1])+'</p>'; }).join('')+'</section>'; }
     document.getElementById('anPb').innerHTML=h; }
