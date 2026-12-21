@@ -2935,6 +2935,38 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
 .sm-i input:checked+span{opacity:.55}
 .sm-i input:checked+span b{text-decoration:line-through}
 .sm-p{font-weight:600;margin:0 0 14px}
+
+.vb{margin-top:64px}
+.vb-ctl{display:flex;flex-wrap:wrap;gap:12px 22px;margin:0 0 18px}
+.vb-seg{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:99px;flex-wrap:wrap}
+.vb-seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--ink);padding:8px 16px;border-radius:12px;cursor:pointer}
+.vb-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.vb-seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.vb-g{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+.vb-t{font-weight:700;margin:0 0 6px}
+.vb-r,.vb-sc{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.vb-sc{flex-wrap:wrap}
+.vb-sc>span:first-child{flex:1 1 220px}
+.vb-sc small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.vb-sc select{flex:1 1 200px;max-width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.vb-in{display:inline-flex;align-items:center;gap:6px}
+.vb-in input{width:96px;font:inherit;font-size:16px;font-weight:600;text-align:right;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.vb-in input:focus-visible,.vb-sc select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.vb-in i{font-style:normal;color:var(--muted)}
+.vb-n{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.vb-n a{color:var(--blue)}
+.vb-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.vb-l li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.vb-l small{display:block;font-size:12.5px;opacity:.75}
+.vb-l b{white-space:nowrap}
+.vb-b{display:flex;flex-wrap:wrap;gap:10px}
+.vb-b .btn{border:0;cursor:pointer;padding:12px 18px}
+@media (max-width:860px){.vb-g{grid-template-columns:minmax(0,1fr)}}
+.vb-g>*{min-width:0}
+.vb-sc select{min-width:0;width:100%}
+.vb-n{overflow-wrap:anywhere}
+@media (max-width:480px){.vb-seg button{padding:8px 11px;font-size:13px}.vb-seg{border-radius:22px}}
+@media print{body.pb *{visibility:hidden}body.pb #vieBud,body.pb #vieBud *{visibility:visible}body.pb #vieBud{position:absolute;left:0;top:0;width:100%;margin:0}body.pb .vb-b,body.pb .vb-ctl{display:none}}
 </style>
 </head>
 <body>
@@ -3235,6 +3267,45 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
         </ul>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-self:flex-start"><a class="btn dark" href="#financement">Voir les financements <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><a class="btn dark" href="#ecoles">Voir les écoles <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i></a></div>
       </aside>
+    </div>
+    <div class="vb" id="vieBud">
+      <div class="head"><span class="label">Vie en France</span><h2>Ton budget mensuel et ta première année</h2></div>
+      <p class="ar-in">Chaque étudiant vit différemment, même dans la même école. Choisis une ville et un niveau de vie : les montants se remplissent, puis tu peux les modifier ligne par ligne. Tes parents voient ainsi un minimum réaliste et une estimation prudente.</p>
+      <div class="vb-ctl">
+        <div class="vb-seg" id="vbV" role="group" aria-label="Ville"><button type="button" data-v="h" aria-pressed="true">Hors Paris</button><button type="button" data-v="p" aria-pressed="false">Paris et Île-de-France</button></div>
+        <div class="vb-seg" id="vbN" role="group" aria-label="Niveau de vie"><button type="button" data-n="e" aria-pressed="false">Économique</button><button type="button" data-n="i" aria-pressed="true">Intermédiaire</button><button type="button" data-n="c" aria-pressed="false">Confortable</button></div>
+      </div>
+      <div class="vb-g">
+        <div class="plan white">
+          <p class="vb-t">Dépenses par mois (en euros)</p>
+          <div id="vbRows"></div>
+          <label class="vb-sc"><span><b>Frais de scolarité de l'année</b><small>Choisis ton école pour les remplir, ou saisis un montant</small></span>
+            <select id="vbS" aria-label="École"><option value="">Choisir une école</option></select>
+            <span class="vb-in"><input type="number" id="vbT" min="0" step="10" inputmode="numeric" value="0"><i>€</i></span></label>
+          <p class="vb-n">Montants indicatifs d'après la fiche « coût de la vie » de Campus France et des fiches budget d'universités : ils changent selon la ville et la rentrée. Vérifie avant de t'engager. Les aides (APL, bourse) ne sont pas déduites. Le montant de ressources demandé pour le visa est un minimum administratif, pas le coût réel de la vie.</p>
+          <p class="vb-n">Repères : <a href="https://www.etudiant.gouv.fr/fr/budget-etudiant-comment-anticiper-ses-depenses-pour-la-rentree-3429" rel="noopener">etudiant.gouv.fr</a> · <a href="https://www.maroc.campusfrance.org/system/files/medias/documents/2025-07/CAMPUS%20-%20A5-COUT%20DE%20LA%20VIE%20EN%20FRANCE%20MAJ%20JUILLET%202025.pdf" rel="noopener">Campus France</a></p>
+        </div>
+        <aside class="plan limec" aria-live="polite">
+          <div>
+            <span class="label" style="color:#33420a">Par mois</span>
+            <p class="big" id="vbM" style="margin-top:14px">0</p>
+            <p class="eur" id="vbM2"></p>
+          </div>
+          <ul class="vb-l">
+            <li><span>Frais de départ et d'installation<small>Ce que tu as coché plus haut</small></span><b id="vbD"></b></li>
+            <li><span>Dépôt de garantie<small>1 mois de loyer, rendu en fin de bail</small></span><b id="vbG"></b></li>
+            <li><span>Frais de scolarité</span><b id="vbC"></b></li>
+            <li><span>12 mois de vie</span><b id="vbA"></b></li>
+          </ul>
+          <div>
+            <span class="label" style="color:#33420a">Première année</span>
+            <p class="big" id="vbY" style="margin-top:14px">0</p>
+            <p class="eur" id="vbY2"></p>
+            <p class="eur" id="vbP" style="margin-top:10px;font-size:16px"></p>
+          </div>
+          <div class="vb-b"><button type="button" class="btn dark" id="vbW">Envoyer sur WhatsApp</button><button type="button" class="btn dark" id="vbK">Copier le résumé</button><button type="button" class="btn dark" id="vbPr">Imprimer en PDF</button></div>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -4068,6 +4139,60 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
     return function(org){ var o=norm(org||'').replace(/[(),·]/g,' ').replace(/\s+/g,' ').trim(); if(!o) return ''; if(m[o]) return m[o]; var best='',bl=0; for(var k in m){ if(k.length>=4&&k.length>bl&&(' '+o+' ').indexOf(' '+k+' ')>-1){ best=m[k]; bl=k.length; } } return best; }; })();
   window.__tsaForm=(function(){ var m={}; S.forEach(function(x){ var n=x.t?String(x.n).split(' · ').pop():x.n; if(!n||!x.sp) return; var a=m[n]=m[n]||[]; var l=String(x.sp).replace(/\s+/g,' ').trim(); if(a.indexOf(l)<0) a.push(l); }); return function(o){ var k=String(o||'').split(',')[0].trim(), a=(m[k]||[]).slice(), base=['Licence','Master','Diplôme d’ingénieur','Mastère Spécialisé'], r=a.concat(base.filter(function(b){ return a.indexOf(b)<0; })); r.push('Échange universitaire (semestre ou année)'); if(m[k]) r.push('Échange à '+k); return r; }; })();
   window.__tsaSchools=(function(){ var u={}; S.forEach(function(x){ var n=x.t?String(x.n).split(' · ').pop():x.n; if(n) u[n]=1; }); return Object.keys(u).sort(); })();
+
+  /* --- budget : vie en France (mensuel + première année) --- */
+  (function(){
+    var box=document.getElementById('vieBud'); if(!box) return;
+    var L=[['loy','Logement (loyer)'],['chg','Charges : électricité, eau, internet'],['ali','Alimentation'],['trs','Transports'],['tel','Téléphone mobile'],['loi','Loisirs et sorties'],['div','Imprévus et divers']];
+    var P={h:{e:[300,20,200,20,10,30,40],i:[360,40,250,30,15,45,40],c:[550,60,350,45,25,100,80]},p:{e:[500,20,230,35,10,40,55],i:[700,45,300,35,20,70,80],c:[950,60,380,35,25,130,120]}};
+    var V='h', N='i', rows=document.getElementById('vbRows');
+    rows.innerHTML=L.map(function(l){ return '<label class="vb-r"><span>'+l[1]+'</span><span class="vb-in"><input type="number" min="0" step="5" inputmode="numeric" data-k="'+l[0]+'"><i>€</i></span></label>'; }).join('');
+    var ins=[].slice.call(rows.querySelectorAll('input'));
+    function fill(){ if(!N) return; var a=P[V][N]; ins.forEach(function(i,k){ i.value=a[k]; }); }
+    function fe(e){ return cur==='F' ? nf.format(Math.round(e*RATE/1000)*1000)+' FCFA' : nf.format(Math.round(e))+' €'; }
+    function fo(e){ return cur==='F' ? '≈ '+nf.format(Math.round(e))+' €' : '≈ '+nf.format(Math.round(e*RATE/1000)*1000)+' FCFA'; }
+    function val(i){ return Math.max(0,parseFloat(i.value)||0); }
+    function calc(){
+      var m=0, loy=0; ins.forEach(function(i){ var v=val(i); m+=v; if(i.getAttribute('data-k')==='loy') loy=v; });
+      var d=0; ITEMS.forEach(function(it){ var c=document.getElementById('c-'+it.id); if(c&&c.checked&&it.id!=='vie') d+=it.a; }); d=d/RATE;
+      var t=Math.max(0,parseFloat(document.getElementById('vbT').value)||0), y=d+loy+t+12*m;
+      return {m:m,d:d,g:loy,t:t,a:12*m,y:y,p:y*1.1};
+    }
+    function ui(){
+      var r=calc();
+      document.getElementById('vbM').textContent=fe(r.m); document.getElementById('vbM2').textContent=fo(r.m);
+      document.getElementById('vbD').textContent=fe(r.d); document.getElementById('vbG').textContent=fe(r.g);
+      document.getElementById('vbC').textContent=fe(r.t); document.getElementById('vbA').textContent=fe(r.a);
+      document.getElementById('vbY').textContent=fe(r.y); document.getElementById('vbY2').textContent=fo(r.y);
+      document.getElementById('vbP').textContent='Estimation prudente (+10 %) : '+fe(r.p);
+      return r;
+    }
+    function seg(id,attr,val){ [].forEach.call(document.getElementById(id).querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute(attr)===val?'true':'false'); }); }
+    document.getElementById('vbV').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; V=b.getAttribute('data-v'); seg('vbV','data-v',V); if(!N) N='i'; seg('vbN','data-n',N); fill(); ui(); });
+    document.getElementById('vbN').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; N=b.getAttribute('data-n'); seg('vbN','data-n',N); fill(); ui(); });
+    ins.forEach(function(i){ i.addEventListener('input',function(){ N=''; seg('vbN','data-n','-'); ui(); }); });
+    document.getElementById('vbT').addEventListener('input',function(){ document.getElementById('vbS').value=''; ui(); });
+    var sel=document.getElementById('vbS'), seen={};
+    S.forEach(function(x){ if(typeof x.f!=='number') return; var n=x.t?String(x.n).split(' · ').pop():x.n, k=n+'|'+x.f; if(seen[k]) return; seen[k]=1;
+      var o=document.createElement('option'); o.value=String(x.f); o.textContent=n+' ('+(x.ft||(nf.format(x.f)+' €'))+')'; sel.appendChild(o); });
+    sel.addEventListener('change',function(){ if(sel.value!==''){ document.getElementById('vbT').value=sel.value; } ui(); });
+    list.addEventListener('change',ui);
+    document.getElementById('bdClr').addEventListener('click',ui);
+    document.querySelectorAll('.cur button').forEach(function(b){ b.addEventListener('click',ui); });
+    function txt(){
+      var r=calc(), v=V==='p'?'Paris et Île-de-France':'hors Paris', n={e:'économique',i:'intermédiaire',c:'confortable'}[N]||'personnalisé';
+      var s=['Budget pour mes études en France ('+v+', niveau '+n+')','',
+        'Par mois : '+fe(r.m)+' ('+fo(r.m)+')'];
+      L.forEach(function(l,k){ s.push('- '+l[1]+' : '+nf.format(val(ins[k]))+' €'); });
+      s.push('','Première année : '+fe(r.y)+' ('+fo(r.y)+')','- Frais de départ et d\'installation : '+fe(r.d),'- Dépôt de garantie (rendu en fin de bail) : '+fe(r.g),'- Frais de scolarité : '+fe(r.t),'- 12 mois de vie : '+fe(r.a),'Estimation prudente (+10 %) : '+fe(r.p),'','Montants indicatifs, hors aides (APL, bourse). Calculé sur TSAGRO France : https://tsagro-france.pages.dev/#procedure');
+      return s.join('\n');
+    }
+    document.getElementById('vbW').addEventListener('click',function(){ window.open('https://wa.me/?text='+encodeURIComponent(txt()),'_blank','noopener'); });
+    document.getElementById('vbK').addEventListener('click',function(){ var b=this, t=txt(); var ok=function(){ var o=b.textContent; b.textContent='Copié'; setTimeout(function(){ b.textContent=o; },1600); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){}); } });
+    document.getElementById('vbPr').addEventListener('click',function(){ document.body.classList.add('pb'); window.print(); setTimeout(function(){ document.body.classList.remove('pb'); },400); });
+    fill(); ui();
+  })();
   /* --- licences et masters : regroupés par université (on affiche la fac, pas l'intitulé) --- */
   ['Licence','Master'].forEach(function(T){
     var g = {}, order = [];
