@@ -69,7 +69,7 @@ export async function onRequestGet({ request, env }) {
         par: v.parcours ? par.map(({ k, a, b, t, o, v: vi, p: pa, c }) => ({ k, a, b, t, o, v: vi, p: pa, c })) : [],
         g: u.g || '', tm, tid: tm ? u.tid : 0, ct: await ctOf(env, u),
         conseil: v.conseil ? (u.conseil || '') : '',
-        arr: v.arrivee ? { an: ar.an || '', vi: ar.vi || '', cf: ar.cf || '', lg: ar.lg || '' } : null
+        arr: v.arrivee ? { an: ar.an || '', vi: ar.vi || '', cf: ar.cf || '', lg: ar.lg || '', ad: ar.ad || '', xp: ar.xp || [], xd: ar.xd || [], xf: ar.xf || [], xa: ar.xa || [] } : null
       } });
     }
     return J({ ok: false }, 404);
