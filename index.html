@@ -3030,6 +3030,16 @@ footer .row .ft-l a:hover{color:#e4fa8f}
 .vb-ls button:hover,.vb-ls button:active{background:#eef4f4}
 .vb-no{margin:0;padding:12px;font-size:14px;color:var(--muted)}
 @media (max-width:860px){html input:not([type=checkbox]):not([type=radio]):not([type=range]),html select,html textarea{font-size:16px!important}}
+
+/* === carte verte sans trait jaune, barre du bas moins arrondie, conseils en accordéon === */
+#vieBud aside.plan{border:0;border-top:0}
+.bnav{border-radius:14px!important;border:1px solid rgba(10,20,48,.08)}
+.bnav a,.bnav button{border-radius:10px!important}
+.bs-in{border-radius:14px!important}
+.bs-in a,.bs-inst{border-radius:10px!important}
+.fx-in{max-width:60ch}
+section[data-route="arrivee"] .fx-top h3{max-width:none}
+section[data-route="arrivee"] .ar-in{margin:0 0 26px}
 </style>
 </head>
 <body>
@@ -3860,32 +3870,18 @@ footer .row .ft-l a:hover{color:#e4fa8f}
 </section>
 <section class="block view" data-route="arrivee" hidden>
   <div class="wrap">
-    <div class="head">
-      <span class="label">Bien préparer son arrivée</span>
-      <h2>Les conseils des anciens pour réussir ton installation</h2>
-    </div>
-    <p class="ar-in">Ce ne sont pas des arguments contre la France : ce sont des réalités que beaucoup d'anciens auraient aimé connaître avant de partir, et que tu peux anticiper.</p>
-    <div class="ap-g">
-      <article class="plan white"><h3>1. Cherche ton logement tôt</h3><p>Compte plusieurs mois d'avance. Les places en résidence étudiante sont limitées, et trouver un logement privé depuis l'étranger prend du temps. Renseigne-toi sur les dates de demande du Crous et de ton école dès que tu as une idée de ton admission.</p></article>
-      <article class="plan white"><h3>2. L'alternance n'est pas automatique</h3><p>Trouver une entreprise demande des candidatures, des entretiens et souvent plusieurs semaines. Commence tôt, prévois un plan B et utilise les pages <a href="#offres/candidater">offres</a> et <a href="#offres/entreprises">candidature spontanée</a>.</p></article>
-      <article class="plan white"><h3>3. Prévois une réserve d'argent</h3><p>Les premières semaines coûtent cher : premier loyer, dépôt de garantie, assurance, achats d'installation. Les aides comme l'APL n'arrivent pas tout de suite. Le montant demandé pour le visa est un minimum administratif, pas le coût réel de la vie : fais ton calcul sur la page <a href="#procedure">Procédure et coût</a>.</p></article>
-      <article class="plan white"><h3>4. L'enseignement est différent</h3><p>On attend beaucoup d'autonomie : travail personnel, projets en groupe, exposés, contrôle continu. La relation avec les enseignants est aussi différente. Demande à un ancien de ton école comment ça se passe concrètement.</p></article>
-      <article class="plan white"><h3>5. Climat, autonomie, culture</h3><p>Hiver froid et journées courtes, courses, cuisine et démarches à gérer seul, repères culturels nouveaux. Prends le temps de t'adapter, entoure-toi d'anciens et d'associations d'étudiants.</p></article>
-      <article class="plan white"><h3>6. Les démarches prennent du temps</h3><p>Rendez-vous, délais, pièces à fournir : certaines démarches administratives s'étalent sur plusieurs semaines. Garde tes documents en original et en copie, et regarde la liste de <a href="#semaines">Mes premières semaines</a>.</p></article>
+    <div class="fx" id="arAnchor" style="margin-top:8px">
+      <div class="fx-top">
+        <div>
+          <span class="fn-eb">Bien préparer son arrivée</span>
+          <h3>Les conseils des anciens<br><em>pour réussir ton installation</em></h3>
+        </div>
+      </div>
+      <p class="ar-in">Ce ne sont pas des arguments contre la France : ce sont des réalités que beaucoup d'anciens auraient aimé connaître avant de partir, et que tu peux anticiper.</p>
+      <div class="fx-row" id="arRow"></div>
+      <div class="mj-list fx-list" id="arList"></div>
     </div>
     <section class="plan white st-b" id="stBox"><h3>Ce que les anciens citent le plus</h3><div id="stDif"><p class="st-w">Chargement…</p></div><h3 style="margin-top:22px">Comment ils ont financé leurs études</h3><div id="stFin"></div><p class="vb-n">Statistiques anonymes, calculées à partir des profils des anciens en France qui ont rempli ces cases. Rien n'est affiché avant 5 réponses.</p></section>
-    <div class="head ar-h2"><span class="label">Valise et achats</span><h2>Quoi emporter, quoi acheter sur place</h2></div>
-    <div class="ap-g">
-      <article class="plan white"><h3>Les vêtements</h3><p>Les jeans et les vêtements courants sont souvent moins chers en Côte d'Ivoire : achète-les avant de partir. Les vêtements chauds (manteau, gros pulls, bonnet, gants) prennent beaucoup de place dans la valise : achète-les en France, une fois sur place.</p></article>
-      <article class="plan white"><h3>La nourriture du pays</h3><p>Prends en priorité ce que tu auras du mal à trouver ou qui coûte cher en France, comme l'attiéké, notre plat national. Laisse à la maison ce qui se trouve facilement sur place : ça prend de la place pour rien. Renseigne-toi sur ce qui est autorisé dans l'avion.</p></article>
-      <article class="plan white"><h3>Où acheter pas cher</h3><p>Pour les courses, Lidl, Leclerc et Aldi sont réputés abordables. Pour le petit matériel et les fournitures, le magasin Action est bon marché. Pour le matériel de cours, tu peux commander sur Amazon : les livraisons sont rapides.</p></article>
-      <article class="plan white"><h3>Pèse ta valise</h3><p>Une balance de valise évite les mauvaises surprises au comptoir. Si tu dépasses, retire d'abord ce que tu peux racheter sur place.</p></article>
-    </div>
-    <div class="head ar-h2"><span class="label">Téléphone</span><h2>Abonnement téléphonique et carte SIM</h2></div>
-    <div class="ap-g">
-      <article class="plan white"><h3>Choisis selon ton budget et tes besoins</h3><p>Il existe souvent des offres promotionnelles très intéressantes : par exemple, 300 Go d'internet avec appels et SMS illimités autour de 15 € par mois. Ça change souvent, compare avant de choisir, et ne paie pas plus que ce dont tu as besoin.</p></article>
-      <article class="plan white"><h3>Appeler ton pays sans surcoût</h3><p>Une fois en France, n'appelle pas directement un numéro de Côte d'Ivoire avec ton numéro français : tu risques d'être surtaxé. Utilise une application d'appel comme Reptel ou Libon, et vérifie les tarifs avant.</p></article>
-    </div>
     <p class="ar-cta">Tu as vécu ça ? <a href="#mon-temoignage">Partage ton expérience</a> pour aider les suivants.</p>
   </div>
 </section>
@@ -6549,6 +6545,41 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
 })();
 </script>
 
+
+<script>
+(function(){
+  var row=document.getElementById('arRow'), list=document.getElementById('arList'); if(!row||!list) return;
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+  var ST='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var IC=['<svg viewBox="0 0 24 24" '+ST+'><rect x="5" y="7" width="14" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M9 11v6M15 11v6"/></svg>','<svg viewBox="0 0 24 24" '+ST+'><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2 0 3 5 1.5 5 4.2 0 1.2-1 2-2.5 2-1.2 0-2.2-.5-2.7-1.4M12 6.5V8M12 16v1.5"/></svg>','<svg viewBox="0 0 24 24" '+ST+'><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg>'];
+  var X=[{"c": "Avant de partir", "img": "why-09", "d": "Logement, valise et nourriture du pays : ce qu'il vaut mieux préparer avant de prendre l'avion.", "it": [["Cherche ton logement tôt", "Compte plusieurs mois d'avance.", "Compte plusieurs mois d'avance. Les places en résidence étudiante sont limitées, et trouver un logement privé depuis l'étranger prend du temps. Renseigne-toi sur les dates de demande du Crous et de ton école dès que tu as une idée de ton admission."], ["Les vêtements", "Jeans d'ici, vêtements chauds sur place.", "Les jeans et les vêtements courants sont souvent moins chers en Côte d'Ivoire : achète-les avant de partir. Les vêtements chauds (manteau, gros pulls, bonnet, gants) prennent beaucoup de place dans la valise : achète-les en France, une fois sur place."], ["La nourriture du pays", "L'attiéké dans la valise, le reste sur place.", "Prends en priorité ce que tu auras du mal à trouver ou qui coûte cher en France, comme l'attiéké, notre plat national. Laisse à la maison ce qui se trouve facilement sur place : ça prend de la place pour rien. Renseigne-toi sur ce qui est autorisé dans l'avion."], ["Pèse ta valise", "Évite les mauvaises surprises au comptoir.", "Une balance de valise évite les mauvaises surprises au comptoir. Si tu dépasses, retire d'abord ce que tu peux racheter sur place."]]}, {"c": "Argent et quotidien", "img": "why-08", "d": "Réserve d'argent, courses pas chères, abonnement téléphonique : les bons réflexes dès les premières semaines.", "it": [["Prévois une réserve d'argent", "Les premières semaines coûtent cher.", "Les premières semaines coûtent cher : premier loyer, dépôt de garantie, assurance, achats d'installation. Les aides comme l'APL n'arrivent pas tout de suite. Le montant demandé pour le visa est un minimum administratif, pas le coût réel de la vie : fais ton calcul sur la page <a href=\"#procedure\">Procédure et coût</a>."], ["Où acheter pas cher", "Lidl, Leclerc, Aldi, Action, Amazon.", "Pour les courses, Lidl, Leclerc et Aldi sont réputés abordables. Pour le petit matériel et les fournitures, le magasin Action est bon marché. Pour le matériel de cours, tu peux commander sur Amazon : les livraisons sont rapides."], ["Abonnement téléphonique (carte SIM)", "Choisis selon ton budget et tes besoins.", "Il existe souvent des offres promotionnelles très intéressantes : par exemple, 300 Go d'internet avec appels et SMS illimités autour de 15 € par mois. Ça change souvent, compare avant de choisir, et ne paie pas plus que ce dont tu as besoin."], ["Appeler ton pays sans surcoût", "Passe par Reptel ou Libon.", "Une fois en France, n'appelle pas directement un numéro de Côte d'Ivoire avec ton numéro français : tu risques d'être surtaxé. Utilise une application d'appel comme Reptel ou Libon, et vérifie les tarifs avant."]]}, {"c": "Études et adaptation", "img": "why-02", "d": "Enseignement différent, alternance à décrocher, climat et démarches : ce qui surprend le plus au début.", "it": [["L'enseignement est différent", "Beaucoup d'autonomie.", "On attend beaucoup d'autonomie : travail personnel, projets en groupe, exposés, contrôle continu. La relation avec les enseignants est aussi différente. Demande à un ancien de ton école comment ça se passe concrètement."], ["L'alternance n'est pas automatique", "Commence tôt et prévois un plan B.", "Trouver une entreprise demande des candidatures, des entretiens et souvent plusieurs semaines. Commence tôt, prévois un plan B et utilise les pages <a href=\"#offres/candidater\">offres</a> et <a href=\"#offres/entreprises\">candidature spontanée</a>."], ["Climat, autonomie, culture", "Prends le temps de t'adapter.", "Hiver froid et journées courtes, courses, cuisine et démarches à gérer seul, repères culturels nouveaux. Prends le temps de t'adapter, entoure-toi d'anciens et d'associations d'étudiants."], ["Les démarches prennent du temps", "Garde tes documents en original et en copie.", "Rendez-vous, délais, pièces à fournir : certaines démarches administratives s'étalent sur plusieurs semaines. Garde tes documents en original et en copie, et regarde la liste de <a href=\"#semaines\">Mes premières semaines</a>."]]}];
+  row.innerHTML=X.map(function(x,i){
+    return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false"><img src="'+x.img+'.webp" alt="" loading="lazy">'
+      +'<span class="fx-num">0'+(i+1)+'</span><span class="fx-ico">'+IC[i]+'</span><span class="fx-lab">'+esc(x.c)+'</span>'
+      +'<div class="fx-body"><h4>'+esc(x.c)+'</h4><p>'+esc(x.d)+'</p></div></div>';
+  }).join('');
+  function renderList(c){
+    list.innerHTML=X[c].it.map(function(it,n){
+      return '<div class="mj-it"><button type="button" class="mj-h" aria-expanded="false"><i>0'+(n+1)+'</i><span>'+esc(it[0])+'</span><u></u></button><div class="mj-b"><div class="mj-bi"><p class="fx-sh">'+esc(it[1])+'</p><p>'+it[2]+'</p></div></div></div>'; }).join('');
+  }
+  list.addEventListener('click',function(e){
+    var h=e.target.closest('.mj-h'); if(!h) return; var it=h.parentNode, on=!it.classList.contains('on');
+    [].forEach.call(list.children,function(x){ x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded','false'); });
+    if(on){ it.classList.add('on'); h.setAttribute('aria-expanded','true'); }
+  });
+  var mqL=window.matchMedia('(max-width:860px)');
+  function placeList(c){
+    var k=row.querySelectorAll('.fx-card')[c]; if(!k) return;
+    if(mqL.matches){ if(k.nextSibling!==list) row.insertBefore(list,k.nextSibling); }
+    else if(row.nextSibling!==list){ row.parentNode.insertBefore(list,row.nextSibling); }
+  }
+  if(mqL.addEventListener) mqL.addEventListener('change',function(){ var i=0; [].forEach.call(row.querySelectorAll('.fx-card'),function(k,n){ if(k.classList.contains('on')) i=n; }); placeList(i); });
+  function setCat(c){ renderList(c); [].forEach.call(row.querySelectorAll('.fx-card'),function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); placeList(c); }
+  row.addEventListener('click',function(e){ var k=e.target.closest('.fx-card'); if(k) setCat(+k.getAttribute('data-c')); });
+  row.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fx-card')){ e.preventDefault(); setCat(+e.target.getAttribute('data-c')); } });
+  setCat(0);
+})();
+</script>
 
 <div class="ed-ov" id="edOv" hidden><div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="edT"><h3 id="edT">Modifier ma fiche</h3><div id="edB"></div></div></div>
 <script>
