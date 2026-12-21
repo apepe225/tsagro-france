@@ -2892,6 +2892,27 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   .ec-r td.ec-c4 .ec-fl{display:inline;margin-right:10px}.ec-r td.ec-c4 .ec-fl:last-child{margin-right:0}
 }
 .pa-mail{margin:14px 0 6px}.pa-mail summary{cursor:pointer;font-weight:600;color:#1d5058}.pa-mr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pa-mr input{flex:1 1 200px;min-width:0;padding:10px 12px;border:1px solid #cfd8d6;border-radius:10px;font:inherit}
+
+/* navigation : trois parties + annuaire + témoignages */
+@media (min-width:901px){.menu{overflow:visible}}
+.mn-g{position:relative;display:flex}
+.mn-b{cursor:pointer}
+.mn-b::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);opacity:.8;transition:transform .2s}
+.mn-g.open .mn-b::after{transform:rotate(-135deg);margin-bottom:-1px}
+.mn-dd{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);min-width:240px;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 18px 44px rgba(10,20,48,.28),0 0 0 1px rgba(10,20,48,.06);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s;z-index:40}
+.mn-dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.mn-g:hover:not(.shut) .mn-dd,.mn-g.open .mn-dd{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.menu .mn-dd a{display:block;font-family:var(--font);font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink);padding:10px 14px;border-radius:12px;opacity:1;white-space:nowrap}
+.menu .mn-dd a:hover{background:#e9eefc}
+.menu .mn-dd a[aria-current="page"]{background:var(--ink);color:#fff}
+@media (max-width:900px){
+  .bn-in{grid-template-columns:1fr 1fr 1.05fr 1.05fr 1.45fr .8fr;gap:0;padding:5px}
+  .bnav a,.bnav button{font-size:9.5px;padding:8px 1px 6px;letter-spacing:-.01em}
+  .bnav svg{width:21px;height:21px}
+  .bs-t{margin:6px 16px 4px;font-size:12px;font-weight:700;color:#6c7488}
+}
+@media (min-width:901px){.menu a{font-size:clamp(11.5px,.95vw,13.5px);padding:9px clamp(8px,1vw,15px)}}
+@media (min-width:901px) and (max-width:1180px){.menu a{font-size:12px;padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -2902,15 +2923,10 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <nav class="menu" aria-label="Navigation principale">
       <span class="menu-bubble" id="menuBubble" aria-hidden="true"></span>
       <a href="#accueil">Accueil</a>
-      <a href="#pourquoi">Pourquoi la France</a>
-      <a href="#projet">Projet</a>
-      <a href="#debouches">Débouchés</a>
-      <a href="#ecoles">Écoles</a>
-      <a href="#offres">Offres</a>
-      <a href="#financement">Financement</a>
-      <a href="#temoignages">Témoignages</a>
+      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Étudier en France</a><span class="mn-dd"><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a><a href="#questions">Réponses aux questions</a></span></span>
+      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Déjà en France</a><span class="mn-dd"><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></span></span>
       <a href="#annuaire">Annuaire</a>
-      <a href="#questions">Réponses</a>
+      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Témoignages</a><span class="mn-dd"><a href="#temoignages">Lire les témoignages</a><a href="#mon-temoignage">Partager mon témoignage</a></span></span>
     </nav>
     <div class="pf-dd" id="pfDd"><button type="button" class="pf-top" id="pfDdB" aria-haspopup="menu" aria-expanded="false" aria-label="Mon espace"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><div class="pf-menu" role="menu" aria-label="Mon espace"><a class="pm-me" role="menuitem" href="#mon-parcours"><span class="pm-av" id="pmAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="pm-tx"><b id="pmNm">Mon espace</b><small>Voir mon parcours</small></span><i aria-hidden="true">›</i></a><a class="pm-al" role="menuitem" href="#mon-parcours" id="pmAl" hidden><span class="pm-dot"></span><span id="pmAlT"></span></a><hr><a role="menuitem" href="#mon-temoignage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg> Mon témoignage</a><a role="menuitem" href="#accueil" id="pmFav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Mes favoris</a><a role="menuitem" href="#profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h2m14 0h2M12 3v2m0 14v2"/></svg> Mon compte</a><hr><a role="menuitem" href="#profil" id="pmIn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg> Connexion</a><button type="button" role="menuitem" id="pmOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg> Déconnexion</button></div></div>
     <a class="btn lime" href="#procedure">Mon budget <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></i></a>
@@ -3693,39 +3709,40 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 </footer>
 <nav class="bnav" id="bnav" aria-label="Accès rapide"><div class="bn-in">
   <a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</a>
-  <a href="#accueil" data-r="accueil" data-vol><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7z"/></svg>Parcours</a>
-  <a href="#ecoles" data-r="ecoles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Écoles</a>
-  <a href="#procedure" data-r="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>Budget</a>
-  <button type="button" id="bnMore" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
+  <button type="button" data-sh="bsEt" data-g="pourquoi,projet,debouches,ecoles,procedure,financement,questions" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Étudier</button>
+  <button type="button" data-sh="bsFr" data-g="offres" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>En France</button>
+  <a href="#annuaire" data-r="annuaire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Annuaire</a>
+  <button type="button" data-sh="bsTm" data-g="temoignages,mon-temoignage" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg>Témoignages</button>
+  <button type="button" id="bnMore" data-sh="bsheet" data-g="profil,mon-parcours" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
 <dialog id="ctDlg"><form method="dialog" id="ctF"><h3 id="ctH">Écrire</h3><p>Ton message est envoyé par e-mail. Pour qu’elle puisse te répondre, ton adresse lui sera communiquée ; la sienne reste cachée tant qu’elle ne répond pas.</p><textarea id="ctM" maxlength="1200" placeholder="Présente-toi en deux phrases et pose ta question."></textarea><div class="pf-msg" id="ctMs" role="status"></div><div class="ct-b"><button type="button" class="pc-btn lt" id="ctX">Annuler</button><button type="submit" class="pc-btn" id="ctS">Envoyer</button></div></form></dialog>
-<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#offres" data-r="offres">Offres</a><a href="#pourquoi" data-r="pourquoi">Pourquoi la France</a><a href="#projet" data-r="projet">Ton projet</a><a href="#debouches" data-r="debouches">Débouchés et salaires</a><a href="#financement" data-r="financement">Financement</a><a href="#temoignages" data-r="temoignages">Témoignages</a><a href="#annuaire" data-r="annuaire">Annuaire</a><a href="#questions" data-r="questions">Réponses</a><a href="#profil" data-r="profil">Mon profil</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
+<div class="bsheet" id="bsEt" hidden><div class="bs-in"><p class="bs-t">Je veux étudier en France</p><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a><a href="#questions">Réponses aux questions</a></div></div>
+<div class="bsheet" id="bsFr" hidden><div class="bs-in"><p class="bs-t">Je suis déjà en France</p><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></div></div>
+<div class="bsheet" id="bsTm" hidden><div class="bs-in"><p class="bs-t">Témoignages</p><a href="#temoignages">Lire les témoignages</a><a href="#mon-temoignage">Partager mon témoignage</a></div></div>
+<div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#profil">Mon profil</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
 (function(){
-  var nav=document.getElementById('bnav'),sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore'); if(!nav) return;
-  var volA=nav.querySelector('[data-vol]'),homeA=nav.querySelector('a[data-r="accueil"]:not([data-vol])'),forced=false,MAIN=['accueil','ecoles','procedure'];
-  function route(){ return (location.hash||'#accueil').replace('#','')||'accueil'; }
-  function inVol(){ if(route()!=='accueil') return false; var v=document.getElementById('vol'); if(!v) return false; var r=v.getBoundingClientRect(),h=window.innerHeight; return r.top<h*.55&&r.bottom>h*.35; }
-  function closeS(){ sheet.hidden=true; more.setAttribute('aria-expanded','false'); }
+  var nav=document.getElementById('bnav'); if(!nav) return;
+  var sheet=document.getElementById('bsheet'),more=document.getElementById('bnMore');
+  var btns=[].slice.call(nav.querySelectorAll('button[data-sh]'));
+  var sheets=btns.map(function(b){ return document.getElementById(b.getAttribute('data-sh')); });
+  function route(){ var h=(location.hash||'#accueil').replace('#','').split('/')[0]; return h||'accueil'; }
+  function closeS(){ sheets.forEach(function(s){ s.hidden=true; }); btns.forEach(function(b){ b.setAttribute('aria-expanded','false'); }); }
+  function openS(b){ var s=document.getElementById(b.getAttribute('data-sh')),was=!s.hidden; closeS(); if(!was){ s.hidden=false; b.setAttribute('aria-expanded','true'); } }
   function mark(){
-    var r=route(),vol=inVol()||(forced&&r==='accueil');
-    [].forEach.call(nav.querySelectorAll('a'),function(a){
-      var on; if(a.hasAttribute('data-vol')) on=vol; else if(a.getAttribute('data-r')==='accueil') on=(r==='accueil'&&!vol); else on=a.getAttribute('data-r')===r;
-      a.classList.toggle('on',on);
-    });
-    more.classList.toggle('on',MAIN.indexOf(r)<0);
-    [].forEach.call(sheet.querySelectorAll('a'),function(a){ a.classList.toggle('on',a.getAttribute('data-r')===r); });
+    var r=route();
+    [].forEach.call(nav.querySelectorAll('a'),function(a){ a.classList.toggle('on',a.getAttribute('data-r')===r); });
+    btns.forEach(function(b){ b.classList.toggle('on',(b.getAttribute('data-g')||'').split(',').indexOf(r)>=0); });
+    sheets.forEach(function(s){ [].forEach.call(s.querySelectorAll('a'),function(a){ a.classList.toggle('on',(a.getAttribute('href')||'').slice(1).split('/')[0]===r); }); });
   }
-  var last=null; function tick(){ var k=inVol(); if(k!==last){ last=k; if(!k) forced=false; mark(); } }
-  window.addEventListener('scroll',tick,{passive:true});
-  window.addEventListener('hashchange',function(){ forced=false; last=null; closeS(); mark(); });
-  function goVol(){ var v=document.getElementById('vol'); if(v) v.scrollIntoView({behavior:'smooth',block:'start'}); }
-  volA.addEventListener('click',function(e){ e.preventDefault(); closeS(); forced=true; mark();
-    if(route()==='accueil'){ goVol(); } else { location.hash='#accueil'; forced=true; setTimeout(function(){ var v=document.getElementById('vol'); if(v) window.scrollTo({top:v.getBoundingClientRect().top+window.pageYOffset,behavior:'instant'}); mark(); },0); } });
-  homeA.addEventListener('click',function(e){ e.preventDefault(); closeS(); forced=false;
-    if(route()==='accueil'){ window.scrollTo({top:0,behavior:'smooth'}); setTimeout(mark,50); } else { location.hash='#accueil'; setTimeout(function(){ window.scrollTo(0,0); mark(); },60); } });
-  more.addEventListener('click',function(){ var o=sheet.hidden; sheet.hidden=!o; more.setAttribute('aria-expanded',String(o)); });
-  document.addEventListener('click',function(e){ if(!sheet.hidden&&!e.target.closest('#bsheet')&&!e.target.closest('#bnMore')) closeS(); });
+  window.addEventListener('hashchange',function(){ closeS(); mark(); });
+  btns.forEach(function(b){ b.addEventListener('click',function(){ openS(b); }); });
+  [].forEach.call(document.querySelectorAll('.bsheet a'),function(a){ a.addEventListener('click',closeS); });
+  var homeA=nav.querySelector('a[data-r="accueil"]');
+  homeA.addEventListener('click',function(e){ e.preventDefault(); closeS();
+    if(route()==='accueil'){ window.scrollTo({top:0,behavior:'smooth'}); } else { location.hash='#accueil'; setTimeout(function(){ window.scrollTo(0,0); mark(); },60); } });
+  nav.querySelector('a[data-r="annuaire"]').addEventListener('click',closeS);
+  document.addEventListener('click',function(e){ if(!e.target.closest('.bsheet')&&!e.target.closest('#bnav')) closeS(); });
   /* installer l'appli */
   (function(){ var bi=document.getElementById('bsInstall'), hp=document.getElementById('bsHelp'); if(!bi) return; var dp=null;
     var std=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
@@ -5537,13 +5554,14 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
   function moveBubble(first){
-    var a = document.querySelector('.menu a[aria-current="page"]');
+    var a = document.querySelector('.menu > a[aria-current="page"], .menu > .mn-g > .mn-b[aria-current="page"]');
     if(!bub) return;
     if(!a){ bub.style.width = '0px'; bub.style.opacity = '0'; return; }
     bub.style.opacity = '1';
     if(first) bub.classList.add('nt');
+    var mnu = bub.parentNode, left = a.getBoundingClientRect().left - mnu.getBoundingClientRect().left - mnu.clientLeft + mnu.scrollLeft;
     bub.style.width = a.offsetWidth + 'px';
-    bub.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    bub.style.transform = 'translateX(' + left + 'px)';
     if(first){ void bub.offsetWidth; bub.classList.remove('nt'); }
   }
   function showPage(){
@@ -5556,7 +5574,12 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     document.body.setAttribute('data-page', h);
     views.forEach(function(v){ v.hidden = v.getAttribute('data-route') !== h; });
     links.forEach(function(a){
-      if(a.getAttribute('href') === '#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      var base = (a.getAttribute('href')||'').slice(1).split('/')[0];
+      if(base && base === h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    [].forEach.call(document.querySelectorAll('.menu .mn-g'), function(g){
+      var b = g.querySelector('.mn-b');
+      if(g.querySelector('.mn-dd a[aria-current="page"]')) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
     moveBubble(false);
     document.title = h === 'accueil' ? TITLES.accueil : TITLES[h] + ' · TSAGRO France';
@@ -5584,6 +5607,19 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     box.addEventListener('click', function(e){
       var b = e.target.closest('.oc-card'); if(b) ocSet(b.getAttribute('data-open'));
     });
+  })();
+  /* menus déroulants du haut (ordinateur) */
+  (function(){
+    var gs = document.querySelectorAll('.menu .mn-g');
+    function closeAllG(except){ [].forEach.call(gs, function(g){ if(g!==except){ g.classList.remove('open'); g.querySelector('.mn-b').setAttribute('aria-expanded','false'); } }); }
+    [].forEach.call(gs, function(g){
+      var b = g.querySelector('.mn-b');
+      b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); var o = !g.classList.contains('open'); closeAllG(g); g.classList.toggle('open', o); b.setAttribute('aria-expanded', o); });
+      g.addEventListener('click', function(e){ var l = e.target.closest('.mn-dd a'); if(!l) return; g.classList.remove('open'); b.setAttribute('aria-expanded','false'); g.classList.add('shut'); });
+      g.addEventListener('mouseleave', function(){ g.classList.remove('shut'); });
+    });
+    document.addEventListener('click', function(e){ if(!e.target.closest('.mn-g')) closeAllG(null); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAllG(null); });
   })();
   window.addEventListener('hashchange', showPage);
   showPage(); moveBubble(true);
