@@ -3040,6 +3040,19 @@ footer .row .ft-l a:hover{color:#e4fa8f}
 .fx-in{max-width:60ch}
 section[data-route="arrivee"] .fx-top h3{max-width:none}
 section[data-route="arrivee"] .ar-in{margin:0 0 26px}
+
+/* ---- charte : boutons et états actifs en vert sombre ---- */
+html .btn.dark,html .cur button[aria-pressed="true"],html .pjd-toggle button[aria-selected=true],html .fchips button.on,html .seg input:checked + label,html .ec-chip.on,html .ec-go,html #ofList .ec-go,html .tools select.sel-on,html .db-tab[aria-selected="true"],html .db-tab[aria-pressed="true"],html .dd-l li[aria-selected="true"],html .db-pill,html .of-all,html .of-chip,html .of-mb,html .en-b,html .fx-btn,html .ed-ok,html .mp-s button,html .cv-bt button.ok,html .mn-dd a[aria-current="page"],html .bs-in a.on,html .bs-in a[aria-current="page"],html .bs-in a:active,html .fnd-chips button:hover,html .of-top button:hover,html .of-prop:hover,html .en-links a:hover,html .en-links button:hover,html .reu:hover,html .reu.on,html .mj-all:hover,html .pg-nav button:hover,html .arrows button:hover,html .pjs-nav:hover,html .sk-arrow:hover{background:#1d5058!important;color:#e4fa8f!important;border-color:#1d5058!important}
+html .btn.lime i,html .btn.light i,html .pg-lime .pg-go i,html .db-pill i,html .ec-go i{background:#1d5058;color:#e4fa8f}
+html .fx-card.on{background:#1d5058}
+html .mn-dd a small,html .bs-in a small{display:block;font-weight:400;font-size:12.5px;line-height:1.35;margin-top:2px;opacity:.8}
+html .oc-why{margin:0 0 18px;max-width:70ch}
+html .oc-why b{color:#1d5058}
+#stBox .st-r{display:block;padding:2px 0 10px}
+#stBox .st-r i{display:block;height:10px}
+#stBox .mj-bi p{margin:8px 0 0}
+html a.pc-btn,html .pjx-side,html .pjs-dots i.on,html .pg-dots i.on,html footer{background-color:#1d5058}
+html a.pc-btn{color:#e4fa8f}
 </style>
 </head>
 <body>
@@ -3051,7 +3064,7 @@ section[data-route="arrivee"] .ar-in{margin:0 0 26px}
       <span class="menu-bubble" id="menuBubble" aria-hidden="true"></span>
       <a href="#accueil">Accueil</a>
       <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Étudier en France</a><span class="mn-dd"><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a><a href="#arrivee">Bien préparer son arrivée</a></span></span>
-      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Déjà en France</a><span class="mn-dd"><a href="#semaines">Mes premières semaines</a><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></span></span>
+      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Déjà en France</a><span class="mn-dd"><a href="#semaines">Mes premières semaines</a><a href="#offres/candidater">Candidater à une offre<small>Répondre à une annonce publiée</small></a><a href="#offres/entreprises">Candidature spontanée<small>Écrire à une entreprise sans annonce</small></a></span></span>
       <a href="#annuaire">Annuaire</a>
       <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Témoignages</a><span class="mn-dd"><a href="#temoignages">Lire les témoignages</a><a href="#mon-temoignage">Partager mon témoignage</a></span></span>
       <a href="#questions">Réponses</a>
@@ -3426,14 +3439,15 @@ section[data-route="arrivee"] .ar-in{margin:0 0 26px}
     <div class="oc" id="ocBox" role="group" aria-label="Choisis ce que tu veux faire">
       <button type="button" class="oc-card" data-open="A" aria-expanded="false" aria-controls="ofDlgA">
         <img src="of-candidater.webp" alt="Mains d'une personne qui tape sur un ordinateur portable, avec des collègues autour d'une table" loading="lazy" width="1400" height="933">
-        <span class="oc-tx"><small>Offres en France, mises à jour chaque jour</small><b>Candidater à une offre</b><i aria-hidden="true">Voir les offres</i></span>
+        <span class="oc-tx"><small>Une entreprise recrute : tu réponds à son annonce</small><b>Candidater à une offre</b><i aria-hidden="true">Voir les offres</i></span>
       </button>
       <button type="button" class="oc-card" data-open="B" aria-expanded="false" aria-controls="ofDlgB">
         <img src="of-spontanee.webp" alt="Un jeune homme en gilet et cravate tend un dossier de candidature à travers un bureau" loading="lazy" width="667" height="1000" style="object-position:50% 33%">
-        <span class="oc-tx"><small>369 entreprises</small><b>Candidature spontanée</b><i aria-hidden="true">Voir les entreprises</i></span>
+        <span class="oc-tx"><small>Pas d’annonce : tu écris toi-même à l’entreprise · 369 entreprises</small><b>Candidature spontanée</b><i aria-hidden="true">Voir les entreprises</i></span>
       </button>
     </div>
     <div class="oc-pane" id="ofDlgA" role="region" aria-label="Candidater à une offre" hidden>
+    <p class="fn-mini oc-why"><b>Candidater à une offre.</b> Une entreprise a publié une annonce, mise à jour chaque jour. Tu choisis celle qui te correspond et tu y réponds avec ton CV et une lettre de motivation.</p>
     <div class="db-stats ec-stats" id="ofStats" aria-label="Les offres en chiffres"></div>
     <p class="fn-mini" id="ofMapNote" hidden>La carte répartit les offres par région. <b>Touche une région</b> pour voir les offres récentes et filtrer la liste en dessous.</p>
     <div class="mapbox" id="ofMapBox" hidden>
@@ -3496,6 +3510,7 @@ section[data-route="arrivee"] .ar-in{margin:0 0 26px}
     <p class="zsp-note"><b>Comment lire cette liste.</b> Chaque offre renvoie vers l'annonce d'origine : c'est là que tu postules. Vérifie toujours que l'offre est encore ouverte et que le contrat te convient.</p>
     </div>
     <div class="oc-pane" id="ofDlgB" role="region" aria-label="Candidature spontanée" hidden>
+    <p class="fn-mini oc-why"><b>Candidature spontanée.</b> Aucune annonce n’est publiée : tu choisis une entreprise qui t’intéresse et tu lui écris toi-même pour proposer ta candidature.</p>
     <div class="db-stats ec-stats" id="enStats" aria-label="Les entreprises en chiffres"></div>
     <div class="mapbox" id="enMapBox">
       <div class="mapsvg">
@@ -3881,7 +3896,12 @@ section[data-route="arrivee"] .ar-in{margin:0 0 26px}
       <div class="fx-row" id="arRow"></div>
       <div class="mj-list fx-list" id="arList"></div>
     </div>
-    <section class="plan white st-b" id="stBox"><h3>Ce que les anciens citent le plus</h3><div id="stDif"><p class="st-w">Chargement…</p></div><h3 style="margin-top:22px">Comment ils ont financé leurs études</h3><div id="stFin"></div><p class="vb-n">Statistiques anonymes, calculées à partir des profils des anciens en France qui ont rempli ces cases. Rien n'est affiché avant 5 réponses.</p></section>
+    <div class="fx" id="stBox" style="margin-top:44px">
+      <div class="fx-top"><div><span class="fn-eb">Les chiffres des anciens</span><h3>Ce que les anciens citent le plus<br><em>et comment ils ont financé leurs études</em></h3></div></div>
+      <p class="ar-in">Statistiques anonymes, calculées à partir des profils des anciens en France qui ont rempli ces cases. Rien n'est affiché avant 5 réponses.</p>
+      <div class="fx-row" id="stRow"></div>
+      <div class="mj-list fx-list" id="stList"></div>
+    </div>
     <p class="ar-cta">Tu as vécu ça ? <a href="#mon-temoignage">Partage ton expérience</a> pour aider les suivants.</p>
   </div>
 </section>
@@ -3959,7 +3979,7 @@ section[data-route="arrivee"] .ar-in{margin:0 0 26px}
 </div></nav>
 <dialog id="ctDlg"><form method="dialog" id="ctF"><h3 id="ctH">Écrire</h3><p>Ton message est envoyé par e-mail. Pour qu’elle puisse te répondre, ton adresse lui sera communiquée ; la sienne reste cachée tant qu’elle ne répond pas.</p><textarea id="ctM" maxlength="1200" placeholder="Présente-toi en deux phrases et pose ta question."></textarea><div class="pf-msg" id="ctMs" role="status"></div><div class="ct-b"><button type="button" class="pc-btn lt" id="ctX">Annuler</button><button type="submit" class="pc-btn" id="ctS">Envoyer</button></div></form></dialog>
 <div class="bsheet" id="bsEt" hidden><div class="bs-in"><p class="bs-t">Je veux étudier en France</p><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a><a href="#arrivee">Bien préparer son arrivée</a></div></div>
-<div class="bsheet" id="bsFr" hidden><div class="bs-in"><p class="bs-t">Je suis déjà en France</p><a href="#semaines">Mes premières semaines</a><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></div></div>
+<div class="bsheet" id="bsFr" hidden><div class="bs-in"><p class="bs-t">Je suis déjà en France</p><a href="#semaines">Mes premières semaines</a><a href="#offres/candidater">Candidater à une offre<small>Répondre à une annonce publiée</small></a><a href="#offres/entreprises">Candidature spontanée<small>Écrire à une entreprise sans annonce</small></a></div></div>
 <div class="bsheet" id="bsTm" hidden><div class="bs-in"><p class="bs-t">Témoignages</p><a href="#temoignages">Lire les témoignages</a><a href="#mon-temoignage">Partager mon témoignage</a></div></div>
 <div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#questions">Réponses aux questions</a><a href="#profil">Mon profil</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
 <script>
@@ -3980,16 +4000,54 @@ section[data-route="arrivee"] .ar-in{margin:0 0 26px}
 </script>
 <script>
 (function(){
-  var box=document.getElementById('stBox'); if(!box) return;
+  var row=document.getElementById('stRow'), list=document.getElementById('stList'); if(!row||!list) return;
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+  var ST='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var IC=['<svg viewBox="0 0 24 24" '+ST+'><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>','<svg viewBox="0 0 24 24" '+ST+'><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2 0 3 5 1.5 5 4.2 0 1.2-1.1 2-2.600 2-1.200 0-2.200-.5-2.700-1.400M12 6v2M12 16v2"/></svg>'];
   var DL={log:'Trouver un logement',alt:'Trouver une alternance ou un stage',arg:'Budget et argent',adm:'Démarches administratives',ens:'Méthodes d’enseignement',cli:'Climat',iso:'Éloignement de la famille',lan:'Langue et expression',ass:'Assurance et Sécurité sociale'},
-      FL={fam:'Soutien de la famille',bou:'Bourse de l’État ivoirien',bec:'Bourse de l’école ou de la région',pre:'Prêt',tra:'Alternance ou job étudiant',epa:'Épargne personnelle'};
-  function draw(id,o,L,none){ var e=document.getElementById(id); if(!e) return;
-    if(!o||!o.p){ e.innerHTML='<p class="st-w">'+none+'</p>'; return; }
+      FL={fam:'Soutien de la famille',bou:'Bourse de l’État ivoirien',bec:'Bourse de l’école ou de la région',pre:'Prêt',tra:'Alternance ou job étudiant',epa:'Épargne personnelle'},
+      DT={log:'Commence tôt : lis le conseil « Cherche ton logement tôt » plus haut et la page <a href="#procedure">Procédure et coût</a>.',alt:'Pour t’y préparer : <a href="#offres/candidater">candidater à une offre</a> et <a href="#offres/entreprises">candidature spontanée</a>.',arg:'Fais ton calcul sur <a href="#procedure">Procédure et coût</a> et regarde <a href="#financement">les aides et financements</a>.',adm:'La liste de <a href="#semaines">Mes premières semaines</a> t’aide à ne rien oublier.',ens:'Demande à un ancien de ton école comment ça se passe : <a href="#annuaire">l’annuaire des anciens</a>.',cli:'Un manteau et des vêtements chauds s’achètent en France, une fois sur place.',iso:'Entoure-toi d’anciens et d’associations d’étudiants : <a href="#annuaire">l’annuaire des anciens</a>.',lan:'Prends le temps de t’adapter : les anciens de ton école peuvent t’en parler.',ass:'Vérifie ta couverture santé dès ton arrivée, avec <a href="#semaines">Mes premières semaines</a>.'},
+      FT='Pour en savoir plus sur chaque aide, va sur la page <a href="#financement">Financement</a>.';
+  var no='Dès que 5 anciens auront rempli leur profil (« Mon arrivée en France »), le résumé apparaîtra ici. <a href="#mon-parcours">Compléter mon profil</a>';
+  var X=[{c:'Ce que les anciens citent le plus',img:'p6238107',d:'Les difficultés les plus citées par les anciens, classées de la plus fréquente à la moins fréquente.',it:null},
+         {c:'Comment ils ont financé leurs études',img:'why-10',d:'Les sources de financement citées par les anciens : famille, bourses, prêt, alternance, épargne.',it:null}];
+  function items(o,L,T){
+    if(!o||!o.p) return [['Pas encore assez de réponses','Le résumé s’affichera à partir de 5 réponses.',no]];
     var k=Object.keys(o.p).filter(function(x){ return L[x]; }).sort(function(a,b){ return o.p[b]-o.p[a]; });
-    e.innerHTML=k.map(function(x){ return '<div class="st-r"><span>'+L[x]+'</span><b>'+o.p[x]+' %</b><i style="--w:'+o.p[x]+'%"></i></div>'; }).join('')+'<p class="st-n">Sur '+o.n+' réponses</p>'; }
-  var no='Pas encore assez de réponses. Dès que 5 anciens auront rempli leur profil (« Mon arrivée en France »), le résumé apparaîtra ici. <a href="#mon-parcours">Compléter mon profil</a>';
-  fetch('/api/stats').then(function(r){ return r.json(); }).then(function(d){ if(!d||!d.ok) throw 0; draw('stDif',d.dif,DL,no); draw('stFin',d.fin,FL,no); })
-    .catch(function(){ var e=document.getElementById('stDif'); if(e) e.innerHTML='<p class="st-w">Le résumé n’est pas disponible pour l’instant.</p>'; });
+    if(!k.length) return [['Pas encore de réponses','Le résumé s’affichera bientôt.',no]];
+    return k.map(function(x){ var t=(typeof T==='string')?T:(T[x]||'');
+      return [L[x],o.p[x]+' % des anciens ('+o.n+' réponses)','<div class="st-r"><i style="--w:'+o.p[x]+'%"></i></div>'+(t?'<p>'+t+'</p>':'')]; });
+  }
+  function draw(){
+    row.innerHTML=X.map(function(x,i){
+      return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false"><img src="'+x.img+'.webp" alt="" loading="lazy">'
+        +'<span class="fx-num">0'+(i+1)+'</span><span class="fx-ico">'+IC[i]+'</span><span class="fx-lab">'+esc(x.c)+'</span>'
+        +'<div class="fx-body"><h4>'+esc(x.c)+'</h4><p>'+esc(x.d)+'</p></div></div>';
+    }).join('');
+    setCat(0);
+  }
+  function renderList(c){
+    list.innerHTML=X[c].it.map(function(it,n){
+      return '<div class="mj-it"><button type="button" class="mj-h" aria-expanded="false"><i>0'+(n+1)+'</i><span>'+esc(it[0])+'</span><u></u></button><div class="mj-b"><div class="mj-bi"><p class="fx-sh">'+esc(it[1])+'</p>'+it[2]+'</div></div></div>'; }).join('');
+  }
+  list.addEventListener('click',function(e){
+    var h=e.target.closest('.mj-h'); if(!h) return; var it=h.parentNode, on=!it.classList.contains('on');
+    [].forEach.call(list.children,function(x){ x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded','false'); });
+    if(on){ it.classList.add('on'); h.setAttribute('aria-expanded','true'); }
+  });
+  var mqL=window.matchMedia('(max-width:860px)');
+  function placeList(c){
+    var k=row.querySelectorAll('.fx-card')[c]; if(!k) return;
+    if(mqL.matches){ if(k.nextSibling!==list) row.insertBefore(list,k.nextSibling); }
+    else if(row.nextSibling!==list){ row.parentNode.insertBefore(list,row.nextSibling); }
+  }
+  if(mqL.addEventListener) mqL.addEventListener('change',function(){ var i=0; [].forEach.call(row.querySelectorAll('.fx-card'),function(k,n){ if(k.classList.contains('on')) i=n; }); placeList(i); });
+  function setCat(c){ renderList(c); [].forEach.call(row.querySelectorAll('.fx-card'),function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); placeList(c); }
+  row.addEventListener('click',function(e){ var k=e.target.closest('.fx-card'); if(k) setCat(+k.getAttribute('data-c')); });
+  row.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fx-card')){ e.preventDefault(); setCat(+e.target.getAttribute('data-c')); } });
+  X[0].it=[['Chargement…','Un instant.','']]; X[1].it=X[0].it; draw();
+  fetch('/api/stats').then(function(r){ return r.json(); }).then(function(d){ if(!d||!d.ok) throw 0; X[0].it=items(d.dif,DL,DT); X[1].it=items(d.fin,FL,FT); draw(); })
+    .catch(function(){ X[0].it=[['Résumé indisponible','Réessaie plus tard.','Le résumé n’est pas disponible pour l’instant.']]; X[1].it=X[0].it; draw(); });
 })();
 </script>
 <script>
@@ -5926,8 +5984,10 @@ section[data-route="arrivee"] .ar-in{margin:0 0 26px}
     document.body.setAttribute('data-page', h);
     views.forEach(function(v){ v.hidden = v.getAttribute('data-route') !== h; });
     links.forEach(function(a){
-      var base = (a.getAttribute('href')||'').slice(1).split('/')[0];
-      if(base && base === h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      var hr = (a.getAttribute('href')||'').slice(1), base = hr.split('/')[0];
+      var ok = base && base === h;
+      if(ok && hr.indexOf('/') > -1) ok = (want === 'A' && hr === 'offres/candidater') || (want === 'B' && hr === 'offres/entreprises');
+      if(ok) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
     [].forEach.call(document.querySelectorAll('.menu .mn-g'), function(g){
       var b = g.querySelector('.mn-b');
@@ -6552,7 +6612,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   function esc(x){ return String(x).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
   var ST='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
   var IC=['<svg viewBox="0 0 24 24" '+ST+'><rect x="5" y="7" width="14" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M9 11v6M15 11v6"/></svg>','<svg viewBox="0 0 24 24" '+ST+'><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2 0 3 5 1.5 5 4.2 0 1.2-1 2-2.5 2-1.2 0-2.2-.5-2.7-1.4M12 6.5V8M12 16v1.5"/></svg>','<svg viewBox="0 0 24 24" '+ST+'><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg>'];
-  var X=[{"c": "Avant de partir", "img": "why-09", "d": "Logement, valise et nourriture du pays : ce qu'il vaut mieux préparer avant de prendre l'avion.", "it": [["Cherche ton logement tôt", "Compte plusieurs mois d'avance.", "Compte plusieurs mois d'avance. Les places en résidence étudiante sont limitées, et trouver un logement privé depuis l'étranger prend du temps. Renseigne-toi sur les dates de demande du Crous et de ton école dès que tu as une idée de ton admission."], ["Les vêtements", "Jeans d'ici, vêtements chauds sur place.", "Les jeans et les vêtements courants sont souvent moins chers en Côte d'Ivoire : achète-les avant de partir. Les vêtements chauds (manteau, gros pulls, bonnet, gants) prennent beaucoup de place dans la valise : achète-les en France, une fois sur place."], ["La nourriture du pays", "L'attiéké dans la valise, le reste sur place.", "Prends en priorité ce que tu auras du mal à trouver ou qui coûte cher en France, comme l'attiéké, notre plat national. Laisse à la maison ce qui se trouve facilement sur place : ça prend de la place pour rien. Renseigne-toi sur ce qui est autorisé dans l'avion."], ["Pèse ta valise", "Évite les mauvaises surprises au comptoir.", "Une balance de valise évite les mauvaises surprises au comptoir. Si tu dépasses, retire d'abord ce que tu peux racheter sur place."]]}, {"c": "Argent et quotidien", "img": "why-08", "d": "Réserve d'argent, courses pas chères, abonnement téléphonique : les bons réflexes dès les premières semaines.", "it": [["Prévois une réserve d'argent", "Les premières semaines coûtent cher.", "Les premières semaines coûtent cher : premier loyer, dépôt de garantie, assurance, achats d'installation. Les aides comme l'APL n'arrivent pas tout de suite. Le montant demandé pour le visa est un minimum administratif, pas le coût réel de la vie : fais ton calcul sur la page <a href=\"#procedure\">Procédure et coût</a>."], ["Où acheter pas cher", "Lidl, Leclerc, Aldi, Action, Amazon.", "Pour les courses, Lidl, Leclerc et Aldi sont réputés abordables. Pour le petit matériel et les fournitures, le magasin Action est bon marché. Pour le matériel de cours, tu peux commander sur Amazon : les livraisons sont rapides."], ["Abonnement téléphonique (carte SIM)", "Choisis selon ton budget et tes besoins.", "Il existe souvent des offres promotionnelles très intéressantes : par exemple, 300 Go d'internet avec appels et SMS illimités autour de 15 € par mois. Ça change souvent, compare avant de choisir, et ne paie pas plus que ce dont tu as besoin."], ["Appeler ton pays sans surcoût", "Passe par Reptel ou Libon.", "Une fois en France, n'appelle pas directement un numéro de Côte d'Ivoire avec ton numéro français : tu risques d'être surtaxé. Utilise une application d'appel comme Reptel ou Libon, et vérifie les tarifs avant."]]}, {"c": "Études et adaptation", "img": "why-02", "d": "Enseignement différent, alternance à décrocher, climat et démarches : ce qui surprend le plus au début.", "it": [["L'enseignement est différent", "Beaucoup d'autonomie.", "On attend beaucoup d'autonomie : travail personnel, projets en groupe, exposés, contrôle continu. La relation avec les enseignants est aussi différente. Demande à un ancien de ton école comment ça se passe concrètement."], ["L'alternance n'est pas automatique", "Commence tôt et prévois un plan B.", "Trouver une entreprise demande des candidatures, des entretiens et souvent plusieurs semaines. Commence tôt, prévois un plan B et utilise les pages <a href=\"#offres/candidater\">offres</a> et <a href=\"#offres/entreprises\">candidature spontanée</a>."], ["Climat, autonomie, culture", "Prends le temps de t'adapter.", "Hiver froid et journées courtes, courses, cuisine et démarches à gérer seul, repères culturels nouveaux. Prends le temps de t'adapter, entoure-toi d'anciens et d'associations d'étudiants."], ["Les démarches prennent du temps", "Garde tes documents en original et en copie.", "Rendez-vous, délais, pièces à fournir : certaines démarches administratives s'étalent sur plusieurs semaines. Garde tes documents en original et en copie, et regarde la liste de <a href=\"#semaines\">Mes premières semaines</a>."]]}];
+  var X=[{"c": "Avant de partir", "img": "why-09", "d": "Logement, valise et nourriture du pays : ce qu'il vaut mieux préparer avant de prendre l'avion.", "it": [["Cherche ton logement tôt", "Compte plusieurs mois d'avance.", "Compte plusieurs mois d'avance. Les places en résidence étudiante sont limitées, et trouver un logement privé depuis l'étranger prend du temps. Renseigne-toi sur les dates de demande du Crous et de ton école dès que tu as une idée de ton admission."], ["Les vêtements", "Jeans d'ici, vêtements chauds sur place.", "Les jeans et les vêtements courants sont souvent moins chers en Côte d'Ivoire : achète-les avant de partir. Les vêtements chauds (manteau, gros pulls, bonnet, gants) prennent beaucoup de place dans la valise : achète-les en France, une fois sur place."], ["La nourriture du pays", "Gari, piment en poudre, épices : ce qui voyage bien.", "Prends en priorité ce que tu auras du mal à trouver ou qui coûte cher en France : l'attiéké, mais aussi le gari, le piment en poudre, les épices et condiments du pays, ou tout ce qui te rappelle la maison. Laisse à la maison ce qui se trouve facilement sur place : ça prend de la place pour rien. Renseigne-toi sur ce qui est autorisé dans l'avion."], ["Pèse ta valise", "Évite les mauvaises surprises au comptoir.", "Une balance de valise évite les mauvaises surprises au comptoir. Si tu dépasses, retire d'abord ce que tu peux racheter sur place."]]}, {"c": "Argent et quotidien", "img": "why-08", "d": "Réserve d'argent, courses pas chères, abonnement téléphonique : les bons réflexes dès les premières semaines.", "it": [["Prévois une réserve d'argent", "Les premières semaines coûtent cher.", "Les premières semaines coûtent cher : premier loyer, dépôt de garantie, assurance, achats d'installation. Les aides comme l'APL n'arrivent pas tout de suite. Le montant demandé pour le visa est un minimum administratif, pas le coût réel de la vie : fais ton calcul sur la page <a href=\"#procedure\">Procédure et coût</a>."], ["Où acheter pas cher", "Courses, petit matériel, ordinateur : les bonnes adresses.", "<strong>Les courses.</strong> <a href=\"https://www.lidl.fr\" target=\"_blank\" rel=\"noopener\">Lidl</a>, <a href=\"https://www.e.leclerc\" target=\"_blank\" rel=\"noopener\">Leclerc</a> et <a href=\"https://www.aldi.fr\" target=\"_blank\" rel=\"noopener\">Aldi</a> sont réputés abordables.<br><br><strong>Le petit matériel.</strong> Pour les essentiels des cours et les fournitures, le magasin <a href=\"https://www.action.com/fr-fr/\" target=\"_blank\" rel=\"noopener\">Action</a> est bon marché.<br><br><strong>Le reste en ligne.</strong> Tu peux toujours commander ce dont tu as besoin sur des plateformes comme <a href=\"https://www.amazon.fr\" target=\"_blank\" rel=\"noopener\">Amazon</a>.<br><br><strong>L'ordinateur.</strong> Inutile d'en acheter un avant de partir : en France, tu en trouves à bon prix, neufs à la <a href=\"https://www.fnac.com\" target=\"_blank\" rel=\"noopener\">Fnac</a> ou reconditionnés (vérifiés et garantis) sur <a href=\"https://www.backmarket.fr\" target=\"_blank\" rel=\"noopener\">Back Market</a>, souvent nettement moins chers que le neuf. Compare les offres avant d'acheter."], ["Abonnement téléphonique (carte SIM)", "Choisis selon ton budget et tes besoins.", "Il existe souvent des offres promotionnelles très intéressantes : par exemple, 300 Go d'internet avec appels et SMS illimités autour de 15 € par mois. Ces chiffres sont des exemples et les offres changent souvent : compare avant de choisir, et ne paie pas plus que ce dont tu as besoin."], ["Appeler ton pays sans surcoût", "Passe par Rebtel ou Libon.", "Une fois en France, n'appelle pas directement un numéro de Côte d'Ivoire avec ton numéro français : tu risques d'être surtaxé. Utilise une application d'appel comme <a href=\"https://www.rebtel.com\" target=\"_blank\" rel=\"noopener\">Rebtel</a> ou <a href=\"https://www.libon.com\" target=\"_blank\" rel=\"noopener\">Libon</a>, et vérifie les tarifs avant d'appeler."]]}, {"c": "Études et adaptation", "img": "why-02", "d": "Enseignement différent, alternance à décrocher, climat et démarches : ce qui surprend le plus au début.", "it": [["L'enseignement est différent", "Beaucoup d'autonomie.", "On attend beaucoup d'autonomie : travail personnel, projets en groupe, exposés, contrôle continu. La relation avec les enseignants est aussi différente. Demande à un ancien de ton école comment ça se passe concrètement."], ["L'alternance n'est pas automatique", "Commence tôt et prévois un plan B.", "Trouver une entreprise demande des candidatures, des entretiens et souvent plusieurs semaines. Commence tôt, prévois un plan B et utilise les pages <a href=\"#offres/candidater\">offres</a> et <a href=\"#offres/entreprises\">candidature spontanée</a>."], ["Climat, autonomie, culture", "Prends le temps de t'adapter.", "Hiver froid et journées courtes, courses, cuisine et démarches à gérer seul, repères culturels nouveaux. Prends le temps de t'adapter, entoure-toi d'anciens et d'associations d'étudiants."], ["Les démarches prennent du temps", "Garde tes documents en original et en copie.", "Rendez-vous, délais, pièces à fournir : certaines démarches administratives s'étalent sur plusieurs semaines. Garde tes documents en original et en copie, et regarde la liste de <a href=\"#semaines\">Mes premières semaines</a>."], ["Quand le moral baisse", "Ce n'est pas être fou, et tu n'es pas seul.", "Aller mal n'a rien de honteux et ce n'est pas être fou. Entre les cours, le froid, la pression de ton entourage et celle de la réussite, qu'elle soit voulue ou non, l'éloignement et les problèmes d'argent, on peut vite sombrer. Les gens peuvent te juger ; nous, non.<br><br><strong>Parle-en.</strong> D'abord à un ancien de ton école ou à un aîné qui est passé par là : tu verras que beaucoup ont ressenti la même chose. Ensuite aux dispositifs faits pour ça :<br><br><strong>Le service de santé de ton école.</strong> Va voir le service de santé étudiante de ton établissement (SSE ou SSU) : tu peux y être écouté et orienté.<br><br><strong>Santé Psy Étudiant.</strong> 12 séances gratuites avec un psychologue, renouvelables chaque année, avec le secret médical garanti. <a href=\"https://santepsy.etudiant.gouv.fr\" target=\"_blank\" rel=\"noopener\">santepsy.etudiant.gouv.fr</a> (explications sur <a href=\"https://www.etudiant.gouv.fr/fr/sante-psy-etudiant-les-rdv-psy-gratuits-2350\" target=\"_blank\" rel=\"noopener\">etudiant.gouv.fr</a>).<br><br><strong>Le 3040.</strong> Numéro d'écoute pour les étudiants, gratuit et confidentiel, ouvert en journée. Le soir, la ligne Nightline, tenue par des étudiants formés à l'écoute, prend le relais.<br><br><strong>Si les idées noires s'installent</strong>, appelle le <a href=\"https://3114.fr\" target=\"_blank\" rel=\"noopener\">3114</a> (numéro national de prévention du suicide, gratuit, 24 h sur 24). En danger immédiat, appelle le 15 ou le 112."]]}];
   row.innerHTML=X.map(function(x,i){
     return '<div class="fx-card" role="button" tabindex="0" data-c="'+i+'" aria-expanded="false"><img src="'+x.img+'.webp" alt="" loading="lazy">'
       +'<span class="fx-num">0'+(i+1)+'</span><span class="fx-ico">'+IC[i]+'</span><span class="fx-lab">'+esc(x.c)+'</span>'
