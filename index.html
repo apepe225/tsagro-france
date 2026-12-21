@@ -2985,6 +2985,35 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
 .st-r i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--blue);border-radius:99px}
 .st-n{font-size:13px;color:var(--muted);margin:6px 0 0}
 .st-b{margin-top:24px}
+
+/* === charte vert sombre / lime sur les pages ajoutées, coins peu arrondis === */
+.gone{display:none!important}
+.ar-h2{margin-top:52px}
+.ap-g .plan,.sm-g .plan,.st-b,#vieBud .plan{border-radius:12px;border:1px solid var(--line);border-top:4px solid #1d5058}
+.ap-g .plan h3,.sm-g .plan h3,.st-b h3{color:#1d5058;display:flex;align-items:center;gap:10px}
+.ap-g .plan h3::before,.sm-g .plan h3::before,.st-b h3::before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:#e4fa8f;box-shadow:0 0 0 2px #1d5058}
+.sm-i input,.ch-c input{accent-color:#1d5058}
+.sm-i{border-radius:0}
+.sm-i input:checked+span{opacity:.7}
+.ch-c span{border-radius:10px}
+.ch-c input:checked+span{background:#1d5058;color:#e4fa8f;border-color:#1d5058}
+.vb-seg{border-radius:12px;background:#fff}
+.vb-seg button{border-radius:9px}
+.vb-seg button[aria-pressed="true"]{background:#1d5058;color:#e4fa8f}
+@media (max-width:480px){.vb-seg{border-radius:12px}}
+.vb-in input,.vb-sc select,.vb-se{border-radius:10px}
+.vb-se{flex:1 1 220px;min-width:0;width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.vb-se:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#vieBud aside.plan{background:#1d5058;color:#fff;border:0;border-top:4px solid #e4fa8f;position:static}
+#vieBud aside .label{color:#e4fa8f!important}
+#vieBud aside .big{color:#e4fa8f}
+#vieBud aside .eur,#vieBud aside .vb-l small{color:#cfe3e5;opacity:1}
+#vieBud aside .vb-l li{border-top:1px solid rgba(228,250,143,.2);padding-top:10px}
+#vieBud .vb-b .btn{background:linear-gradient(150deg,#c9f23b,#e4fa8f);color:#0b1530;border-radius:12px;box-shadow:none;padding:12px 16px}
+#vieBud .vb-b .btn:hover{filter:brightness(.96)}
+.st-r i{border-radius:3px;height:8px;background:#e4ebea}
+.st-r i::after{background:#1d5058;border-radius:3px}
+footer .row .ft-l a:hover{color:#e4fa8f}
 </style>
 </head>
 <body>
@@ -3068,7 +3097,7 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
   </div>
 </section>
 
-<section class="block view" data-route="accueil" id="hJoin" hidden>
+<section class="block view gone" data-route="accueil" id="hJoin">
   <div class="wrap"><div class="hj">
     <div class="hj-l"><span class="ob-k">Gratuit · sans mot de passe</span><h2>Crée ton compte en <em>moins d’une minute</em></h2><p>Garde tes favoris, construis ton parcours et partage ton témoignage. Un e-mail (ou Google), un code reçu, et c’est fait.</p>
       <div class="hj-b"><a class="pf-b" href="#profil">Créer mon compte</a><a class="hj-lk" href="#profil">J’ai déjà un compte</a></div></div>
@@ -3297,8 +3326,8 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
         <div class="plan white">
           <p class="vb-t">Dépenses par mois (en euros)</p>
           <div id="vbRows"></div>
-          <label class="vb-sc"><span><b>Frais de scolarité de l'année</b><small>Choisis ton école pour les remplir, ou saisis un montant</small></span>
-            <select id="vbS" aria-label="École"><option value="">Choisir une école</option></select>
+          <label class="vb-sc"><span><b>Frais de scolarité de l'année</b><small>Écris quelques lettres du nom de ton école, ou saisis un montant</small></span>
+            <input type="text" id="vbS" list="vbSL" class="vb-se" placeholder="Écris le début du nom de l’école" aria-label="Chercher une école" autocomplete="off"><datalist id="vbSL"></datalist>
             <span class="vb-in"><input type="number" id="vbT" min="0" step="10" inputmode="numeric" value="0"><i>€</i></span></label>
           <p class="vb-n">Montants indicatifs d'après la fiche « coût de la vie » de Campus France et des fiches budget d'universités : ils changent selon la ville et la rentrée. Vérifie avant de t'engager. Les aides (APL, bourse) ne sont pas déduites. Le montant de ressources demandé pour le visa est un minimum administratif, pas le coût réel de la vie.</p>
           <p class="vb-n">Repères : <a href="https://www.etudiant.gouv.fr/fr/budget-etudiant-comment-anticiper-ses-depenses-pour-la-rentree-3429" rel="noopener">etudiant.gouv.fr</a> · <a href="https://www.maroc.campusfrance.org/system/files/medias/documents/2025-07/CAMPUS%20-%20A5-COUT%20DE%20LA%20VIE%20EN%20FRANCE%20MAJ%20JUILLET%202025.pdf" rel="noopener">Campus France</a></p>
@@ -3829,6 +3858,18 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
       <article class="plan white"><h3>6. Les démarches prennent du temps</h3><p>Rendez-vous, délais, pièces à fournir : certaines démarches administratives s'étalent sur plusieurs semaines. Garde tes documents en original et en copie, et regarde la liste de <a href="#semaines">Mes premières semaines</a>.</p></article>
     </div>
     <section class="plan white st-b" id="stBox"><h3>Ce que les anciens citent le plus</h3><div id="stDif"><p class="st-w">Chargement…</p></div><h3 style="margin-top:22px">Comment ils ont financé leurs études</h3><div id="stFin"></div><p class="vb-n">Statistiques anonymes, calculées à partir des profils des anciens en France qui ont rempli ces cases. Rien n'est affiché avant 5 réponses.</p></section>
+    <div class="head ar-h2"><span class="label">Valise et achats</span><h2>Quoi emporter, quoi acheter sur place</h2></div>
+    <div class="ap-g">
+      <article class="plan white"><h3>Les vêtements</h3><p>Les jeans et les vêtements courants sont souvent moins chers en Côte d'Ivoire : achète-les avant de partir. Les vêtements chauds (manteau, gros pulls, bonnet, gants) prennent beaucoup de place dans la valise : achète-les en France, une fois sur place.</p></article>
+      <article class="plan white"><h3>La nourriture du pays</h3><p>Prends en priorité ce que tu auras du mal à trouver ou qui coûte cher en France, comme l'attiéké, notre plat national. Laisse à la maison ce qui se trouve facilement sur place : ça prend de la place pour rien. Renseigne-toi sur ce qui est autorisé dans l'avion.</p></article>
+      <article class="plan white"><h3>Où acheter pas cher</h3><p>Pour les courses, Lidl, Leclerc et Aldi sont réputés abordables. Pour le petit matériel et les fournitures, le magasin Action est bon marché. Pour le matériel de cours, tu peux commander sur Amazon : les livraisons sont rapides.</p></article>
+      <article class="plan white"><h3>Pèse ta valise</h3><p>Une balance de valise évite les mauvaises surprises au comptoir. Si tu dépasses, retire d'abord ce que tu peux racheter sur place.</p></article>
+    </div>
+    <div class="head ar-h2"><span class="label">Téléphone</span><h2>Abonnement téléphonique et carte SIM</h2></div>
+    <div class="ap-g">
+      <article class="plan white"><h3>Choisis selon ton budget et tes besoins</h3><p>Il existe souvent des offres promotionnelles très intéressantes : par exemple, 300 Go d'internet avec appels et SMS illimités autour de 15 € par mois. Ça change souvent, compare avant de choisir, et ne paie pas plus que ce dont tu as besoin.</p></article>
+      <article class="plan white"><h3>Appeler ton pays sans surcoût</h3><p>Une fois en France, n'appelle pas directement un numéro de Côte d'Ivoire avec ton numéro français : tu risques d'être surtaxé. Utilise une application d'appel comme Reptel ou Libon, et vérifie les tarifs avant.</p></article>
+    </div>
     <p class="ar-cta">Tu as vécu ça ? <a href="#mon-temoignage">Partage ton expérience</a> pour aider les suivants.</p>
   </div>
 </section>
@@ -3854,7 +3895,7 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
         <label class="sm-i"><input type="checkbox" data-k="mut"><span><b>Mutuelle ou complémentaire santé</b>Selon ton école et tes ressources, une complémentaire santé solidaire peut exister : renseigne-toi.</span></label>
         <label class="sm-i"><input type="checkbox" data-k="caf"><span><b>Demander l'aide au logement (APL)</b>Dès que ton logement est confirmé : le montant dépend de ta situation, simulation sur <a href="https://www.caf.fr" rel="noopener">caf.fr</a>. Le premier mois n'est en général pas versé : prévois-le.</span></label>
         <label class="sm-i"><input type="checkbox" data-k="bq"><span><b>Ouvrir un compte bancaire</b>Passeport, justificatif de logement et certificat de scolarité sont en général demandés.</span></label>
-        <label class="sm-i"><input type="checkbox" data-k="tel"><span><b>Forfait mobile et transports</b>Compare les forfaits et regarde les tarifs étudiants du réseau de ta ville.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="tel"><span><b>Abonnement téléphonique (carte SIM) et transports</b>Choisis une offre adaptée à ton budget et à tes besoins, et regarde les tarifs étudiants du réseau de ta ville.</span></label>
         <label class="sm-i"><input type="checkbox" data-k="insc"><span><b>Inscription administrative à l'école</b>Pour obtenir ta carte étudiante et ton certificat de scolarité.</span></label>
         <label class="sm-i"><input type="checkbox" data-k="cour"><span><b>Courses d'installation</b>Vaisselle, linge de lit, produits d'entretien : regarde d'abord ce que ton logement fournit.</span></label>
       </article>
@@ -4059,7 +4100,7 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
     {id:'valise', ph:2, m:2, v:1, t:'Valise et sacs', d:'Achats avant le départ', a:0},
     {id:'info', ph:2, m:3, v:1, t:'Matériel informatique', d:'Ordinateur et accessoires, achats avant le départ', a:0},
     {id:'four', ph:2, m:3, v:1, t:'Fournitures scolaires', d:'Calculatrice (stylos et cahiers s\'achètent sur place)', a:0},
-    {id:'vet', ph:2, m:3, v:1, t:'Vêtements', d:'Jeans, pantalons, robes, jupes, vestes : plus chers en France', a:0},
+    {id:'vet', ph:2, m:3, v:1, t:'Vêtements', d:'Jeans et vêtements courants : à acheter avant de partir. Manteau et vêtements chauds : sur place, ils prennent trop de place dans la valise', a:0},
     {id:'temp', ph:2, m:2, v:1, t:'Logement temporaire', d:'Pour les premiers jours, le temps de trouver un logement', a:0},
     {id:'vls', ph:3, m:1, t:'Validation VISA (VISA VLS TS)', d:'À faire à ton arrivée en France', a:33000},
     {id:'cvec', ph:3, m:1, t:'CVEC 2026-2027', d:'105 €, exonération pour les boursiers sur critères sociaux', a:68876},
@@ -4197,7 +4238,7 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
   /* --- budget : vie en France (mensuel + première année) --- */
   (function(){
     var box=document.getElementById('vieBud'); if(!box) return;
-    var L=[['loy','Logement (loyer)'],['chg','Charges : électricité, eau, internet'],['ali','Alimentation'],['trs','Transports'],['tel','Téléphone mobile'],['loi','Loisirs et sorties'],['div','Imprévus et divers']];
+    var L=[['loy','Logement (loyer)'],['chg','Charges : électricité, eau, internet'],['ali','Alimentation'],['trs','Transports'],['tel','Abonnement téléphonique (carte SIM)'],['loi','Loisirs et sorties'],['div','Imprévus et divers']];
     var P={h:{e:[300,20,200,20,10,30,40],i:[360,40,250,30,15,45,40],c:[550,60,350,45,25,100,80]},p:{e:[500,20,230,35,10,40,55],i:[700,45,300,35,20,70,80],c:[950,60,380,35,25,130,120]}};
     var V='h', N='i', rows=document.getElementById('vbRows');
     rows.innerHTML=L.map(function(l){ return '<label class="vb-r"><span>'+l[1]+'</span><span class="vb-in"><input type="number" min="0" step="5" inputmode="numeric" data-k="'+l[0]+'"><i>€</i></span></label>'; }).join('');
@@ -4226,10 +4267,13 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
     document.getElementById('vbN').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; N=b.getAttribute('data-n'); seg('vbN','data-n',N); fill(); ui(); });
     ins.forEach(function(i){ i.addEventListener('input',function(){ N=''; seg('vbN','data-n','-'); ui(); }); });
     document.getElementById('vbT').addEventListener('input',function(){ document.getElementById('vbS').value=''; ui(); });
-    var sel=document.getElementById('vbS'), seen={};
-    S.forEach(function(x){ if(typeof x.f!=='number') return; var n=x.t?String(x.n).split(' · ').pop():x.n, k=n+'|'+x.f; if(seen[k]) return; seen[k]=1;
-      var o=document.createElement('option'); o.value=String(x.f); o.textContent=n+' ('+(x.ft||(nf.format(x.f)+' €'))+')'; sel.appendChild(o); });
-    sel.addEventListener('change',function(){ if(sel.value!==''){ document.getElementById('vbT').value=sel.value; } ui(); });
+    var sel=document.getElementById('vbS'), dl=document.getElementById('vbSL'), seen={}, fees={}, nz=function(x){ return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
+    S.forEach(function(x){ if(typeof x.f!=='number') return; var n=x.t?String(x.n).split(' · ').pop():x.n, lb=n+' ('+(x.ft||(nf.format(x.f)+' €'))+')'; if(seen[lb]) return; seen[lb]=1; fees[lb]=x.f;
+      var o=document.createElement('option'); o.value=lb; dl.appendChild(o); });
+    function pick(){ var v=sel.value.trim(); if(fees[v]!==undefined){ document.getElementById('vbT').value=fees[v]; ui(); return; }
+      var q=nz(v); if(q.length<3) return; var m=Object.keys(fees).filter(function(k){ return nz(k).indexOf(q)>=0; });
+      if(m.length===1){ document.getElementById('vbT').value=fees[m[0]]; ui(); } }
+    sel.addEventListener('input',pick); sel.addEventListener('change',pick);
     list.addEventListener('change',ui);
     document.getElementById('bdClr').addEventListener('click',ui);
     document.querySelectorAll('.cur button').forEach(function(b){ b.addEventListener('click',ui); });
@@ -7215,7 +7259,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
 </script>
 <script>
 (function(){ var j=document.getElementById('hJoin'); if(!j) return;
-  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ j.hidden=!!(d&&d.user); }).catch(function(){ j.hidden=false; }); })();
+  (window.__tsaMe=window.__tsaMe||fetch('/api/compte',{cache:'no-store'}).then(function(r){ return r.json(); })).then(function(d){ j.classList.toggle('gone',!!(d&&d.user)); }).catch(function(){ j.classList.remove('gone'); }); })();
 </script>
 <script>
 /* Revendication : si un jeton a été remis avant la création du compte, on rattache le témoignage dès la connexion */
