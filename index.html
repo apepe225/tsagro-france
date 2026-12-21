@@ -3014,6 +3014,22 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
 .st-r i{border-radius:3px;height:8px;background:#e4ebea}
 .st-r i::after{background:#1d5058;border-radius:3px}
 footer .row .ft-l a:hover{color:#e4fa8f}
+
+/* === boutons vert sombre, saisie 16 px sur téléphone, liste d'écoles === */
+.btn.dark,.pf-b,.cur button[aria-pressed="true"],.pjd-toggle button[aria-selected="true"],.bnav a.on,.bnav button.on,.bnav a:active,.bnav button:active{background:#1d5058;color:#e4fa8f}
+.btn.dark:hover,.pf-b:hover{filter:brightness(1.12)}
+.fn{background:#1d5058;color:#e4fa8f}.fn.on{background:var(--lime);color:var(--lime-ink)}
+.bq-tg b{color:#1d5058}
+.ap-g .plan,.sm-g .plan,.st-b,#vieBud .plan{border-top:1px solid var(--line)}
+.vb-sw{position:relative;flex:1 1 100%;min-width:0}
+.vb-se{font-size:16px;scroll-margin-top:84px}
+.vb-ls{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);max-height:min(46vh,300px);overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(10,20,48,.22),0 2px 8px rgba(10,20,48,.08);padding:6px}
+.vb-ls button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px;border-radius:10px;font:600 15px var(--font);color:#0b1530;cursor:pointer}
+.vb-ls button span{min-width:0;overflow-wrap:anywhere}
+.vb-ls button em{font-style:normal;font-weight:500;font-size:13px;color:#1d5058;white-space:nowrap}
+.vb-ls button:hover,.vb-ls button:active{background:#eef4f4}
+.vb-no{margin:0;padding:12px;font-size:14px;color:var(--muted)}
+@media (max-width:860px){html input:not([type=checkbox]):not([type=radio]):not([type=range]),html select,html textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -3326,8 +3342,8 @@ footer .row .ft-l a:hover{color:#e4fa8f}
         <div class="plan white">
           <p class="vb-t">Dépenses par mois (en euros)</p>
           <div id="vbRows"></div>
-          <label class="vb-sc"><span><b>Frais de scolarité de l'année</b><small>Écris quelques lettres du nom de ton école, ou saisis un montant</small></span>
-            <input type="text" id="vbS" list="vbSL" class="vb-se" placeholder="Écris le début du nom de l’école" aria-label="Chercher une école" autocomplete="off"><datalist id="vbSL"></datalist>
+          <label class="vb-sc"><span><b>Frais de scolarité de l'année</b><small>Tape quelques lettres, choisis ton école dans la liste, ou saisis un montant</small></span>
+            <div class="vb-sw"><input type="text" id="vbS" class="vb-se" placeholder="Cherche ton école (ex. : Agro, Bordeaux, ENSAT)" aria-label="Chercher une école" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search" name="ecole-budget-recherche"><div class="vb-ls" id="vbSL" role="listbox" hidden></div></div>
             <span class="vb-in"><input type="number" id="vbT" min="0" step="10" inputmode="numeric" value="0"><i>€</i></span></label>
           <p class="vb-n">Montants indicatifs d'après la fiche « coût de la vie » de Campus France et des fiches budget d'universités : ils changent selon la ville et la rentrée. Vérifie avant de t'engager. Les aides (APL, bourse) ne sont pas déduites. Le montant de ressources demandé pour le visa est un minimum administratif, pas le coût réel de la vie.</p>
           <p class="vb-n">Repères : <a href="https://www.etudiant.gouv.fr/fr/budget-etudiant-comment-anticiper-ses-depenses-pour-la-rentree-3429" rel="noopener">etudiant.gouv.fr</a> · <a href="https://www.maroc.campusfrance.org/system/files/medias/documents/2025-07/CAMPUS%20-%20A5-COUT%20DE%20LA%20VIE%20EN%20FRANCE%20MAJ%20JUILLET%202025.pdf" rel="noopener">Campus France</a></p>
@@ -4267,13 +4283,18 @@ footer .row .ft-l a:hover{color:#e4fa8f}
     document.getElementById('vbN').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; N=b.getAttribute('data-n'); seg('vbN','data-n',N); fill(); ui(); });
     ins.forEach(function(i){ i.addEventListener('input',function(){ N=''; seg('vbN','data-n','-'); ui(); }); });
     document.getElementById('vbT').addEventListener('input',function(){ document.getElementById('vbS').value=''; ui(); });
-    var sel=document.getElementById('vbS'), dl=document.getElementById('vbSL'), seen={}, fees={}, nz=function(x){ return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
-    S.forEach(function(x){ if(typeof x.f!=='number') return; var n=x.t?String(x.n).split(' · ').pop():x.n, lb=n+' ('+(x.ft||(nf.format(x.f)+' €'))+')'; if(seen[lb]) return; seen[lb]=1; fees[lb]=x.f;
-      var o=document.createElement('option'); o.value=lb; dl.appendChild(o); });
-    function pick(){ var v=sel.value.trim(); if(fees[v]!==undefined){ document.getElementById('vbT').value=fees[v]; ui(); return; }
-      var q=nz(v); if(q.length<3) return; var m=Object.keys(fees).filter(function(k){ return nz(k).indexOf(q)>=0; });
-      if(m.length===1){ document.getElementById('vbT').value=fees[m[0]]; ui(); } }
-    sel.addEventListener('input',pick); sel.addEventListener('change',pick);
+    var sel=document.getElementById('vbS'), pn=document.getElementById('vbSL'), seen={}, arr=[], nz=function(x){ return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); };
+    S.forEach(function(x){ if(typeof x.f!=='number') return; var n=x.t?String(x.n).split(' · ').pop():x.n, pr=x.ft||(nf.format(x.f)+' €'), k=n+'|'+pr; if(seen[k]) return; seen[k]=1; arr.push({n:n,p:pr,f:x.f,k:nz(n)}); });
+    arr.sort(function(a,b){ return a.n.localeCompare(b.n,'fr'); });
+    function draw(){ var q=nz(sel.value), m=arr.filter(function(o){ return !q||(' '+o.k).indexOf(' '+q)>=0; }); pn.innerHTML='';
+      if(!m.length){ var e=document.createElement('p'); e.className='vb-no'; e.textContent='Aucune école trouvée. Tu peux saisir le montant toi-même.'; pn.appendChild(e); }
+      m.forEach(function(o){ var bt=document.createElement('button'); bt.type='button'; bt.innerHTML='<span></span><em></em>'; bt.firstChild.textContent=o.n; bt.lastChild.textContent=o.p;
+        bt.addEventListener('mousedown',function(e){ e.preventDefault(); });
+        bt.addEventListener('click',function(){ sel.value=o.n; document.getElementById('vbT').value=o.f; pn.hidden=true; sel.blur(); ui(); }); pn.appendChild(bt); });
+      pn.hidden=false; }
+    sel.addEventListener('focus',function(){ draw(); setTimeout(function(){ try{ sel.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },250); }); sel.addEventListener('input',draw);
+    document.addEventListener('click',function(e){ if(!pn.hidden&&e.target!==sel&&!pn.contains(e.target)) pn.hidden=true; });
+    sel.addEventListener('keydown',function(e){ if(e.key==='Escape') pn.hidden=true; });
     list.addEventListener('change',ui);
     document.getElementById('bdClr').addEventListener('click',ui);
     document.querySelectorAll('.cur button').forEach(function(b){ b.addEventListener('click',ui); });
@@ -7253,6 +7274,10 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   document.addEventListener('mousedown',function(e){ var s=e.target.closest&&e.target.closest('select'); if(s&&!s.multiple&&!s.disabled&&s.size<=1){ e.preventDefault(); if(SEL===s){ close(); } else { s.focus(); open(s); } return; } if(P&&!e.target.closest('.csel')) close(); },true);
   document.addEventListener('keydown',function(e){ var s=e.target; if(P){ if(e.key==='Escape'){ close(); return; } var bs=[].slice.call(P.querySelectorAll('button')), c=bs.indexOf(P.querySelector('.hv')); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); var n=Math.max(0,Math.min(bs.length-1,c<0?bs.indexOf(P.querySelector('.on')):c+(e.key==='ArrowDown'?1:-1))); bs.forEach(function(b){ b.classList.remove('hv'); }); bs[n].classList.add('hv'); bs[n].scrollIntoView({block:'nearest'}); return; } if(e.key==='Enter'){ var h=P.querySelector('.hv'); if(h){ e.preventDefault(); h.click(); } return; } }
     if(s&&s.tagName==='SELECT'&&!s.multiple&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown')){ e.preventDefault(); open(s); } },true);
+  var tx=0,ty=0,tm=false;
+  document.addEventListener('touchstart',function(e){ var t=e.touches[0]; tx=t.clientX; ty=t.clientY; tm=false; },{passive:true,capture:true});
+  document.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(Math.abs(t.clientX-tx)>8||Math.abs(t.clientY-ty)>8) tm=true; },{passive:true,capture:true});
+  document.addEventListener('touchend',function(e){ var s=e.target.closest&&e.target.closest('select'); if(s&&!s.multiple&&!s.disabled&&s.size<=1&&!tm&&e.cancelable){ e.preventDefault(); if(SEL===s){ close(); } else { s.focus(); open(s); } } },{passive:false,capture:true});
   addEventListener('resize',close); addEventListener('scroll',function(e){ if(P&&!(e.target&&e.target.closest&&e.target.closest('.csel'))) close(); },true);
   document.addEventListener('click',function(e){ if(P&&!e.target.closest('.csel')&&!(SEL&&SEL.contains(e.target))) close(); });
 })();
