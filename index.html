@@ -2914,6 +2914,27 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
 }
 @media (min-width:901px){.menu a{font-size:clamp(11.5px,.95vw,13.5px);padding:9px clamp(8px,1vw,15px)}}
 @media (min-width:901px) and (max-width:1180px){.menu a{font-size:12px;padding:9px 10px}}
+
+.ap-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:8px}
+.ap-g .plan h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:21px;margin:0 0 10px}
+.ap-g .plan p{margin:0 0 10px;line-height:1.6}
+.ap-g .plan a{color:var(--blue)}
+footer .row .ft-l{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.ar-in{max-width:760px;margin:0 0 20px;line-height:1.6}
+.ar-cta{max-width:760px;margin:26px 0 0;line-height:1.6}
+.ar-cta a,.ar-in a{color:var(--blue)}
+.sm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.sm-g .plan h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:21px;margin:0 0 12px}
+.sm-i{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;line-height:1.5}
+.sm-i input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.sm-i b{display:block;font-weight:600}
+.sm-i span{font-size:15px;color:#33415f}
+.sm-i a{color:var(--blue)}
+.sm-i input:checked+span{opacity:.55}
+.sm-i input:checked+span b{text-decoration:line-through}
+.sm-p{font-weight:600;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -2924,8 +2945,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <nav class="menu" aria-label="Navigation principale">
       <span class="menu-bubble" id="menuBubble" aria-hidden="true"></span>
       <a href="#accueil">Accueil</a>
-      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Étudier en France</a><span class="mn-dd"><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a></span></span>
-      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Déjà en France</a><span class="mn-dd"><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></span></span>
+      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Étudier en France</a><span class="mn-dd"><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a><a href="#arrivee">Bien préparer son arrivée</a></span></span>
+      <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Déjà en France</a><span class="mn-dd"><a href="#semaines">Mes premières semaines</a><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></span></span>
       <a href="#annuaire">Annuaire</a>
       <span class="mn-g"><a href="#" class="mn-b" role="button" aria-haspopup="true" aria-expanded="false">Témoignages</a><span class="mn-dd"><a href="#temoignages">Lire les témoignages</a><a href="#mon-temoignage">Partager mon témoignage</a></span></span>
       <a href="#questions">Réponses</a>
@@ -3698,6 +3719,77 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <div class="an-g" id="anG"></div>
   </div>
 </section>
+<section class="block view" data-route="arrivee" hidden>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Bien préparer son arrivée</span>
+      <h2>Les conseils des anciens pour réussir ton installation</h2>
+    </div>
+    <p class="ar-in">Ce ne sont pas des arguments contre la France : ce sont des réalités que beaucoup d'anciens auraient aimé connaître avant de partir, et que tu peux anticiper.</p>
+    <div class="ap-g">
+      <article class="plan white"><h3>1. Cherche ton logement tôt</h3><p>Compte plusieurs mois d'avance. Les places en résidence étudiante sont limitées, et trouver un logement privé depuis l'étranger prend du temps. Renseigne-toi sur les dates de demande du Crous et de ton école dès que tu as une idée de ton admission.</p></article>
+      <article class="plan white"><h3>2. L'alternance n'est pas automatique</h3><p>Trouver une entreprise demande des candidatures, des entretiens et souvent plusieurs semaines. Commence tôt, prévois un plan B et utilise les pages <a href="#offres/candidater">offres</a> et <a href="#offres/entreprises">candidature spontanée</a>.</p></article>
+      <article class="plan white"><h3>3. Prévois une réserve d'argent</h3><p>Les premières semaines coûtent cher : premier loyer, dépôt de garantie, assurance, achats d'installation. Les aides comme l'APL n'arrivent pas tout de suite. Le montant demandé pour le visa est un minimum administratif, pas le coût réel de la vie : fais ton calcul sur la page <a href="#procedure">Procédure et coût</a>.</p></article>
+      <article class="plan white"><h3>4. L'enseignement est différent</h3><p>On attend beaucoup d'autonomie : travail personnel, projets en groupe, exposés, contrôle continu. La relation avec les enseignants est aussi différente. Demande à un ancien de ton école comment ça se passe concrètement.</p></article>
+      <article class="plan white"><h3>5. Climat, autonomie, culture</h3><p>Hiver froid et journées courtes, courses, cuisine et démarches à gérer seul, repères culturels nouveaux. Prends le temps de t'adapter, entoure-toi d'anciens et d'associations d'étudiants.</p></article>
+      <article class="plan white"><h3>6. Les démarches prennent du temps</h3><p>Rendez-vous, délais, pièces à fournir : certaines démarches administratives s'étalent sur plusieurs semaines. Garde tes documents en original et en copie, et regarde la liste de <a href="#semaines">Mes premières semaines</a>.</p></article>
+    </div>
+    <p class="ar-cta">Tu as vécu ça ? <a href="#mon-temoignage">Partage ton expérience</a> pour aider les suivants.</p>
+  </div>
+</section>
+
+<section class="block view" data-route="semaines" hidden>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Mes premières semaines</span>
+      <h2>Tes démarches en France, étape par étape</h2>
+    </div>
+    <p class="ar-in">Coche ce qui est fait : ta progression reste enregistrée sur cet appareil. Les règles, montants et délais changent : <b>vérifie toujours sur le site officiel</b> (liste vérifiée en décembre 2026).</p>
+    <p class="sm-p" id="smP" aria-live="polite"></p>
+    <div class="sm-g" id="smG">
+      <article class="plan white"><h3>Avant ton arrivée</h3>
+        <label class="sm-i"><input type="checkbox" data-k="log"><span><b>Réserver ton logement</b>Résidence étudiante, Crous ou logement privé. Garde le justificatif, tu en auras besoin partout.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="cvec"><span><b>Payer la CVEC</b>Contribution de vie étudiante, à régler avant l'inscription. <a href="https://messervices.etudiant.gouv.fr" rel="noopener">messervices.etudiant.gouv.fr</a></span></label>
+        <label class="sm-i"><input type="checkbox" data-k="ass"><span><b>Assurance habitation et responsabilité civile</b>Souvent demandée avant de recevoir les clés. Compare les offres étudiantes.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="bq0"><span><b>Voir pour un compte bancaire</b>Certaines banques en ligne permettent d'ouvrir un compte avant l'arrivée. Compare les offres pour étudiants.</span></label>
+      </article>
+      <article class="plan white"><h3>À ton arrivée</h3>
+        <label class="sm-i"><input type="checkbox" data-k="visa"><span><b>Valider ton visa (VLS-TS) en ligne</b>À faire dans les 3 mois après ton arrivée, avec un timbre fiscal (montant à vérifier). <a href="https://administration-etrangers-en-france.interieur.gouv.fr" rel="noopener">Site officiel (ANEF)</a></span></label>
+        <label class="sm-i"><input type="checkbox" data-k="secu"><span><b>T'affilier à l'Assurance maladie</b>Inscription sur le site dédié aux étudiants internationaux. <a href="https://etudiant-etranger.ameli.fr" rel="noopener">etudiant-etranger.ameli.fr</a></span></label>
+        <label class="sm-i"><input type="checkbox" data-k="mut"><span><b>Mutuelle ou complémentaire santé</b>Selon ton école et tes ressources, une complémentaire santé solidaire peut exister : renseigne-toi.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="caf"><span><b>Demander l'aide au logement (APL)</b>Dès que ton logement est confirmé : le montant dépend de ta situation, simulation sur <a href="https://www.caf.fr" rel="noopener">caf.fr</a>. Le premier mois n'est en général pas versé : prévois-le.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="bq"><span><b>Ouvrir un compte bancaire</b>Passeport, justificatif de logement et certificat de scolarité sont en général demandés.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="tel"><span><b>Forfait mobile et transports</b>Compare les forfaits et regarde les tarifs étudiants du réseau de ta ville.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="insc"><span><b>Inscription administrative à l'école</b>Pour obtenir ta carte étudiante et ton certificat de scolarité.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="cour"><span><b>Courses d'installation</b>Vaisselle, linge de lit, produits d'entretien : regarde d'abord ce que ton logement fournit.</span></label>
+      </article>
+      <article class="plan white"><h3>À garder toujours sur toi</h3>
+        <label class="sm-i"><input type="checkbox" data-k="g1"><span><b>Pièce d'identité</b>Passeport avec ton visa ou titre de séjour.</span></label>
+        <label class="sm-i"><input type="checkbox" data-k="g2"><span><b>Justificatif de logement</b></span></label>
+        <label class="sm-i"><input type="checkbox" data-k="g3"><span><b>RIB et carte bancaire</b></span></label>
+        <label class="sm-i"><input type="checkbox" data-k="g4"><span><b>Certificat de scolarité</b></span></label>
+        <label class="sm-i"><input type="checkbox" data-k="g5"><span><b>Justificatif de Sécurité sociale et de mutuelle</b></span></label>
+      </article>
+    </div>
+    <p class="ar-cta">Besoin de soutien ? Certains établissements proposent une consultation psychologique gratuite et un service social : renseigne-toi auprès de ton école ou du Crous. Les associations d'étudiants étrangers aident aussi beaucoup, surtout au début.</p>
+  </div>
+</section>
+<section class="block view" data-route="apropos" hidden>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">À propos</span>
+      <h2>Un guide fait par des étudiants TSA, pour les suivants</h2>
+    </div>
+    <div class="ap-g">
+      <article class="plan white"><h3>Comment ça a commencé</h3><p>TSAGRO France est parti d'un constat simple : quand on prépare son départ pour la France, on trouve beaucoup d'informations éparpillées et peu qui parlent de notre situation de TSA de l'INP-HB. Quelques étudiants TSA passés par la France ont donc réuni ce qu'ils auraient aimé trouver au départ.</p><p>Le guide s'est ensuite construit avec les retours de nombreux étudiants et anciens. C'est un petit cadeau que nous essayons de laisser aux générations futures.</p></article>
+      <article class="plan white"><h3>Ce que c'est, et ce que ce n'est pas</h3><p>Le site est gratuit et sans publicité. Il rassemble des retours de terrain, complétés par des recherches dans les sources officielles. Ce n'est pas un site officiel : il n'est pas rattaché à l'ESA, à l'INP-HB ni à Campus France.</p><p>Ce n'est pas encore une association. Il est tenu par des étudiants et anciens TSA, à titre non professionnel, et l'idée est qu'une structure collective prenne le relais plus tard.</p></article>
+      <article class="plan white"><h3>Qui a contribué</h3><p>Des étudiants et anciens TSA, en France ou diplômés, ont relu, corrigé, donné leur avis et partagé leur parcours. Leurs noms ne sont affichés que s'ils le souhaitent, via leur témoignage ou leur profil dans l'annuaire.</p></article>
+      <article class="plan white"><h3>Fiabilité des informations</h3><p>Les règles, les montants et les dates changent d'une année à l'autre. Avant toute démarche, vérifie sur le site officiel concerné. Les sources utilisées sont listées dans <a href="#questions" onclick="setTimeout(function(){var e=document.getElementById('srcAll');if(e){e.open=true;e.scrollIntoView({behavior:'smooth',block:'center'})}},120)">Sources et crédits</a>.</p></article>
+      <article class="plan white"><h3>Participer</h3><p>Tu peux <a href="#mon-temoignage">partager ton témoignage</a>, compléter ton <a href="#profil">profil</a> pour apparaître dans l'annuaire des anciens, ou nous signaler une erreur ou une information périmée en écrivant à <a href="mailto:assirip@gmail.com">assirip@gmail.com</a>.</p></article>
+      <article class="plan white"><h3>Tes données et nos règles</h3><p>Le compte est facultatif et tout le guide se lit sans. Pour en savoir plus : <a href="/mentions-legales.html">mentions légales</a> et <a href="/confidentialite.html">confidentialité</a>, où tu trouves aussi tes droits sur tes données.</p></article>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -3705,23 +3797,41 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     <p class="bigname">TSAGRO France</p>
     <div class="row">
       <span>Fait par des étudiants et diplômés TSA de l'ESA / INP-HB, pour les futurs candidats.</span>
-      <span><a href="#questions" onclick="setTimeout(function(){var e=document.getElementById('srcAll');if(e){e.open=true;e.scrollIntoView({behavior:'smooth',block:'center'})}},120)" style="color:inherit;text-decoration:underline">Sources et crédits</a></span>
+      <span class="ft-l"><a href="#apropos">À propos</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="#questions" onclick="setTimeout(function(){var e=document.getElementById('srcAll');if(e){e.open=true;e.scrollIntoView({behavior:'smooth',block:'center'})}},120)">Sources et crédits</a></span>
     </div>
   </div>
 </footer>
 <nav class="bnav" id="bnav" aria-label="Accès rapide"><div class="bn-in">
   <a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</a>
-  <button type="button" data-sh="bsEt" data-g="pourquoi,projet,debouches,ecoles,procedure,financement" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Étudier</button>
-  <button type="button" data-sh="bsFr" data-g="offres" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>En France</button>
+  <button type="button" data-sh="bsEt" data-g="pourquoi,projet,debouches,ecoles,procedure,financement,arrivee" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Étudier</button>
+  <button type="button" data-sh="bsFr" data-g="offres,semaines" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>En France</button>
   <a href="#annuaire" data-r="annuaire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Annuaire</a>
   <button type="button" data-sh="bsTm" data-g="temoignages,mon-temoignage" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg>Témoignages</button>
   <button type="button" id="bnMore" data-sh="bsheet" data-g="questions,profil,mon-parcours" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </div></nav>
 <dialog id="ctDlg"><form method="dialog" id="ctF"><h3 id="ctH">Écrire</h3><p>Ton message est envoyé par e-mail. Pour qu’elle puisse te répondre, ton adresse lui sera communiquée ; la sienne reste cachée tant qu’elle ne répond pas.</p><textarea id="ctM" maxlength="1200" placeholder="Présente-toi en deux phrases et pose ta question."></textarea><div class="pf-msg" id="ctMs" role="status"></div><div class="ct-b"><button type="button" class="pc-btn lt" id="ctX">Annuler</button><button type="submit" class="pc-btn" id="ctS">Envoyer</button></div></form></dialog>
-<div class="bsheet" id="bsEt" hidden><div class="bs-in"><p class="bs-t">Je veux étudier en France</p><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a></div></div>
-<div class="bsheet" id="bsFr" hidden><div class="bs-in"><p class="bs-t">Je suis déjà en France</p><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></div></div>
+<div class="bsheet" id="bsEt" hidden><div class="bs-in"><p class="bs-t">Je veux étudier en France</p><a href="#pourquoi">Pourquoi la France</a><a href="#projet">Ton projet</a><a href="#debouches">Débouchés et salaires</a><a href="#ecoles">Écoles</a><a href="#procedure">Procédure et coût</a><a href="#financement">Financement</a><a href="#arrivee">Bien préparer son arrivée</a></div></div>
+<div class="bsheet" id="bsFr" hidden><div class="bs-in"><p class="bs-t">Je suis déjà en France</p><a href="#semaines">Mes premières semaines</a><a href="#offres/candidater">Candidater à une offre</a><a href="#offres/entreprises">Candidature spontanée</a></div></div>
 <div class="bsheet" id="bsTm" hidden><div class="bs-in"><p class="bs-t">Témoignages</p><a href="#temoignages">Lire les témoignages</a><a href="#mon-temoignage">Partager mon témoignage</a></div></div>
 <div class="bsheet" id="bsheet" hidden><div class="bs-in"><a href="#questions">Réponses aux questions</a><a href="#profil">Mon profil</a><hr class="bs-sep"><button type="button" id="bsInstall" class="bs-inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>Installer l'appli</button><p class="bs-help" id="bsHelp" hidden></p></div></div>
+<script>
+(function(){
+  var g=document.getElementById('smG'); if(!g) return;
+  var K='tsa_sem', st={};
+  try{ st=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ st={}; }
+  var boxes=[].slice.call(g.querySelectorAll('input[data-k]'));
+  function upd(){
+    var n=0, tot=boxes.filter(function(b){ return !/^g\d/.test(b.getAttribute('data-k')); });
+    tot.forEach(function(b){ if(b.checked) n++; });
+    var p=document.getElementById('smP'); if(p) p.textContent=n+' démarche'+(n>1?'s':'')+' faite'+(n>1?'s':'')+' sur '+tot.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!st[b.getAttribute('data-k')];
+    b.addEventListener('change',function(){ st[b.getAttribute('data-k')]=b.checked?1:0; try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} upd(); });
+  });
+  upd();
+})();
+</script>
 <script>
 (function(){
   var nav=document.getElementById('bnav'); if(!nav) return;
@@ -5550,8 +5660,8 @@ section[data-route="profil"] .wrap.fnp:has(#pfOut:not([hidden])){background:line
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dd.classList.contains('open')){ set(false); b.focus(); } }); })();
 
   /* --- pages (one view per #name) --- */
-  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','annuaire','profil','mon-parcours','mon-temoignage'];
-  var TITLES = {'mon-parcours':'Mon parcours','mon-temoignage':'Mon témoignage',accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', annuaire:'Annuaire', profil:'Mon profil'};
+  var ROUTES = ['accueil','pourquoi','projet','debouches','procedure','ecoles','offres','financement','temoignages','questions','annuaire','profil','mon-parcours','mon-temoignage','apropos','arrivee','semaines'];
+  var TITLES = {apropos:'À propos',arrivee:'Bien préparer son arrivée',semaines:'Mes premières semaines','mon-parcours':'Mon parcours','mon-temoignage':'Mon témoignage',accueil:'TSAGRO France', pourquoi:'Pourquoi la France', projet:'Projet d’études et projet professionnel', debouches:'Débouchés et salaires', procedure:'Procédure et coût', ecoles:'Écoles', offres:'Offres', financement:'Financement', temoignages:'Témoignages', questions:'Réponses aux questions', annuaire:'Annuaire', profil:'Mon profil'};
   var views = document.querySelectorAll('.view');
   var links = document.querySelectorAll('.menu a');
   var bub = document.getElementById('menuBubble');
