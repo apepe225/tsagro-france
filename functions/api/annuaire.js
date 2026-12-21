@@ -80,7 +80,7 @@ export async function onRequestGet({ request, env }) {
     for (const [e, u] of lot) {
       if (!u || u.fr === 'n' || !(u.vis || {}).contact || !u.nom) continue;
       const par = u.par || [], f = par.find(p => p.k === 'f' && p.o), x = par.find(p => p.k === 'x' && (p.t || p.o)), t = u.tags || {};
-      out.push({ id: (await hex(e)).slice(0, 20), nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), ville: (u.arr && u.arr.vi) || '', rg: (u.arr && u.arr.rg) || '', pa: (u.arr && u.arr.pa) || '', ecole: f ? f.o : '', dm: (t.dm || []).slice(0, 6), sk: (t.sk || []).slice(0, 6), ph: (u.vis || {}).photo && u.ph ? u.ph : 0, cl: kinds(await ctOf(env, u)), g: u.g || '' });
+      out.push({ id: (await hex(e)).slice(0, 20), nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), ville: (u.arr && u.arr.vi) || '', rg: (u.arr && u.arr.rg) || '', pa: (u.arr && u.arr.pa) || '', ecole: f ? f.o : '', dm: (t.dm || []).slice(0, 6), sk: (t.sk || []).slice(0, 6), ph: (u.vis || {}).photo && u.ph ? u.ph : 0, cl: kinds(await ctOf(env, u)), g: u.g || '', xa: (u.vis || {}).arrivee && u.arr && Array.isArray(u.arr.xa) ? u.arr.xa : [] });
       if (u.tid) tids.add(String(u.tid));
     }
   }

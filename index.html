@@ -2975,6 +2975,16 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
 .ch-c span{display:inline-block;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;line-height:1.3;color:var(--ink);transition:background .15s,color .15s}
 .ch-c input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
 .ch-c input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+
+.st-w{margin:0;color:var(--muted);line-height:1.6}
+.st-w a{color:var(--blue)}
+.st-b h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:21px;margin:0 0 12px}
+.st-r{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 0;font-size:15px}
+.st-r b{font-weight:700}
+.st-r i{grid-column:1/-1;height:8px;border-radius:99px;background:#e6ebf2;position:relative;overflow:hidden}
+.st-r i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--blue);border-radius:99px}
+.st-n{font-size:13px;color:var(--muted);margin:6px 0 0}
+.st-b{margin-top:24px}
 </style>
 </head>
 <body>
@@ -3664,7 +3674,6 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
             <label for="pfCf">Ma procédure (Campus France, visa)</label><input id="pfCf" maxlength="120" placeholder="Ex. : Études en France, visa obtenu en 5 semaines">
             <label for="pfLg">Mon logement</label><input id="pfLg" maxlength="120" placeholder="Ex. : résidence Crous, 380 € par mois">
             <label for="pfAd">Année d’admission</label><input id="pfAd" inputmode="numeric" maxlength="4" placeholder="Ex. : 2023">
-            <p class="ch-t">Mon parcours en France</p><div class="ch-g" data-ch="xp"></div>
             <p class="ch-t">Difficultés rencontrées</p><div class="ch-g" data-ch="xd"></div>
             <p class="ch-t">Comment j’ai financé mes études</p><div class="ch-g" data-ch="xf"></div>
             <p class="ch-t">Je peux aider les futurs étudiants sur</p><div class="ch-g" data-ch="xa"></div></section>
@@ -3795,6 +3804,7 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
       <label class="an-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="anQ" placeholder="Rechercher…" aria-label="Rechercher dans l'annuaire" autocomplete="off"></label>
       <select class="an-sel" id="anFe" aria-label="École"><option value="">École</option></select>
       <select class="an-sel" id="anFd" aria-label="Domaine"><option value="">Domaine</option></select>
+      <select class="an-sel" id="anFa" aria-label="Peut m’aider sur"><option value="">Peut aider</option></select>
       <select class="an-sel" id="anFr" aria-label="Région"><option value="">Région</option></select>
       <button type="button" class="an-fx" id="anFx" hidden>Réinitialiser</button>
       <a class="an-add" href="#mon-parcours">Compléter mon profil</a>
@@ -3818,6 +3828,7 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
       <article class="plan white"><h3>5. Climat, autonomie, culture</h3><p>Hiver froid et journées courtes, courses, cuisine et démarches à gérer seul, repères culturels nouveaux. Prends le temps de t'adapter, entoure-toi d'anciens et d'associations d'étudiants.</p></article>
       <article class="plan white"><h3>6. Les démarches prennent du temps</h3><p>Rendez-vous, délais, pièces à fournir : certaines démarches administratives s'étalent sur plusieurs semaines. Garde tes documents en original et en copie, et regarde la liste de <a href="#semaines">Mes premières semaines</a>.</p></article>
     </div>
+    <section class="plan white st-b" id="stBox"><h3>Ce que les anciens citent le plus</h3><div id="stDif"><p class="st-w">Chargement…</p></div><h3 style="margin-top:22px">Comment ils ont financé leurs études</h3><div id="stFin"></div><p class="vb-n">Statistiques anonymes, calculées à partir des profils des anciens en France qui ont rempli ces cases. Rien n'est affiché avant 5 réponses.</p></section>
     <p class="ar-cta">Tu as vécu ça ? <a href="#mon-temoignage">Partage ton expérience</a> pour aider les suivants.</p>
   </div>
 </section>
@@ -3905,12 +3916,27 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
     xf:['Financement',[['fam','Soutien de la famille'],['bou','Bourse de l’État ivoirien'],['bec','Bourse de l’école ou de la région'],['pre','Prêt'],['tra','Alternance ou job étudiant'],['epa','Épargne personnelle']]],
     xa:['Prêt à aider sur',[['pro','Procédure Campus France et visa'],['eco','Choix d’une école'],['log','Trouver un logement'],['alt','Trouver une alternance'],['vie','Vie quotidienne'],['bud','Budget']]]};
   function lab(k,id){ var o=CH[k][1]; for(var i=0;i<o.length;i++) if(o[i][0]===id) return o[i][1]; return ''; }
+  window.__chLab=lab;
   window.__chRows=function(a){ a=a||{}; var r=[]; if(a.ad) r.push(['Année d’admission',a.ad]);
     ['xp','xd','xf','xa'].forEach(function(k){ var t=(a[k]||[]).map(function(i){ return lab(k,i); }).filter(Boolean).join(', '); if(t) r.push([CH[k][0],t]); }); return r; };
   [].forEach.call(document.querySelectorAll('.ch-g[data-ch]'),function(g){ var k=g.getAttribute('data-ch');
     g.innerHTML=CH[k][1].map(function(o){ return '<label class="ch-c"><input type="checkbox" value="'+o[0]+'"><span>'+o[1]+'</span></label>'; }).join(''); });
   window.__chGet=function(k){ return [].map.call(document.querySelectorAll('.ch-g[data-ch="'+k+'"] input:checked'),function(i){ return i.value; }); };
   window.__chSet=function(k,v){ v=v||[]; [].forEach.call(document.querySelectorAll('.ch-g[data-ch="'+k+'"] input'),function(i){ i.checked=v.indexOf(i.value)>-1; }); };
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('stBox'); if(!box) return;
+  var DL={log:'Trouver un logement',alt:'Trouver une alternance ou un stage',arg:'Budget et argent',adm:'Démarches administratives',ens:'Méthodes d’enseignement',cli:'Climat',iso:'Éloignement de la famille',lan:'Langue et expression',ass:'Assurance et Sécurité sociale'},
+      FL={fam:'Soutien de la famille',bou:'Bourse de l’État ivoirien',bec:'Bourse de l’école ou de la région',pre:'Prêt',tra:'Alternance ou job étudiant',epa:'Épargne personnelle'};
+  function draw(id,o,L,none){ var e=document.getElementById(id); if(!e) return;
+    if(!o||!o.p){ e.innerHTML='<p class="st-w">'+none+'</p>'; return; }
+    var k=Object.keys(o.p).filter(function(x){ return L[x]; }).sort(function(a,b){ return o.p[b]-o.p[a]; });
+    e.innerHTML=k.map(function(x){ return '<div class="st-r"><span>'+L[x]+'</span><b>'+o.p[x]+' %</b><i style="--w:'+o.p[x]+'%"></i></div>'; }).join('')+'<p class="st-n">Sur '+o.n+' réponses</p>'; }
+  var no='Pas encore assez de réponses. Dès que 5 anciens auront rempli leur profil (« Mon arrivée en France »), le résumé apparaîtra ici. <a href="#mon-parcours">Compléter mon profil</a>';
+  fetch('/api/stats').then(function(r){ return r.json(); }).then(function(d){ if(!d||!d.ok) throw 0; draw('stDif',d.dif,DL,no); draw('stFin',d.fin,FL,no); })
+    .catch(function(){ var e=document.getElementById('stDif'); if(e) e.innerHTML='<p class="st-w">Le résumé n’est pas disponible pour l’instant.</p>'; });
 })();
 </script>
 <script>
@@ -5327,7 +5353,7 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
     function dipSel(o,cur){ var l=(kDip(o)||(window.__tsaForm?window.__tsaForm(o):[])).slice(), c=String(cur||''), h='<option value="">'+(String(o||'').trim()?'Diplôme (propositions de l’école)':'Diplôme (choisis d’abord l’école)')+'</option>';
       if(c&&l.indexOf(c)<0) l.unshift(c);
       return '<select class="w" data-f="t" aria-label="Diplôme">'+h+l.map(function(x){ return '<option'+(x===c?' selected':'')+'>'+esc2(x)+'</option>'; }).join('')+'<option value="__autre">Autre diplôme (je précise)…</option></select>'; }
-    function rowH(e,i,k,pos,n){ var ph=k==='x'?['Poste','Entreprise (ville)','dlEn']:['Diplôme','École (ville)','dlEc'], TY=k==='x'?['Stage','Alternance','CDI','CDD','Intérim','Freelance','VIE / VIA','Job étudiant','Bénévolat','Autre']:['Cursus complet','Échange','Double diplôme','Année de césure'], tsel='<select data-f="c" aria-label="'+(k==='x'?'Type de contrat':'Type de formation')+'"><option value="">'+(k==='x'?'Type de contrat':'Type de formation')+'</option>'+TY.map(function(y){ return '<option'+(e.c===y?' selected':'')+'>'+y+'</option>'; }).join('')+'</select>';
+    function rowH(e,i,k,pos,n){ var ph=k==='x'?['Poste','Entreprise (ville)','dlEn']:['Diplôme','École (ville)','dlEc'], TY=k==='x'?['Stage','Alternance','CDI','CDD','Intérim','Freelance','VIE / VIA','Job étudiant','Bénévolat','Autre']:['Cursus complet','Cursus en alternance','Échange','Double diplôme','Année de césure','Stage long'], tsel='<select data-f="c" aria-label="'+(k==='x'?'Type de contrat':'Type de formation')+'"><option value="">'+(k==='x'?'Type de contrat':'Type de formation')+'</option>'+TY.map(function(y){ return '<option'+(e.c===y?' selected':'')+'>'+y+'</option>'; }).join('')+'</select>';
       function ysel(f,lab,v){ var o='<option value="">'+lab+'</option>', cy=String(v||''), seen=!cy; if(f==='b'){ o+='<option value="Aujourd’hui"'+(/auj|pr[ée]s|actuel|en cours|now|current/i.test(cy)?' selected':'')+'>Aujourd’hui</option>'; if(/auj|pr[ée]s|actuel|en cours|now|current/i.test(cy)) seen=true; }
         for(var y=2035;y>=2010;y--){ var sel=cy===String(y); if(sel) seen=true; o+='<option'+(sel?' selected':'')+'>'+y+'</option>'; }
         if(!seen) o+='<option selected>'+esc2(cy)+'</option>'; return '<select data-f="'+f+'" aria-label="'+lab+'">'+o+'</select>'; }
@@ -6209,13 +6235,13 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     P.forEach(function(p){ if(p.ecole) ec[norm(p.ecole)]=1; });
     function k(v,l){ return '<div class="db-stat"><b>'+v+'</b><span>'+l+'</span></div>'; }
     b.innerHTML=P.length?k(P.length,'personne'+(P.length>1?'s':'')+' inscrite'+(P.length>1?'s':''))+k(nr,'région'+(nr>1?'s':'')+' représentée'+(nr>1?'s':''))+k(Object.keys(ec).length,'établissement'+(Object.keys(ec).length>1?'s':'')):''; }
-  var FE='', FD='';
+  var FE='', FD='', FA='';
   function list(){ var q=norm(document.getElementById('anQ').value);
-    return P.filter(function(p){ if(FC&&cty(p)!==FC) return false; if(F&&p._r!==F) return false; if(FE&&p.ecole!==FE) return false; if(FD&&p.dm.indexOf(FD)<0) return false; return !q||norm([p.nom,p.titre,p.ville,p.ecole,p._r,p.dm.join(' '),p.sk.join(' ')].join(' ')).indexOf(q)>=0; }); }
+    return P.filter(function(p){ if(FC&&cty(p)!==FC) return false; if(F&&p._r!==F) return false; if(FE&&p.ecole!==FE) return false; if(FD&&p.dm.indexOf(FD)<0) return false; if(FA&&(p.xa||[]).map(function(x){ return window.__chLab('xa',x); }).indexOf(FA)<0) return false; return !q||norm([p.nom,p.titre,p.ville,p.ecole,p._r,p.dm.join(' '),p.sk.join(' ')].join(' ')).indexOf(q)>=0; }); }
   function fill(id,vals,lab,cur){ var e=document.getElementById(id); e.innerHTML='<option value="">'+lab+'</option>'+vals.map(function(v){ return '<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'; }).join(''); e.classList.toggle('on',!!cur); }
   function uniq(a){ var o={}; return a.filter(function(x){ return x&&!o[x]&&(o[x]=1); }).sort(function(x,y){ return x.localeCompare(y,'fr'); }); }
-  function filters(){ fill('anFe',uniq(P.map(function(p){ return p.ecole; })),'École',FE); fill('anFd',uniq([].concat.apply([],P.map(function(p){ return p.dm; }))),'Domaine',FD); fill('anFr',uniq(P.map(function(p){ return p._r; })),'Région',F);
-    document.getElementById('anFx').hidden=!(FE||FD||F||FC||document.getElementById('anQ').value); }
+  function filters(){ fill('anFe',uniq(P.map(function(p){ return p.ecole; })),'École',FE); fill('anFd',uniq([].concat.apply([],P.map(function(p){ return p.dm; }))),'Domaine',FD); fill('anFr',uniq(P.map(function(p){ return p._r; })),'Région',F); fill('anFa',uniq([].concat.apply([],P.map(function(p){ return (p.xa||[]).map(function(x){ return window.__chLab('xa',x); }); }))),'Peut aider',FA);
+    document.getElementById('anFx').hidden=!(FE||FD||FA||F||FC||document.getElementById('anQ').value); }
   var IC={s:'<svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',p:'<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',m:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'};
   function cards(){ var l=list(), g=document.getElementById('anG'); filters();
     document.getElementById('anN2').textContent=l.length; document.getElementById('anN3').textContent='personne'+(l.length>1?'s':'')+(l.length!==P.length?' sur '+P.length:'');
@@ -6259,8 +6285,9 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   document.getElementById('anQ').addEventListener('input',cards);
   document.getElementById('anFe').addEventListener('change',function(){ FE=this.value; cards(); });
   document.getElementById('anFd').addEventListener('change',function(){ FD=this.value; cards(); });
+  document.getElementById('anFa').addEventListener('change',function(){ FA=this.value; cards(); });
   document.getElementById('anFr').addEventListener('change',function(){ var v=this.value; if(v!==F) setR(v||F); });
-  document.getElementById('anFx').addEventListener('click',function(){ FE=''; FD=''; if(FC){ FC=''; drawWorld(); }  document.getElementById('anQ').value=''; if(F) setR(F); else cards(); });
+  document.getElementById('anFx').addEventListener('click',function(){ FE=''; FD=''; FA=''; if(FC){ FC=''; drawWorld(); }  document.getElementById('anQ').value=''; if(F) setR(F); else cards(); });
 
   var DLG=document.getElementById('anPf'), LVL={nat:'Langue maternelle',cou:'Courant',int:'Intermédiaire',deb:'Débutant'};
   function tl(a,cl){ return a.length?'<div class="tg-l">'+a.map(function(t){ return '<span class="tg '+(cl||'')+'">'+esc(t)+'</span>'; }).join('')+'</div>':''; }
