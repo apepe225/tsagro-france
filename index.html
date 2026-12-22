@@ -7524,16 +7524,16 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   function norm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'"); }
   function ferme(){ L.hidden=true; L.innerHTML=''; i.setAttribute('aria-expanded','false'); }
   function choisir(p){ i.value=p.name; var cc=String(p.countrycode||'').toUpperCase(), rg='', pa=document.getElementById('pfPa');
-    if(cc==='FR') REG.forEach(function(r){ if(norm(r)===norm(p.state)) rg=r; });
+    if(cc==='FR') REG.forEach(function(r){ if(norm(p.state).indexOf(norm(r))>-1) rg=r; });
     var code=(cc&&cc!=='FR')?cc:''; if(code&&!pa.querySelector('option[value="'+code+'"]')){ var o=document.createElement('option'); o.value=code; o.textContent=p.country||code; pa.appendChild(o); }
     pa.value=code; pa.dataset.v=code; document.getElementById('pfRg').value=rg;
     document.getElementById('pfViI').textContent=rg?'Région : '+rg:(code?'Pays : '+(p.country||code):'');
     ferme(); i.dispatchEvent(new Event('change',{bubbles:true})); }
   i.addEventListener('input',function(){ document.getElementById('pfRg').value=''; document.getElementById('pfPa').value=''; document.getElementById('pfPa').dataset.v=''; document.getElementById('pfViI').textContent='';
     clearTimeout(t); var q=i.value.trim(), k=++n; if(q.length<2){ ferme(); return; }
-    t=setTimeout(function(){ fetch('https://photon.komoot.io/api/?lang=fr&limit=8&layer=city&q='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(d){
+    t=setTimeout(function(){ fetch('https://geocoding-api.open-meteo.com/v1/search?language=fr&count=8&name='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(d){
       if(k!==n) return; L.innerHTML=''; var vu={};
-      (d.features||[]).forEach(function(f){ var p=f.properties||{}, sous=[p.state,p.country].filter(Boolean).join(', '); if(!p.name||vu[p.name+sous]) return; vu[p.name+sous]=1;
+      (d.results||[]).forEach(function(f){ var p={name:f.name,state:f.admin1,country:f.country,countrycode:f.country_code}, sous=[p.state,p.country].filter(Boolean).join(', '); if(!p.name||vu[p.name+sous]) return; vu[p.name+sous]=1;
         var b=document.createElement('button'); b.type='button'; b.setAttribute('role','option'); b.textContent=p.name; var sm=document.createElement('small'); sm.textContent=sous; b.appendChild(sm);
         b.addEventListener('mousedown',function(e){ e.preventDefault(); }); b.addEventListener('click',function(){ choisir(p); }); L.appendChild(b); });
       L.hidden=!L.children.length; i.setAttribute('aria-expanded',String(!L.hidden)); }).catch(ferme); },300); });
