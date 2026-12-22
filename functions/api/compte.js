@@ -1,5 +1,5 @@
 import { toRecord, koboJson, UID } from '../_kobo.js';
-import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign, touch } from '../_session.js';
+import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign, touch, isAdmin } from '../_session.js';
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -9,7 +9,7 @@ export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
   const u = cfg ? await currentUser(env, request) : null;
   if (u) await touch(env, u);
-  return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, turnstile: (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET) ? env.TURNSTILE_SITE_KEY : '', user: u ? pub(u) : null });
+  return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, turnstile: (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET) ? env.TURNSTILE_SITE_KEY : '', user: u ? pub(u) : null, admin: isAdmin(env, u) });
 }
 
 export async function onRequestPost({ request, env }) {
