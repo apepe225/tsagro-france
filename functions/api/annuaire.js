@@ -34,6 +34,13 @@ async function koboFiches(env, tids) {
   return out;
 }
 
+// Ville : celle du profil, sinon celle de l'expérience ou de la formation en cours en France.
+const villeDe = (ar, par) => {
+  if (ar && (ar.vi || ar.pa)) return ar.vi || '';
+  const c = (par || []).find(p => p.v && /^aujourd/i.test(p.b || '') && (!p.p || /france/i.test(p.p)));
+  return c ? c.v : '';
+};
+
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url), ix = ((await env.TEMOIGNAGES.get('ctx', 'json')) || []).slice(-400);
   const ph = url.searchParams.get('photo');
@@ -64,7 +71,7 @@ export async function onRequestGet({ request, env }) {
       if (u.tid) { const r = await env.TEMOIGNAGES.get('s:' + u.tid, 'json'); if (r) { const o = (await env.TEMOIGNAGES.get('o:' + u.tid, 'json')) || {}; tm = { q: String(o.q != null ? o.q : r.q || ''), par: String(o.par != null ? o.par : r.par || ''), dif: String(o.dif != null ? o.dif : r.dif || ''), con: String(o.con != null ? o.con : r.con || '') }; } }
       return J({ ok: true, p: {
         id: pid, nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), resume: u.resume || '', motto: u.motto || '',
-        ville: ar.vi || '', rg: ar.rg || '', ecole: f ? f.o : '', ph: v.photo && u.ph ? u.ph : 0,
+        ville: villeDe(ar, par), rg: ar.rg || '', pa: ar.pa || '', ecole: f ? f.o : '', ph: v.photo && u.ph ? u.ph : 0,
         tags: { sk: t.sk || [], dm: t.dm || [], lg: t.lg || [] },
         par: v.parcours ? par.map(({ k, a, b, t, o, v: vi, p: pa, c }) => ({ k, a, b, t, o, v: vi, p: pa, c })) : [],
         g: u.g || '', tm, tid: tm ? u.tid : 0, ct: await ctOf(env, u),
@@ -80,7 +87,7 @@ export async function onRequestGet({ request, env }) {
     for (const [e, u] of lot) {
       if (!u || u.fr === 'n' || !(u.vis || {}).contact || !u.nom) continue;
       const par = u.par || [], f = par.find(p => p.k === 'f' && p.o), x = par.find(p => p.k === 'x' && (p.t || p.o)), t = u.tags || {};
-      out.push({ id: (await hex(e)).slice(0, 20), nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), ville: (u.arr && u.arr.vi) || '', rg: (u.arr && u.arr.rg) || '', pa: (u.arr && u.arr.pa) || '', ecole: f ? f.o : '', dm: (t.dm || []).slice(0, 6), sk: (t.sk || []).slice(0, 6), ph: (u.vis || {}).photo && u.ph ? u.ph : 0, cl: kinds(await ctOf(env, u)), g: u.g || '', xa: (u.vis || {}).arrivee && u.arr && Array.isArray(u.arr.xa) ? u.arr.xa : [] });
+      out.push({ id: (await hex(e)).slice(0, 20), nom: u.nom, titre: u.titre || (x ? [x.t, x.o].filter(Boolean).join(' · ') : ''), ville: villeDe(u.arr, par), rg: (u.arr && u.arr.rg) || '', pa: (u.arr && u.arr.pa) || '', ecole: f ? f.o : '', dm: (t.dm || []).slice(0, 6), sk: (t.sk || []).slice(0, 6), ph: (u.vis || {}).photo && u.ph ? u.ph : 0, cl: kinds(await ctOf(env, u)), g: u.g || '', xa: (u.vis || {}).arrivee && u.arr && Array.isArray(u.arr.xa) ? u.arr.xa : [] });
       if (u.tid) tids.add(String(u.tid));
     }
   }

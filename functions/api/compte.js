@@ -171,7 +171,7 @@ export async function onRequestPost({ request, env }) {
   if (a === 'profil') {
     // parcours en étapes, conseils, et ce qui est public (tout est privé par défaut)
     const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
-    u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 24).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120), v: cut(e && e.v, 60), p: cut(e && e.p, 60), c: cut(e && e.c, 30), x: (Array.isArray(e && e.x) ? e.x : []).filter((y, i, l) => ['alt', 'ces', 'stg', 'ste', 'ech', 'dd', 'ling', 'job', 'asso', 'je'].includes(y) && l.indexOf(y) === i) })).filter(e => e.t || e.o);
+    u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 24).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 12), t: cut(e && e.t, 120), o: cut(e && e.o, 120), v: cut(e && e.v, 60), p: cut(e && e.p, 60), c: cut(e && e.c, 30), x: (Array.isArray(e && e.x) ? e.x : []).filter((y, i, l) => ['alt', 'ces', 'stg', 'ste', 'ech', 'dd', 'ling', 'job', 'asso', 'je'].includes(y) && l.indexOf(y) === i) })).filter(e => e.t || e.o);
     u.conseil = String(b.conseil || '').trim().slice(0, 1200);
     u.motto = cut(b.motto, 160);
     { const r = b.arr && typeof b.arr === 'object' ? b.arr : {}; const CH = { xp: ['alt','ces','ech','stg','dd','doc'], xd: ['log','alt','arg','adm','ens','cli','iso','lan','ass'], xf: ['fam','bou','bec','pre','tra','epa'], xa: ['pro','eco','log','alt','vie','bud'] }; const ch = k => (Array.isArray(r[k]) ? r[k] : []).filter((x, i, a) => CH[k].includes(x) && a.indexOf(x) === i);
