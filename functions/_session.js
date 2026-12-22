@@ -30,5 +30,16 @@ export async function getOrCreate(env, email, nom, via) {
   if (!u) { u = { email, nom: nom || '', tel: '', cree: new Date().toISOString().slice(0, 10), via: [via] }; }
   else { if (!u.nom && nom) u.nom = nom; if (!(u.via || []).includes(via)) u.via = [...(u.via || []), via]; }
   await env.TEMOIGNAGES.put(k, JSON.stringify(u));
+  await touch(env, u);
   return u;
 }
+// dernière visite d'un compte, pour l'espace administrateur (au plus une écriture toutes les 12 h)
+export async function touch(env, u) {
+  if (u.vu && Date.now() - u.vu < 12 * 36e5) return;
+  u.vu = Date.now();
+  try {
+    await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    await env.TEMOIGNAGES.put('vu:' + u.email, '1', { metadata: { t: u.vu, n: String(u.nom || '').slice(0, 80) } });
+  } catch (e) {}
+}
+export const isAdmin = (env, u) => !!u && String(env.ADMIN_EMAILS || '').toLowerCase().split(/[\s,;]+/).filter(Boolean).includes(String(u.email).toLowerCase());

@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administration · TSAGRO France</title>
+<style>
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7f3;color:#0b1530}
+header{background:#1d5058;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{color:#e4fa8f}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}button{font:inherit;cursor:pointer;border:1px solid #1d5058;background:#fff;color:#1d5058;border-radius:8px;padding:8px 14px}button.on{background:#1d5058;color:#e4fa8f}
+article{background:#fff;border:1px solid rgba(10,20,50,.1);border-radius:12px;padding:16px;margin-bottom:10px}article.fait{opacity:.55}
+article p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#5a6785}.tag{display:inline-block;background:#e4fa8f;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:600;margin-right:8px}
+.acts{display:flex;gap:8px}
+</style></head><body>
+<header><b>TSAGRO France · Administration</b><a href="/">Retour au site</a></header>
+<main><div id="gate"><p>Chargement…</p></div>
+<div id="app" hidden><nav><button data-t="r" class="on">Retours</button><button data-t="c">Connexions</button><button data-t="j">Journal des admins</button></nav><div id="list"></div></div></main>
+<script>
+var D=null, tab='r', $=function(i){return document.getElementById(i);};
+var TY={erreur:'Ne marche pas',info:'Information à corriger',idee:'Idée'};
+function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
+function d(t){ return t?new Date(t).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}):''; }
+function draw(){ var L=$('list'); L.innerHTML=''; [].forEach.call(document.querySelectorAll('nav button'),function(b){ b.classList.toggle('on',b.dataset.t===tab); });
+  if(tab==='r'){ if(!D.retours.length) L.appendChild(el('p','Aucun retour pour le moment.'));
+    D.retours.slice().sort(function(a,b){ return a.fait-b.fait||b.t-a.t; }).forEach(function(r){ var a=el('article',null,r.fait?'fait':'');
+      var h=el('div'); h.appendChild(el('span',TY[r.type]||r.type,'tag')); h.appendChild(el('small',d(r.t)+' · page '+(r.page||'/')+(r.mail?' · '+r.mail:''))); a.appendChild(h);
+      a.appendChild(el('p',r.msg)); var x=el('div',null,'acts'), b1=el('button',r.fait?'Rouvrir':'Marquer comme traité'), b2=el('button','Supprimer');
+      b1.onclick=function(){ act({action:'statut',id:r.id,fait:!r.fait}); }; b2.onclick=function(){ if(confirm('Supprimer ce retour ?')) act({action:'supprimer',id:r.id}); };
+      x.appendChild(b1); x.appendChild(b2); a.appendChild(x); L.appendChild(a); }); }
+  if(tab==='c'){ L.appendChild(el('p',D.total+' compte(s) vu(s) depuis la mise en place de cet espace.'));
+    D.connexions.forEach(function(c){ var a=el('article'); a.appendChild(el('b',c.nom||c.mail)); a.appendChild(el('p',c.mail+' · dernière visite : '+d(c.t))); L.appendChild(a); }); }
+  if(tab==='j'){ if(!D.journal.length) L.appendChild(el('p','Aucune action pour le moment.'));
+    D.journal.forEach(function(j){ var a=el('article'); a.appendChild(el('small',d(j.t))); a.appendChild(el('p',j.qui+' '+j.action+' : « '+j.cible+' »')); L.appendChild(a); }); }
+}
+function load(){ fetch('/api/admin',{cache:'no-store'}).then(function(r){ return r.json().then(function(j){ return {s:r.status,j:j}; }); }).then(function(x){
+  if(x.s===401){ $('gate').innerHTML='<p>Connecte-toi d’abord, puis reviens sur cette page.</p><p><a href="/profil">Me connecter</a></p>'; return; }
+  if(!x.j.ok){ $('gate').innerHTML='<p>Cet espace est réservé aux administrateurs.</p>'; return; }
+  D=x.j; $('gate').hidden=true; $('app').hidden=false; draw(); }).catch(function(){ $('gate').innerHTML='<p>Chargement impossible. Réessaie.</p>'; }); }
+function act(o){ fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) alert(r.err||'Erreur'); load(); }); }
+document.querySelector('nav').onclick=function(e){ var t=e.target.dataset.t; if(t){ tab=t; draw(); } };
+load();
+</script></body></html>

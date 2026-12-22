@@ -1,5 +1,5 @@
 import { toRecord, koboJson, UID } from '../_kobo.js';
-import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign } from '../_session.js';
+import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign, touch } from '../_session.js';
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -8,6 +8,7 @@ const pub = u => ({ email: u.email, nom: u.nom || '', tel: u.tel || '', via: u.v
 export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
   const u = cfg ? await currentUser(env, request) : null;
+  if (u) await touch(env, u);
   return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, turnstile: (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET) ? env.TURNSTILE_SITE_KEY : '', user: u ? pub(u) : null });
 }
 
@@ -103,7 +104,7 @@ export async function onRequestPost({ request, env }) {
       const ix = (await env.TEMOIGNAGES.get('ctx', 'json')) || [];
       if (ix.includes(old)) await env.TEMOIGNAGES.put('ctx', JSON.stringify(ix.map(x => x === old ? to : x)));
     } catch (x) {}
-    await env.TEMOIGNAGES.delete('u:' + old); await env.TEMOIGNAGES.delete(k);
+    await env.TEMOIGNAGES.delete('u:' + old); await env.TEMOIGNAGES.delete('vu:' + old); await env.TEMOIGNAGES.delete(k);
     return J({ ok: true, user: pub(u) }, 200, { 'Set-Cookie': await startSession(env, to) });
   }
 
@@ -170,7 +171,7 @@ export async function onRequestPost({ request, env }) {
   if (a === 'profil') {
     // parcours en étapes, conseils, et ce qui est public (tout est privé par défaut)
     const cut = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
-    u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 24).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120), v: cut(e && e.v, 60), p: cut(e && e.p, 60), c: cut(e && e.c, 30) })).filter(e => e.t || e.o);
+    u.par = (Array.isArray(b.par) ? b.par : []).slice(0, 24).map(e => ({ k: e && e.k === 'x' ? 'x' : 'f', a: cut(e && e.a, 9), b: cut(e && e.b, 9), t: cut(e && e.t, 120), o: cut(e && e.o, 120), v: cut(e && e.v, 60), p: cut(e && e.p, 60), c: cut(e && e.c, 30), x: (Array.isArray(e && e.x) ? e.x : []).filter((y, i, l) => ['alt', 'ces', 'ech', 'stg', 'dd'].includes(y) && l.indexOf(y) === i) })).filter(e => e.t || e.o);
     u.conseil = String(b.conseil || '').trim().slice(0, 1200);
     u.motto = cut(b.motto, 160);
     { const r = b.arr && typeof b.arr === 'object' ? b.arr : {}; const CH = { xp: ['alt','ces','ech','stg','dd','doc'], xd: ['log','alt','arg','adm','ens','cli','iso','lan','ass'], xf: ['fam','bou','bec','pre','tra','epa'], xa: ['pro','eco','log','alt','vie','bud'] }; const ch = k => (Array.isArray(r[k]) ? r[k] : []).filter((x, i, a) => CH[k].includes(x) && a.indexOf(x) === i);
@@ -349,7 +350,7 @@ export async function onRequestPost({ request, env }) {
     return J({ ok: true, user: pub(u) });
   }
   if (a === 'supprimer') {
-    await env.TEMOIGNAGES.delete('u:' + u.email);
+    await env.TEMOIGNAGES.delete('u:' + u.email); await env.TEMOIGNAGES.delete('vu:' + u.email);
     await env.TEMOIGNAGES.delete('up:' + u.email);
     await env.TEMOIGNAGES.delete('uc:' + u.email); await env.TEMOIGNAGES.delete('qa:' + u.email);
     if (u.tid) { await env.TEMOIGNAGES.delete('s:' + u.tid); await env.TEMOIGNAGES.delete('o:' + u.tid); await env.TEMOIGNAGES.delete('p:' + u.tid); }
