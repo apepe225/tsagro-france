@@ -22,7 +22,18 @@ const fresh = o => { const t = Date.parse(o.dt); return isFinite(t) && Date.now(
 const HIGH = /bac ?\+ ?[45]\b|\bm[12]\b|master|ing[ée]nieur|doctora|\bthèse\b|\bthese\b/i;
 const NEG = /\b(cap|bep|bts|bac pro|dut|but)\b|bac ?\+ ?[23]\b|technicien|technicienne|op[ée]rat(eur|rice)|\bagent\b|employ[ée]|agriculteur|agricultrice|assistant(e)? (technique|administratif|commercial)|technico[- ]commercial|conseiller (vendeur|commercial)|chef de culture|ouvrier|apprenti agricole/i;
 const POS = /responsable|chef de (projet|produit|service|secteur|mission|groupe)|charg[ée](e)? (de|d')|consultant|manager|directeur|directrice|acheteur|acheteuse|analyste|data|r&d|recherche|expert|coordinat|approvisionneur|planificat|qualiticien|r[ée]f[ée]rent|conseiller|stagiaire|stage\b/i;
+// flux carrières : on a l'annonce entière, on cherche le diplôme demandé
+const DIPL = /bac\s*\+\s*[45]\b|\bm2\b|master (2|en |de |ou )|dipl[oô]m[ée]e? d.ing[ée]nieur|[ée]coles? d.ing[ée]nieurs?|formation (d.)?ing[ée]nieur|cursus ing[ée]nieur|\bdoctorat\b/i;
+const BAS = /bac\s*\+\s*[23]\b|\b[Bb]ac [Pp]ro\b|\bBTS\b|\bBUT\b|\bDUT\b|\bCAP\b|\bBEP\b/;
+function niveauFlux(t, c, txt, niveau) {
+  if (niveau) return /bac\s*\+\s*[45]|doctorat|master/i.test(niveau);   // niveau indiqué par l'entreprise
+  if (NEG.test(t)) return false;
+  if (DIPL.test(t + ' ' + txt)) return true;
+  if (BAS.test(txt)) return false;
+  return POS.test(t) || c === 'Stage' || c === 'Alternance';
+}
 function niveauOk(o) {
+  if ('_nv' in o) return o._nv;
   if (o._dp) return o._dp >= 7;                 // niveau européen 7 = bac+5 (quand La bonne alternance le donne)
   const t = o.t || '', ext = t + ' ' + (o._d || '');
   if (HIGH.test(ext)) return true;
@@ -89,6 +100,8 @@ function contrat(titre, type, nature) {
   const t = norm(titre + ' ' + (type || '') + ' ' + (nature || ''));
   if (/apprentissage|professionnalisation|alternance|alternant/.test(t)) return 'Alternance';
   if (/\bstage\b|stagiaire|\bstagiaires\b/.test(t)) return 'Stage';
+  if (/duree indeterminee/.test(t)) return 'CDI';
+  if (/duree determinee/.test(t)) return 'CDD';
   const ty = String(type || '').toUpperCase();
   if (ty === 'CDI' || /permanent|cdi/.test(t)) return 'CDI';
   if (ty === 'CDD' || /contract\b|cdd/.test(t)) return 'CDD';
@@ -149,7 +162,59 @@ function posted(txt) {            // « Posted Today », « Posted 5 Days Ago »
   const t = String(txt || '').toLowerCase(); if (/today|aujourd/.test(t)) return new Date().toISOString().slice(0, 10); if (/yesterday|hier/.test(t)) return new Date(Date.now() - DAY).toISOString().slice(0, 10);
   const m = /(\d+)\+?\s*(day|jour)/.exec(t); if (m && !/\+/.test(t)) return new Date(Date.now() - m[1] * DAY).toISOString().slice(0, 10); return '';
 }
-async function carriere(c) {
+// ---------- flux RSS (Teamtailor, Talentsoft) et JSON (Recruitee) ----------
+async function htxt(url) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+  try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); } finally { clearTimeout(to); }
+}
+const champ = (bloc, nom) => { const m = new RegExp('<' + nom + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + nom + '>').exec(bloc); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, '') : ''; };
+const jour = x => { const t = Date.parse(x); return isFinite(t) ? new Date(t).toISOString().slice(0, 10) : ''; };
+const lisible = x => decode(clean(decode(x)));
+function offre(c, id, t, v, dt, u, type, txt, niveau) {
+  const ct = contrat(t, type || (/\bCDI\b/.test(txt) ? 'CDI' : /\bCDD\b/.test(txt) ? 'CDD' : ''), '');
+  return { id, t, e: c.n, v, c: ct, d: domOf(t, txt), dt, u, src: c.n, du: duree(txt.slice(0, 1500)) || undefined, _d: txt.slice(0, 400), _nv: niveauFlux(t, ct, txt, niveau) };
+}
+async function teamtailor(c) {
+  const out = [];
+  for (const it of (await htxt('https://' + c.host + '/jobs.rss')).split('<item>').slice(1)) {
+    const dt = jour(champ(it, 'pubDate')); if (!fresh({ dt })) continue;   // on ne traite que les offres récentes
+    const lieux = it.split('<tt:location>').slice(1).map(l => ({ v: lisible(champ(l, 'tt:city') || champ(l, 'tt:name')), p: lisible(champ(l, 'tt:country')) }));
+    const fr = lieux.find(l => !l.p || /^(france|fr)$/i.test(l.p)); if (lieux.length && !fr) continue;
+    const u = lisible(champ(it, 'link'));
+    out.push(offre(c, 'tt' + (champ(it, 'guid') || u), lisible(champ(it, 'title')), fr ? fr.v : '', dt, u, '', lisible(champ(it, 'description')), ''));
+  }
+  return out;
+}
+async function talentsoft(c) {
+  const out = [];
+  for (const it of (await htxt('https://' + c.host + '/handlers/offerRss.ashx?LCID=1036')).split('<item>').slice(1)) {
+    const dt = jour(champ(it, 'pubDate')); if (!fresh({ dt })) continue;
+    const u = lisible(champ(it, 'link')), brut = decode(champ(it, 'description'));
+    const cats = [...it.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/g)].map(m => lisible(m[1])).filter(Boolean);
+    const type = cats.find(x => /cdi|cdd|stage|alternan|apprenti|contrat/i.test(x)) || '';
+    const ville = cats.find(x => x !== type && x !== x.toUpperCase()) || '';
+    const nv = /Niveau d.[ée]tudes? min[^:]*:\s*(?:<\/b>)?\s*([^<\n]+)/i.exec(brut);
+    const t = lisible(champ(it, 'title')).replace(/^[\w-]*\d{2,}[\w-]*\s+-\s+/, '');   // retire la référence « 2026-402 - »
+    out.push(offre(c, 'ts' + c.host + (/idOffre=(\d+)/i.exec(u) || [, u])[1], t, ville, dt, u, type, clean(brut), nv ? nv[1] : ''));
+  }
+  return out;
+}
+async function recruitee(c) {
+  const d = await hj('https://' + c.id + '.recruitee.com/api/offers/'), out = [];
+  for (const j of d.offers || []) {
+    const dt = String(j.published_at || j.created_at || '').slice(0, 10); if (!fresh({ dt })) continue;
+    if (j.country_code && j.country_code !== 'FR') continue;
+    const e = String(j.employment_type_code || '');
+    const type = /intern/.test(e) ? 'Stage' : /apprentice/.test(e) ? 'Alternance' : /permanent/.test(e) ? 'CDI' : /fixed|temporary|contract/.test(e) ? 'CDD' : '';
+    out.push(offre(c, 're' + (j.guid || j.id), clean(j.title), clean(j.city || (j.locations && j.locations[0] && j.locations[0].city)), dt, j.careers_url, type, lisible(String(j.description || '') + ' ' + String(j.requirements || '')), ''));
+  }
+  return out;
+}
+export async function carriere(c) {
+  if (c.t === 'teamtailor' || c.t === 'talentsoft' || c.t === 'recruitee') {
+    const r = await ({ teamtailor, talentsoft, recruitee })[c.t](c);
+    return r.map(o => Object.assign(o, { _co: 1 }));
+  }
   const out = [];
   if (c.t === 'workday') {
     const d = await hj('https://' + c.host + '/wday/cxs/' + c.tenant + '/' + c.site + '/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: 'France' }) });
@@ -171,8 +236,8 @@ async function carriere(c) {
   return out.map(o => Object.assign(o, { _co: 1 }));
 }
 async function carrieres(env, liste) {
-  const out = [], rap = [];
-  for (const c of liste) { try { const r = await carriere(c); out.push(...r); rap.push(c.n + ' ' + r.length); } catch (e) { rap.push(c.n + ' ' + e.message); } }
+  const out = [];
+  const rap = await Promise.all(liste.map(async c => { try { const r = await carriere(c); out.push(...r); return c.n + ' ' + r.filter(niveauOk).length + '/' + r.length; } catch (e) { return c.n + ' ' + e.message; } }));
   return { items: out, rap };
 }
 
@@ -225,13 +290,13 @@ async function refresh(env) {
     const r = await adzunaEntreprises(env, noms);
     if (r.skip) meta['Entreprises'] = r.skip; else { meta['Entreprises'] = r.items.length + ' offres (' + noms.join(', ') + ')'; all.push(...r.items); await env.TEMOIGNAGES.put('offres:rot', String((rot + PAR_JOUR) % ENTREPRISES.length)); }
   } catch (e) { meta['Entreprises'] = 'erreur : ' + e.message; }
-  // pages carrières : 6 par jour, en tournant
+  // pages carrières : 12 par jour, en tournant (limite de 50 appels par exécution chez Cloudflare)
   try {
     if (CARRIERES.length) {
       const rot = +(await env.TEMOIGNAGES.get('offres:rotc')) || 0, liste = [];
-      for (let i = 0; i < Math.min(6, CARRIERES.length); i++) liste.push(CARRIERES[(rot + i) % CARRIERES.length]);
+      for (let i = 0; i < Math.min(12, CARRIERES.length); i++) liste.push(CARRIERES[(rot + i) % CARRIERES.length]);
       const r = await carrieres(env, liste); all.push(...r.items); meta['Carrières'] = r.rap.join(' · ');
-      await env.TEMOIGNAGES.put('offres:rotc', String((rot + 6) % CARRIERES.length));
+      await env.TEMOIGNAGES.put('offres:rotc', String((rot + 12) % CARRIERES.length));
     }
   } catch (e) { meta['Carrières'] = 'erreur : ' + e.message; }
   // on garde aussi les offres encore valides de la liste précédente (les entreprises tournent, la liste s'accumule)
@@ -241,7 +306,7 @@ async function refresh(env) {
   for (const o of all) {
     if (!o.t || !o.u) continue;
     if (!(o._co || REL.test(o._s || o.t)) || EXCL.test(o.t)) continue;
-    if (!fresh(o) || !niveauOk(o)) continue;
+    if (!fresh(o) || !(o._prev || niveauOk(o))) continue;   // les offres déjà gardées ont passé le filtre
     if (/^stage$/i.test(o.e)) o.e = 'Entreprise non précisée';
     if (!o.e) o.e = 'Entreprise non précisée';
     const txt = o.t + ' ' + (o._d || '');
@@ -250,7 +315,7 @@ async function refresh(env) {
     if (!o.d) o.d = domOf(o.t, (o._d || '') + ' ' + (o._s || ''));
     if (!o.s) delete o.s;
     const k = norm(o.t + '|' + o.e + '|' + o.v);
-    if (seen[k]) continue; seen[k] = 1; delete o._s; delete o._d; delete o._dp; delete o._co; delete o._prev; out.push(o);
+    if (seen[k]) continue; seen[k] = 1; delete o._s; delete o._d; delete o._dp; delete o._nv; delete o._co; delete o._prev; out.push(o);
   }
   out.sort((a, b) => String(b.dt).localeCompare(String(a.dt)));
   const items = out.slice(0, MAX);
