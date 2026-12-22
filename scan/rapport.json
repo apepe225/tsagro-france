@@ -1,0 +1,3509 @@
+[
+ {
+  "n": "3 Monts",
+  "url": "https://www.3monts.fr/recrutement/",
+  "final": "https://www.3monts.fr/recrutement/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "jsonld": 1,
+  "liensOffres": 1
+ },
+ {
+  "n": "A&O Nutrition Bio",
+  "url": "https://alineetolivier.fr/",
+  "final": "https://alineetolivier.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "AB InBev",
+  "url": "https://europecareers.ab-inbev.com/fr/locations/france",
+  "final": "https://europecareers.ab-inbev.com/fr/locations/france",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "welcometothejungle",
+  "id": "ab-inbev-france-new",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Accro",
+  "url": "https://accro.fr/nous-rejoindre/",
+  "final": "https://accro.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "flatchr",
+  "id": "nxtfood",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 10
+ },
+ {
+  "n": "Agis",
+  "url": "https://www.agis-sa.fr/rejoignez-nous",
+  "final": "https://www.agis-sa.fr/rejoignez-nous",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Agrial",
+  "url": "https://www.agrial.com/nos-offres-demploi-agricoles-et-agroalimentaires-agrial-cooperative-agricole-et-agroalimentaire/",
+  "final": "https://www.agrial.com/nos-offres-demploi-agricoles-et-agroalimentaires-agrial-cooperative-agricole-et-agroalimentaire/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Agristo",
+  "url": "https://jobs.agristo.com/fr",
+  "final": "https://jobs.agristo.com/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Alpina Savoie",
+  "url": "https://www.alpina-savoie.com/ressources-humaines-recrutement",
+  "final": "https://www.alpina-savoie.com/ressources-humaines-recrutement",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "softgarden",
+  "id": "alpina-savoie",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 3
+ },
+ {
+  "n": "Alsa",
+  "url": "https://www.oetker.fr/emploi",
+  "final": "https://www.oetker.fr/emploi",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Alsace Lait",
+  "url": "https://www.alsace-lait.com/nous-rejoindre",
+  "final": "https://www.alsace-lait.com/nous-rejoindre",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Alterfood",
+  "url": "https://www.welcometothejungle.com/fr/companies/alterfood/jobs",
+  "final": "https://www.welcometothejungle.com/fr/companies/alterfood/jobs",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "welcometothejungle",
+  "id": "alterfood",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 3
+ },
+ {
+  "n": "Altho Brets",
+  "url": "https://www.brets.fr/nous-rejoindre",
+  "final": "https://www.brets.fr/nous-rejoindre",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ancel",
+  "url": "https://www.oetker.fr/emploi",
+  "final": "https://www.oetker.fr/emploi",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Andros",
+  "url": "https://carrieres.andros.fr/fr/",
+  "final": "https://carrieres.andros.fr/fr/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Aoste",
+  "url": "https://www.groupeaoste.com/fr/rejoignez-nous",
+  "final": "https://www.groupeaoste.com/fr/rejoignez-nous",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ardo",
+  "url": "https://ardo.com/fr-fr/emplois",
+  "final": "https://ardo.com/fr-fr/emplois",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 12
+ },
+ {
+  "n": "Aromandise",
+  "url": "https://www.aromandise.com/nous-contacter",
+  "final": "https://www.aromandise.com/nous-contacter",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Arterris",
+  "url": "https://carriere.arterris-recrute.fr/",
+  "final": "https://carriere.arterris-recrute.fr/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "carriere.arterris-recrute.fr",
+  "offres": 39,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Avril",
+  "url": "https://groupeavril.csod.com/ux/ats/careersite/2/home",
+  "final": "https://groupeavril.csod.com/ux/ats/careersite/2/home",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Axéréal",
+  "url": "https://www.axereal.com/carrieres",
+  "final": "https://www.axereal.com/carrieres",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Bahier",
+  "url": "https://bahier.net/recrutement/",
+  "final": "https://bahier.net/recrutement/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 10
+ },
+ {
+  "n": "Banania",
+  "url": "https://join.com/companies/banania/spontaneous-application",
+  "final": "https://join.com/companies/banania/spontaneous-application",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Bardinet",
+  "url": "https://recrutement.lamartiniquaise-bardinet.fr/locations/bardinet-blanquefort",
+  "final": "https://recrutement.lamartiniquaise-bardinet.fr/locations/bardinet-blanquefort",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "recrutement.lamartiniquaise-bardinet.fr",
+  "offres": 20,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 20
+ },
+ {
+  "n": "Barilla",
+  "url": "https://jobs.barillagroup.com/go/",
+  "final": "https://jobs.barillagroup.com/go/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Bauli",
+  "url": "https://www.bauligroup.com/job-opportunities",
+  "final": "https://www.bauligroup.com/job-opportunities",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "jsonld": 4,
+  "liensOffres": 17
+ },
+ {
+  "n": "Bernard Magrez",
+  "url": "https://bernard-magrez.com/",
+  "final": "https://bernard-magrez.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Bêtises de Cambrai",
+  "url": "https://www.confiserieafchain.fr/boutiqueenligne",
+  "final": "https://www.confiserieafchain.fr/boutiqueenligne",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Bigard",
+  "url": "https://groupebigardrecrute.fr/",
+  "final": "https://groupebigardrecrute.fr/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 22
+ },
+ {
+  "n": "Biofuture",
+  "url": "https://biofuture.fr/recrutement/",
+  "final": "https://biofuture.fr/recrutement/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Biogroupe",
+  "url": "https://careers.werecruit.io/fr/biogroupe",
+  "final": "https://careers.werecruit.io/fr/biogroupe",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "biogroupe",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Biscottes Roger",
+  "url": "https://biscottes-roger.fr/",
+  "final": "https://biscottes-roger.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Biscuit Delacre",
+  "url": "https://www.fbccareers.com/fbcgroup?locale=fr_FR",
+  "final": "https://www.fbccareers.com/fbcgroup?locale=fr_FR",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Biscuit International",
+  "url": "https://biscuitinternationalvf.teamtailor.com/",
+  "final": "https://biscuitinternationalvf.teamtailor.com/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "biscuitinternationalvf",
+  "offres": 7,
+  "flux": true,
+  "jsonld": 3,
+  "liensOffres": 7
+ },
+ {
+  "n": "Biscuiterie de L'Abbaye",
+  "url": "https://www.biscuiterie-abbaye.com/fr/nous-contacter",
+  "final": "https://www.biscuiterie-abbaye.com/fr/nous-contacter",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Biscuiterie Mistral",
+  "url": "https://www.biscuits-mistral.fr/contact/",
+  "final": "https://www.biscuits-mistral.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Biscuits Bouvard",
+  "url": "https://www.carrieres.biscuits-bouvard.com/",
+  "final": "https://www.carrieres.biscuits-bouvard.com/accueil.aspx?LCID=1036",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 40
+ },
+ {
+  "n": "Biscuits Fossier",
+  "url": "https://www.fossier.com/",
+  "final": "https://www.fossier.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Bjorg",
+  "url": "https://jobs.ecotone.bio/",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "TimeoutError"
+ },
+ {
+  "n": "Blédina",
+  "url": "https://careers.danone.com/fr/fr/jobs.html",
+  "final": "https://careers.danone.com/fr/fr/jobs.html",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Blue Whale",
+  "url": "https://www.blue-whale.com/en/contact-0/",
+  "final": "https://www.blue-whale.com/en/contact-0/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Boehli",
+  "url": "https://www.boehli.fr/pages/recrutement",
+  "final": "https://www.boehli.fr/pages/recrutement",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Bolton Food",
+  "url": "https://jobs.boltongroup.net/viewalljobs/?locale=fr_FR",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "TimeoutError"
+ },
+ {
+  "n": "Boncolac",
+  "url": "https://www.boncolac.fr/contact/recrutement/nous-rejoindre/",
+  "final": "https://www.boncolac.fr/contact/recrutement/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Bonduelle",
+  "url": "https://jobs.bonduelle.com/?locale=fr_FR",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "TimeoutError"
+ },
+ {
+  "n": "Bonneterre & Cie",
+  "url": "https://jobs.ecotone.bio/",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "TimeoutError"
+ },
+ {
+  "n": "Borde",
+  "url": "https://www.borde.fr/fr/nos-offres-d-emploi-p62",
+  "final": "https://www.borde.fr/fr/nos-offres-d-emploi-p82",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Bordeau Chesnel",
+  "url": "https://www.bordeau-chesnel.com/contact",
+  "final": "https://www.bordeau-chesnel.com/contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brasserie de Bretagne",
+  "url": "https://www.brasserie-bretagne.fr/contact/",
+  "final": "https://www.brasserie-bretagne.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brasserie de Vézelay",
+  "url": "https://brasseriedevezelay.fr/nous-contacter/",
+  "final": "https://brasseriedevezelay.fr/nous-contacter/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brasserie du Mt-Blanc",
+  "url": "https://www.brasserie-montblanc.com/nous-rejoindre/",
+  "final": "https://www.brasserie-montblanc.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brasserie la Rouget de Lisle",
+  "url": "https://shop.larouget.com/",
+  "final": "https://shop.larouget.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brasserie Licorne",
+  "url": "https://www.brasserielicorne.com/brasserie-licorne/nous-rejoindre/",
+  "final": "https://www.brasserielicorne.com/brasserie-licorne/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brasserie Saint Omer",
+  "url": "https://www.brasserie-saint-omer.com/fr/contact",
+  "final": "https://www.brasserie-saint-omer.com/fr/contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Breizh Cola",
+  "url": "https://www.breizhcola.bzh/contact/",
+  "final": "https://www.breizhcola.bzh/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Brioche Dorée",
+  "url": "https://recrutement.briochedoree.fr/",
+  "final": "https://recrutement.briochedoree.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brioche Pasquier",
+  "url": "https://recrutement.pasquier.fr/",
+  "final": "https://recrutement.pasquier.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brocéliande",
+  "url": "https://www.broceliande.fr/fr/contact.html",
+  "final": "https://www.broceliande.fr/fr/contact.html",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Brossard / Jacquet",
+  "url": "https://www.jacquetbrossard.com/en/join-us/",
+  "final": "https://www.jacquetbrossard.com/en/join-us/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cacolac",
+  "url": "https://www.cacolac.fr/au-coeur-de-cacolac/lentreprise/",
+  "final": "https://www.cacolac.fr/au-coeur-de-cacolac/lentreprise/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Café Joyeux",
+  "url": "https://www.cafejoyeux.com/fr/content/16-contact",
+  "final": "https://www.cafejoyeux.com/fr/content/16-contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Café Méo",
+  "url": "https://www.cafe-fichaux.fr/contact.html",
+  "final": "https://www.cafe-fichaux.fr/contact.html",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cafés Richard",
+  "url": "https://www.cafesrichard.fr/carrieres/nous-rejoindre/travailler-chez-cafes-richard",
+  "final": "https://www.cafesrichard.fr/carrieres/nous-rejoindre/travailler-chez-cafes-richard",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cancoillotte Raguin",
+  "url": "https://jobs.lactalisexperience.fr/?locale=fr_FR",
+  "final": "https://jobs.lactalisexperience.fr/?locale=fr_FR",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 39
+ },
+ {
+  "n": "Canderel",
+  "url": "https://www.canderel-pro.fr/contactez-nous/",
+  "final": "https://www.canderel-pro.fr/contactez-nous/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Candia",
+  "url": "https://www.candia.fr/nous-rejoindre/",
+  "final": "https://www.candia.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Carambar",
+  "url": "https://recrutement.carambarco.com/",
+  "final": "https://recrutement.carambarco.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Carola",
+  "url": "https://www.carola.fr/candidature-spontanee/",
+  "final": "https://www.carola.fr/candidature-spontanee/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cavac",
+  "url": "https://recrutement.coop-cavac.fr/fr",
+  "final": "https://recrutement.coop-cavac.fr/fr",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cave de Rauzan",
+  "url": "https://www.cavederauzan.com/contact-caves-de-rauzan/",
+  "final": "https://www.cavederauzan.com/contact-caves-de-rauzan/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Caviar de Neuvic",
+  "url": "https://www.caviar-de-neuvic.com/",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Cémoi",
+  "url": "https://recrutement.cemoi.fr/",
+  "final": "https://recrutement.cemoi.fr/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "recrutement.cemoi.fr",
+  "offres": 16,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 16
+ },
+ {
+  "n": "Cérébos",
+  "url": "https://www.cerebos.fr/contactez-nous/",
+  "final": "https://www.cerebos.fr/contactez-nous/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Charal",
+  "url": "https://www.charal.fr/nous-rejoindre/",
+  "final": "https://www.charal.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 5
+ },
+ {
+  "n": "Charles & Alice",
+  "url": "https://charles-et-alice.kaneva.tech/nous-rejoindre",
+  "final": "https://charles-et-alice.kaneva.tech/nous-rejoindre",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 8
+ },
+ {
+  "n": "Château D'Estoublon",
+  "url": "https://www.estoublon.com/contact-fr/",
+  "final": "https://www.estoublon.com/contact-fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Chicorée Leroux",
+  "url": "https://www.leroux.com/nous-rejoindre/",
+  "final": "https://www.leroux.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Chocolat Mathez",
+  "url": "https://mathez.fr/contact/",
+  "final": "https://mathez.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Chocolaterie Dufoux",
+  "url": "https://chocolatsdufoux.com/nous-contacter/",
+  "final": "https://chocolatsdufoux.com/nous-contacter/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Chocolaterie Poulain",
+  "url": "https://recrutement.carambarco.com/",
+  "final": "https://recrutement.carambarco.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Chocolaterie Puyricard",
+  "url": "https://www.puyricard.fr/",
+  "final": "https://www.puyricard.fr/fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Chocolating",
+  "url": "https://shop.chocolating.fr/pages/contact",
+  "final": "https://shop.chocolating.fr/pages/contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ciao Kombucha",
+  "url": "https://www.ciaokombucha.com/",
+  "final": "https://www.ciaokombucha.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cité Marine",
+  "url": "https://www.cite-marine.fr/candidature-spontanee/",
+  "final": "https://www.cite-marine.fr/candidature-spontanee/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 35
+ },
+ {
+  "n": "Clarebout Potatoes",
+  "url": "https://jobs.clarebout.com/fr",
+  "final": "https://jobs.clarebout.com/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cofigeo",
+  "url": "https://www.cofigeo.fr/ressources-humaines/nous-rejoindre/",
+  "final": "https://www.cofigeo.fr/ressources-humaines/nous-rejoindre/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Comtesse du Barry",
+  "url": "https://www.comtessedubarry.com/",
+  "final": "https://www.comtessedubarry.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Confiserie du Hauts de France",
+  "url": "https://confiseriedunord.com/carriere-candidature-spontanee/",
+  "final": "https://confiseriedunord.com/carriere-candidature-spontanee/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Confiserie du Roy René",
+  "url": "https://www.calisson.com/fr/content/67-recrutement",
+  "final": "https://www.calisson.com/fr/content/67-recrutement",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Confiture Parisienne",
+  "url": "https://www.confiture-parisienne.com/pages/contact",
+  "final": "https://www.confiture-parisienne.com/pages/contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Connétable",
+  "url": "https://connetable.com/",
+  "final": "https://connetable.com/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "conserverie-chancerelle",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Conserverie Arnaud",
+  "url": "https://www.conserverie-arnaud.fr/contact/",
+  "final": "https://www.conserverie-arnaud.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Coop des Monts de Joux",
+  "url": "https://lesmontsdejoux.com/",
+  "final": "https://lesmontsdejoux.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cooperl",
+  "url": "https://www.cooperl.com/index.php/nous-rejoindre",
+  "final": "https://www.cooperl.com/nous-rejoindre",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Coraya",
+  "url": "https://www.coraya.fr/recrutement/",
+  "etat": "inaccessible",
+  "status": 404
+ },
+ {
+  "n": "Cristal Union",
+  "url": "https://recrute.cristal-union.fr/",
+  "final": "https://recrute.cristal-union.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cristalco",
+  "url": "https://cristalco.com/solutions/krystal/",
+  "final": "https://cristalco.com/solutions/krystal/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Cristaline",
+  "url": "https://recrutement.sources-alma.com/",
+  "final": "https://recrutement.sources-alma.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Danone",
+  "url": "https://careers.danone.com/fr/fr/jobs.html",
+  "final": "https://careers.danone.com/fr/fr/jobs.html",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Daunat",
+  "url": "https://recrutements.daunat.com/",
+  "final": "https://recrutements.daunat.com/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Davigel",
+  "url": "https://carrieres.sysco.fr/",
+  "final": "https://carrieres.sysco.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Dr Oetker",
+  "url": "https://www.oetker.fr/emploi",
+  "final": "https://www.oetker.fr/emploi",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ducros",
+  "url": "https://www.ducros.com/fr-fr/carrieres",
+  "final": "https://www.ducros.com/fr-fr/carrieres",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.com",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Eckes Granini",
+  "url": "https://eckes-granini.nous-recrutons.fr/",
+  "final": "https://eckes-granini.nous-recrutons.fr/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "ats": "nous-recrutons",
+  "id": "eckes-granini",
+  "flux": false,
+  "jsonld": 2,
+  "liensOffres": 7
+ },
+ {
+  "n": "Ecofrost",
+  "url": "https://www.ecofrost.fr/hr/vacancies/overview",
+  "final": "https://www.ecofrost.fr/hr/vacancies/overview",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ecotone",
+  "url": "https://jobs.ecotone.bio/",
+  "final": "https://jobs.ecotone.bio/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Ederki",
+  "url": "https://www.ederki.com/nous-contacter",
+  "final": "https://www.ederki.com/nous-contacter",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ekibio",
+  "url": "https://www.ekibio.fr/nous-rejoindre/",
+  "etat": "inaccessible",
+  "status": 404
+ },
+ {
+  "n": "Elle & Vire",
+  "url": "https://www.elle-et-vire.com/fr/fr/recrutement/",
+  "final": "https://www.elle-et-vire.com/fr/fr/recrutement/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "welcometothejungle",
+  "id": "elle-vire",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "EMC2",
+  "url": "https://www.emc2.coop/offres-emploi/",
+  "final": "https://www.emc2.coop/offres-emploi/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Entremont",
+  "url": "https://entremont.com/ressources-humaines/deposez-votre-candidature/",
+  "final": "https://entremont.com/ressources-humaines/deposez-votre-candidature/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ermitage",
+  "url": "https://www.ermitage.com/nous-rejoindre/candidature-spontanee/",
+  "final": "https://www.ermitage.com/nous-rejoindre/candidature-spontanee/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "jobaffinity",
+  "id": "",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Erstein",
+  "url": "https://recrute.cristal-union.fr/",
+  "final": "https://recrute.cristal-union.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Euralis",
+  "url": "https://www.euralis.fr/espace-candidats/",
+  "final": "https://www.euralis.fr/espace-candidats/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Eureden",
+  "url": "https://recrutement.eureden.com/",
+  "final": "https://recrutement.eureden.com/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 9
+ },
+ {
+  "n": "Eurial",
+  "url": "https://www.eurial.eu/nous-rejoindre/",
+  "final": "https://www.eurial.eu/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Fallot",
+  "url": "https://www.fallot.com/contact/",
+  "final": "https://www.fallot.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Famille Michaud",
+  "url": "https://famillemichaud.com/nous-rejoindre/",
+  "final": "https://famillemichaud.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "talentsoft",
+  "id": "famillemichaud-cand.talent-soft.com",
+  "offres": 7,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 5
+ },
+ {
+  "n": "Farmor",
+  "url": "https://recrutement.ldc.fr/fr",
+  "final": "https://recrutement.ldc.fr/fr",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ferrero",
+  "url": "https://www.ferrerocareers.com/fr/fr/",
+  "final": "https://www.ferrerocareers.com/fr/fr/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Filet Bleu",
+  "url": "https://recrutement.agromousquetaires.com/unite-production/filet-bleu/",
+  "final": "https://recrutement.agromousquetaires.com/unite-production/filet-bleu/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "smartrecruiters",
+  "id": "GroupementMousquetaires3",
+  "offres": 326,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Findus",
+  "url": "https://www.findus.fr/travaillez-avec-nous",
+  "final": "https://www.findus.fr/travaillez-avec-nous",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Fleury Michon",
+  "url": "https://recrutement.fleurymichon.fr/",
+  "final": "https://recrutement.fleurymichon.fr/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "recruitee",
+  "id": "careers-analytics",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Florafood",
+  "url": "https://www.florafoodgroup.com/careers",
+  "final": "https://www.florafoodgroup.com/careers",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Florette",
+  "url": "https://www.agrial.com/nos-offres-demploi-agricoles-et-agroalimentaires-agrial-cooperative-agricole-et-agroalimentaire/",
+  "final": "https://www.agrial.com/nos-offres-demploi-agricoles-et-agroalimentaires-agrial-cooperative-agricole-et-agroalimentaire/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "France Miel",
+  "url": "https://lescompagnonsdumiel.fr/",
+  "final": "https://lescompagnonsdumiel.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Francine",
+  "url": "https://entreprise.grandsmoulinsdeparis.com/",
+  "final": "https://entreprise.grandsmoulinsdeparis.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Fromagerie du Livradois",
+  "url": "https://www.societe-fromagere-du-livradois.fr/",
+  "final": "https://www.societe-fromagere-du-livradois.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Fromagerie Lehmann",
+  "url": "https://fromagerie-lehmann.fr/contact/",
+  "final": "https://fromagerie-lehmann.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Fromagerie Milleret",
+  "url": "https://www.fromagerie-milleret.com/offres-demploi/",
+  "final": "https://www.fromagerie-milleret.com/offres-demploi/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Fromagerie Vaubernier",
+  "url": "https://fromagerievaubernier.com/fr/nous-rejoindre/nos-offres-demploi.html",
+  "final": "https://fromagerievaubernier.com/fr/nous-rejoindre/nos-offres-demploi.html",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 6
+ },
+ {
+  "n": "Fromageries des Cévennes",
+  "url": "https://www.lafromageriedescevennes.com/contact/",
+  "final": "https://www.lafromageriedescevennes.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Funkie",
+  "url": "https://jobs.stationf.co/companies/funky-veggie",
+  "final": "https://jobs.stationf.co/companies/funky-veggie",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Furi Furi",
+  "url": "https://furifuri.com/en/pages/contactez-nous",
+  "final": "https://furifuri.com/en/pages/contactez-nous",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Garbit",
+  "url": "https://www.cofigeo.fr/ressources-humaines/nous-rejoindre/",
+  "final": "https://www.cofigeo.fr/ressources-humaines/nous-rejoindre/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Gavottes",
+  "url": "https://www.gavottes.fr/",
+  "final": "https://gavottes.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Gendreau",
+  "url": "https://www.groupegendreau.com/recrutement/",
+  "final": "https://www.groupegendreau.com/recrutement/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "General Mills",
+  "url": "https://www.careers.generalmills.fr/",
+  "final": "https://www.careers.generalmills.fr/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "workday",
+  "id": "genmills",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Goûters Magiques",
+  "url": "https://recrutement.gouters-magiques.com/fr",
+  "final": "https://recrutement.gouters-magiques.com/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Gozoki",
+  "url": "https://gozoki-douceurs.com/fr/",
+  "final": "https://gozoki-douceurs.com/fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Grain de Sail",
+  "url": "https://graindesail.com/fr/recrutement/",
+  "final": "https://graindesail.com/fr/recrutement/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 3
+ },
+ {
+  "n": "Graindorge",
+  "url": "https://www.graindorge.fr/nous-contacter/",
+  "final": "https://www.graindorge.fr/nous-contacter/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Grand Chais de France",
+  "url": "https://visujob.recrutement-groupegcf.fr/",
+  "final": "https://visujob.recrutement-groupegcf.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Grand Saloir Français",
+  "url": "https://recrutements.groupe-loste.fr/fr",
+  "final": "https://recrutements.groupe-loste.fr/fr",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "loste-tradi",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Groupe Bel",
+  "url": "https://jobs.groupe-bel.com/?locale=fr_FR",
+  "final": "https://jobs.groupe-bel.com/?locale=fr_FR",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Groupe Castel",
+  "url": "https://castelfreres-career.talent-soft.com/offre-de-emploi/liste-offres.aspx?showSearchUrl=1",
+  "final": "https://castelfreres-career.talent-soft.com/offre-de-emploi/liste-offres.aspx?showSearchUrl=1",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "talentsoft",
+  "id": "castelfreres-career.talent-soft.com",
+  "offres": 20,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 49
+ },
+ {
+  "n": "Groupe Even",
+  "url": "https://recrutement.even.fr/",
+  "final": "https://recrutement.even.fr/fr",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Groupe le Duff",
+  "url": "https://www.groupeleduff.com/rejoignez-nous",
+  "final": "https://www.groupeleduff.com/rejoignez-nous",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "ats": "digitalrecruiters",
+  "id": "app",
+  "flux": false,
+  "jsonld": 6,
+  "liensOffres": 0
+ },
+ {
+  "n": "Groupe Saint Jean",
+  "url": "https://www.saint-jean.fr/rejoindre-saint-jean",
+  "final": "https://www.saint-jean.fr/rejoindre-saint-jean",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Guyader",
+  "url": "https://www.guyader.com/nous-rejoindre/",
+  "final": "https://www.guyader.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "guyader",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Happy Vore",
+  "url": "https://aide.happyvore.com/fr-FR/comment-vous-rejoindre-130692",
+  "final": "https://aide.happyvore.com/fr-FR/comment-vous-rejoindre-130692",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "welcometothejungle",
+  "id": "happyvore",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Haribo",
+  "url": "https://www.haribo.com/fr-fr/carrieres/travailler-chez-haribo",
+  "final": "https://www.haribo.com/fr-fr/carrieres/travailler-chez-haribo",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 21
+ },
+ {
+  "n": "Harrys",
+  "url": "https://jobs.barillagroup.com/go/",
+  "final": "https://jobs.barillagroup.com/go/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Heineken",
+  "url": "https://www.heinekenfrance.fr/rejoignez-nous/",
+  "final": "https://www.heinekenfrance.fr/rejoignez-nous/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 7
+ },
+ {
+  "n": "Hénaff",
+  "url": "https://nousrejoindre.groupe-jean-henaff.bzh/fr/jean-henaff",
+  "final": "https://nousrejoindre.groupe-jean-henaff.bzh/fr/jean-henaff",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Herta",
+  "url": "https://www.herta.fr/entreprise/carriere/rejoindre",
+  "final": "https://www.herta.fr/entreprise/carriere/rejoindre",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Initiatfood",
+  "url": "https://www.initiafood.com/recrutement/candidature-spontanee/",
+  "final": "https://www.initiafood.com/recrutement/candidature-spontanee/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Innocent Drinks",
+  "url": "https://www.innocent.fr/envie-de-nous-rejoindre",
+  "final": "https://www.innocent.fr/envie-de-nous-rejoindre",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Invivo",
+  "url": "https://www.invivo-group.com/fr/carrieres/nos-offres-demploi",
+  "final": "https://www.invivo-group.com/fr/carrieres/nos-offres-demploi",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "talentsoft",
+  "id": "invivo-recrute.talent-soft.com",
+  "offres": 20,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 35
+ },
+ {
+  "n": "Isigny Sainte Mère",
+  "url": "https://www.isigny-ste-mere.com/rejoindre-isigny-sainte-mere/",
+  "final": "https://www.isigny-ste-mere.com/rejoindre-isigny-sainte-mere/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Jean Floc'h",
+  "url": "https://groupe.jean-floch.com/carrieres/",
+  "final": "https://groupe.jean-floch.com/carrieres/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Jean Perrin",
+  "url": "https://www.jean-perrin.com/offres/",
+  "final": "https://www.jean-perrin.com/offres/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 6
+ },
+ {
+  "n": "Joker",
+  "url": "https://eckes-granini.nous-recrutons.fr/",
+  "final": "https://eckes-granini.nous-recrutons.fr/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "ats": "nous-recrutons",
+  "id": "eckes-granini",
+  "flux": false,
+  "jsonld": 2,
+  "liensOffres": 7
+ },
+ {
+  "n": "Kambly",
+  "url": "https://kambly.com/en/company/careers/jobs/",
+  "final": "https://kambly.com/en/company/careers/jobs/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Kellanova",
+  "url": "https://jobs.kellanova.com/",
+  "final": "https://jobs.kellanova.com/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.com",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 52
+ },
+ {
+  "n": "Ker Cadelac",
+  "url": "https://www.paticeo.com/nous-rejoindre/",
+  "final": "https://www.paticeo.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Kermené",
+  "url": "https://www.kermene.fr/nos-offres-demploi-2/",
+  "final": "https://www.kermene.fr/nos-offres-demploi-2/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "nous-recrutons",
+  "id": "kermene",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 15
+ },
+ {
+  "n": "Kraft Heinz",
+  "url": "https://careers.kraftheinzcompany.com/",
+  "final": "https://careers.kraftheinzcompany.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Krona",
+  "url": "https://krone-group.com/karriere/",
+  "final": "https://krone-group.com/karriere/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Kronenbourg",
+  "url": "https://careers.carlsberg.com/Kronenbourg?locale=fr_FR",
+  "final": "https://careers.carlsberg.com/Kronenbourg?locale=fr_FR",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Belle Chaurienne",
+  "url": "https://www.labellechaurienne.com/contact/",
+  "etat": "inaccessible",
+  "status": 503
+ },
+ {
+  "n": "La Belle-Iloise",
+  "url": "https://rejoignez.labelleiloise.fr/fr",
+  "final": "https://rejoignez.labelleiloise.fr/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "La Boulangère",
+  "url": "https://www.laboulangere.com/nous-rejoindre/",
+  "final": "https://www.laboulangere.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "jsonld": 1,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Fermière",
+  "url": "https://www.lafermiere.com/nous-contacter/?demande=Candidature",
+  "final": "https://www.lafermiere.com/nous-contacter/?demande=Candidature",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Goudale",
+  "url": "https://brasserie-goudale.com/la-brasserie/",
+  "final": "https://brasserie-goudale.com/la-brasserie/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Manufacture de Bordeaux",
+  "url": "https://manufacturebordeaux.com/contact.php",
+  "final": "https://manufacturebordeaux.com/contact.php",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Marmotte Gourmande",
+  "url": "https://www.lamarmottegourmande.fr/contact/",
+  "final": "https://www.lamarmottegourmande.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Martiniquaise",
+  "url": "https://www.la-martiniquaise.com/carrieres/",
+  "final": "https://www.la-martiniquaise.com/carrieres/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "recrutement.lamartiniquaise-bardinet.fr",
+  "offres": 20,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Mère Poulard Gourmet",
+  "url": "https://groupelamerepoulard.teamtailor.com/jobs",
+  "final": "https://groupe.annette-victor.com/jobs",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "groupe.annette-victor.com",
+  "offres": 10,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Moutarderie Fallot",
+  "url": "https://www.fallot.com/contact/",
+  "final": "https://www.fallot.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Patelière",
+  "url": "https://www.lapateliere.com/contact/",
+  "final": "https://www.lapateliere.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Quercynoise",
+  "url": "https://www.maison-occitane.com/fr/contact/",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "La Tisanière",
+  "url": "https://www.latisaniere.fr/",
+  "final": "https://www.latisaniere.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "La Vie",
+  "url": "https://laviefoods.welcomekit.co/",
+  "final": "https://laviefoods.welcomekit.co/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "jsonld": 1,
+  "liensOffres": 1
+ },
+ {
+  "n": "Labeyrie",
+  "url": "https://www.labeyrie.com/contact/nous-contacter",
+  "final": "https://www.labeyrie.com/contact/nous-contacter",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lactalis",
+  "url": "https://jobs.lactalisexperience.fr/?locale=fr_FR",
+  "final": "https://jobs.lactalisexperience.fr/?locale=fr_FR",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 13
+ },
+ {
+  "n": "Ladurée",
+  "url": "https://laduree.com/pages/la-maison-carrieres",
+  "final": "https://laduree.com/en-us/pages/la-maison-careers",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Laita",
+  "url": "https://recrutement.laita.fr/fr",
+  "final": "https://recrutement.laita.fr/fr",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Laiterie de Verneuil",
+  "url": "https://laiterie-de-verneuil.com/offre-emploi/",
+  "final": "https://laiterie-de-verneuil.com/offre-emploi/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Laiterie les Fayes",
+  "url": "https://www.laiterielesfayes.com/contact/",
+  "final": "https://www.laiterielesfayes.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Laurent Perrier",
+  "url": "https://www.laurent-perrier.com/fr/contact/",
+  "final": "https://www.laurent-perrier.com/fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lavazza",
+  "url": "https://carrieres.lavazza.com/",
+  "final": "https://carrieres.lavazza.com/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "carrieres.lavazza.com",
+  "offres": 0,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "LDC",
+  "url": "https://recrutement.ldc.fr/fr",
+  "final": "https://recrutement.ldc.fr/fr",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Le Coq Gourmet",
+  "url": "https://lecoqgourmet.fr/pages/nous-contacter",
+  "final": "https://lecoqgourmet.fr/pages/nous-contacter",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Le Gall",
+  "url": "https://www.laiterie-legall.fr/fr/laiterie-bretonne-le-gall/",
+  "final": "https://www.laiterie-legall.fr/fr/laiterie-bretonne-le-gall/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Le Gaulois",
+  "url": "https://www.legaulois.fr/recrutement",
+  "final": "https://www.legaulois.fr/recrutement",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "ats": "digitalrecruiters",
+  "id": "app",
+  "flux": false,
+  "jsonld": 6,
+  "liensOffres": 0
+ },
+ {
+  "n": "Le Graet",
+  "url": "https://recrutement.groupelegraet.fr/",
+  "final": "https://recrutement.groupelegraet.fr/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Le Guérandais",
+  "url": "https://www.leguerandais.fr/fr/nous-recrutons?page=0",
+  "final": "https://www.leguerandais.fr/fr/nous-recrutons?page=0",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Léa Nature",
+  "url": "https://recrutement-leanature.com/processus-de-recrutement/",
+  "final": "https://recrutement-leanature.com/processus-de-recrutement/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Leroux",
+  "url": "https://www.leroux.com/nous-rejoindre/",
+  "final": "https://www.leroux.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Les 2 Marmottes",
+  "url": "https://www.les2marmottes.com/pages/rejoignez-le-terrier",
+  "final": "https://www.les2marmottes.com/pages/rejoignez-le-terrier",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Les Chevaliers D'Argouges",
+  "url": "https://recrutement.les-chevaliers-dargouges.com/",
+  "final": "https://recrutement.les-chevaliers-dargouges.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Les Crudettes",
+  "url": "https://www.lescrudettes.com/offresemplois/",
+  "final": "https://www.lescrudettes.com/offresemplois/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Les Jus du Soleil",
+  "url": "https://jusdusoleil.fr/",
+  "final": "https://jusdusoleil.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Les Maîtres Laitiers du Cotentin",
+  "url": "https://recrutement.maitres-laitiers.fr/",
+  "final": "https://recrutement.maitres-laitiers.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Les Navettes des Accoules",
+  "url": "https://www.les-navettes-des-accoules.com/",
+  "final": "https://www.les-navettes-des-accoules.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Les Salaisons du Mâconnais",
+  "url": "https://www.salaisons-maconnais.fr/contact/",
+  "final": "https://www.salaisons-maconnais.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lesaffre",
+  "url": "https://www.lesaffre.com/fr/carrieres/",
+  "final": "https://www.lesaffre.com/fr/carrieres/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 13
+ },
+ {
+  "n": "Lesieur",
+  "url": "https://www.lesieur.fr/travailler-chez-Lesieur",
+  "final": "https://www.lesieur.fr/travailler-chez-Lesieur",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "welcometothejungle",
+  "id": "lesieur",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Liebig",
+  "url": "https://www.thegbfoodseurope.com/fr/career/",
+  "final": "https://www.thegbfoodseurope.com/fr/career/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Limagrain",
+  "url": "https://talent.limagrain.com/pages/general/accueil.aspx",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "ENOTFOUND"
+ },
+ {
+  "n": "Lindt",
+  "url": "https://carriere.lindt.fr/",
+  "final": "https://carriere.lindt.fr/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "workday",
+  "id": "lindtspruengli",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lipton",
+  "url": "https://www.liptonteas.com/why-join-us/",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Lobodis",
+  "url": "https://www.lobodis.com/l-entreprise/qui-sommes-nous",
+  "final": "https://www.lobodis.com/l-entreprise/qui-sommes-nous",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lorina",
+  "url": "https://www.lorina.com/contact/distributeur/",
+  "final": "https://www.lorina.com/contact/distributeur/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lou Pérac",
+  "url": "https://jobs.lactalisexperience.fr/?locale=fr_FR",
+  "etat": "inaccessible",
+  "status": 503
+ },
+ {
+  "n": "LSDH",
+  "url": "https://lsdh.nous-recrutons.fr/candidature-spontanee/",
+  "final": "https://lsdh.nous-recrutons.fr/candidature-spontanee/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "nous-recrutons",
+  "id": "lsdh",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lucien Georgelin",
+  "url": "https://www.lucien-georgelin.com/fr/content/29-offres-emploi",
+  "final": "https://www.lucien-georgelin.com/fr/content/29-offres-emploi",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 4
+ },
+ {
+  "n": "Lur Berri",
+  "url": "https://www.lurberri.fr/recrutement/candidature-spontanee/",
+  "final": "https://www.lurberri.fr/recrutement/candidature-spontanee/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 5
+ },
+ {
+  "n": "Lustucru",
+  "url": "https://www.lustucrupremiumgroupe.fr/nous-rejoindre/",
+  "final": "https://www.lustucrupremiumgroupe.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "jsonld": 1,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lutosa",
+  "url": "https://jobs.lutosa.com/fr/home.aspx",
+  "final": "https://jobs.lutosa.com/fr/home.aspx",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Lutti",
+  "url": "https://recrutement.carambarco.com/",
+  "final": "https://recrutement.carambarco.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "LVMH",
+  "url": "https://www.lvmh.com/fr/nous-rejoindre/nos-offres/",
+  "final": "https://www.lvmh.com/fr/nous-rejoindre/nos-offres/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Mademoiselle Desserts",
+  "url": "https://www.emmidesserts.com/fra/fr/carrieres",
+  "etat": "inaccessible",
+  "status": 406
+ },
+ {
+  "n": "Madranges",
+  "url": "https://www.madrange.fr/nous-contacter/",
+  "final": "https://www.madrange.fr/nous-contacter/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maille Amora",
+  "url": "https://careers.unilever.com/fr/recherche-d%27offres/amora/34155/1/1",
+  "final": "https://careers.unilever.com/fr/recherche-d%27offres/amora/34155/1/1",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "workday",
+  "id": "unilever",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maïsadour",
+  "url": "https://recrutement.maisadour.com/fr",
+  "final": "https://recrutement.maisadour.com/fr",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Andrésy",
+  "url": "https://www.maison-andresy.fr/maison-andresy-recrutement-postes-offres-emploi/",
+  "final": "https://www.maison-andresy.fr/maison-andresy-recrutement-postes-offres-emploi/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Arostéguy",
+  "url": "https://www.arosteguy.com/",
+  "final": "https://www.arosteguy.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Bonté",
+  "url": "https://confiseriepinson.fr/notre-histoire/",
+  "final": "https://confiseriepinson.fr/notre-histoire/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Brémond 1830",
+  "url": "https://www.mb-1830.com/fr/contact",
+  "final": "https://www.mb-1830.com/fr/contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Datty",
+  "url": "https://www.maisondatty.com/",
+  "final": "https://www.maisondatty.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Delpeyrat",
+  "url": "https://www.delpeyrat.com/maison-delpeyrat/",
+  "final": "https://www.delpeyrat.com/maison-delpeyrat/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Johanés Boubée",
+  "url": "https://www.franchise-market.carrefour.fr/domaines/production-de-vin/",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "ERR_TLS_CERT_ALTNAME_INVALID"
+ },
+ {
+  "n": "Maison Launay",
+  "url": "https://cafelaunay.com/content/6-maison-launay",
+  "final": "https://cafelaunay.com/content/6-maison-launay",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Martin",
+  "url": "https://www.m-martin.fr/",
+  "final": "https://www.m-martin.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Petricorena",
+  "url": "https://petricorena.com/en",
+  "final": "https://petricorena.com/en",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Prunier",
+  "url": "https://www.maisonprunier.com/nous-rejoindre",
+  "final": "https://www.maisonprunier.com/nous-rejoindre",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Samaran",
+  "url": "https://maisonsamaran.fr/contact/",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Maison Sassy",
+  "url": "https://maison-sassy.com/",
+  "final": "https://maison-sassy.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Savary",
+  "url": "https://savary.pro/pages/recrutement",
+  "final": "https://savary.pro/pages/recrutement",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maison Théerie",
+  "url": "https://maison-theerie.fr/",
+  "final": "https://maison-theerie.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maître Coq",
+  "url": "https://www.maitrecoq.fr/nous-rejoindre/",
+  "final": "https://www.maitrecoq.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "digitalrecruiters",
+  "id": "api",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Maître Prunille",
+  "url": "https://careers.werecruit.io/fr/maitre-prunille",
+  "final": "https://careers.werecruit.io/fr/maitre-prunille",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "maitre-prunille",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Malo",
+  "url": "https://careers.werecruit.io/fr/groupe-sill",
+  "final": "https://careers.werecruit.io/fr/groupe-sill",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "groupe-sill",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Malongo",
+  "url": "https://www.malongo.com/",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Marcel Petite",
+  "url": "https://www.comte-petite.com/offres-demploi/",
+  "final": "https://www.comte-petite.com/offres-demploi/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Marcel Senchou",
+  "url": "https://www.marcelsenchou.fr/histoire/",
+  "final": "https://www.marcelsenchou.fr/histoire/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Marie",
+  "url": "https://www.marierestauration.fr/nous-rejoindre/",
+  "etat": "inaccessible",
+  "status": 503
+ },
+ {
+  "n": "Marie Morin",
+  "url": "https://nousrejoindre.marie-morin.fr/fr/marie-morin/",
+  "final": "https://nousrejoindre.marie-morin.fr/fr/marie-morin/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Mars",
+  "url": "https://careers.mars.com/fr/fr",
+  "final": "https://careers.mars.com/fr/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Materne",
+  "url": "https://jobs.groupe-bel.com/?locale=fr_FR",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "TimeoutError"
+ },
+ {
+  "n": "Max Daumin",
+  "url": "https://maxdaumin.com/nous-contacter?cms_rewrite=nous-contacter",
+  "final": "https://maxdaumin.com/nous-contacter?cms_rewrite=nous-contacter",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "MBWS",
+  "url": "https://mbws.com/en/career",
+  "final": "https://mbws.com/en/career",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "McCain",
+  "url": "https://www.mccain.fr/nous-rejoindre/",
+  "final": "https://www.mccain.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "McCormick",
+  "url": "https://careers.mccormick.com/?locale=en_US%3A2",
+  "final": "https://careers.mccormick.com/?locale=en_US%3A2",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.com",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 58
+ },
+ {
+  "n": "Melfor",
+  "url": "https://www.melfor.com/contact/",
+  "final": "https://www.melfor.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Menguy's",
+  "url": "https://www.menguys.fr/",
+  "final": "https://www.menguys.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Merveilles du Monde",
+  "url": "https://www.merveilles-du-monde.fr/",
+  "final": "https://www.merveilles-du-monde.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Michel et Augustin",
+  "url": "https://careers.smartrecruiters.com/MichelEtAugustin?source=mylittleteam.com",
+  "final": "https://careers.smartrecruiters.com/MichelEtAugustin?source=mylittleteam.com",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "smartrecruiters",
+  "id": "MichelEtAugustin",
+  "offres": 0,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Mix Buffet",
+  "url": "https://recrutement.mixbuffet.fr/",
+  "final": "https://recrutement.mixbuffet.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Moët Hennessy",
+  "url": "https://www.lvmh.com/fr/nous-rejoindre/nos-offres/",
+  "final": "https://www.lvmh.com/fr/nous-rejoindre/nos-offres/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Mondelēz",
+  "url": "https://www.mondelezinternational.com/careers/french/",
+  "final": "https://www.mondelezinternational.com/careers/french/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Monin",
+  "url": "https://career.monin.com/",
+  "final": "https://career.monin.com/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "career.monin.com",
+  "offres": 17,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Montfort",
+  "url": "https://careers.werecruit.io/fr/montfort",
+  "final": "https://careers.werecruit.io/fr/montfort",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "montfort",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Monts et Terroir",
+  "url": "https://montsetterroirs.com/postuler/",
+  "final": "https://montsetterroirs.com/postuler/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Mousline",
+  "url": "https://mousline.nous-recrutons.fr/candidature-spontanee/",
+  "final": "https://mousline.nous-recrutons.fr/candidature-spontanee/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "ats": "nous-recrutons",
+  "id": "mousline",
+  "flux": false,
+  "jsonld": 1,
+  "liensOffres": 1
+ },
+ {
+  "n": "Mouton Cadet",
+  "url": "https://talent.bpdr.com/",
+  "final": "https://talent.bpdr.com/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "teamtailor",
+  "id": "talent.bpdr.com",
+  "offres": 10,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Natera",
+  "url": "https://natera.coop/natera-recrute/",
+  "final": "https://natera.coop/natera-recrute/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 6
+ },
+ {
+  "n": "Natup",
+  "url": "https://recrutement.natup.coop/",
+  "final": "https://recrutement.natup.coop/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Naturalim",
+  "url": "https://lescompagnonsdumiel.fr/",
+  "final": "https://lescompagnonsdumiel.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Naturgie",
+  "url": "https://natimpact.fr/naturgie/",
+  "final": "https://natimpact.fr/naturgie/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Nestlé",
+  "url": "https://www.nestle.fr/emplois",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Noirot",
+  "url": "https://www.maison-noirot.com/pages/maison-noirot",
+  "final": "https://www.maison-noirot.com/pages/maison-noirot",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Norac Food",
+  "url": "https://careers.werecruit.io/fr/groupe-norac",
+  "final": "https://careers.werecruit.io/fr/groupe-norac",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "groupe-norac",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Noriap",
+  "url": "https://noriap.com/nous-rejoindre/",
+  "final": "https://noriap.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "talentsoft",
+  "id": "noriap-career.talent-soft.com",
+  "offres": 10,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Nutriset",
+  "url": "https://www.groupenutriset.fr/travailler-avec-nous/",
+  "final": "https://www.groupenutriset.fr/travailler-avec-nous/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 4
+ },
+ {
+  "n": "Nutrition & Santé",
+  "url": "https://nutritionetsante.nous-recrutons.fr/",
+  "final": "https://nutritionetsante.nous-recrutons.fr/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "ats": "nous-recrutons",
+  "id": "nutritionetsante",
+  "flux": false,
+  "jsonld": 2,
+  "liensOffres": 5
+ },
+ {
+  "n": "Ocealia",
+  "url": "https://www.ocealia-groupe.fr/pourquoi-nous-rejoindre/",
+  "final": "https://www.ocealia-groupe.fr/pourquoi-nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ocean Spray",
+  "url": "https://www.oceanspray.fr/carri%C3%A8res",
+  "final": "https://www.oceanspray.fr/carri%C3%A8res",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "workday",
+  "id": "oceanspray",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "OCNI",
+  "url": "https://ocni-factory.com/pages/contact",
+  "final": "https://ocni-factory.com/pages/contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Olga",
+  "url": "https://recrutement.olga.fr/",
+  "final": "https://recrutement.olga.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Oliv&Sens",
+  "url": "https://olivetsens.com/rejoignez-nous/",
+  "final": "https://olivetsens.com/rejoignez-nous/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Oliviers & Co",
+  "url": "https://www.oliviers-co.com/contact-us",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Omie",
+  "url": "https://www.welcometothejungle.com/fr/companies/omie/jobs",
+  "final": "https://www.welcometothejungle.com/fr/companies/omie/jobs",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "welcometothejungle",
+  "id": "omie",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 3
+ },
+ {
+  "n": "Onoré",
+  "url": "https://onore.com/nos-offres-demploi/",
+  "final": "https://onore.com/nos-offres-demploi/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "Ori Sorgho",
+  "url": "https://www.ori-sorgho.com/d%C3%A9claration-d-accessibilit%C3%A9",
+  "final": "https://www.ori-sorgho.com/d%C3%A9claration-d-accessibilit%C3%A9",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Ouliva",
+  "url": "https://ouliva.fr/",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Oxyane",
+  "url": "https://groupe-oxyane.fr/recrutement/",
+  "final": "https://groupe-oxyane.fr/recrutement/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Pagès",
+  "url": "https://www.pages.fr/",
+  "final": "https://www.pages.fr/fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Panzani",
+  "url": "https://www.groupe-panzani.fr/rejoignez-nous",
+  "final": "https://groupe-panzani.fr/rejoignez-nous",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Pasquier",
+  "url": "https://recrutement.pasquier.fr/",
+  "final": "https://recrutement.pasquier.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Pâtes Grand'mère",
+  "url": "https://www.patesgrandmere.com/recrutement",
+  "final": "https://www.patesgrandmere.com/recrutement",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Paticeo",
+  "url": "https://www.paticeo.com/nous-rejoindre/",
+  "final": "https://www.paticeo.com/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Paul",
+  "url": "https://careers.werecruit.io/fr/paul",
+  "final": "https://careers.werecruit.io/fr/paul",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "paul",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Paul Dischamp",
+  "url": "https://pro.pauldischamp.com/page/offres-emploi",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "UND_ERR_CONNECT_TIMEOUT"
+ },
+ {
+  "n": "Pepsico",
+  "url": "https://www.pepsicojobs.com/main/?lang=fr-FR",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "UND_ERR_CONNECT_TIMEOUT"
+ },
+ {
+  "n": "Perfetti Van Melle",
+  "url": "https://jobs.perfettivanmelle.com/?locale=en_US",
+  "final": "https://jobs.perfettivanmelle.com/?locale=en_US",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Perle du Hauts de France",
+  "url": "https://www.perledunord.com/recrutement/",
+  "final": "https://www.perledunord.com/recrutement/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Pernod Ricard",
+  "url": "https://www.pernod-ricard.com/fr/carrieres",
+  "final": "https://www.pernod-ricard.com/fr/carrieres",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "workday",
+  "id": "pernodricard",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Pierre Martinet",
+  "url": "https://www.martinet.fr/rejoignez-nous",
+  "final": "https://www.martinet.fr/rejoignez-nous",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Pierre Schmidt",
+  "url": "https://www.pierre-schmidt.fr/nous-rejoindre/",
+  "final": "https://www.pierre-schmidt.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Pomona",
+  "url": "https://www.pomona.fr/nos-offres-d-emploi",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Prince de Bretagne",
+  "url": "https://princedebretagne-conso.com/fr/contact/",
+  "final": "https://princedebretagne-conso.com/fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Puget / Lesieur",
+  "url": "https://www.lesieur.fr/travailler-chez-Lesieur",
+  "final": "https://www.lesieur.fr/travailler-chez-Lesieur",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "welcometothejungle",
+  "id": "lesieur",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Rana",
+  "url": "https://pastificioranaspa.altamiraweb.com/",
+  "final": "https://pastificioranaspa.altamiraweb.com/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "jsonld": 3,
+  "liensOffres": 3
+ },
+ {
+  "n": "Red Bull",
+  "url": "https://jobs.redbull.com/fr?lang=fr",
+  "final": "https://jobs.redbull.com/fr?lang=fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Refresco",
+  "url": "https://www.refresco.fr/fr/join-us/",
+  "final": "https://www.refresco.fr/fr/join-us/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Reine de Dijon",
+  "url": "https://reinededijon.fr/recrutements/",
+  "final": "https://reinededijon.fr/recrutements/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 3
+ },
+ {
+  "n": "Reitzel",
+  "url": "https://www.groupe-reitzel.com/fr/candidature-spontanee/",
+  "final": "https://www.groupe-reitzel.com/fr/candidature-spontanee/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Rémy Cointreau",
+  "url": "https://www.remy-cointreau.com/fr/talents/nous-rejoindre/",
+  "final": "https://www.remy-cointreau.com/fr/talents/nous-rejoindre/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "rmkcdn.successfactors",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Rians",
+  "url": "https://rians.com/fr/contact/",
+  "final": "https://rians.com/fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Richesmonts",
+  "url": "https://eoct.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/careers/jobs?lastSelectedFacet=POSTING_DATES&selectedPostingDatesFacet=30",
+  "final": "https://eoct.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/careers/jobs?lastSelectedFacet=POSTING_DATES&selectedPostingDatesFacet=30",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Rivoire & Carré",
+  "url": "https://www.lustucru.com/travailler-chez-nous/",
+  "etat": "inaccessible",
+  "status": 0,
+  "err": "ERR_TLS_CERT_ALTNAME_INVALID"
+ },
+ {
+  "n": "Roquefort Papillon",
+  "url": "https://www.roquefort-papillon.com/contact/",
+  "final": "https://www.roquefort-papillon.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Roquefort Société",
+  "url": "https://jobs.lactalisexperience.fr/?locale=fr_FR",
+  "final": "https://jobs.lactalisexperience.fr/?locale=fr_FR",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "successfactors.eu",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 39
+ },
+ {
+  "n": "Roquette",
+  "url": "https://www.roquette.com/fr/carrieres",
+  "final": "https://www.roquette.com/fr/carrieres",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 18
+ },
+ {
+  "n": "Sabarot Wassner",
+  "url": "https://www.sabarot.com/actualites-et-recettes/actus-recettes/recrutement/",
+  "final": "https://www.sabarot.com/actualites-et-recettes/actus-recettes/recrutement/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Sabaton",
+  "url": "https://www.sabaton.fr/nous-contacter/",
+  "final": "https://www.sabaton.fr/nous-contacter/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Saint Agaune",
+  "url": "https://www.saintagaune.fr/qui-sommes-nous/",
+  "final": "https://www.saintagaune.fr/qui-sommes-nous/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Saint Amand",
+  "url": "https://www.saint-amand.com/la-source/",
+  "final": "https://www.saint-amand.com/la-source/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Saint Michel",
+  "url": "https://recrutement.stmichel.fr/",
+  "final": "https://recrutement.stmichel.fr/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "jobaffinity",
+  "id": "",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Sainte Lucie 1885",
+  "url": "https://www.saintelucie1885.fr/en/recrutement/",
+  "final": "https://www.saintelucie1885.fr/en/recrutement/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Salaisons Oberti",
+  "url": "https://www.oberti.fr/nous-contacter",
+  "final": "https://www.oberti.fr/nous-contacter",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Savencia",
+  "url": "https://eoct.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/careers/jobs?lastSelectedFacet=POSTING_DATES&selectedPostingDatesFacet=30",
+  "final": "https://eoct.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/careers/jobs?lastSelectedFacet=POSTING_DATES&selectedPostingDatesFacet=30",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Savéol",
+  "url": "https://careers.werecruit.io/fr/saveol",
+  "final": "https://careers.werecruit.io/fr/saveol",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "saveol",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Scael",
+  "url": "https://carriere.groupe-scael.com/",
+  "final": "https://carriere.groupe-scael.com/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "recruitee",
+  "id": "careers-analytics",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Segafredo",
+  "url": "https://segafredozanettifrance.recruitee.com/",
+  "final": "https://segafredozanettifrance.recruitee.com/",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "recruitee",
+  "id": "segafredozanettifrance",
+  "offres": 3,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Sica St Pol",
+  "url": "https://www.sicastpol.fr/nous-rejoindre/integrer-lequipe-sica/",
+  "final": "https://www.sicastpol.fr/nous-rejoindre/integrer-lequipe-sica/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Sicard Saveurs",
+  "url": "https://brioches-sicard.fr/nous-rejoindre/",
+  "final": "https://brioches-sicard.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Sicarev",
+  "url": "https://www.sicarev.com/nous-rejoindre/nos-offres/",
+  "final": "https://www.sicarev.com/nous-rejoindre/nos-offres/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Sill",
+  "url": "https://careers.werecruit.io/fr/groupe-sill",
+  "final": "https://careers.werecruit.io/fr/groupe-sill",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "werecruit",
+  "id": "groupe-sill",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Société Fromagère du Pays Basque",
+  "url": "https://jobs.world.luccasoftware.com/onetik",
+  "final": "https://jobs.world.luccasoftware.com/onetik",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Sodebo",
+  "url": "https://www.sodebo.com/recrutement",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Sodiaal",
+  "url": "https://sodiaal.coop/rejoignez-nous/",
+  "final": "https://sodiaal.coop/rejoignez-nous/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Soignon",
+  "url": "https://www.soignon.fr/contact/",
+  "final": "https://www.soignon.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Solinest",
+  "url": "https://recrutement.solinest.com/",
+  "final": "https://recrutement.solinest.com/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Soufflet Alimentaire",
+  "url": "https://www.invivo-group.com/fr/carrieres/nos-offres-demploi",
+  "final": "https://www.invivo-group.com/fr/carrieres/nos-offres-demploi",
+  "status": 200,
+  "etat": "automatisable",
+  "ats": "talentsoft",
+  "id": "invivo-recrute.talent-soft.com",
+  "offres": 20,
+  "flux": true,
+  "jsonld": 0,
+  "liensOffres": 35
+ },
+ {
+  "n": "Source Alma",
+  "url": "https://recrutement.sources-alma.com/search",
+  "final": "https://recrutement.sources-alma.com/search",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "St Hubert",
+  "url": "https://www.sthubert.fr/nous-rejoindre/",
+  "final": "https://www.sthubert.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 2
+ },
+ {
+  "n": "St Mamet",
+  "url": "https://www.saintmamet.com/nous-rejoindre/",
+  "etat": "inaccessible",
+  "status": 403
+ },
+ {
+  "n": "Suntory",
+  "url": "https://suntorybeverageandfood-europe.com/fr-fr/france/carrieres/",
+  "final": "https://suntorybeverageandfood-europe.com/fr-fr/france/carrieres/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "successfactors",
+  "id": "rmkcdn.successfactors",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Tereos",
+  "url": "https://tereos.com/fr/carrieres/",
+  "final": "https://tereos.com/fr/carrieres/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Terre Exotique",
+  "url": "https://www.terreexotique.fr/recrutement",
+  "final": "https://www.terreexotique.fr/recrutement",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Terrena",
+  "url": "https://groupe-terrena.nous-recrutons.fr/candidature-spontanee/",
+  "final": "https://groupe-terrena.nous-recrutons.fr/candidature-spontanee/",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "nous-recrutons",
+  "id": "groupe-terrena",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Terres du Sud",
+  "url": "https://www.groupe-terresdusud.fr/carriere-postulez/nous-rejoindre",
+  "final": "https://auraia.fr/travaillons-ensemble/je-suis-candidat/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Terroirs et Vignerons de Champagne",
+  "url": "https://extranet.tevc.fr/contact/",
+  "final": "https://extranet.tevc.fr/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Tipiak",
+  "url": "https://groupe-terrena.nous-recrutons.fr/entreprise/Tipiak/",
+  "final": "https://groupe-terrena.nous-recrutons.fr/entreprise/Tipiak/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "ats": "nous-recrutons",
+  "id": "groupe-terrena",
+  "flux": false,
+  "jsonld": 1,
+  "liensOffres": 13
+ },
+ {
+  "n": "Tramier",
+  "url": "https://tramier.fr/nous-rejoindre/",
+  "final": "https://tramier.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 4
+ },
+ {
+  "n": "Trinki",
+  "url": "https://trinki.fr/",
+  "final": "https://trinki.fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Tropicana",
+  "url": "https://www.tropicanabrandsgroup.com/careers/",
+  "final": "https://www.tropicanabrandsgroup.com/careers/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "TWF",
+  "url": "https://www.twf.fr/nous-rejoindre/",
+  "final": "https://www.twf.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "lisible-jsonld",
+  "jsonld": 4,
+  "liensOffres": 0
+ },
+ {
+  "n": "Tyrrells",
+  "url": "https://www.tyrrellscrisps.co.uk/contact/",
+  "final": "https://www.tyrrellscrisps.co.uk/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Unilever",
+  "url": "https://careers.unilever.com/fr?k=&l=France&orgIds=3415500000000000000000000000000000000000000000000000000000",
+  "final": "https://careers.unilever.com/fr?k=&l=France&orgIds=3415500000000000000000000000000000000000000000000000000000",
+  "status": 200,
+  "etat": "outil-sans-flux",
+  "ats": "workday",
+  "id": "unilever",
+  "flux": false,
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Upfield",
+  "url": "https://www.florafoodgroup.com/careers",
+  "final": "https://www.florafoodgroup.com/careers",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Vagne",
+  "url": "https://fromageries-vagne.com/contact/",
+  "final": "https://fromageries-vagne.com/contact/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Val de Rance",
+  "url": "https://www.valderance.com/la-cooperative",
+  "final": "https://www.valderance.com/la-cooperative",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Valrhona",
+  "url": "https://www.valrhona.com/fr-FR/une-marque-engagee/la-marque-valrhona/nous-rejoindre",
+  "final": "http://www.valrhona.com/fr/une-marque-engagee/la-marque-valrhona/nous-rejoindre",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Vaubernier",
+  "url": "https://fromagerievaubernier.com/fr/nous-rejoindre/nos-offres-demploi.html",
+  "final": "https://fromagerievaubernier.com/fr/nous-rejoindre/nos-offres-demploi.html",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 6
+ },
+ {
+  "n": "Vico",
+  "url": "https://www.vico.fr/rejoignez-nous/",
+  "final": "https://www.vico.fr/rejoignez-nous/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Vivadour",
+  "url": "https://www.vivadour.coop/emplois/candidature-libre",
+  "final": "https://auraia.fr/travaillons-ensemble/je-suis-candidat/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Vivescia",
+  "url": "https://www.vivescia.com/deposer-une-candidature",
+  "final": "https://www.vivescia.com/deposer-une-candidature",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Vranken-Pommery",
+  "url": "https://www.maisonpommery.com/jobs/",
+  "final": "https://www.maisonpommery.com/jobs/",
+  "status": 200,
+  "etat": "liste-html",
+  "jsonld": 0,
+  "liensOffres": 6
+ },
+ {
+  "n": "Whaou !",
+  "url": "https://recrutement.gouters-magiques.com/",
+  "final": "https://recrutement.gouters-magiques.com/fr",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 1
+ },
+ {
+  "n": "Yooji",
+  "url": "https://www.yooji.fr/fr-fr/",
+  "final": "https://www.yooji.fr/fr-fr/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Yoplait",
+  "url": "https://yoplait.fr/nous-rejoindre/",
+  "final": "https://yoplait.fr/nous-rejoindre/",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ },
+ {
+  "n": "Yumgo",
+  "url": "https://yumgo.fr/pages/contact",
+  "final": "https://yumgo.fr/pages/contact",
+  "status": 200,
+  "etat": "vitrine",
+  "jsonld": 0,
+  "liensOffres": 0
+ }
+]
