@@ -194,8 +194,8 @@ async function talentsoft(c) {
     const type = cats.find(x => /cdi|cdd|stage|alternan|apprenti|contrat/i.test(x)) || '';
     const ville = cats.find(x => x !== type && x !== x.toUpperCase()) || '';
     const nv = /Niveau d.[ée]tudes? min[^:]*:\s*(?:<\/b>)?\s*([^<\n]+)/i.exec(brut);
-    const t = lisible(champ(it, 'title')).replace(/^[\w-]*\d{2,}[\w-]*\s+-\s+/, '');   // retire la référence « 2026-402 - »
-    out.push(offre(c, 'ts' + c.host + (/idOffre=(\d+)/i.exec(u) || [, u])[1], t, ville, dt, u, type, clean(brut), nv ? nv[1] : ''));
+    const t = lisible(champ(it, 'title')).replace(/^[\w-]*\d{2,}[\w-]*\s+-\s+/, '').replace(/^JDL-.*?-\d+\s*-\s*/, '');   // retire la référence « 2026-402 - »
+    out.push(offre(c, 'ts' + c.host + (/idOffre=(\d+)/i.exec(u) || [, u])[1], t, /renseigner/i.test(ville) ? '' : ville, dt, u, type, clean(brut), nv ? nv[1] : ''));
   }
   return out;
 }
