@@ -366,7 +366,7 @@ async function lire(url) {
   if (ats && ats.t) { const x = ats._x || ''; delete ats._x; return enrichir(ats, x, ''); }
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000); let html = '';
   try {
-    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TSAGRO-France/1.0; +https://tsagro-france.pages.dev)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'fr-FR,fr;q=0.9' } });
+    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TSAGRO-France/1.0; +https://tsagro-france.com)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'fr-FR,fr;q=0.9' } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     if (/pdf/i.test(r.headers.get('content-type') || '') || /\.pdf($|\?)/i.test(url)) {
       const buf = new Uint8Array(await r.arrayBuffer()); if (buf.length > 4 * 1024 * 1024) throw new Error('PDF trop lourd');

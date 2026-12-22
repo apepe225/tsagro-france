@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>if(/iPad|iPhone|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.className+=" ios2d";</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><script>if(location.hostname==="www.tsagro-france.com")location.replace("https://tsagro-france.com"+location.pathname+location.search+location.hash);if(/iPad|iPhone|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.className+=" ios2d";</script><link rel="canonical" href="https://tsagro-france.com/"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Ressources officielles : mêmes bulles colorées que l'accueil */
 .reslist{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .res{border:0;border-radius:14px;padding:26px 26px 22px;gap:10px;min-height:190px}
@@ -4386,7 +4386,7 @@ html a.pc-btn{color:#e4fa8f}
       var s=['Budget pour mes études en France ('+v+', niveau '+n+')','',
         'Par mois : '+fe(r.m)+' ('+fo(r.m)+')'];
       L.forEach(function(l,k){ s.push('- '+l[1]+' : '+nf.format(val(ins[k]))+' €'); });
-      s.push('','Première année : '+fe(r.y)+' ('+fo(r.y)+')','- Frais de départ et d\'installation : '+fe(r.d),'- Dépôt de garantie (rendu en fin de bail) : '+fe(r.g),'- Frais de scolarité : '+fe(r.t),'- 12 mois de vie : '+fe(r.a),'Estimation prudente (+10 %) : '+fe(r.p),'','Montants indicatifs, hors aides (APL, bourse). Calculé sur TSAGRO France : https://tsagro-france.pages.dev/#procedure');
+      s.push('','Première année : '+fe(r.y)+' ('+fo(r.y)+')','- Frais de départ et d\'installation : '+fe(r.d),'- Dépôt de garantie (rendu en fin de bail) : '+fe(r.g),'- Frais de scolarité : '+fe(r.t),'- 12 mois de vie : '+fe(r.a),'Estimation prudente (+10 %) : '+fe(r.p),'','Montants indicatifs, hors aides (APL, bourse). Calculé sur TSAGRO France : https://tsagro-france.com/#procedure');
       return s.join('\n');
     }
     document.getElementById('vbW').addEventListener('click',function(){ window.open('https://wa.me/?text='+encodeURIComponent(txt()),'_blank','noopener'); });
