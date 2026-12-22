@@ -58,7 +58,7 @@
   window.__tsaAvUrl=function(g,name){ var k=(g==='f'||g==='h')?g:guess(name); return U[k]; };
 })();
 </script>
-</head><body>
+<style>.bdz .bd-sw,.bdz .bd-k,.bdz .bdg .bd-k,.bdz .bdg.bend .bd-k,.bdz .bdg.swing .bd-k,.bdz .bdg.bend .bd-card,.bdz .bdg.swing .bd-card{animation:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5112,18 +5112,24 @@ html .pg-ban img{display:block;width:100%;height:100%;object-fit:cover}
     clearTimeout(c.__bt); c.__bt=setTimeout(function(){ c.classList.remove('bend'); },2700);
     setTimeout(function(){ var x=on?c.querySelector('.bd-rt'):f; if(x&&x.focus) x.focus({preventScroll:true}); },460);
   }
-  function tsaZoom(c){
+  function tsaZoom(c,onClose){
     var o=document.createElement('div'); o.className='bdz'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Badge agrandi');
-    var cl=c.cloneNode(true); cl.classList.add('bdz-c'); [].forEach.call(cl.querySelectorAll('.bd-zm'),function(x){ x.remove(); });
+    var cl=c.cloneNode(true); cl.classList.add('bdz-c'); cl.classList.remove('swing','bend','flb'); [].forEach.call(cl.querySelectorAll('.bd-zm,canvas'),function(x){ x.remove(); });
+    var k0=cl.querySelector('.bd-card'); if(k0){ k0.style.transform=''; k0.style.transformOrigin=''; }
     var z=Math.max(1,Math.min(1.7,(innerWidth-32)/270,(innerHeight-70)/590));
     o.innerHTML='<button type="button" class="bdz-x" aria-label="Fermer">×</button><div class="bdz-in" style="--z:'+z.toFixed(2)+'"></div>';
     o.querySelector('.bdz-in').appendChild(cl); document.body.appendChild(o); document.documentElement.style.overflow='hidden';
     tsaFlipInit(o);
-    function close(){ o.remove(); document.documentElement.style.overflow=''; document.removeEventListener('keydown',key); }
+    function close(){ o.remove(); document.documentElement.style.overflow=''; document.removeEventListener('keydown',key); if(onClose) onClose(); }
     function key(e){ if(e.key==='Escape') close(); }
     o.addEventListener('click',function(e){ if(e.target===o||e.target.closest('.bdz-x')) close(); }); document.addEventListener('keydown',key);
     o.querySelector('.bdz-x').focus();
+    return cl;
   }
+  /* ouvre un témoignage en grand, côté texte, sans quitter la page */
+  window.__tsaOpenTm=function(id,onClose){ var n=0, iv=setInterval(function(){ var b=document.querySelector('#tCards .bd-edit[data-id="'+id+'"]'), c=b&&b.closest('article'); n++;
+    if(c){ clearInterval(iv); var z=tsaZoom(c,onClose); setTimeout(function(){ if(!z.classList.contains('open')) tsaFlip(z,true); },250); }
+    else if(n>30){ clearInterval(iv); if(onClose) onClose(); } },200); };
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.bd-zm'); if(!b) return; e.stopPropagation(); var c=b.closest('article.bdg'); if(c) tsaZoom(c); },true);
   function tsaFlipInit(box){
     box.addEventListener('click',function(e){ var c=e.target.closest('article.bdg'); if(!c) return;
@@ -6466,8 +6472,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   function openP(id){ document.getElementById('anPb').innerHTML='<p class="an-ld">Chargement…</p>'; if(!DLG.open) DLG.showModal();
     fetch('/api/annuaire?id='+encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.ok) profil(d); else document.getElementById('anPb').innerHTML='<button type="button" class="an-x" id="anPx">×</button><p class="an-ld">Ce profil n’est plus disponible.</p>'; }).catch(function(){ document.getElementById('anPb').innerHTML='<button type="button" class="an-x" id="anPx">×</button><p class="an-ld">Chargement impossible.</p>'; }); }
   function writeTo(id,n){ fetch('/api/compte',{credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(j){ if(!j||!j.user){ DLG.close(); location.hash='#profil'; return; } DLG.close(); if(window.__tsaWrite) window.__tsaWrite(id,n); }).catch(function(){ location.hash='#profil'; }); }
-  function showTm(id){ DLG.close(); location.hash='#temoignages'; var n=0, iv=setInterval(function(){ var b=document.querySelector('#tCards .bd-edit[data-id="'+id+'"]'), c=b&&b.closest('article'); n++;
-      if(c){ clearInterval(iv); c.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ var f=c.querySelector('.bd-front'); if(f&&!c.classList.contains('open')) f.click(); },500); } else if(n>30) clearInterval(iv); },200); }
+  function showTm(id){ DLG.close(); window.__tsaOpenTm(id,function(){ if(!DLG.open) DLG.showModal(); }); }
   DLG.addEventListener('click',function(e){ if(e.target===DLG||e.target.closest('#anPx')){ DLG.close(); return; } var tv=e.target.closest('.an-tmv'); if(tv){ showTm(tv.dataset.tid); return; } var w=e.target.closest('.an-w2'); if(w) writeTo(w.dataset.id,w.dataset.n); });
   document.getElementById('anG').addEventListener('click',function(e){ var b=e.target.closest('.an-w'); if(b){ e.stopPropagation(); writeTo(b.dataset.id,b.dataset.n); return; } var c=e.target.closest('.an-c[data-pid]'); if(c) openP(c.dataset.pid); });
   document.getElementById('anG').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ var c=e.target.closest('.an-c[data-pid]'); if(c&&e.target===c){ e.preventDefault(); openP(c.dataset.pid); } } });
