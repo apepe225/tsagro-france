@@ -3789,7 +3789,7 @@ html .pg-ban img{display:block;width:100%;height:100%;object-fit:cover}
           <section class="pc-card" id="pcCv"><div class="pc-hd"><h3>Tu peux pré-remplir avec ton CV</h3></div><details class="ed-li" open><summary>Importer mon CV (Word ou PDF) ou mon profil LinkedIn</summary><p>Dépose ton CV au format <b>Word (.docx)</b> ou <b>PDF</b> : le site reconnaît tout seul le format. Tu peux aussi déposer le PDF de ton profil LinkedIn : sur ton profil LinkedIn, clique sur les trois points (« … », à côté de « Disponible pour » / « Plus »), puis sur « Enregistrer au format PDF ». Les étapes s’ajoutent, tu les relis et tu les corriges.</p><input type="file" id="pfCvPdf" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" aria-label="CV en Word ou PDF, ou profil LinkedIn en PDF"><small>Formats : PDF, Word (.docx), texte (.txt). Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfCvM"></div></details>
             <details class="ed-li" hidden style="display:none"><summary>Ou avec l’archive de données LinkedIn (.zip)</summary><ol><li>Sur ordinateur, ouvre LinkedIn puis « Moi », « Paramètres et confidentialité », « Confidentialité des données », « Obtenir une copie de vos données » (les libellés peuvent varier un peu).</li><li>Choisis seulement les données de profil (formation, postes, compétences) si LinkedIn te le propose, puis demande l’archive.</li><li>LinkedIn t’envoie un e-mail avec un lien, en général au bout de quelques minutes, parfois jusqu’à 24 h. Télécharge le fichier .zip sans l’ouvrir.</li><li>Dépose-le ici : les étapes s’ajoutent, tu les relis et tu les corriges.</li></ol><input type="file" id="pfLi" accept=".zip,.csv" multiple aria-label="Archive LinkedIn"><small>Le fichier est lu dans ton navigateur uniquement : rien n’est envoyé avant que tu cliques sur Enregistrer.</small><div class="pf-msg" id="pfLm"></div></details>
           </section>
-          <section class="pc-card"><h3>Présentation</h3><p class="pc-h">Ton titre (ce que tu es aujourd’hui) et un court résumé.</p><label>Genre <small>(obligatoire, sert à l’avatar par défaut sans photo)</small></label><div class="g-ch"><label><input type="radio" name="pfG" value="h" id="pfGh" required> Homme</label><label><input type="radio" name="pfG" value="f" id="pfGf"> Femme</label></div><label for="pfTi">Titre</label><input id="pfTi" maxlength="120" placeholder="Ex. : Étudiant en Master Agrosciences, Université de Montpellier"><label for="pfRe">Résumé</label><textarea id="pfRe" maxlength="1000" rows="5" placeholder="Qui tu es, ce que tu étudies ou fais, ce que tu cherches."></textarea><label for="pfVi">Ville où tu vis</label><div class="vsg"><input id="pfVi" maxlength="60" autocomplete="off" placeholder="Commence à taper : Paris, Abidjan, Montréal…" role="combobox" aria-expanded="false" aria-controls="pfViL"><div class="vsg-l" id="pfViL" role="listbox" hidden></div></div><p class="pc-h" id="pfViI"></p><select id="pfPa" hidden style="display:none"><option value="">France</option></select><input type="hidden" id="pfRg"></section>
+          <section class="pc-card"><h3>Présentation</h3><p class="pc-h">Ton titre (ce que tu es aujourd’hui) et un court résumé.</p><label>Genre <small>(obligatoire, sert à l’avatar par défaut sans photo)</small></label><div class="g-ch"><label><input type="radio" name="pfG" value="h" id="pfGh" required> Homme</label><label><input type="radio" name="pfG" value="f" id="pfGf"> Femme</label></div><label for="pfTi">Titre</label><input id="pfTi" maxlength="120" placeholder="Ex. : Étudiant en Master Agrosciences, Université de Montpellier"><label for="pfRe">Résumé</label><textarea id="pfRe" maxlength="1000" rows="5" placeholder="Qui tu es, ce que tu étudies ou fais, ce que tu cherches."></textarea><label for="pfVi">Ville où tu vis</label><div class="vsg"><input id="pfVi" maxlength="60" autocomplete="off" placeholder="Commence à taper : Paris, Abidjan, Montréal…" role="combobox" aria-expanded="false"></div><p class="pc-h" id="pfViI"></p><select id="pfPa" hidden style="display:none"><option value="">France</option></select><input type="hidden" id="pfRg"></section>
           <section class="pc-card" id="pcTg"><h3>Domaines et langues</h3><p class="pc-h">Tape puis appuie sur Entrée pour ajouter. Ça aide les autres TSA à te trouver.</p>
             <div hidden><div class="tg-l" id="tgSkL"></div><input id="tgSk" maxlength="40" autocomplete="off"></div>
             <p class="tg-h">Domaines qui m’intéressent</p><div class="tg-l" id="tgDmL"></div><input id="tgDm" maxlength="50" placeholder="Ex. : Qualité, Achats, R&amp;D…" autocomplete="off"><div class="tg-l" id="tgDmS"></div>
@@ -6520,7 +6520,10 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   document.getElementById('anG').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ var c=e.target.closest('.an-c[data-pid]'); if(c&&e.target===c){ e.preventDefault(); openP(c.dataset.pid); } } });
   function load(){ if(loaded) return; loaded=true;
     Promise.all([fetch('/api/annuaire').then(function(r){ return r.json(); }).catch(function(){ return {profils:[]}; }),fetch('fr-regions.json').then(function(r){ return r.json(); }).catch(function(){ return null; })]).then(function(a){
-      P=(a[0]&&a[0].profils)||[]; GEO=a[1]; P.forEach(function(p){ p._r=regOf(p); }); stats(); drawMap(); cards(); sync3(); go3(); }); }
+      P=(a[0]&&a[0].profils)||[]; GEO=a[1]; P.forEach(function(p){ p._r=regOf(p); }); stats(); drawMap(); cards(); sync3(); go3();
+      var inc={}; P.forEach(function(p){ if(!p._r&&!p.pa&&p.ville) (inc[p.ville]=inc[p.ville]||[]).push(p); });
+      var q=Object.keys(inc).slice(0,40).map(function(v){ return window.__tsaRegion?window.__tsaRegion(v).then(function(g){ if(g) inc[v].forEach(function(p){ p._r=g; }); }).catch(function(){}):null; });
+      if(q.length) Promise.all(q).then(function(){ stats(); drawMap(); cards(); sync3(); }); }); }
   window.addEventListener('hashchange',function(){ if(__hash()==='#annuaire') load(); }); if(__hash()==='#annuaire'||__hash()==='#ambassadeurs') load();
 })();
 </script>
@@ -7517,27 +7520,35 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     requestAnimationFrame(step); }
   requestAnimationFrame(step);
 })();</script>
-<style>.an-st.an-lgr{display:flex;gap:14px;align-items:flex-start}.an-st.an-lgr>span.pc-lg{display:grid;place-items:center;margin:0;color:#fff;font:800 20px/1 Poppins,var(--font);letter-spacing:0}.an-st.an-lgr>div{display:flex;flex-direction:column;min-width:0}.vsg{position:relative}.vsg-l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid rgba(10,20,50,.14);border-radius:10px;box-shadow:0 16px 40px rgba(10,20,50,.18);max-height:260px;overflow:auto}.vsg-l[hidden]{display:none}.vsg-l button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 14px;font:15px var(--font);color:#0b1530;cursor:pointer}.vsg-l button small{display:block;color:#5a6785;font-size:12.5px}.vsg-l button:hover,.vsg-l button:focus{background:#f0f4f1}</style>
-<script>(function(){ var i=document.getElementById('pfVi'), L=document.getElementById('pfViL'); if(!i||!L) return;
+<style>.an-st.an-lgr{display:flex;gap:14px;align-items:flex-start}.an-st.an-lgr>span.pc-lg{display:grid;place-items:center;margin:0;color:#fff;font:800 20px/1 Poppins,var(--font);letter-spacing:0}.an-st.an-lgr>div{display:flex;flex-direction:column;min-width:0}.vsg{position:relative;display:block}.vsg-l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid rgba(10,20,50,.14);border-radius:10px;box-shadow:0 16px 40px rgba(10,20,50,.18);max-height:260px;overflow:auto}.vsg-l[hidden]{display:none}.vsg-l button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 14px;font:15px var(--font);color:#0b1530;cursor:pointer}.vsg-l button small{display:block;color:#5a6785;font-size:12.5px}.vsg-l button:hover,.vsg-l button:focus{background:#f0f4f1}</style>
+<script>(function(){
+  var SEL='#pfVi,input[name^="ville"],input[data-f="v"]';
   var REG=['Île-de-France','Centre-Val de Loire','Bourgogne-Franche-Comté','Normandie','Hauts-de-France','Grand Est','Pays de la Loire','Bretagne','Nouvelle-Aquitaine','Occitanie','Auvergne-Rhône-Alpes',"Provence-Alpes-Côte d'Azur",'Corse'];
-  var t=null, n=0;
+  var t=null, n=0, L=document.createElement('div'), cur=null, pose=false; L.className='vsg-l'; L.setAttribute('role','listbox'); L.hidden=true;
   function norm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'"); }
-  function ferme(){ L.hidden=true; L.innerHTML=''; i.setAttribute('aria-expanded','false'); }
-  function choisir(p){ i.value=p.name; var cc=String(p.countrycode||'').toUpperCase(), rg='', pa=document.getElementById('pfPa');
-    if(cc==='FR') REG.forEach(function(r){ if(norm(p.state).indexOf(norm(r))>-1) rg=r; });
-    var code=(cc&&cc!=='FR')?cc:''; if(code&&!pa.querySelector('option[value="'+code+'"]')){ var o=document.createElement('option'); o.value=code; o.textContent=p.country||code; pa.appendChild(o); }
-    pa.value=code; pa.dataset.v=code; document.getElementById('pfRg').value=rg;
-    document.getElementById('pfViI').textContent=rg?'Région : '+rg:(code?'Pays : '+(p.country||code):'');
-    ferme(); i.dispatchEvent(new Event('change',{bubbles:true})); }
-  i.addEventListener('input',function(){ document.getElementById('pfRg').value=''; document.getElementById('pfPa').value=''; document.getElementById('pfPa').dataset.v=''; document.getElementById('pfViI').textContent='';
+  function region(p){ var g=''; if(p.country_code==='FR') REG.forEach(function(r){ if(norm(p.admin1).indexOf(norm(r))>-1) g=r; }); return g; }
+  function cherche(q,c){ return fetch('https://geocoding-api.open-meteo.com/v1/search?language=fr&count='+(c||8)+'&name='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(d){ return d.results||[]; }); }
+  window.__tsaRegion=function(v){ return cherche(v,1).then(function(r){ return r[0]?region(r[0]):''; }); };
+  function ferme(){ L.hidden=true; L.innerHTML=''; if(cur) cur.setAttribute('aria-expanded','false'); }
+  function envoie(el,type){ el.dispatchEvent(new Event(type,{bubbles:true})); }
+  function choisir(i,p){ pose=true; i.value=p.name; envoie(i,'input');
+    var cc=String(p.country_code||'').toUpperCase(), rg=region(p), code=(cc&&cc!=='FR')?cc:'';
+    if(i.id==='pfVi'){ var pa=document.getElementById('pfPa');
+      if(code&&!pa.querySelector('option[value="'+code+'"]')){ var o=document.createElement('option'); o.value=code; o.textContent=p.country||code; pa.appendChild(o); }
+      pa.value=code; pa.dataset.v=code; document.getElementById('pfRg').value=rg;
+      document.getElementById('pfViI').textContent=rg?'Région : '+rg:(code?'Pays : '+(p.country||code):''); }
+    if(i.dataset.f==='v'){ var c=i.parentElement.parentElement.querySelector('[data-f="p"]'); if(c&&p.country){ c.value=p.country; envoie(c,'input'); envoie(c,'change'); } }
+    envoie(i,'change'); pose=false; ferme(); }
+  document.addEventListener('input',function(e){ var i=e.target; if(pose||!i.matches||!i.matches(SEL)) return;
+    if(i.id==='pfVi'){ document.getElementById('pfRg').value=''; var pa=document.getElementById('pfPa'); pa.value=''; pa.dataset.v=''; document.getElementById('pfViI').textContent=''; }
     clearTimeout(t); var q=i.value.trim(), k=++n; if(q.length<2){ ferme(); return; }
-    t=setTimeout(function(){ fetch('https://geocoding-api.open-meteo.com/v1/search?language=fr&count=8&name='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(d){
-      if(k!==n) return; L.innerHTML=''; var vu={};
-      (d.results||[]).forEach(function(f){ var p={name:f.name,state:f.admin1,country:f.country,countrycode:f.country_code}, sous=[p.state,p.country].filter(Boolean).join(', '); if(!p.name||vu[p.name+sous]) return; vu[p.name+sous]=1;
+    t=setTimeout(function(){ cherche(q).then(function(res){ if(k!==n||document.activeElement!==i) return; L.innerHTML=''; var vu={};
+      res.forEach(function(p){ var sous=[p.admin1,p.country].filter(Boolean).join(', '); if(!p.name||vu[p.name+sous]) return; vu[p.name+sous]=1;
         var b=document.createElement('button'); b.type='button'; b.setAttribute('role','option'); b.textContent=p.name; var sm=document.createElement('small'); sm.textContent=sous; b.appendChild(sm);
-        b.addEventListener('mousedown',function(e){ e.preventDefault(); }); b.addEventListener('click',function(){ choisir(p); }); L.appendChild(b); });
-      L.hidden=!L.children.length; i.setAttribute('aria-expanded',String(!L.hidden)); }).catch(ferme); },300); });
-  i.addEventListener('blur',function(){ setTimeout(function(){ if(!L.contains(document.activeElement)) ferme(); },200); });
-  i.addEventListener('keydown',function(e){ if(e.key==='Escape') ferme(); if(e.key==='Enter'){ e.preventDefault(); if(!L.hidden&&L.firstChild) L.firstChild.click(); } });
+        b.addEventListener('mousedown',function(ev){ ev.preventDefault(); }); b.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); choisir(i,p); }); L.appendChild(b); });
+      cur=i; var box=document.createElement('span'); if(!i.parentElement.classList.contains('vsg')){ box.className='vsg'; i.parentElement.insertBefore(box,i); box.appendChild(i); i.focus(); }
+      i.parentElement.appendChild(L); L.hidden=!L.children.length; i.setAttribute('aria-expanded',String(!L.hidden)); }).catch(ferme); },300); });
+  document.addEventListener('focusout',function(e){ if(e.target===cur) setTimeout(function(){ if(!L.contains(document.activeElement)&&document.activeElement!==cur) ferme(); },200); });
+  document.addEventListener('keydown',function(e){ if(L.hidden||e.target!==cur) return; if(e.key==='Escape') ferme(); if(e.key==='Enter'&&L.firstChild){ e.preventDefault(); L.firstChild.click(); } });
 })();</script>
 </body></html>
