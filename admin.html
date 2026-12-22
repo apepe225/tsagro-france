@@ -20,7 +20,7 @@ function draw(){ var L=$('list'); L.innerHTML=''; [].forEach.call(document.query
   if(tab==='r'){ if(!D.retours.length) L.appendChild(el('p','Aucun retour pour le moment.'));
     D.retours.slice().sort(function(a,b){ return a.fait-b.fait||b.t-a.t; }).forEach(function(r){ var a=el('article',null,r.fait?'fait':'');
       var h=el('div'); h.appendChild(el('span',TY[r.type]||r.type,'tag')); h.appendChild(el('small',d(r.t)+' · page '+(r.page||'/')+(r.mail?' · '+r.mail:''))); a.appendChild(h);
-      if(r.objet) a.appendChild(el('p',(r.rubrique?r.rubrique+' : ':'')+r.objet,'obj')); if(r.msg) a.appendChild(el('p',r.msg)); var x=el('div',null,'acts'), b1=el('button',r.fait?'Rouvrir':'Marquer comme traité'), b2=el('button','Supprimer');
+      (r.soucis||(r.objet?[r]:[])).forEach(function(q){ a.appendChild(el('p',(q.rubrique?q.rubrique+' : ':'')+q.objet,'obj')); }); if(r.msg) a.appendChild(el('p',r.msg)); var x=el('div',null,'acts'), b1=el('button',r.fait?'Rouvrir':'Marquer comme traité'), b2=el('button','Supprimer');
       b1.onclick=function(){ act({action:'statut',id:r.id,fait:!r.fait}); }; b2.onclick=function(){ if(confirm('Supprimer ce retour ?')) act({action:'supprimer',id:r.id}); };
       x.appendChild(b1); x.appendChild(b2); a.appendChild(x); L.appendChild(a); }); }
   if(tab==='c'){ L.appendChild(el('p',D.total+' compte(s) vu(s) depuis la mise en place de cet espace.'));
