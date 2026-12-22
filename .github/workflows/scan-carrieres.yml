@@ -1,0 +1,22 @@
+name: scan-carrieres
+on:
+  push:
+    branches: [scan-carrieres]
+    paths: ['scan/scan.mjs', '.github/workflows/scan-carrieres.yml']
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scan/scan.mjs
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add scan/rapport.json
+          git commit -m "Rapport du balayage des sites carrieres"
+          git push
