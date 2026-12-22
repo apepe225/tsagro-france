@@ -9,6 +9,8 @@ export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
   const u = cfg ? await currentUser(env, request) : null;
   if (u) await touch(env, u);
+  // ville déjà donnée dans le questionnaire : on la montre dans le profil sans la redemander
+  if (u && !(u.arr && u.arr.vi)) { const qa = await env.TEMOIGNAGES.get('qa:' + u.email, 'json'); if (qa && qa.ville_res) u.arr = { ...(u.arr || {}), vi: String(qa.ville_res).trim().slice(0, 60) }; }
   return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, turnstile: (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET) ? env.TURNSTILE_SITE_KEY : '', user: u ? pub(u) : null, admin: isAdmin(env, u) });
 }
 
@@ -317,6 +319,12 @@ export async function onRequestPost({ request, env }) {
       if (typeof v === 'string' || typeof v === 'number') s0[k] = String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').slice(0, 2000);
     }
     if (!s0.nom) s0.nom = u.nom || '';
+    const vr = String(s0.ville_res || '').trim().slice(0, 60);
+    if (vr) {
+      const l = b.lieu && typeof b.lieu === 'object' ? b.lieu : {};
+      u.arr = { ...(u.arr || {}), vi: vr, pa: /^[A-Z]{2}$/.test(String(l.pa || '')) && l.pa !== 'FR' ? l.pa : '', rg: String(l.rg || '').slice(0, 40) };
+      await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
+    }
     if (s0.consentement === 'o3') {
       // ne souhaite pas être publié(e) : on retire toute fiche existante
       if (u.tid) { for (const k of ['s:', 'o:', 'p:', 'c:', 'lk:']) await env.TEMOIGNAGES.delete(k + u.tid); u.tid = 0; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); }

@@ -5719,6 +5719,7 @@ html .pg-ban img{display:block;width:100%;height:100%;object-fit:cover}
     function qFill(a){
       Object.keys(a||{}).forEach(function(k){ var els=$('tqF').querySelectorAll('[name="'+k+'"]'); if(!els.length) return; var v=String(a[k]);
         [].forEach.call(els,function(el){ if(el.type==='radio') el.checked=(el.value===v); else if(el.type==='checkbox') el.checked=(' '+v+' ').indexOf(' '+el.value+' ')>-1; else el.value=v; }); });
+      if(window.__tsaPays) window.__tsaPays();
       [].forEach.call($('tqF').querySelectorAll('.pq-2'),function(q){ var h=q.parentNode.querySelector('input[type=hidden]'), sp=window.__nmSplit(h.value||''); q.querySelector('.pq-pn').value=sp[0]; q.querySelector('.pq-nm').value=sp[1]; });
       qRefresh();
     }
@@ -5780,14 +5781,16 @@ html .pg-ban img{display:block;width:100%;height:100%;object-fit:cover}
       $('pfTsub').textContent=u.tid?'Mettre à jour mon témoignage':'Publier mon témoignage';
       $('pfTmN').textContent=u.tid?'Ton témoignage est publié sur le site. Tu peux le modifier ou le retirer à tout moment.':'Réponds aux mêmes questions que l’ancien questionnaire : ton témoignage est publié sur le site pour aider la nouvelle génération.';
       qLoad().then(function(ok){ if(!ok) return;
-        api({action:'temoignage_get'}).then(function(r){ var a=(r&&r.a)||{}; if(!a.nom) a.nom=u.nom||''; if(!a.email&&!a.email_modif) a.email=u.email; qFill(a); }); });
+        api({action:'temoignage_get'}).then(function(r){ var a=(r&&r.a)||{}; if(!a.ville_res&&u.arr&&u.arr.vi) a.ville_res=u.arr.vi; if(!a.nom) a.nom=u.nom||''; if(!a.email&&!a.email_modif) a.email=u.email; qFill(a); }); });
     }
     $('pfF5').addEventListener('submit',function(e){ e.preventDefault(); if(!QD) return;
       var a={}, bad=null;
       [].forEach.call($('tqF').querySelectorAll('.pq-q'),function(q){ if(!qVis(q)) return; var n=q.getAttribute('data-n'), v=qGet(n); if(v!=='') a[n]=v; else if(q.getAttribute('data-req')==='1'&&!bad) bad=q; });
       if(bad){ msg('pfM5','Il manque une réponse obligatoire.','er'); bad.scrollIntoView({block:'center',behavior:'smooth'}); return; }
       msg('pfM5','Envoi…');
-      api({action:'temoignage',a:a}).then(function(r){ if(r.ok){ me=r.user; fillTm(r.user); msg('pfM5',r.publie?'C’est publié. Il apparaît sur la page Témoignages dans quelques secondes.':'Tes réponses sont enregistrées. Rien n’est publié, comme tu l’as choisi.','ok'); } else msg('pfM5',r.err||'Erreur','er'); }); });
+      var vi=$('tqF').querySelector('[name="ville_res"]'), cc=window.__tsaPaysQ?window.__tsaPaysQ():'', rg=vi?(vi.dataset.rg||''):'';
+      var lieu=(!rg&&a.ville_res&&(!cc||cc==='FR')&&window.__tsaRegion)?window.__tsaRegion(a.ville_res,cc).catch(function(){ return ''; }):Promise.resolve(rg);
+      lieu.then(function(g){ return api({action:'temoignage',a:a,lieu:{pa:cc,rg:g}}); }).then(function(r){ if(r.ok){ me=r.user; fillProfil(me); fillTm(r.user); msg('pfM5',r.publie?'C’est publié. Il apparaît sur la page Témoignages dans quelques secondes.':'Tes réponses sont enregistrées. Rien n’est publié, comme tu l’as choisi.','ok'); } else msg('pfM5',r.err||'Erreur','er'); }); });
     $('pfTdel').addEventListener('click',function(){ if(!confirm('Retirer ton témoignage du site ?')) return; api({action:'temoignage_retirer'}).then(function(r){ if(r.ok){ me=r.user; fillTm(r.user); msg('pfM5','Témoignage retiré.','ok'); } }); });
     ['pfStX','pfStF'].forEach(function(id){ var el=$(id);
       function upd(e){ var r=e.target.closest('.pf-st'), f=e.target.getAttribute('data-f'); if(r&&f){ var st=steps[+r.getAttribute('data-i')];
@@ -7529,11 +7532,53 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
   var t=null, n=0, L=document.createElement('div'), cur=null, pose=false; L.className='vsg-l'; L.setAttribute('role','listbox'); L.hidden=true;
   function norm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'"); }
   function region(p){ var g=''; if(p.country_code==='FR') REG.forEach(function(r){ if(norm(p.admin1).indexOf(norm(r))>-1) g=r; }); return g; }
-  function cherche(q,c){ return fetch('https://geocoding-api.open-meteo.com/v1/search?language=fr&count='+(c||8)+'&name='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(d){ return d.results||[]; }); }
-  window.__tsaRegion=function(v){ return cherche(v,1).then(function(r){ return r[0]?region(r[0]):''; }); };
+  function cherche(q,c,cc){ return fetch('https://geocoding-api.open-meteo.com/v1/search?language=fr&count='+(cc?100:(c||8))+(cc?'&countryCode='+cc:'')+'&name='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(d){ var l=d.results||[]; if(cc) l=l.filter(function(p){ return String(p.country_code).toUpperCase()===cc; }); return l.slice(0,c||8); }); }
+  window.__tsaRegion=function(v,cc){ return cherche(v,1,cc).then(function(r){ return r[0]?region(r[0]):''; }); };
+  /* nom de pays (français) -> code, pour ne proposer que les villes de ce pays */
+  var CODES=null;
+  function cle(x){ return norm(x).replace(/\([^)]*\)/g,'').replace(/\bsaint[- ]/g,'st ').replace(/[^a-z]/g,''); }
+  function codePays(nom){
+    if(!CODES){ CODES={}; try{ var dn=new Intl.DisplayNames(['fr'],{type:'region'}), A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; for(var i=0;i<26;i++) for(var j=0;j<26;j++){ var c=A[i]+A[j], m=dn.of(c); if(m&&m!==c) CODES[cle(m)]=c; } }catch(e){}
+      var AL={'france':'FR','cote divoire':'CI','royaume-uni':'GB','etats-unis':'US','congo':'CG','republique democratique du congo':'CD','rd congo':'CD','birmanie':'MM','myanmar':'MM','cap-vert':'CV','swaziland':'SZ','eswatini':'SZ','coree du sud':'KR','coree du nord':'KP','macedoine du nord':'MK','republique tcheque':'CZ','tchequie':'CZ','vatican':'VA','palestine':'PS','timor oriental':'TL','bosnie-herzegovine':'BA','centrafrique':'CF','republique centrafricaine':'CF','guinee-bissau':'GW','turquie':'TR','russie':'RU','iran':'IR','syrie':'SY','laos':'LA','vietnam':'VN','moldavie':'MD','tanzanie':'TZ','bolivie':'BO','venezuela':'VE','brunei':'BN','cisjordanie':'PS','hong kong':'HK'};
+      Object.keys(AL).forEach(function(k){ CODES[cle(k)]=AL[k]; }); }
+    return CODES[cle(nom)]||''; }
+  window.__tsaCode=codePays;
+  function paysQ(){ var sel=document.querySelector('#tqF select[name="pays_res"]'); if(!sel||!sel.value) return ''; var l=sel.options[sel.selectedIndex].textContent; if(/^autre/i.test(l)){ var a=document.querySelector('#tqF [name="pays_autre"]'); l=a?a.value:''; } return codePays(l); }
+  function paysDe(i){ if(i.name==='ville_res') return paysQ(); if(i.dataset.f==='v'){ var c=i.closest('.pf-st').querySelector('[data-f="p"]'); return c?codePays(c.value):''; } return ''; }
+  window.__tsaPaysQ=paysQ;
+  /* le pays aussi se tape, avec des propositions */
+  var PL=document.createElement('div'), pi=null, choix=null; PL.className='vsg-l'; PL.setAttribute('role','listbox'); PL.hidden=true;
+  function pferme(){ PL.hidden=true; PL.innerHTML=''; }
+  function boite(i){ if(!i.parentElement.classList.contains('vsg')){ var b=document.createElement('span'); b.className='vsg'; i.parentElement.insertBefore(b,i); b.appendChild(i); i.focus(); } }
+  function lib(sel){ return sel.value?sel.options[sel.selectedIndex].textContent:''; }
+  window.__tsaPays=function(){ [].forEach.call(document.querySelectorAll('#tqF select'),function(sel){
+    if(!sel._i){ if(sel.options.length<30||![].some.call(sel.options,function(o){ return o.textContent==='Djibouti'; })) return;
+      var i=document.createElement('input'); i.className='pays-s'; i.placeholder='Écris ton pays'; i.autocomplete='off'; i.maxLength=60; i.setAttribute('aria-label','Pays'); i._s=sel; sel._i=i; sel.hidden=true; sel.style.display='none'; sel.parentNode.insertBefore(i,sel.nextSibling); }
+    sel._i.value=lib(sel); }); };
+  function ville(i){ return i._s?document.querySelector('#tqF [name="ville_res"]'):i.closest('.pf-st').querySelector('[data-f="v"]'); }
+  function ppose(i,label,op){
+    var av=i._s?lib(i._s):(i.dataset.av||''), v=(!i._s||i._s.name==='pays_res')?ville(i):null;
+    i.value=label; if(i._s){ i._s.value=op?op.value:''; envoie(i._s,'input'); envoie(i._s,'change'); } else { i.dataset.av=label; envoie(i,'input'); envoie(i,'change'); }
+    if(v&&av&&cle(av)!==cle(label)&&v.value){ pose=true; v.value=''; v.dataset.rg=''; envoie(v,'input'); pose=false; }
+    pferme(); }
+  function options(i){ return i._s?[].filter.call(i._s.options,function(o){ return o.value; }):[].slice.call(document.querySelectorAll('#dlPays option')); }
+  function nomOp(o){ return o.value&&o.parentNode.id==='dlPays'?o.value:o.textContent; }
+  function proposer(i){ var q=cle(i.value), all=options(i), r=all.filter(function(o){ return !q||cle(nomOp(o)).indexOf(q)===0; });
+    if(q) r=r.concat(all.filter(function(o){ return cle(nomOp(o)).indexOf(q)>0; }));
+    if(!r.length) r=all.filter(function(o){ return /^autre/i.test(nomOp(o)); });
+    PL.innerHTML=''; r.slice(0,q?8:200).forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.setAttribute('role','option'); b.textContent=nomOp(o);
+      b.addEventListener('mousedown',function(ev){ ev.preventDefault(); }); b.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); ppose(i,nomOp(o),o); }); PL.appendChild(b); });
+    pi=i; boite(i); i.parentElement.appendChild(PL); PL.hidden=!PL.children.length; }
+  function estPays(i){ return i&&i.matches&&i.matches('input.pays-s,input[data-f="p"]'); }
+  document.addEventListener('focusin',function(e){ var i=e.target; if(!estPays(i)) return; if(!i._s){ i.removeAttribute('list'); i.dataset.av=i.value; } if(choix===i) return; choix=i; setTimeout(function(){ if(document.activeElement===i){ if(i._s) i.select(); var v=i.value; i.value=''; proposer(i); i.value=v; if(i._s) i.select(); } choix=null; },30); });
+  document.addEventListener('input',function(e){ var i=e.target; if(pose||!estPays(i)) return; proposer(i); });
+  document.addEventListener('focusout',function(e){ var i=e.target; if(!estPays(i)) return; setTimeout(function(){ if(document.activeElement===i) return; pferme(); if(!i._s) return;
+      var o=options(i).filter(function(o){ return cle(o.textContent)===cle(i.value); })[0];
+      if(o){ if(o.value!==i._s.value) ppose(i,o.textContent,o); else i.value=o.textContent; } else if(!i.value.trim()){ if(i._s.value) ppose(i,'',null); } else i.value=lib(i._s); },200); });
+  document.addEventListener('keydown',function(e){ if(PL.hidden||e.target!==pi) return; if(e.key==='Escape') pferme(); if(e.key==='Enter'&&PL.firstChild){ e.preventDefault(); PL.firstChild.click(); } });
   function ferme(){ L.hidden=true; L.innerHTML=''; if(cur) cur.setAttribute('aria-expanded','false'); }
   function envoie(el,type){ el.dispatchEvent(new Event(type,{bubbles:true})); }
-  function choisir(i,p){ pose=true; i.value=p.name; envoie(i,'input');
+  function choisir(i,p){ pose=true; i.value=p.name; i.dataset.rg=region(p); envoie(i,'input');
     var cc=String(p.country_code||'').toUpperCase(), rg=region(p), code=(cc&&cc!=='FR')?cc:'';
     if(i.id==='pfVi'){ var pa=document.getElementById('pfPa');
       if(code&&!pa.querySelector('option[value="'+code+'"]')){ var o=document.createElement('option'); o.value=code; o.textContent=p.country||code; pa.appendChild(o); }
@@ -7543,8 +7588,9 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     envoie(i,'change'); pose=false; ferme(); }
   document.addEventListener('input',function(e){ var i=e.target; if(pose||!i.matches||!i.matches(SEL)) return;
     if(i.id==='pfVi'){ document.getElementById('pfRg').value=''; var pa=document.getElementById('pfPa'); pa.value=''; pa.dataset.v=''; document.getElementById('pfViI').textContent=''; }
+    i.dataset.rg='';
     clearTimeout(t); var q=i.value.trim(), k=++n; if(q.length<2){ ferme(); return; }
-    t=setTimeout(function(){ cherche(q).then(function(res){ if(k!==n||document.activeElement!==i) return; L.innerHTML=''; var vu={};
+    t=setTimeout(function(){ cherche(q,8,paysDe(i)).then(function(res){ if(k!==n||document.activeElement!==i) return; L.innerHTML=''; var vu={};
       res.forEach(function(p){ var sous=[p.admin1,p.country].filter(Boolean).join(', '); if(!p.name||vu[p.name+sous]) return; vu[p.name+sous]=1;
         var b=document.createElement('button'); b.type='button'; b.setAttribute('role','option'); b.textContent=p.name; var sm=document.createElement('small'); sm.textContent=sous; b.appendChild(sm);
         b.addEventListener('mousedown',function(ev){ ev.preventDefault(); }); b.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); choisir(i,p); }); L.appendChild(b); });
