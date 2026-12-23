@@ -2929,6 +2929,11 @@ footer .row .ft-l a{color:inherit;text-decoration:underline;text-underline-offse
 .sm-i input:checked+span{opacity:.55}
 .sm-i input:checked+span b{text-decoration:line-through}
 .sm-p{font-weight:600;margin:0 0 14px}
+.sm-fx.fx{margin:0 0 8px}
+.sm-fx .fx-ico svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sm-ok{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 16px}
+.sm-ok input{width:20px;height:20px;margin:0;accent-color:#1d5058}
+#smL .mj-it.fait .mj-h i{color:#1d5058;font-size:18px;font-weight:700}
 
 .vb{margin-top:64px}
 .vb-ctl{display:flex;flex-wrap:wrap;gap:12px 22px;margin:0 0 18px}
@@ -3966,7 +3971,11 @@ html .pg-ban img{display:block;width:100%;height:100%;object-fit:cover}
     </div>
     <p class="ar-in">Coche ce qui est fait : ta progression reste enregistrée sur cet appareil. Les règles, montants et délais changent : <b>vérifie toujours sur le site officiel</b> (liste vérifiée en décembre 2026).</p>
     <p class="sm-p" id="smP" aria-live="polite"></p>
-    <div class="sm-g" id="smG">
+    <div class="fx sm-fx" id="smFx">
+      <div class="fx-row" id="smRow"></div>
+      <div class="mj-list fx-list" id="smL"></div>
+    </div>
+    <div id="smG" hidden>
       <article class="plan white"><h3><svg class="h3i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.500l7 2.500 2.500 7z"/><path d="M10 13l5-5"/></svg>Avant ton arrivée</h3>
         <label class="sm-i"><input type="checkbox" data-k="log"><span><b>Réserver ton logement</b>Résidence étudiante, Crous ou logement privé. Garde le justificatif, tu en auras besoin partout.</span></label>
         <label class="sm-i"><input type="checkbox" data-k="cvec"><span><b>Payer la CVEC</b>Contribution de vie étudiante, à régler avant l'inscription. <a href="https://messervices.etudiant.gouv.fr" rel="noopener">messervices.etudiant.gouv.fr</a></span></label>
@@ -4106,19 +4115,60 @@ html .pg-ban img{display:block;width:100%;height:100%;object-fit:cover}
 <script>
 (function(){
   var g=document.getElementById('smG'); if(!g) return;
-  var K='tsa_sem', st={};
+  var row=document.getElementById('smRow'), list=document.getElementById('smL');
+  var K='tsa_sem', st={}, cat=0;
   try{ st=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ st={}; }
-  var boxes=[].slice.call(g.querySelectorAll('input[data-k]'));
-  function upd(){
-    var n=0, tot=boxes.filter(function(b){ return !/^g\d/.test(b.getAttribute('data-k')); });
-    tot.forEach(function(b){ if(b.checked) n++; });
-    var p=document.getElementById('smP'); if(p) p.textContent=n+' démarche'+(n>1?'s':'')+' faite'+(n>1?'s':'')+' sur '+tot.length;
-  }
-  boxes.forEach(function(b){
-    b.checked=!!st[b.getAttribute('data-k')];
-    b.addEventListener('change',function(){ st[b.getAttribute('data-k')]=b.checked?1:0; try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} upd(); });
+  var IMG=['why-09','ph-paris','why-08'];
+  var DESC=["Logement, CVEC, assurance et banque : ce qui se prépare depuis chez toi, avant de prendre l'avion.","Numéro de téléphone, compte bancaire, inscription, visa, santé, logement : les démarches des premières semaines, dans l'ordre.","Les papiers qu'on te demandera partout. Vérifie que tu les as, et garde-les à portée de main."];
+  var CATS=[].map.call(g.querySelectorAll('article'),function(ar){
+    return { t:ar.querySelector('h3').textContent.trim(), ico:ar.querySelector('h3 svg').outerHTML, items:[].map.call(ar.querySelectorAll('.sm-i'),function(l){
+      var sp=l.querySelector('span').cloneNode(true), b=sp.querySelector('b'), t=b.textContent; b.remove();
+      return { k:l.querySelector('input').getAttribute('data-k'), t:t, html:sp.innerHTML.trim() }; }) };
   });
-  upd();
+  function num(n){ return (n<10?'0':'')+n; }
+  function upd(){
+    var n=0, tot=0;
+    CATS.forEach(function(c){ c.items.forEach(function(it){ if(/^g\d/.test(it.k)) return; tot++; if(st[it.k]) n++; }); });
+    var p=document.getElementById('smP'); if(p) p.textContent=n+' démarche'+(n>1?'s':'')+' faite'+(n>1?'s':'')+' sur '+tot;
+  }
+  row.innerHTML=CATS.map(function(c,i){
+    return '<div class="fx-card" role="button" tabindex="0" aria-expanded="false"><img src="'+IMG[i]+'.webp" alt="" loading="lazy">'
+      +'<span class="fx-num">'+num(i+1)+'</span><span class="fx-ico">'+c.ico.replace('class="h3i"','')+'</span><span class="fx-lab">'+c.t+'</span>'
+      +'<div class="fx-body"><h4>'+c.t+'</h4><p>'+DESC[i]+'</p></div></div>';
+  }).join('');
+  function renderList(){
+    list.innerHTML=CATS[cat].items.map(function(it,n){
+      var f=!!st[it.k];
+      return '<div class="mj-it'+(f?' fait':'')+'"><button type="button" class="mj-h" aria-expanded="false"><i>'+(f?'✓':num(n+1))+'</i><span>'+it.t+'</span><u></u></button><div class="mj-b"><div class="mj-bi">'
+        +(it.html?'<p>'+it.html+'</p>':'')+'<label class="sm-ok"><input type="checkbox" data-k="'+it.k+'"'+(f?' checked':'')+'> C\'est fait</label></div></div></div>';
+    }).join('');
+  }
+  list.addEventListener('click',function(e){
+    var h=e.target.closest('.mj-h'); if(!h) return; var it=h.parentNode, on=!it.classList.contains('on');
+    [].forEach.call(list.children,function(x){ x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded','false'); });
+    if(on){ it.classList.add('on'); h.setAttribute('aria-expanded','true'); }
+  });
+  list.addEventListener('change',function(e){
+    var c=e.target.closest('input[data-k]'); if(!c) return; var k=c.getAttribute('data-k'), it=c.closest('.mj-it');
+    st[k]=c.checked?1:0; try{ localStorage.setItem(K,JSON.stringify(st)); }catch(x){}
+    it.classList.toggle('fait',c.checked);
+    it.querySelector('.mj-h i').textContent=c.checked?'✓':num([].indexOf.call(list.children,it)+1);
+    upd();
+  });
+  /* même comportement que la page Financement : sur téléphone, la liste s'ouvre sous la carte choisie */
+  var mq=window.matchMedia('(max-width:860px)');
+  function place(){
+    var k=row.querySelectorAll('.fx-card')[cat];
+    if(mq.matches){ if(k.nextSibling!==list) row.insertBefore(list,k.nextSibling); }
+    else if(row.nextSibling!==list) row.parentNode.insertBefore(list,row.nextSibling);
+  }
+  if(mq.addEventListener) mq.addEventListener('change',place);
+  function set(c){ cat=c; renderList(); [].forEach.call(row.querySelectorAll('.fx-card'),function(k,i){ k.classList.toggle('on',i===c); k.setAttribute('aria-expanded',String(i===c)); }); place(); }
+  [].forEach.call(row.querySelectorAll('.fx-card'),function(k,i){
+    k.addEventListener('click',function(){ if(i!==cat) set(i); });
+    k.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&i!==cat){ e.preventDefault(); set(i); } });
+  });
+  set(0); upd();
 })();
 </script>
 <script>
