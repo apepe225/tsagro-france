@@ -8,3 +8,5 @@
   Cache-Control: no-cache
 /carte3d.js
   Cache-Control: no-cache
+/fetes.js
+  Cache-Control: no-cache
