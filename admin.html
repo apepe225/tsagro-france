@@ -10,7 +10,7 @@ article p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#
 .obj{font-weight:600}</style></head><body>
 <header><b>TSAGRO France · Administration</b><a href="/">Retour au site</a></header>
 <main><div id="gate"><p>Chargement…</p></div>
-<div id="app" hidden><nav><button data-t="r" class="on">Retours</button><button data-t="c">Connexions</button><button data-t="j">Journal des admins</button></nav><div id="list"></div></div></main>
+<div id="app" hidden><nav><button data-t="r" class="on">Retours</button><button data-t="c">Connexions</button><button data-t="j">Journal des admins</button><button data-t="m">Relance</button></nav><div id="list"></div></div></main>
 <script>
 var D=null, tab='r', $=function(i){return document.getElementById(i);};
 var TY={erreur:'Ne marche pas',info:'Information à corriger',donnees:'Mes données',idee:'Idée'};
@@ -27,6 +27,23 @@ function draw(){ var L=$('list'); L.innerHTML=''; [].forEach.call(document.query
     D.connexions.forEach(function(c){ var a=el('article'); a.appendChild(el('b',c.nom||c.mail)); a.appendChild(el('p',c.mail+' · dernière visite : '+d(c.t))); L.appendChild(a); }); }
   if(tab==='j'){ if(!D.journal.length) L.appendChild(el('p','Aucune action pour le moment.'));
     D.journal.forEach(function(j){ var a=el('article'); a.appendChild(el('small',d(j.t))); a.appendChild(el('p',j.qui+' '+j.action+' : « '+j.cible+' »')); L.appendChild(a); }); }
+  if(tab==='m') relance(L);
+}
+function post(a){ return fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:a})}).then(function(r){ return r.json(); }); }
+function relance(L){ var w=el('div'); L.appendChild(w); w.appendChild(el('p','Chargement…'));
+  fetch('/api/admin?relance=1',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(x){ w.innerHTML=''; if(!x.ok){ w.appendChild(el('p',x.err||'Erreur')); return; }
+    var a=el('article'); a.appendChild(el('p',x.sansCompte+' sans compte · '+x.incomplets+' au profil incomplet · '+x.deja+' déjà relancé(s)','obj')); a.appendChild(el('small','Chaque personne ne reçoit le message qu’une fois.')); w.appendChild(a);
+    var m=el('article'); m.appendChild(el('p','Objet : '+x.objet,'obj')); x.texte.forEach(function(t){ m.appendChild(el('p',t)); }); w.appendChild(m);
+    var z=el('div',null,'acts'), t=el('button','M’envoyer un test'), g=el('button','Envoyer à '+x.reste+' personne(s)','on'), info=el('p','');
+    z.appendChild(t); z.appendChild(g); w.appendChild(z); w.appendChild(info);
+    if(!x.pret){ info.textContent='L’envoi d’e-mail n’est pas configuré.'; t.disabled=g.disabled=true; }
+    if(!x.reste) g.disabled=true;
+    t.onclick=function(){ t.disabled=true; post('relance-test').then(function(r){ info.textContent=r.ok?'Test envoyé à ton adresse.':(r.err||'Erreur'); t.disabled=false; }).catch(function(){ info.textContent='Erreur, réessaie.'; t.disabled=false; }); };
+    g.onclick=function(){ if(!confirm('Envoyer ce message à '+x.reste+' personne(s) ?')) return; g.disabled=t.disabled=true; var total=0;
+      (function lot(){ info.textContent='Envoi en cours… '+total; post('relance').then(function(r){ if(!r.ok){ info.textContent=r.err||'Erreur'; return; } total+=r.envoyes;
+        if(r.erreur){ info.textContent=total+' envoyé(s). '+r.erreur+' Reste : '+r.reste+'.'; return; }
+        if(r.reste&&r.envoyes){ lot(); return; } info.textContent='Terminé : '+total+' e-mail(s) envoyé(s).'; }).catch(function(){ info.textContent=total+' envoyé(s), connexion interrompue. Rouvre l’onglet pour reprendre.'; }); })(); };
+  }).catch(function(){ w.innerHTML=''; w.appendChild(el('p','Chargement impossible.')); });
 }
 function load(){ fetch('/api/admin',{cache:'no-store'}).then(function(r){ return r.json().then(function(j){ return {s:r.status,j:j}; }); }).then(function(x){
   if(x.s===401){ $('gate').innerHTML='<p>Connecte-toi d’abord, puis reviens sur cette page.</p><p><a href="/profil">Me connecter</a></p>'; return; }
