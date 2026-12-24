@@ -1,4 +1,5 @@
 import { toRecord, koboJson, UID } from '../_kobo.js';
+import { importerFiche } from '../_importer.js';
 import { MAIL_RE, currentUser, getOrCreate, startSession, sessionCookie, unsign, touch, isAdmin } from '../_session.js';
 
 const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
@@ -9,6 +10,8 @@ export async function onRequestGet({ request, env }) {
   const cfg = !!env.SESSION_SECRET;
   const u = cfg ? await currentUser(env, request) : null;
   if (u) await touch(env, u);
+  // fiche déjà rattachée mais profil pas encore rempli (dont les revendications faites avant cette reprise)
+  if (u && await importerFiche(env, u)) await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u));
   // ville déjà donnée dans le questionnaire : on la montre dans le profil sans la redemander
   if (u && !(u.arr && u.arr.vi)) { const qa = await env.TEMOIGNAGES.get('qa:' + u.email, 'json'); if (qa && qa.ville_res) u.arr = { ...(u.arr || {}), vi: String(qa.ville_res).trim().slice(0, 60) }; }
   return J({ ok: true, config: cfg, google: cfg && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, turnstile: (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET) ? env.TURNSTILE_SITE_KEY : '', user: u ? pub(u) : null, admin: isAdmin(env, u) });
@@ -132,7 +135,7 @@ export async function onRequestPost({ request, env }) {
     const claimed = !!(oc && String(oc.c) === String(id));
     if (!rec || (!claimed && String(rec._e || '').toLowerCase() !== u.email)) return J({ ok: false, err: 'Cette fiche n’est pas enregistrée avec ton adresse e-mail.' }, 403);
     if (u.tid && String(u.tid) !== String(id)) return J({ ok: false, err: 'Tu as déjà un témoignage lié à ton compte.' }, 409);
-    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
+    u.tid = id; await importerFiche(env, u); await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
     return J({ ok: true, user: pub(u) });
   }
   if (a === 'fav') {
@@ -346,7 +349,7 @@ export async function onRequestPost({ request, env }) {
     await env.TEMOIGNAGES.delete('c:' + id);
     await env.TEMOIGNAGES.put('s:' + id, JSON.stringify(rec));
     await env.TEMOIGNAGES.put('qa:' + u.email, JSON.stringify(s0));
-    u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
+    u.tid = id; await importerFiche(env, u); await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
     return J({ ok: true, user: pub(u), publie: true });
   }
   if (a === 'maj') {

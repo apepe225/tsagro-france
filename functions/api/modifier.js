@@ -1,4 +1,5 @@
 import { codeOk, mailCodeOk, sendMailCode } from '../_kobo.js';
+import { importerFiche } from '../_importer.js';
 import { currentUser, sign } from '../_session.js';
 
 const FIELDS = { q: 400, par: 600, dif: 1200, con: 1200 };
@@ -41,7 +42,7 @@ export async function onRequestPost({ request, env }) {
     const u = await currentUser(env, request);
     if (u) {
       if (u.tid && String(u.tid) !== String(id)) return J({ ok: false, err: 'Tu as déjà un témoignage lié à ton compte.' }, 409);
-      u.tid = id; await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
+      u.tid = id; await importerFiche(env, u); await env.TEMOIGNAGES.put('u:' + u.email, JSON.stringify(u)); await env.TEMOIGNAGES.put('lk:' + id, '1');
       return J({ ok: true, linked: true });
     }
     return J({ ok: true, token: await sign(env, { c: id, exp: Date.now() + 30 * 864e5 }) });

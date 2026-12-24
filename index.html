@@ -7534,6 +7534,7 @@ window.__nmJoin=function(p,n){ p=String(p||'').trim(); n=String(n||'').trim(); r
     if(!d||!d.user) return; if(d.user.tid){ try{ localStorage.removeItem('tsaClaim'); }catch(e){} return; }
     fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'lier',id:raw.id,claim:raw.token})}).then(function(r){ return r.json(); }).then(function(r){
       if(r.ok||r.err){ try{ localStorage.removeItem('tsaClaim'); }catch(e){} }
+      if(r.ok) location.reload();   // le profil vient d'être rempli à partir du témoignage
       if(!r.ok) return;
       var t=document.createElement('div'); t.setAttribute('role','status'); t.textContent='Ton témoignage est maintenant rattaché à ton compte.';
       t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#1d5058;color:#fff;padding:14px 20px;border-radius:12px;font:500 15px DM Sans,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)';
